@@ -1,0 +1,17 @@
+.pg-contact .co-say p{font-family:var(--font-serif,'Instrument Serif'),Georgia,serif;font-size:clamp(33px,4.7vw,68px);line-height:1.42;letter-spacing:-.01em;max-width:19em}
+.b-site .pg-contact .co-say select{appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;font-style:italic;line-height:1.1;color:#5b2be0;border:0;border-radius:.28em;padding:.06em .95em .1em .32em;cursor:pointer;box-shadow:var(--b-card);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='13' fill='none'%3E%3Cpath d='M2 2l8 8 8-8' stroke='%231d1333' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .34em center/.34em auto;transition:box-shadow .2s}
+.b-site .pg-contact .co-say select:hover{box-shadow:var(--b-card-up)}.b-site .pg-contact .co-say option{font-size:18px;font-style:normal;color:var(--b-ink)}
+.pg-contact .co-brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(36px,5vw,80px);align-items:start}
+.pg-contact .co-brief form{gap:22px}.pg-contact .co-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px}
+.pg-contact fieldset{border:0;margin:0;padding:0;min-width:0}.pg-contact legend{padding:0;margin-bottom:12px;font-weight:500}
+.b-site .pg-contact fieldset .b-pill{font-size:16px;padding:9px 17px}.b-site .pg-contact textarea{resize:vertical;display:block}
+.pg-contact .b-ticks{font-size:19px;gap:14px}.pg-contact .b-steps>li p{max-width:22em}
+@media(max-width:1000px){.pg-contact .co-brief{grid-template-columns:minmax(0,1fr)}.pg-contact .b-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:740px){.pg-contact .co-pair{grid-template-columns:minmax(0,1fr)}.pg-contact .b-steps{grid-template-columns:minmax(0,1fr)!important}.b-site .pg-contact fieldset .b-pill{font-size:15px;padding:9px 14px}}
+.pg-contact :is(p,li,dd){text-wrap:pretty}
+.pg-contact summary{text-wrap:balance}
+.pg-contact .b-lead{text-wrap:balance}
+.pg-contact .b-hero{--next:#5b2be0}
+.pg-contact .co-error{color:#a3123a;font-weight:500}
+.pg-contact .co-done{outline:0;scroll-margin-top:110px;min-height:340px;justify-content:center}
+.b-site .pg-contact button:disabled{opacity:.7;cursor:progress}

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 import { LegalPageLayout } from '@/components/pages/LegalPageLayout';
 import { getSiteSettings } from '@/features/cms/publicApi';
+import { Link } from '@/i18n/navigation';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — Vanaila Digital',
+  title: 'Terms of Service | Vanaila',
   description:
     'Read the terms and conditions governing your use of the Vanaila Digital website and services.',
   robots: { index: true, follow: true }
@@ -21,9 +21,8 @@ export default async function TermsOfServicePage() {
     <LegalPageLayout
       title="Terms of Service"
       subtitle={`These terms govern your access to and use of the Vanaila Digital website and any services offered by ${companyName}.`}
-      tag="LEGAL / TERMS"
       effectiveDate="January 1, 2025"
-      breadcrumb="Terms of Service"
+      email={email}
       sections={[
         {
           heading: 'Agreement to Terms',
@@ -31,7 +30,7 @@ export default async function TermsOfServicePage() {
             <p>
               By accessing or using the Vanaila Digital website (vanaila.com) or submitting a
               project enquiry, you agree to be bound by these Terms of Service and our{' '}
-              <Link href="/privacy-policy" style={{ color: '#0033FF' }}>
+              <Link href="/privacy-policy">
                 Privacy Policy
               </Link>
               . If you do not agree, please do not use this website. These Terms constitute a legally
@@ -43,22 +42,22 @@ export default async function TermsOfServicePage() {
         {
           heading: 'Use of the Website',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>You agree to use this website only for lawful purposes and in a manner that:</p>
-              <ul style={{ margin: '8px 0 8px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ul>
                 <li>Does not violate applicable local, national, or international laws or regulations</li>
                 <li>Does not transmit unsolicited promotional or commercial content (spam)</li>
                 <li>Does not attempt to gain unauthorised access to any part of the website or its underlying systems</li>
                 <li>Does not interfere with, disrupt, or damage the availability or performance of the website</li>
                 <li>Does not reproduce, distribute, or create derivative works of our content without written permission</li>
               </ul>
-            </div>
+            </>
           )
         },
         {
           heading: 'Services and Enquiries',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 Submitting a contact form or project brief constitutes an enquiry, not a binding
                 contract. A contract for services is formed only when both parties have signed a
@@ -73,13 +72,13 @@ export default async function TermsOfServicePage() {
                 All pricing, timelines, and deliverables discussed during consultation are
                 indicative only and subject to a formal written agreement.
               </p>
-            </div>
+            </>
           )
         },
         {
           heading: 'Intellectual Property',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 All content on this website — including but not limited to text, graphics, logos,
                 icons, images, audio clips, case studies, and code — is the property of{' '}
@@ -93,7 +92,7 @@ export default async function TermsOfServicePage() {
               <p>
                 You may not use our name, logo, or brand marks without prior written consent.
               </p>
-            </div>
+            </>
           )
         },
         {
@@ -110,7 +109,7 @@ export default async function TermsOfServicePage() {
         {
           heading: 'Disclaimers and Limitation of Liability',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 This website and its content are provided &quot;as is&quot; without any warranties,
                 express or implied, including but not limited to fitness for a particular purpose,
@@ -127,7 +126,7 @@ export default async function TermsOfServicePage() {
                 not exceed the amount paid by you to us in the three months prior to the claim, or
                 IDR 1,000,000 (one million rupiah), whichever is greater.
               </p>
-            </div>
+            </>
           )
         },
         {
@@ -146,7 +145,7 @@ export default async function TermsOfServicePage() {
           content: (
             <p>
               Your use of this website is also governed by our{' '}
-              <Link href="/privacy-policy" style={{ color: '#0033FF' }}>
+              <Link href="/privacy-policy">
                 Privacy Policy
               </Link>
               , which is incorporated into these Terms by reference. Please review it carefully. By
@@ -180,7 +179,7 @@ export default async function TermsOfServicePage() {
         {
           heading: 'Contact Us',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 If you have any questions about these Terms of Service, please contact us:
               </p>
@@ -190,11 +189,11 @@ export default async function TermsOfServicePage() {
                 {address}
                 <br />
                 Email:{' '}
-                <a href={`mailto:${email}`} style={{ color: '#0033FF' }}>
+                <a href={`mailto:${email}`}>
                   {email}
                 </a>
               </p>
-            </div>
+            </>
           )
         }
       ]}

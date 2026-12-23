@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 
 import { VanailaChatPageView } from '@/components/pages/VanailaChatPageView';
 
+const title = 'VanailaChat | Private AI workspace for Ollama and Linux';
+const description =
+  'Free, open-source AI chat for Linux. Run local models with Ollama or add cloud LLMs, keep projects apart and review AI coding changes before they land.';
+
 export const metadata: Metadata = {
-  title: 'VanailaChat — Privacy-First AI Workstation & Native Desktop Client',
-  description:
-    'Native Linux desktop client and web workstation built for Ollama & cloud LLMs. Featuring swappable Pi and DeepSeek live coding harnesses, persistent vector memory, and zero telemetry.',
+  title,
+  description,
   openGraph: {
-    title: 'VanailaChat — Privacy-First AI Workstation & Native Desktop Client',
-    description:
-      'Native Linux desktop client and web workstation built for Ollama & cloud LLMs. Featuring swappable Pi and DeepSeek live coding harnesses, persistent vector memory, and zero telemetry.',
+    title,
+    description,
     images: ['/vanailachat/hero-mockup.png'],
   },
 };

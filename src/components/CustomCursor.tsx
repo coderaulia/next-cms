@@ -13,55 +13,64 @@ export function useCursorMode() {
 export function CustomCursorProvider({ children }: { children: React.ReactNode }) {
   const [pos, setPos] = useState({ x: -200, y: -200 });
   const [mode, setMode] = useState<CursorMode>('default');
-  const [isMobile, setIsMobile] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
+  // Only for a real mouse: touch screens keep their normal behaviour.
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    setIsMobile(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    const mq = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+    const onChange = () => setEnabled(mq.matches);
+    onChange();
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
   useEffect(() => {
-    if (isMobile) return;
+    if (!enabled) return;
     const onMove = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
+    const onOver = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (target?.closest('[data-cursor="view"]')) setMode('view');
+      else setMode(target?.closest('a, button, summary, label, [role="button"]') ? 'link' : 'default');
+    };
     window.addEventListener('mousemove', onMove);
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [isMobile]);
+    window.addEventListener('mouseover', onOver);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseover', onOver);
+    };
+  }, [enabled]);
 
-  const size = mode === 'view' ? 88 : mode === 'link' ? 36 : 14;
+  const size = mode === 'view' ? 88 : mode === 'link' ? 40 : 16;
 
   return (
     <CursorCtx.Provider value={{ setMode }}>
-      {children}
-      {!isMobile && (
+      <div className={enabled ? 'v-cursor-none' : undefined}>{children}</div>
+      {enabled && (
         <div
           aria-hidden
-          className="hidden md:flex"
           style={{
             position: 'fixed',
             left: pos.x,
             top: pos.y,
             width: size,
             height: size,
-            borderRadius: '999px',
+            borderRadius: 999,
             pointerEvents: 'none',
             transform: 'translate(-50%, -50%)',
             transition: 'width 0.25s cubic-bezier(.2,.8,.2,1), height 0.25s cubic-bezier(.2,.8,.2,1)',
             zIndex: 9999,
-            mixBlendMode: mode === 'default' ? 'difference' : 'normal',
-            background: mode !== 'default' ? '#0033FF' : '#fff',
+            // Inverting what is underneath keeps the pointer visible on every brand colour and never hides a label.
+            mixBlendMode: mode === 'view' ? 'normal' : 'difference',
+            background: mode === 'view' ? '#1d1333' : '#fff',
+            display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: '#fff',
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            fontFamily: 'var(--font-mono, monospace)',
+            fontSize: 16,
+            fontWeight: 600
           }}
         >
-          {mode === 'view' ? 'VIEW →' : null}
+          {mode === 'view' ? 'View' : null}
         </div>
       )}
     </CursorCtx.Provider>

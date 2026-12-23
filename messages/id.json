@@ -5,342 +5,637 @@
     "languageLabel": "Bahasa"
   },
   "about": {
-    "metaCulture": "BUDAYA REKAYASA TEKNOLOGI / KEJELASAN BISNIS",
-    "metaStatus": "MENERIMA PROYEK BARU",
-    "heroHeading": "Satu Dekade|Keunggulan Rekayasa Perangkat Lunak",
-    "heroBody": "Selama 8+ tahun kami membangun website, aplikasi, dan sistem otomasi bisnis yang benar-benar berkinerja — cepat, aman, dan siap bertumbuh. Tanpa jargon rumit, tanpa menghilang setelah peluncuran.",
-    "h1Mid": "untuk bisnis yang ingin",
-    "h1Strike": "menebak.",
-    "h1Accent": "bertumbuh nyata.",
-    "readStory": "Baca kisah kami",
-    "exploreServices": "Jelajahi layanan",
-    "storyTag": "2018",
-    "storySub": "Didirikan di Indonesia",
-    "storyHeading": "Perjalanan kami dimulai di sini",
-    "storyBody": "Vanaila Digital lahir dari satu pengamatan sederhana: terlalu banyak bisnis dipaksa memilih antara website yang tampak bagus atau website yang benar-benar bekerja optimal.\\n\\nSelama 8+ tahun kami menggabungkan keduanya dalam satu standar produk — dan tetap mendampingi untuk merawatnya jauh setelah peluncuran.",
-    "stat1": "Tahun rekayasa dan pengiriman software",
-    "stat2": "Proyek di ranah web, aplikasi, dan sistem e-commerce",
-    "stat3": "Standar tanpa kompromi: kecepatan, keamanan, dan skalabilitas",
-    "directionTag": "Arah",
-    "directionHeading": "Misi yang terus kami tuju.",
-    "directionSub": "Visi & Misi",
-    "visionHeading": "Visi Kami",
-    "visionBody": "Ekosistem digital di mana software yang cepat, andal, dan berarsitektur kokoh menjadi standar bagi setiap bisnis — bukan lagi kemewahan yang hanya dapat dijangkau korporasi raksasa.",
-    "missionHeading": "Misi Kami",
-    "missionBody": "Memberikan bisnis yang sedang berkembang perangkat lunak yang dapat diskalakan tanpa hambatan — dengan harga transparan, komunikasi lugas, dan kepemilikan kode seutuhnya.",
-    "pillarsEyebrowLabel": "Prinsip",
-    "pillarsHeading": "Komitmen yang kami pegang",
-    "pillarsAccent": "dalam praktik nyata.",
-    "pillar1Heading": "Kami membangun untuk jangka panjang, bukan sekadar hari peluncuran",
-    "pillar1Body": "Setiap proyek dirancang agar mudah dirawat dan siap berkembang — sehingga Anda tidak perlu membuang biaya untuk membangun ulang dari nol setahun kemudian.",
-    "pillar2Heading": "Kami memperlakukan proyek Anda selayaknya produk kami sendiri",
-    "pillar2Body": "Mulai dari estetika tampilan di layar ponsel hingga responsivitas database tingkat milidetik, setiap detail dirawat dengan standar rekayasa tertinggi.",
-    "pillar3Heading": "Kami mengukur apa yang benar-benar berdampak bagi bisnis",
-    "pillar3Body": "Tolak ukur keberhasilan kami adalah kecepatan loading, rasio konversi leads, dan pertumbuhan pendapatan Anda — bukan sekadar pamer teknologi di balik layar.",
-    "quoteTag": "Catatan Pendiri",
-    "quoteSub": "Dibangun dengan kepedulian.",
-    "quoteHeading": "Software terbaik adalah yang bekerja tanpa hambatan — tim Anda fokus bekerja, dan pelanggan Anda mendapatkan apa yang mereka butuhkan secara instan.",
-    "quoteBody": "Baik Anda startup yang sedang melesat atau perusahaan mapan yang ingin merapikan sistem operasional, kami mengubah masalah rumit menjadi software yang bekerja senyap dan andal.",
-    "ctaButton": "Mulai proyek Anda",
-    "ctaBody": "Bekerja sama dengan tim yang membangun software untuk bertahan lama — karena apa yang kami bangun, kami rawat dengan penuh tanggung jawab."
+    "title": "Semua produk yang kami jual, kami buat sendiri.",
+    "intro": "Vanaila adalah perusahaan software di Bogor. Kami membuat produk sendiri untuk rekrutmen, HR, penjualan, dan pelatihan. Kalau tidak ada yang pas, kami bangun software khusus untuk Anda.",
+    "askFounder": "Tanya pendiri kami",
+    "seeServices": "Lihat layanan kami",
+    "message": "Halo Vanaila, saya punya pertanyaan tentang perusahaan Anda.",
+    "productsLabel": "Produk kami",
+    "products": [
+      {
+        "name": "Psikotest",
+        "line": "Tes kandidat dan bandingkan hasilnya di satu papan."
+      },
+      {
+        "name": "Vanaila HRIS",
+        "line": "Target, penilaian, dan surat HR di satu data karyawan."
+      },
+      {
+        "name": "Flowraze",
+        "line": "Semua calon pembeli di satu pipeline penjualan."
+      },
+      {
+        "name": "Vanaila LMS",
+        "line": "Kursus, kuis, dan sertifikat di satu tempat."
+      },
+      {
+        "name": "Vanaila Studio",
+        "line": "CV, PDF, dan konten sosial di satu tab browser."
+      },
+      {
+        "name": "VanailaChat",
+        "line": "Ruang kerja AI privat di komputer Anda sendiri."
+      },
+      {
+        "name": "MuzikPlayer",
+        "line": "Musik lokal bit-perfect untuk Linux."
+      }
+    ],
+    "price": {
+      "monthly": "Mulai Rp{amount} ribu per bulan",
+      "lifetime": "Mulai Rp{amount} juta, sekali bayar",
+      "trial": "Gratis dicoba",
+      "free": "Gratis"
+    },
+    "storyHeading": "Tampilan bagus atau software bagus? Ambil dua-duanya.",
+    "storyBody": "Kami mulai karena terlalu banyak bisnis harus memilih: website yang enak dilihat, atau website yang benar-benar jalan. Kami kerjakan keduanya sekaligus.\n\nTujuan itu belum berubah. Usaha kecil pun berhak punya software yang cepat dan bisa diandalkan.",
+    "storyLink": "Lihat hasil kerja kami",
+    "storyImageAlt": "Website Maza Adventure buatan Vanaila",
+    "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",
+    "quoteName": "Hawin",
+    "quoteRole": "CEO, Maza Adventure",
+    "askHeading": "Jangan sungkan bertanya.",
+    "askBody": "Ajukan pertanyaan ini ke vendor software mana pun sebelum membayar. Pilih satu untuk melihat jawaban kami.",
+    "askLabel": "Pilih pertanyaan",
+    "questions": [
+      {
+        "ask": "Kodenya milik siapa?",
+        "head": "Milik Anda.",
+        "text": "Kalau kami membangun software khusus untuk Anda, kodenya jadi milik Anda."
+      },
+      {
+        "ask": "Apakah harganya bisa berubah di tengah jalan?",
+        "head": "Tanpa kejutan.",
+        "text": "Anda menerima harga pasti sebelum kami mulai. Fitur tambahan dihitung dulu sebelum dikerjakan."
+      },
+      {
+        "ask": "Saya akan bicara dengan siapa?",
+        "head": "Pendiri kami.",
+        "text": "Kirim pesan lewat WhatsApp atau email, dan pendiri kami membalas dalam 24 jam kerja."
+      },
+      {
+        "ask": "Bagaimana setelah diluncurkan?",
+        "head": "Kami tetap ada.",
+        "text": "Kami merawat apa yang kami bangun, dan menjelaskan setiap pembaruan dengan bahasa biasa."
+      },
+      {
+        "ask": "Apakah harus bayar tiap bulan?",
+        "head": "Sering kali tidak.",
+        "text": "Vanaila HRIS dan Vanaila LMS cukup sekali bayar. Psikotest dibayar bulanan, mulai Rp99 ribu."
+      }
+    ],
+    "followUp": "Tanya lebih lanjut",
+    "followUpMessage": "Halo Vanaila, saya membaca jawaban untuk “{question}” dan ingin tahu lebih banyak.",
+    "factsHeading": "Inilah kami, calon rekan kerja Anda.",
+    "factsBody": "Perusahaan resmi di Indonesia, dan pendirinya sendiri yang membalas chat Anda.",
+    "facts": [
+      {
+        "label": "Perusahaan",
+        "value": "PT Vanaila Digital Vision"
+      },
+      {
+        "label": "Lokasi",
+        "value": "Bogor, Jawa Barat"
+      },
+      {
+        "label": "Waktu balas",
+        "value": "Dalam 24 jam kerja"
+      }
+    ],
+    "emailLabel": "Email",
+    "closingTitle": "Ada pertanyaan?|Tanya pendirinya.",
+    "closingCta": "Chat WhatsApp",
+    "closingNote": "Anda menerima balasan dalam 24 jam kerja.",
+    "metaTitle": "Tentang Vanaila Digital | Perusahaan Software di Bogor",
+    "metaDescription": "Vanaila Digital adalah tim software di Bogor. Kami membuat produk sendiri serta website dan aplikasi khusus untuk usaha kecil dan yang sedang tumbuh."
   },
   "service": {
-    "heroBody": "Enam solusi komprehensif untuk memenangkan lebih banyak pelanggan dan memangkas waktu kerja manual — mulai dari website berkonversi tinggi hingga aplikasi internal operasional. Kami memilih teknologi yang tepat, membangunnya dengan presisi, dan menjaganya tetap cepat.",
-    "heroCta": "Dapatkan estimasi proyek",
-    "h1Line1": "Dirancang untuk menumbuhkan",
-    "h1Accent1": "bisnis Anda",
-    "h1Strike": "bukan beban teknis.",
-    "h1Accent2": "pendapatan nyata Anda.",
-    "heroSecondaryCta": "Lihat portofolio kami",
-    "discussLink": "Konsultasikan solusi ini",
-    "learnMore": "Pelajari selengkapnya",
-    "items": [
+    "title": "Apa yang perlu kami buatkan untuk Anda?",
+    "lead": "Pilih kebutuhan Anda dan lihat harga awalnya. Tidak perlu menelepon dulu.",
+    "pickOne": "Pilih salah satu",
+    "whatDo": "Harus bisa apa saja?",
+    "from": "Mulai",
+    "priceValue": "Rp{price} juta",
+    "fromPrice": "Mulai Rp{price} juta",
+    "customQuote": "Sesuai kebutuhan",
+    "pricedForYou": "Harga khusus",
+    "inPlan": "Termasuk di paket ini",
+    "extra": "Dihitung terpisah",
+    "hint": "Pilih beberapa kebutuhan, kami tunjukkan paket yang sudah mencakupnya.",
+    "send": "Kirim lewat WhatsApp",
+    "note": "Ini harga awal. Anda menerima satu harga pasti sebelum pekerjaan dimulai.",
+    "noteCustom": "Harganya tergantung detail kebutuhan. Anda menerima satu harga pasti sebelum pekerjaan dimulai.",
+    "message": "Halo Vanaila, saya butuh {service}. Mohon kirim penawarannya. ({plan}, {price})",
+    "messageWith": "Halo Vanaila, saya butuh {service}. Kebutuhannya: {features}. Mohon kirim penawarannya. ({plan}, {price})",
+    "estimator": [
       {
-        "title": "Pengembangan Website",
-        "sub": "React & WordPress Kustom",
-        "lede": "Website modern dan ultra-cepat yang menciptakan kesan pertama meyakinkan — dan memuat sebelum calon pelanggan kehilangan kesabaran.",
-        "blocks": [
-          {
-            "k": "Website Berbasis Framework",
-            "v": "Dibangun dengan React/Next.js untuk kecepatan maksimal dan dominasi SEO. Kami mengoptimalkan rendering sehingga halaman terbuka instan tanpa jeda."
-          },
-          {
-            "k": "Solusi WordPress Kustom",
-            "v": "Untuk tim yang membutuhkan kemudahan CMS mandiri, kami membangun tema kustom yang aman, ringan, dan bebas beban plugin berlebih."
-          }
+        "label": "Website",
+        "need": "website",
+        "plans": [
+          "Landing page",
+          "Website perusahaan",
+          "Website berkembang",
+          "Website besar"
+        ],
+        "features": [
+          "Lebih dari satu halaman",
+          "Bisa kami ubah sendiri",
+          "Lebih dari 5 halaman",
+          "Muncul di Google",
+          "Terhubung ke sistem lain",
+          "Terima booking",
+          "Dua bahasa"
         ]
       },
       {
-        "title": "Aplikasi Bisnis Kustom",
-        "sub": "Python, Node & React",
-        "lede": "Gantikan spreadsheet rumit dan proses manual yang menguras waktu tim Anda dengan aplikasi internal yang pas dengan alur kerja operasional Anda.",
-        "blocks": [
-          {
-            "k": "Frontend Modern",
-            "v": "Antarmuka berbasis React yang intuitif, interaktif, dan tangguh di berbagai perangkat kerja."
-          },
-          {
-            "k": "Backend & API Skalabel",
-            "v": "Arsitektur backend dengan Python/Node untuk logika bisnis yang aman, pemrosesan data cepat, dan integrasi API bersih."
-          },
-          {
-            "k": "Integrasi Ekosistem",
-            "v": "Terhubung mulus dengan CRM, database, payment gateway, dan otomasi alur kerja yang sudah Anda gunakan."
-          }
+        "label": "Toko online",
+        "need": "toko online",
+        "plans": [
+          "Toko kecil",
+          "Toko pemula",
+          "Toko berkembang",
+          "Ritel besar"
+        ],
+        "features": [
+          "Sampai 50 produk",
+          "Terhubung ke WhatsApp",
+          "Pembayaran otomatis",
+          "Stok selalu sinkron",
+          "Program loyalitas",
+          "Jual ke reseller",
+          "Dua bahasa"
         ]
       },
       {
-        "title": "Toko Online & E-Commerce Aman",
-        "sub": "WooCommerce & Toko Kustom",
-        "lede": "Jual produk tanpa hambatan operasional — alur checkout yang mudah, transaksi pembayaran lancar, dan manajemen inventaris yang selalu sinkron.",
-        "blocks": [
-          {
-            "k": "Integrasi Payment Gateway",
-            "v": "Integrasi Midtrans untuk pasar Indonesia (QRIS, VA, e-Wallet) dan Stripe untuk transaksi ekspor global."
-          },
-          {
-            "k": "Stabilitas Penjualan Tinggi",
-            "v": "Infrastruktur tangguh yang siap menangani lonjakan traffic saat kampanye promo besar dan penjualan multi-channel."
-          }
+        "label": "Aplikasi internal",
+        "need": "aplikasi bisnis khusus",
+        "plans": [
+          "Satu proses",
+          "Seluruh operasional",
+          "Banyak sistem"
+        ],
+        "features": [
+          "Otomatiskan satu pekerjaan",
+          "Dashboard",
+          "Akses sesuai peran",
+          "Laporan khusus",
+          "Ganti software lama",
+          "Pakai AI"
         ]
       },
       {
-        "title": "Landing Page Berkonversi Tinggi",
-        "sub": "Berorientasi Hasil Pemasaran",
-        "lede": "Hentikan pemborosan anggaran iklan pada halaman lambat yang gagal mengonversi. Dibangun untuk mengubah klik berbayar menjadi leads berkualitas.",
-        "blocks": [
-          {
-            "k": "Fokus pada Kecepatan Kilat",
-            "v": "Direkayasa untuk memuat seketika agar traffic iklan dari Instagram, TikTok, dan Google tidak memantul pergi."
-          },
-          {
-            "k": "Optimasi Konversi (CRO)",
-            "v": "Struktur layout psikologis berbasis UX yang terbukti meningkatkan pendaftaran, pertanyaan WhatsApp, dan penjualan."
-          }
+        "label": "Aplikasi mobile",
+        "need": "aplikasi mobile",
+        "plans": [
+          "Aplikasi pertama",
+          "Aplikasi harian",
+          "Aplikasi terhubung"
+        ],
+        "features": [
+          "iPhone dan Android",
+          "Notifikasi",
+          "Bisa offline",
+          "Login sidik jari",
+          "Pembayaran di aplikasi",
+          "Terhubung ke sistem kami"
         ]
       },
       {
-        "title": "Aplikasi Mobile Bisnis",
-        "sub": "React Native",
-        "lede": "Hadirkan bisnis Anda langsung di genggaman pelanggan — satu aplikasi untuk iOS dan Android dengan efisiensi biaya satu basis kode.",
-        "blocks": [
-          {
-            "k": "Efisiensi Lintas Platform",
-            "v": "Performa setara aplikasi native dengan kecepatan rilis lebih cepat dan pemeliharaan satu basis kode terpusat."
-          },
-          {
-            "k": "Fitur Siap Skala",
-            "v": "Push notifications, integrasi lokasi GPS, sinkronisasi offline, dan integrasi modul pembayaran instan."
-          }
-        ]
-      },
-      {
-        "title": "Email Bisnis Resmi & Workspace",
-        "sub": "Email · Domain · Google Workspace",
-        "lede": "Tampil profesional dan kredibel sejak kontak pertama. Alamat email resmi dengan nama domain Anda, terkonfigurasi masuk ke inbox tanpa tersangkut spam.",
-        "blocks": [
-          {
-            "k": "Implementasi Google Workspace",
-            "v": "Setup resmi Google Workspace untuk kolaborasi tim, penyimpanan cloud aman, dan email bisnis pada domain Anda."
-          },
-          {
-            "k": "Keamanan & Pengiriman Tinggi",
-            "v": "Konfigurasi SPF, DKIM, dan DMARC menyeluruh untuk menjamin reputasi domain dan keterkiriman email ke klien."
-          }
+        "label": "Email bisnis",
+        "need": "email bisnis",
+        "plans": [
+          "Alamat sendiri",
+          "Satu perusahaan",
+          "Keamanan tinggi"
+        ],
+        "features": [
+          "Pindahkan email lama",
+          "Perlindungan spam",
+          "Tanda tangan seragam",
+          "Kalender bersama",
+          "Arsip email",
+          "Uji phishing"
         ]
       }
     ],
-    "trustHeadingLine1": "Delapan tahun",
-    "trustHeadingLine2": "rekayasa teknologi,",
-    "trustHeadingAccent": "yang terus berkembang.",
-    "trustEyebrow": "[ KEPERCAYAAN ] MENGAPA ORGANISASI MEMILIH VANAILA",
-    "trust": [
+    "cardsHeading": "Pilih layanan, lihat paketnya.",
+    "cards": [
       {
-        "k": "30+ proyek berhasil dikirim",
-        "v": "Melayani UMKM, korporasi, dan organisasi non-profit di berbagai sektor industri dengan rekam jejak terbukti."
+        "name": "Website bisnis",
+        "text": "Untuk calon pelanggan yang mencari Anda dulu sebelum menelepon.",
+        "link": "Lihat paket website",
+        "alt": "Website Maza Adventure"
       },
       {
-        "k": "Didesain untuk pasar Indonesia",
-        "v": "Mendukung Midtrans, logistik lokal, alur interaksi via WhatsApp, dan kepatuhan regulasi data Indonesia."
+        "name": "Toko online",
+        "text": "Untuk penjual yang seharian menjawab pertanyaan harga yang sama.",
+        "link": "Lihat paket toko",
+        "alt": "Toko online Greenretech"
       },
       {
-        "k": "8+ tahun pengalaman langsung",
-        "v": "Hampir satu dekade memelihara software produksi. Kami menulis kode bersih yang tidak perlu Anda bongkar ulang."
+        "name": "Aplikasi bisnis khusus",
+        "text": "Untuk tim yang bekerja dengan spreadsheet dan ingatan.",
+        "link": "Lihat paket aplikasi",
+        "alt": ""
+      },
+      {
+        "name": "Aplikasi mobile",
+        "text": "Untuk pelanggan atau staf yang butuh Anda di ponsel mereka.",
+        "link": "Lihat paket mobile",
+        "alt": ""
+      },
+      {
+        "name": "Email bisnis",
+        "text": "Untuk pemilik usaha yang masih memakai alamat email gratis.",
+        "link": "Lihat paket email",
+        "alt": ""
       }
     ],
-    "productsTag": "PRODUK KAMI",
-    "productsHeading": "Produk Siap Pakai",
-    "productsSub": "Platform siap rilis yang dikembangkan mandiri oleh Vanaila",
-    "productsLede": "Selain pengembangan kustom, kami memelihara lini produk siap pakai untuk menjawab kebutuhan operasional spesifik bisnis Anda secara instan.",
-    "productsAllLink": "Lihat semua produk",
-    "products": [
-      { "title": "VanailaChat", "desc": "AI workspace yang mengutamakan privasi dan aplikasi desktop native untuk LLM lokal maupun cloud — offline dengan Ollama, memori persisten, tanpa telemetri." },
+    "stepsHeading": "Jelas dari awal sampai akhir.",
+    "steps": [
       {
-        "title": "Vanaila HRIS",
-        "desc": "Manajemen SDM menyeluruh — absensi terverifikasi, manajemen KPI, penilaian kompetensi, dan database karyawan."
+        "title": "Anda cerita",
+        "text": "Jelaskan masalahnya dengan kata-kata Anda sendiri. Founder kami membalas dalam 24 jam kerja."
       },
       {
-        "title": "Psikotest",
-        "desc": "Platform asesmen psikometrik & rekrutmen terlengkap. 21 instrumen siap pakai (DISC, IQ, Kraepelin), ATS Kanban pipeline, dan laporan psikologi berizin SIPP."
+        "title": "Kami kirim satu harga",
+        "text": "Anda melihat cakupan kerja dan harga pasti sebelum apa pun dimulai."
       },
       {
-        "title": "Flowraze",
-        "desc": "Platform CRM dan pipeline penjualan — kelola leads, deals, kampanye, dan kinerja tim penjualan berbasis WhatsApp."
+        "title": "Kami buat dan uji",
+        "text": "Kami rancang, bangun, lalu periksa sebelum dipakai."
       },
       {
-        "title": "Vanaila Studio",
-        "desc": "18 tool dokumen dan konten kreatif di browser — Document Studio, CV Builder, Konten Sosial, dan WASM OCR dengan privasi 100% sisi klien."
-      },
-      {
-        "title": "Vanaila LMS",
-        "desc": "Sistem manajemen pembelajaran (LMS) terpadu untuk akademi online, edukator, dan pelatihan korporat dengan sertifikasi digital otomatis."
-      },
-      {
-        "title": "MuzikPlayer",
-        "desc": "Pemutar musik desktop modern untuk pustaka Hi-Fi lokal — streaming bit-perfect PipeWire direct, lirik tersinkronisasi, dan antarmuka Libadwaita Slate."
+        "title": "Jadi milik Anda",
+        "text": "Kodenya milik Anda sepenuhnya."
       }
     ],
-    "templatesTag": "TEMPLAT RESMI",
-    "templatesHeading": "Butuh peluncuran cepat?",
-    "templatesSub": "Koleksi orisinal Vanaila Atelier",
-    "templatesLede": "Website siap produksi yang dibangun di atas sistem desain Vanaila — lengkap dengan animasi halus, token desain teruji, dan kode React + Tailwind bersih. Miliki seutuhnya.",
-    "templatesAllLink": "Jelajahi koleksi templat",
-    "templates": [
+    "readyHeading": "Mungkin Anda tidak perlu buat baru.",
+    "readyText": "Kami sudah punya software untuk empat kebutuhan umum. Kalau ada yang cocok, Anda bisa langsung pakai.",
+    "ready": {
+      "psikotest": "Tes kandidat dengan Psikotest",
+      "hris": "Kelola HR dengan Vanaila HRIS",
+      "flowraze": "Pantau calon pembeli di Flowraze",
+      "lms": "Latih tim dengan Vanaila LMS"
+    },
+    "monthly": "mulai Rp{price} ribu per bulan",
+    "lifetime": "mulai Rp{price} juta, sekali bayar",
+    "freeToTry": "gratis dicoba",
+    "workHeading": "Sudah dipakai bisnis sungguhan.",
+    "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",
+    "quoteName": "Hawin",
+    "quoteRole": "CEO, Maza Adventure",
+    "workTitle": "Rumah Psikologi: langkah awal yang lebih tenang.",
+    "workText": "Website profil untuk praktik psikologi, dengan alur yang jelas menuju konsultasi.",
+    "workAlt": "Website Rumah Psikologi",
+    "workAll": "Lihat semua hasil kerja",
+    "faqHeading": "Yang sering ditanyakan di awal.",
+    "faq": [
       {
-        "title": "Standar Desain Unggul",
-        "desc": "Setiap templat dilengkapi token desain Vanaila — tata letak, tipografi, dan warna harmonis. Bukan sekadar tema, melainkan sistem matang."
+        "q": "Apa arti “mulai”?",
+        "a": "Itu harga untuk versi paling kecil. Fitur tambahan menambah harga, dan kami hitung semuanya sebelum pekerjaan dimulai."
       },
       {
-        "title": "Fleksibel Dimodifikasi",
-        "desc": "Kode React dan Tailwind murni tanpa sistem tema tertutup. Tim pengembang Anda bebas memodifikasi apa pun."
+        "q": "Saya tidak paham istilah teknis. Apakah masalah?",
+        "a": "Tidak. Ceritakan saja kendala Anda sehari-hari. Kami yang memilih teknologinya dan menjelaskannya dengan bahasa sederhana."
       },
       {
-        "title": "Siap untuk Produksi",
-        "desc": "Bukan sekadar purwarupa. Setiap templat telah diuji kinerjanya di lingkungan nyata — cepat, aksesibel, dan mudah dirawat."
+        "q": "Bisa mulai dari yang kecil?",
+        "a": "Bisa. Landing page mulai Rp1,5 juta dan toko kecil mulai Rp3,5 juta. Tambah lagi saat Anda membutuhkannya."
+      },
+      {
+        "q": "Hasilnya milik siapa?",
+        "a": "Milik Anda, termasuk kodenya."
       }
     ],
-    "ctaHeadingLine1": "Bingung solusi mana yang",
-    "ctaHeadingLine2": "paling sesuai?",
-    "ctaHeadingAccent": "Mari berdiskusi.",
-    "ctaBody": "Ceritakan proyek yang ingin Anda bangun atau kendala operasional yang sedang Anda hadapi. Kami akan merespons dalam 24 jam dengan rekomendasi teknologi, estimasi waktu, dan rincian biaya yang transparan. Gratis, tanpa kewajiban.",
-    "ctaButton": "Dapatkan estimasi proyek",
-    "ctaEmail": "atau email ke care@vanaila.com"
+    "closingTitle": "Cerita seadanya. Kami paham.",
+    "closingCta": "Ceritakan lewat WhatsApp",
+    "closingMessage": "Halo Vanaila, saya belum yakin butuh apa. Ini masalah saya: ",
+    "closingNote": "Founder kami membalas dalam 24 jam kerja.",
+    "metaTitle": "Jasa Website, Toko Online & Aplikasi Bisnis | Vanaila",
+    "metaDescription": "Jasa pembuatan website, toko online, aplikasi bisnis, aplikasi mobile, dan email bisnis. Lihat harga awalnya dan dapatkan harga pasti sebelum mulai."
   },
   "contact": {
-    "metaResponse": "RESPONS DALAM 24 JAM KERJA",
-    "metaStatus": "● MENERIMA PROYEK BARU",
-    "h1Line1": "Bangun keunggulan",
-    "h1Accent1": "kompetitif Anda",
-    "h1Strike": "bukan sekadar hadir.",
-    "h1Accent2": "secara online nyata.",
-    "heroBody": "Dari aplikasi web React berkecepatan tinggi hingga toko online WordPress yang siap ekspor — Vanaila Digital mewujudkan visi digital Anda menjadi produk yang berkinerja menghasilkan.",
-    "heroBriefCta": "Kirim brief proyek Anda",
-    "heroMeetCta": "Atau jadwalkan Google Meet",
-    "formEyebrow": "[ 01 ] KUALIFIKASI KEBUTUHAN",
-    "formHeading": "Mulai dengan brief jelas,",
-    "formHeadingAccent": "bukan sekadar tanya harga.",
-    "formSubtitle": "Ceritakan apa yang ingin Anda bangun — kami akan sampaikan arsitektur terbaik untuk mewujudkannya.",
-    "successTitle": "Brief telah kami terima.",
-    "successBody": "Pendiri kami — bukan bot otomatis — akan membaca brief Anda dan merespons dalam 24 jam kerja. Silakan periksa inbox di {email}.",
-    "labelName": "Nama lengkap Anda",
-    "placeholderName": "Nama lengkap",
-    "labelCompany": "Nama perusahaan / bisnis",
-    "placeholderCompany": "Perusahaan / organisasi",
-    "labelEmail": "Email bisnis",
+    "title": "Pesan pertama Anda, tinggal kirim.",
+    "sentenceLabel": "Lengkapi pesan WhatsApp Anda",
+    "sentence": "Halo Vanaila, saya punya {business} dan butuh {need}. Saya ingin mulai {start}.",
+    "blanks": {
+      "business": "Bisnis Anda",
+      "need": "Yang Anda butuhkan",
+      "start": "Kapan ingin mulai"
+    },
+    "options": {
+      "business": [
+        "usaha kecil",
+        "toko online",
+        "perusahaan jasa",
+        "sekolah atau lembaga pelatihan",
+        "perusahaan yang sedang tumbuh"
+      ],
+      "need": [
+        "website",
+        "toko online baru",
+        "aplikasi internal",
+        "aplikasi mobile",
+        "email bisnis",
+        "tes rekrutmen",
+        "software HR",
+        "pipeline penjualan",
+        "platform pelatihan",
+        "mitra kerja sama",
+        "saran dulu"
+      ],
+      "start": [
+        "bulan ini",
+        "secepatnya",
+        "beberapa bulan lagi",
+        "setelah tahu harganya"
+      ]
+    },
+    "sendWhatsApp": "Kirim lewat WhatsApp",
+    "writeBrief": "Tulis lebih lengkap",
+    "heroNote": "Ubah kotak putih sesuai kebutuhan Anda. Pendiri kami membalas dalam 24 jam kerja.",
+    "briefHeading": "Perlu cerita lebih banyak? Tulis di sini.",
+    "briefBody": "Catatan kasar pun cukup. Tiga hal ini membantu kami memberi jawaban yang berguna:",
+    "briefTips": [
+      "Apa yang ingin Anda ubah di bisnis Anda",
+      "Apa kendalanya sekarang",
+      "Kapan Anda membutuhkannya"
+    ],
+    "labelName": "Nama Anda",
+    "labelEmail": "Email",
     "placeholderEmail": "nama@perusahaan.com",
-    "labelInterest": "Layanan yang diminati",
-    "labelOverview": "Ringkasan proyek",
-    "overviewHint": "Apa tujuan utama yang ingin dicapai, dan kendala apa yang paling menghambat Anda saat ini?",
-    "overviewPlaceholder": "Beberapa paragraf jujur dan jelas jauh lebih berharga daripada dokumen 30 halaman. Ceritakan target, tantangan, dan tenggat waktu Anda.",
-    "submitError": "Gagal mengirim formulir. Silakan coba lagi.",
-    "submitting": "Mengirimkan…",
-    "submit": "Kirim brief proyek saya →",
-    "noteSelectService": "Pilih minimal satu layanan di atas sebelum mengirim.",
-    "noteHuman": "Ditinjau langsung oleh manusia. Tanpa auto-reply generik.",
-    "scheduleEyebrow": "[ 02 ] JADWAL PRIORITAS",
-    "scheduleHeading": "Siap mendiskusikan arsitektur dan tenggat waktu?",
-    "scheduleBody": "Lewati formulir jika kebutuhan proyek Anda sudah terdefinisi jelas. Anda dapat memesan sesi diskusi terarah 15 menit via Google Meet secara langsung.",
-    "scheduleCta": "Jadwalkan Google Meet 15 Menit",
-    "promiseEyebrow": "[ 03 ] JANJI KAMI",
-    "promiseHeading": "Setiap brief dibaca langsung oleh tim inti.",
-    "promiseBody": "Kami memberikan respons profesional dalam 24 jam kerja — tanpa birokrasi berbelit, tanpa perantara yang tidak paham teknis.",
-    "promiseStat": "Rata-rata respons: di bawah 9 jam",
-    "channelsEyebrow": "[ 04 ] SALURAN LANGSUNG",
-    "channelsHeading": "Lebih cepat dari formulir.",
-    "channelEmail": "Email",
-    "channelWhatsapp": "WhatsApp",
-    "channelMeet": "Google Meet",
-    "channelMeetValue": "Konsultasi 15 menit",
-    "globalEyebrow": "[ 05 ] JANGKAUAN GLOBAL, AKAR LOKAL",
-    "globalHeading": "Dibangun dari Bogor.",
-    "globalHeadingAccent": "Melayani seluruh dunia.",
-    "globalEntityLabel": "Badan Hukum Resmi",
-    "globalEntityBody": "Terdaftar resmi di Indonesia sebagai PT Vanaila Digital Vision. Melayani UMKM dan perusahaan inovatif di berbagai negara.",
-    "globalHqLabel": "Kantor Pusat",
-    "globalHqBody": "Jawa Barat · GMT+7. Bekerja fleksibel mendukung klien di Asia Tenggara, Eropa, dan Amerika.",
-    "globalReachLabel": "Hubungi Kami"
+    "labelCompany": "Perusahaan (opsional)",
+    "labelInterest": "Apa yang Anda butuhkan? Boleh pilih lebih dari satu.",
+    "services": {
+      "website": "Website bisnis",
+      "landing": "Landing page",
+      "shop": "Toko online",
+      "tool": "Aplikasi internal",
+      "mobile": "Aplikasi mobile",
+      "email": "Email bisnis",
+      "partnership": "Kemitraan"
+    },
+    "labelOverview": "Proyek Anda",
+    "placeholderOverview": "Pesanan masuk lewat chat dan sering tercecer. Kami ingin semuanya tercatat di satu tempat sebelum Maret.",
+    "submit": "Kirim brief saya",
+    "submitting": "Mengirim…",
+    "errorInterest": "Pilih minimal satu, supaya dibaca orang yang tepat.",
+    "errorSend": "Brief Anda belum terkirim. Tulisan Anda masih ada di sini, jadi silakan coba lagi.",
+    "errorTooMany": "Anda sudah mengirim beberapa brief berturut-turut. Tunggu sepuluh menit, lalu coba lagi.",
+    "errorWhatsApp": "Kirim lewat WhatsApp saja",
+    "successTitle": "Brief Anda sudah kami terima.",
+    "successBody": "Pendiri kami akan membacanya dan membalas ke {email} dalam 24 jam kerja.",
+    "stepsHeading": "Yang terjadi setelah Anda mengirim.",
+    "steps": [
+      {
+        "heading": "Pendiri kami membacanya",
+        "body": "Anda menerima balasan pribadi dalam 24 jam kerja."
+      },
+      {
+        "heading": "Kita bahas bersama",
+        "body": "Lewat WhatsApp, email, atau Google Meet selama 15 menit."
+      },
+      {
+        "heading": "Anda menerima harga pasti",
+        "body": "Harganya jelas sebelum pekerjaan dimulai. Setelah itu, Anda yang memutuskan."
+      }
+    ],
+    "channelsHeading": "Pilih cara yang paling nyaman.",
+    "channelsBody": "WhatsApp paling cepat. Email cocok untuk file dan catatan panjang.",
+    "message": "Halo Vanaila, saya punya pertanyaan.",
+    "meetValue": "Minta panggilan 15 menit",
+    "meetSubject": "Panggilan Google Meet",
+    "meetMessage": "Halo Vanaila, saya ingin bicara 15 menit lewat Google Meet. Waktu yang cocok untuk saya: ",
+    "officeLabel": "Kantor",
+    "officeValue": "Bogor, Indonesia (WIB)",
+    "faqHeading": "Mungkin ini yang ingin Anda tahu dulu.",
+    "costQuestion": "Berapa biaya sebuah proyek?",
+    "costAnswer": "Website bisnis mulai Rp{website} juta untuk landing page, toko online mulai Rp{shop} juta, aplikasi internal mulai Rp{tool} juta, dan aplikasi mobile mulai Rp{mobile} juta. Harga untuk Anda sudah pasti sebelum kami mulai.",
+    "faq": [
+      {
+        "ask": "Bagaimana kalau saya belum tahu butuh apa?",
+        "answer": "Ceritakan masalahnya dengan bahasa Anda sendiri. Kami akan bilang apa saran kami, entah salah satu produk kami atau software khusus."
+      },
+      {
+        "ask": "Hasil akhirnya milik siapa?",
+        "answer": "Kode dari semua yang kami bangun untuk Anda menjadi milik Anda."
+      },
+      {
+        "ask": "Bisakah mencoba produknya tanpa bicara dengan siapa pun?",
+        "answer": "Bisa. Anda dapat mendaftar Psikotest, memakai Flowraze gratis, serta menggunakan Vanaila Studio, VanailaChat, dan MuzikPlayer tanpa biaya."
+      }
+    ],
+    "closingTitle": "Satu pesan|cukup untuk mulai.",
+    "closingCta": "Chat WhatsApp",
+    "closingNote": "Pendiri kami membalas dalam 24 jam kerja.",
+    "prefillTemplate": "Halo, saya suka template “{name}”. Saya ingin website dengan desain ini.",
+    "prefill": {
+      "hris": "Halo, saya ingin tahu lebih banyak tentang Vanaila HRIS untuk tim saya: modul dan harganya.",
+      "hris-custom": "Halo, saya butuh HRIS yang mengikuti cara kerja perusahaan saya. Bagian yang kami perlukan:",
+      "psikotest": "Halo, saya ingin memakai Vanaila Psikotest untuk rekrutmen dan asesmen di perusahaan saya.",
+      "flowraze": "Halo, saya ingin mengelola calon pembeli dan deal di Flowraze. Bisa bantu kami memulai?",
+      "lms": "Halo, saya ingin memakai Vanaila LMS untuk kursus atau pelatihan karyawan.",
+      "vanailachat": "Halo, saya ingin memakai VanailaChat bersama tim. Saya punya pertanyaan soal instalasi dan dukungan.",
+      "muzikplayer": "Halo, saya tahu Vanaila dari MuzikPlayer dan butuh aplikasi desktop. Fungsinya:",
+      "atelier": "Halo, saya tahu Vanaila dari Vanaila Studio dan ingin membahas website. Yang saya bayangkan:",
+      "website": "Halo, saya ingin membahas website untuk bisnis saya.",
+      "webapp": "Halo, saya butuh aplikasi web khusus. Fungsinya:",
+      "mobile": "Halo, saya butuh aplikasi mobile. Idenya:",
+      "landing": "Halo, saya butuh landing page untuk produk atau kampanye saya.",
+      "shop": "Halo, saya ingin toko online untuk bisnis saya.",
+      "blog": "Halo, saya membaca blog Anda dan ingin membahas sebuah proyek.",
+      "portfolio": "Halo, saya melihat hasil kerja Anda dan ingin yang serupa untuk bisnis saya."
+    },
+    "metaTitle": "Hubungi Vanaila Digital | Konsultasi & Harga Pasti",
+    "metaDescription": "Hubungi Vanaila Digital lewat WhatsApp, email, atau kirim cerita singkat tentang website atau software Anda. Dibalas dalam 24 jam kerja."
   },
   "footer": {
     "company": "Perusahaan",
-    "solutions": "Solusi & Layanan",
-    "connect": "Hubungi Kami",
-    "privacyPolicy": "Kebijakan Privasi",
-    "termsOfService": "Syarat & Ketentuan",
-    "dataCollection": "Pengumpulan Data"
+    "products": "Produk",
+    "services": "Layanan",
+    "connect": "Hubungi kami",
+    "legal": "Legal",
+    "about": "Software untuk rekrutmen, HR, penjualan, dan pelatihan, plus pembuatan aplikasi khusus. Dibuat di Bogor.",
+    "privacyPolicy": "Privasi",
+    "termsOfService": "Ketentuan",
+    "dataCollection": "Pengumpulan data"
   },
   "home": {
-    "metaStats": "Sejak 2018 / 30+ proyek terkirim / Rilis dalam hitungan minggu",
-    "metaStatus": "Menerima proyek baru sekarang",
-    "h1Line1": "Kami membangun website & software kustom",
-    "h1Accent": "yang melipatgandakan omset.",
-    "h1Strike": "",
-    "h1Line3": "",
-    "heroDescription": "Vanaila Digital merancang website super cepat, aplikasi web kustom, dan internal tools untuk mengotomasi operasional bisnis. Selesai dalam hitungan minggu dengan milestone berbiaya pasti, jaminan performa, dan kepemilikan kode 100% milik Anda.",
-    "heroPrimaryCta": "Mulai brief proyek Anda",
-    "heroSecondaryCta": "Lihat 30+ studi kasus",
-    "heroTrust": "✓ Respons dalam 24 jam · ✓ Biaya pasti, tanpa biaya tersembunyi · ✓ Kepemilikan kode 100%",
-    "spotlightEyebrow": "Hasil Kerja Unggulan",
-    "spotlightAction": "Lihat Studi Kasus",
-    "spotlightMetric1Val": "Sub-200ms",
-    "spotlightMetric1Lbl": "Core Vitals",
-    "spotlightMetric2Val": "100%",
-    "spotlightMetric2Lbl": "Kode Dimiliki Penuh",
-    "spotlightMetric3Val": "Biaya Pasti",
-    "spotlightMetric3Lbl": "Milestone Terukur",
-    "ticker": "Website performa tinggi / Aplikasi bisnis kustom / Sistem e-commerce / Aplikasi mobile / Email bisnis / ",
-    "promiseEyebrow": "[ 02 ] Komitmen Vanaila",
-    "promiseHeading": "Teknologi yang",
-    "promiseHeadingAccent": "bekerja sempurna.",
-    "promiseBody": "Anda tidak perlu dipusingkan masalah server down, loading lambat, atau kode rapuh. Anda fokus menjalankan bisnis — kami yang memastikan fondasi teknologinya kokoh dan mempercepat pertumbuhan Anda.",
-    "promisePillar": "Pilar",
-    "servicesEyebrow": "[ 03 ] Solusi Kami",
-    "servicesHeading": "Solusi yang dibangun untuk",
-    "servicesHeadingAccent": "pertumbuhan Anda.",
-    "servicesSubheading": "Apa pun kebutuhan bisnis Anda untuk memenangkan persaingan online — kami merancangnya, mengirimkannya tepat waktu, dan menjaganya tetap cepat.",
-    "servicesAllLink": "Lihat seluruh solusi",
-    "productsEyebrow": "[ + ] Produk Kami",
-    "productsHeading": "Platform siap pakai,",
-    "productsHeadingAccent": "dibangun oleh Vanaila.",
-    "productsSubheading": "Selain pengembangan kustom, kami membangun dan merawat produk sendiri — dari AI workspace hingga HR, rekrutmen, CRM, dan pembelajaran.",
-    "productsAllLink": "Lihat semua produk",
-    "workEyebrow": "[ 04 ] Portofolio Terpilih",
-    "workHeading": "Bisnis nyata,",
-    "workHeadingAccent": "hasil terbukti.",
-    "workSubheadWithCount": "Sebagian dari {count}+ bisnis yang telah kami bantu bertumbuh.",
-    "workSubheadNoCount": "Sebagian dari 30+ bisnis yang telah kami bantu bertumbuh.",
-    "workAllLink": "Lihat portofolio lengkap",
-    "whyEyebrow": "[ 05 ] Mengapa Vanaila Digital",
-    "whyHeading": "Lima alasan bisnis yang berkembang",
-    "whyHeadingAccent": "memilih kami.",
-    "logosEyebrow": "[ 06 ] Dipercaya oleh 30+ bisnis yang terus bertumbuh",
-    "logosSegments": "UMKM / Korporasi / Organisasi",
-    "logosPortfolioLink": "Lihat portofolio kami",
-    "logosTalkLink": "Mari diskusikan pertumbuhan",
-    "ctaEyebrow": "[ 07 ] Siap bertumbuh?",
-    "ctaHeading": "Mari bangun sesuatu yang",
-    "ctaHeadingAccent": "membanggakan bisnis Anda.",
-    "ctaAccentText": "Ceritakan kebutuhan proyek Anda. Kami akan kirimkan pendekatan teknis, estimasi biaya, dan jadwal pengiriman — gratis, tanpa ikatan komitmen.",
-    "ctaButton": "Mulai brief proyek Anda",
-    "ctaTrust": "Tanpa komitmen — pendiri kami (bukan bot) akan merespons dalam 24 jam."
+    "title": "Apa yang menghambat bisnis Anda hari ini?",
+    "choose": "Pilih masalah Anda",
+    "fixes": "{product} solusinya.",
+    "screenshot": "Tampilan {product}",
+    "answer": "Jawaban Anda",
+    "pickFirst": "Pilih satu, kami tuliskan pesan WhatsApp-nya untuk Anda.",
+    "continue": "Lanjut ke WhatsApp",
+    "problems": [
+      {
+        "label": "Rekrutmen terlalu lama",
+        "product": "Psikotest",
+        "fix": "Kirim satu link tes ke semua kandidat, lalu bandingkan hasilnya di satu papan rekrutmen.",
+        "price": "Mulai Rp99 ribu per bulan",
+        "cta": "Coba Psikotest",
+        "before": "Tak perlu baca CV dua kali.",
+        "after": "21 tes siap pakai, skor otomatis, dan laporan yang bisa langsung diserahkan ke manajer.",
+        "ask": "Berapa besar tim Anda?",
+        "options": [
+          "1 sampai 10 orang",
+          "11 sampai 50 orang",
+          "Lebih dari 50"
+        ],
+        "message": "Halo Vanaila, rekrutmen kami terlalu lama. Saya mau coba Psikotest."
+      },
+      {
+        "label": "Data tim masih di spreadsheet",
+        "product": "Vanaila HRIS",
+        "fix": "Target, penilaian, dan surat HR tersimpan di satu data karyawan.",
+        "price": "Mulai Rp5 juta, sekali bayar, on premise",
+        "cta": "Jadwalkan demo HRIS",
+        "before": "Pensiunkan spreadsheet HR.",
+        "after": "KPI, evaluasi masa percobaan, dan surat HR mengikuti satu alur persetujuan, dan setiap perubahan tercatat.",
+        "ask": "Berapa besar tim Anda?",
+        "options": [
+          "1 sampai 10 orang",
+          "11 sampai 50 orang",
+          "Lebih dari 50"
+        ],
+        "message": "Halo Vanaila, HR kami masih pakai spreadsheet. Saya mau demo HRIS."
+      },
+      {
+        "label": "Calon pembeli hilang sebelum dibalas",
+        "product": "Flowraze",
+        "fix": "Semua calon pembeli masuk ke satu pipeline, jadi Anda tahu siapa yang harus dihubungi berikutnya.",
+        "price": "Gratis dicoba",
+        "cta": "Mulai Flowraze gratis",
+        "before": "Semua calon pembeli terjawab.",
+        "after": "Lihat setiap deal per tahap, tahu dari kampanye mana asalnya, dan temukan yang macet.",
+        "ask": "Berapa calon pembeli per bulan?",
+        "options": [
+          "Di bawah 50",
+          "50 sampai 500",
+          "Lebih dari 500"
+        ],
+        "message": "Halo Vanaila, calon pembeli kami sering hilang. Saya mau coba Flowraze."
+      },
+      {
+        "label": "Pelatihan tim berantakan",
+        "product": "Vanaila LMS",
+        "fix": "Kursus, kuis, dan sertifikat di satu tempat. Sudah aktif di briliamind.asia.",
+        "price": "Mulai Rp5 juta, sekali bayar, on premise",
+        "cta": "Lihat LMS-nya",
+        "before": "Ajar sekali. Semua terlatih.",
+        "after": "Buat kursus, tambahkan kuis, dan sertifikat terkirim otomatis.",
+        "ask": "Berapa peserta pelatihan?",
+        "options": [
+          "Di bawah 50",
+          "50 sampai 500",
+          "Lebih dari 500"
+        ],
+        "message": "Halo Vanaila, pelatihan tim kami berantakan. Saya mau tahu tentang LMS."
+      },
+      {
+        "label": "Tidak ada software yang cocok",
+        "product": "Aplikasi khusus",
+        "fix": "Kami rancang dan bangun sesuai cara kerja Anda, dan kodenya milik Anda.",
+        "price": "Mulai Rp1,5 juta, harga pasti",
+        "cta": "Mulai proyek",
+        "before": "Software yang mengikuti bisnis Anda.",
+        "after": "Website, toko online, aplikasi mobile, dan aplikasi internal, dengan harga pasti sebelum mulai.",
+        "ask": "Apa yang dibutuhkan dulu?",
+        "options": [
+          "Website",
+          "Toko online",
+          "Aplikasi internal"
+        ],
+        "message": "Halo Vanaila, saya butuh aplikasi khusus."
+      }
+    ],
+    "productsHeading": "Tahu harganya sebelum menelepon.",
+    "details": "Lihat cara kerja {product}",
+    "servicesHeading": "Software yang mengikuti bisnis Anda.",
+    "servicesBody": "Kami rancang dan bangun sesuai alur kerja Anda, dengan harga pasti sebelum mulai. Kodenya milik Anda.",
+    "servicesCta": "Mulai proyek",
+    "servicesMessage": "Halo Vanaila, saya butuh aplikasi khusus.",
+    "servicesNote": "Harga awal. Fitur tambahan dihitung sebelum pekerjaan dimulai.",
+    "from": "mulai Rp{price} juta",
+    "serviceNames": {
+      "/website-development": "Website bisnis",
+      "/secure-online-shops": "Toko online",
+      "/custom-business-tools": "Aplikasi internal",
+      "/mobile-business-app": "Aplikasi mobile",
+      "/official-business-email": "Email bisnis"
+    },
+    "freeHeading": "Alat gratis, tanpa telepon sales.",
+    "free": [
+      {
+        "name": "Vanaila Studio",
+        "line": "CV, PDF, dan konten sosial, semua di satu tab browser.",
+        "cta": "Buka Studio gratis"
+      },
+      {
+        "name": "VanailaChat",
+        "line": "Ruang kerja AI privat yang bisa berjalan sepenuhnya di komputer Anda.",
+        "cta": "Unduh VanailaChat"
+      },
+      {
+        "name": "MuzikPlayer",
+        "line": "Musik lokal bit-perfect untuk Linux, dengan lirik tersinkron.",
+        "cta": "Dapatkan MuzikPlayer"
+      }
+    ],
+    "workHeading": "Yang kami buat untuk klien.",
+    "workAll": "Lihat semua hasil kerja",
+    "cases": {
+      "maza": {
+        "title": "Maza Adventure: tur dan paket yang mudah ditemukan.",
+        "text": "Website yang menampilkan program outdoor dan paket wisata dengan langkah pemesanan yang jelas."
+      },
+      "greenretech": {
+        "title": "Greenretech: wood pellet siap ekspor.",
+        "text": "Toko online wood pellet, dibuat untuk permintaan ekspor."
+      }
+    },
+    "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",
+    "quoteName": "Hawin",
+    "quoteRole": "CEO, Maza Adventure",
+    "closingTitle": "Ceritakan masalahnya. Kami bereskan.",
+    "closingCta": "Chat WhatsApp",
+    "closingNote": "Pendiri kami membalas dalam 24 jam kerja.",
+    "metaTitle": "Vanaila | Software HR, Rekrutmen, CRM & Website Bisnis",
+    "metaDescription": "Software siap pakai untuk rekrutmen, HR, penjualan, dan pelatihan, plus pembuatan website, toko online, dan aplikasi bisnis. Harga awal jelas."
+  },
+  "nav": {
+    "main": "Utama",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "chat": "Chat WhatsApp",
+    "chatMessage": "Halo Vanaila, saya mau bertanya.",
+    "productNotes": {
+      "/products": "Bandingkan semuanya",
+      "/psikotest": "Tes rekrutmen, mulai Rp99 ribu per bulan",
+      "/hris": "Data dan penilaian karyawan, mulai Rp5 juta",
+      "/flowraze": "Pipeline penjualan, gratis dicoba",
+      "/lms": "Pelatihan online, mulai Rp5 juta",
+      "/atelier": "Dokumen, PDF, dan konten, gratis",
+      "/vanailachat": "AI privat di komputer Anda, gratis",
+      "/muzikplayer": "Pemutar musik untuk Linux, gratis"
+    },
+    "links": {
+      "/about": "Tentang",
+      "/service": "Layanan",
+      "/blog": "Artikel",
+      "/partnership": "Kemitraan",
+      "/portfolio": "Hasil kerja",
+      "/contact": "Kontak",
+      "/templates": "Template",
+      "/products": "Semua produk",
+      "#products": "Produk",
+      "/website-development": "Website bisnis",
+      "/secure-online-shops": "Toko online",
+      "/custom-business-tools": "Aplikasi internal",
+      "/mobile-business-app": "Aplikasi mobile",
+      "/official-business-email": "Email bisnis"
+    }
   }
 }

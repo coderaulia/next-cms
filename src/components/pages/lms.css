@@ -1,0 +1,31 @@
+.pg-lms p { text-wrap: pretty; }
+.pg-lms summary { text-wrap: balance; }
+.pg-lms .plan { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 2.2vw, 32px); }
+.pg-lms .plan__ask { gap: 26px; }
+.pg-lms .plan .b-field { font-size: 19px; gap: 10px; }
+.pg-lms .plan .b-pill { font-size: 17px; }
+.pg-lms .plan__count { display: flex; justify-content: space-between; align-items: baseline; }
+.pg-lms .plan__count output { font-size: 32px; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+.b-site .pg-lms .plan input[type='range'] { padding: 0; border: 0; box-shadow: none; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; border-radius: 99px; }
+.pg-lms .plan input::-webkit-slider-runnable-track { height: 16px; border-radius: 99px; background: var(--b-lilac); box-shadow: var(--b-well); }
+.pg-lms .plan input::-moz-range-track { height: 16px; border-radius: 99px; background: var(--b-lilac); box-shadow: var(--b-well); }
+.pg-lms .plan input::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; margin-top: -12px; border-radius: 50%; background: var(--b-ink); border: 5px solid #fff; box-shadow: var(--b-frame); }
+.pg-lms .plan input::-moz-range-thumb { box-sizing: border-box; width: 40px; height: 40px; border-radius: 50%; background: var(--b-ink); border: 5px solid #fff; box-shadow: var(--b-frame); }
+.pg-lms .plan__out h3 { overflow-wrap: anywhere; }
+.pg-lms .plan__out ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 14px; font-weight: 500; }
+.pg-lms .plan__out li { background: var(--tint); border-radius: 12px; padding: 13px 16px; }
+.pg-lms .plan__out .is-end { background: var(--b-ink); color: #fff; }
+.b-site .pg-lms .plan__out .b-btn { align-self: stretch; }
+.pg-lms .studio { width: 100%; aspect-ratio: 1240 / 180; object-fit: cover; object-position: left; border-radius: 24px; box-shadow: var(--b-frame); }
+/* Narrow screens show two course cards, then one, instead of shrinking all three. */
+@media (max-width: 1000px) {
+  .pg-lms .studio { aspect-ratio: 826 / 180; }
+}
+@media (max-width: 740px) {
+  .pg-lms .plan { grid-template-columns: minmax(0, 1fr); }
+  .b-site .pg-lms .plan__out .b-btn { padding: 14px 12px; font-size: 17px; }
+  .pg-lms .studio { aspect-ratio: 412 / 180; border-radius: 18px; }
+  .pg-lms .b-steps { gap: 22px; }
+  .pg-lms .b-steps > li { display: grid; grid-template-columns: 52px 1fr; gap: 4px 18px; }
+  .pg-lms .b-steps > li::before { grid-row: span 2; margin: 0; }
+}

@@ -1,580 +1,291 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
+import { useState } from 'react';
 
-import { Reveal } from '@/components/animations/Reveal';
-import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
-import { useCursorMode } from '@/components/CustomCursor';
+import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
+import { productLinks, productPrices } from '@/config/offers';
 
-const assessmentTypes = [
-  {
-    n: '01',
-    name: 'DISC Personality Assessment',
-    desc: 'Forced-choice behavioural profiling with normalized D, I, S, C dimensions, team fit insights, and report-ready interpretations.',
-    tags: ['Personality', 'Bundled', 'Auto-score'],
-  },
-  {
-    n: '02',
-    name: 'Cognitive & IQ Screening (ICAR)',
-    desc: 'Timed 60-item cognitive test with anti-cheating delivery — randomized item presentation and strict timer control.',
-    tags: ['Cognitive', 'Timed', 'Anti-cheat'],
-  },
-  {
-    n: '03',
-    name: 'Kraepelin Concentration & Speed',
-    desc: 'Continuous calculation endurance test assessing mental pace, error stability, and work resilience under pressure.',
-    tags: ['Speed', 'Accuracy', 'Endurance'],
-  },
-  {
-    n: '04',
-    name: 'Big 5 Personality (OCEAN)',
-    desc: 'Five-trait personality model with normalized scores across openness, conscientiousness, extraversion, agreeableness, and neuroticism.',
-    tags: ['OCEAN', 'Normative Bands', 'Psychometric'],
-  },
-  {
-    n: '05',
-    name: '16PF Personality Factors',
-    desc: 'Comprehensive multi-factor inventory mapping 16 primary personality traits and career orientation dynamics.',
-    tags: ['16PF', 'Deep Profile', 'Workplace'],
-  },
-  {
-    n: '06',
-    name: 'Proprietary CSV Import & Custom',
-    desc: 'Upload your company’s proprietary questionnaires via CSV. Psikotest automatically sets delivery rubrics, subscales, and review keys.',
-    tags: ['CSV Import', 'Proprietary', 'Custom Rubrics'],
-  },
-  {
-    n: '07',
-    name: 'Interactive Live Quizzes',
-    desc: 'Real-time quiz sessions with room codes, live animated leaderboards, avatar generation, and team competition modes.',
-    tags: ['Real-time', 'Leaderboard', 'Team Mode'],
-  },
+import './psikotest.css';
+
+const price = `From IDR ${productPrices.psikotestMonthlyThousand}k a month`;
+const demoTestsUrl = 'https://psikotest.vanaila.com/tests';
+const whiteLabelUrl = 'https://psikotest.vanaila.com/white-label';
+
+// Durations are the ones Psikotest shows in its own test library; tests without a published duration say so in `note`.
+type Test = { question: string; name: string; minutes?: number; note?: string };
+
+const tests: Test[] = [
+  { question: 'How do they work with others?', name: 'DISC personality', minutes: 15 },
+  { question: 'How well do they solve problems?', name: 'Cognitive test', minutes: 25 },
+  { question: 'Do they stay accurate under pressure?', name: 'Kraepelin', note: 'timed' },
+  { question: 'What is their character like?', name: 'Big 5 personality', minutes: 12 },
+  { question: 'I want a deeper personality profile', name: '16PF personality', minutes: 20 },
+  { question: 'I have my own questions', name: 'Your own test', note: 'from a CSV file' }
 ];
 
-const deepDives = [
-  {
-    eyebrow: '[ A ] ATS HIRING KANBAN',
-    kicker: 'Interactive candidate pipeline.',
-    title: ['Screen candidates across ', <em key="em">6 hiring stages</em>, ' — seamlessly.'],
-    desc: 'Track candidate flow through Applied, Screened, Tested, Review, Interview, and Offered. Instant score snapshots, subscale percentiles, and bulk progression cut 80% off HR administrative time.',
-    bullets: [
-      'Interactive drag-and-drop Kanban candidate pipeline',
-      'Continuous multi-test batteries (/b/:token) in one unified candidate link',
-      'Automated status updates, stage tracking, and candidate screening tags',
-    ],
-    img: '/psikotest/psikotest-saas.png',
-    link: 'https://psikotest.vanaila.com/saas#hiring-pipeline',
-    linkLabel: 'Explore Kanban Demo',
-    side: 'right' as const,
-    tone: 'cream' as const,
-  },
-  {
-    eyebrow: '[ B ] 21-INSTRUMENT TEST CATALOG',
-    kicker: 'Scientifically validated & ready to deploy.',
-    title: ['The most complete psychometric ', <em key="em">library in Indonesia</em>, '.'],
-    desc: 'Deploy 21 ready-to-use instruments or upload proprietary instruments via CSV. Covers personality (DISC, 16PF, Big 5), cognitive (IQ 60 items), concentration (Kraepelin), and workplace safety culture (COPSOQ III, NOSACQ-50).',
-    bullets: [
-      '21 pre-built instruments spanning personality, cognitive, and HSE',
-      'CSV importer for proprietary company scales and customized rubrics',
-      'Scientifically backed normative bands, percentiles, and automatic scoring',
-    ],
-    img: '/psikotest/psikotest-catalog.png',
-    link: 'https://psikotest.vanaila.com/tests',
-    linkLabel: 'Browse 21-Test Catalog',
-    side: 'left' as const,
-    tone: 'ink' as const,
-  },
-  {
-    eyebrow: '[ C ] CANDIDATE EXPERIENCE',
-    kicker: 'Zero friction, mobile-first, bilingual.',
-    title: ['A test experience candidates ', <em key="em">actually finish</em>, '.'],
-    desc: 'Candidates receive a single tokenized link (/b/:token). No app download or forced account creation. Transparent consent terms, strict anti-cheating protections, and effortless Indonesian ↔ English toggling.',
-    bullets: [
-      'Tokenized continuous multi-test batteries in a single sitting',
-      'Bilingual interface: English & Indonesian per candidate link',
-      'Anti-cheating protections: page-by-page delivery and copy lock',
-    ],
-    img: '/psikotest/psikotest-landing.png',
-    link: 'https://psikotest.vanaila.com/',
-    linkLabel: 'Try Candidate Experience',
-    side: 'right' as const,
-    tone: 'cream' as const,
-  },
-  {
-    eyebrow: '[ D ] SIPP PSYCHOLOGIST SIGN-OFF',
-    kicker: 'Legally compliant, fully branded.',
-    title: ['Generate SIPP-compliant ', <em key="em">branded PDF reports</em>, ' automatically.'],
-    desc: 'Licensed psychologists (SIPP/SIKIP) review auto-scored findings and attach signed interpretations. Export custom-branded PDF reports or white-label the entire portal with your company branding and domain.',
-    bullets: [
-      'Psychologist review queue with draft interpretation editor',
-      'SIPP-licensed sign-off meeting Indonesian UU PLP No. 23/2022 standards',
-      'White-label portal with custom branding, logo, and domain',
-    ],
-    img: '/psikotest/dashboard-assessment.png',
-    link: 'https://psikotest.vanaila.com/white-label',
-    linkLabel: 'Explore White-label',
-    side: 'left' as const,
-    tone: 'ink' as const,
-  },
+const stages = [
+  { name: 'Applied', text: 'Every new candidate starts here.' },
+  { name: 'Screened', text: 'Tag the people worth testing.' },
+  { name: 'Tested', text: 'Scores fill in by themselves.' },
+  { name: 'Review', text: 'Read the results with your team.' },
+  { name: 'Interview', text: 'Meet your shortlist.' },
+  { name: 'Offered', text: 'Tell them the good news.' }
 ];
 
-const flowSteps = [
-  {
-    n: '01',
-    t: 'Assemble test battery',
-    d: 'Select from 21 pre-built instruments or import via CSV. Configure timer rules, subscales, and norm bands.',
-    actor: 'HR · Recruiter',
-  },
-  {
-    n: '02',
-    t: 'Generate tokenized link',
-    d: 'Deploy continuous multi-test batteries via /b/:token. One single link per candidate or cohort batch.',
-    actor: 'HR · Recruiter',
-  },
-  {
-    n: '03',
-    t: 'Candidate completes test',
-    d: 'Bilingual consent, anti-cheating sequential delivery, and automated page-by-page responses.',
-    actor: 'Candidate',
-  },
-  {
-    n: '04',
-    t: 'Screen on ATS Kanban',
-    d: 'Review candidates across 6 pipeline stages. Real-time scores, dimension percentiles, and tags.',
-    actor: 'HR Team',
-  },
-  {
-    n: '05',
-    t: 'SIPP Sign-Off & Branded PDF',
-    d: 'Licensed psychologists finalize interpretation. Download SIPP-compliant branded PDF reports.',
-    actor: 'Psychologist · HR',
-  },
+const steps = [
+  { title: 'Create your workspace', text: 'Sign up and add your company profile.' },
+  { title: 'Choose the tests', text: 'Pick from the library or upload your own.' },
+  { title: 'Check the setup', text: 'Set the time limits and read the consent text.' },
+  { title: 'Share the link', text: 'Send it directly, by email or as a QR code.' }
 ];
 
-const roles = [
+const questions = [
   {
-    tag: '[ ROLE 01 ]',
-    t: 'HR & Talent Acquisition',
-    d: 'Run hiring pipelines and screening from one interactive workspace.',
-    items: ['21 test catalog & CSV import', 'Interactive ATS Kanban pipeline', 'Continuous test batteries (/b/:token)', 'Branded PDF export'],
-    tone: 'pk-tone-cream',
+    ask: 'Can I hire on the score alone?',
+    answer:
+      "We don't recommend it. Use the score next to the interview and the CV, and ask a licensed psychologist to interpret the results when the decision matters."
   },
   {
-    tag: '[ ROLE 02 ]',
-    t: 'Candidate & Participant',
-    d: 'Frictionless, mobile-optimized assessment flow with zero app installs.',
-    items: ['Single tokenized link', 'Transparent consent & privacy', 'Anti-cheating timed flow', 'Instant profile snapshot'],
-    tone: 'pk-tone-ink',
+    ask: 'Can we use our own test?',
+    answer: 'Yes. Upload the questions as a CSV file and Psikotest handles the sending and the scoring.'
   },
   {
-    tag: '[ ROLE 03 ]',
-    t: 'Licensed Psychologist',
-    d: 'Clinical review, normative scoring validation, and SIPP sign-off.',
-    items: ['Psychologist review queue', 'Auto-calculated norm scores', 'Interpretation editor', 'SIPP compliance sign-off'],
-    tone: 'pk-tone-blue',
+    ask: 'Can a candidate copy the questions?',
+    answer:
+      'Psikotest makes it harder. Questions appear one page at a time, copying is blocked, and timed tests stop when the time is up.'
   },
   {
-    tag: '[ ROLE 04 ]',
-    t: 'Organization Admin',
-    d: 'Enterprise control, multi-tenancy, and complete white-labeling.',
-    items: ['Custom domain & white-label', 'Branded certificates & reports', 'Team seats & role permissions', 'Audit logs & analytics'],
-    tone: 'pk-tone-orange',
-  },
+    ask: 'Is it useful after hiring?',
+    answer:
+      'Yes. The library covers workplace culture, safety and wellbeing. You can also run live team quizzes with a room code and a leaderboard.'
+  }
 ];
 
-const tickerItems = [
-  '21 READY-TO-USE INSTRUMENTS',
-  '◆',
-  'CSV INSTRUMENT IMPORT',
-  '◆',
-  'INTERACTIVE ATS HIRING KANBAN',
-  '◆',
-  'CONTINUOUS MULTI-TEST BATTERIES (/B/:TOKEN)',
-  '◆',
-  'SIPP-LICENSED PSYCHOLOGIST SIGN-OFF',
-  '◆',
-  'DISC PERSONALITY',
-  '◆',
-  'COGNITIVE & IQ SCREENING',
-  '◆',
-  'KRAEPELIN CONCENTRATION',
-  '◆',
-  'INTERACTIVE LIVE QUIZZES',
-  '◆',
-  'WHITE-LABEL HR WORKSPACE',
-  '◆',
-  'BRANDED PDF REPORTS',
-  '◆',
-];
+function describeLink(chosen: Test[]) {
+  const minutes = chosen.reduce((sum, test) => sum + (test.minutes ?? 0), 0);
+  const untimed = chosen.filter((test) => !test.minutes).map((test) => (test.name === 'Kraepelin' ? 'Kraepelin' : 'your own test'));
+  const count = `${chosen.length} ${chosen.length === 1 ? 'test' : 'tests'}`;
+  const length = minutes ? `, about ${minutes} minutes${untimed.length ? ` plus ${untimed.join(' and ')}` : ''}` : '';
+  const howMany = chosen.length === 1 ? 'it' : chosen.length === 2 ? 'both' : 'them all';
+  return { summary: `${count}${length}.`, sitting: `The candidate does ${howMany} in one sitting.` };
+}
 
 export function PsikotestPageView() {
-  const { setMode } = useCursorMode();
+  const whatsApp = useWhatsApp();
+  const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set([tests[0].name, tests[1].name]));
+
+  const chosen = tests.filter((test) => picked.has(test.name));
+  const { summary, sitting } = describeLink(chosen);
+
+  const toggle = (name: string) =>
+    setPicked((current) => {
+      const next = new Set(current);
+      if (!next.delete(name)) next.add(name);
+      return next;
+    });
 
   return (
-    <main className="pk-page">
-      {/* HERO */}
-      <Reveal as="section" className="pk-hero">
-        <div className="pk-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="pk-grid-col" />
-          ))}
+    <main className="pg-psikotest">
+      <section className="b-hero" data-tone="violet">
+        <div className="b-hero__top">
+          <h1 className="b-h1">Test every candidate with one link.</h1>
         </div>
-
-        <div className="pk-hero-meta">
-          <span className="pk-product-pill">
-            <span className="pk-product-mark">◉</span>
-            VANILA PSIKOTEST · SAAS ASSESSMENT PLATFORM
-          </span>
-          <span
-            style={{
-              fontFamily: 'var(--font-mono, monospace)',
-              fontSize: 11,
-              letterSpacing: '0.1em',
-              color: '#0033FF',
-            }}
-          >
-            ● 21 INSTRUMENTS · ATS KANBAN · SIPP COMPLIANT
-          </span>
+        <div className="b-stage">
+          <div className="b-say">
+            <div className="b-serif">Start with your next opening.</div>
+            <p>Psikotest sends the tests, scores the answers and puts every candidate on one hiring board.</p>
+            <strong className="b-price">{price}</strong>
+            <Action href={productLinks.psikotest} track="Psikotest hero">
+              Try Psikotest
+            </Action>
+          </div>
+          <img
+            className="b-screen"
+            src="/psikotest/new-assessment.png"
+            alt="Psikotest screen for creating a first assessment, with test types on the left and setup steps on the right"
+            width={1920}
+            height={963}
+            fetchPriority="high"
+          />
         </div>
+        <HeroCut />
+      </section>
 
-        <h1 className="pk-hero-h1">
-          The Complete
-          <br />
-          <em>Psychometric Hiring</em>
-          <br />
-          &amp; Talent Assessment
-          <br />
-          <span className="pk-underline">Platform.</span>
-        </h1>
-
-        <div className="pk-hero-foot">
-          <p>
-            Deploy 21 pre-built psychometric tests (DISC, IQ, Kraepelin) or import your proprietary
-            instruments via CSV. Screen candidates on an interactive ATS Kanban pipeline, save 80% on
-            admin time, and generate SIPP-compliant branded PDF reports automatically.
+      <section className="b-sec b-stack" data-tone="lilac" id="tests">
+        <div className="b-head">
+          <h2 className="b-h2--big">What do you need to know about them?</h2>
+          <p className="b-lead">
+            Tick the questions you ask yourself after every interview. We&apos;ll put the matching tests in one link.
           </p>
-          <div className="pk-hero-actions">
-            <a
-              href="https://psikotest.vanaila.com/signup"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pk-btn-primary"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>Start Free HR Workspace</span>
-              <span className="pk-btn-arrow">→</span>
-            </a>
-            <a
-              href="https://psikotest.vanaila.com/saas#hiring-pipeline"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pk-btn-ghost"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              ▶ Explore Kanban Demo
-            </a>
-            <a
-              href="https://psikotest.vanaila.com/white-label"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pk-btn-ghost"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              Explore White-label
-            </a>
-          </div>
-          <div className="pk-hero-credits">
-            <span className="pk-credit-dot">●</span>
-            <span>21 Ready Instruments &amp; CSV Import · ATS Kanban · SIPP-Compliant</span>
-          </div>
         </div>
-
-        {/* Product shot */}
-        <div className="pk-hero-shot">
-          <div className="pk-hero-shot-frame">
-            <Image
-              src="/psikotest/psikotest-saas.png"
-              alt="Vanaila Psikotest - The Complete Psychometric Hiring & Talent Assessment Platform"
-              width={1024}
-              height={640}
-              priority
-              style={{ display: 'block', width: '100%', height: 'auto' }}
-            />
+        <div className="b-two pick">
+          <div role="group" aria-label="What you want to know" className="ask">
+            {tests.map((test) => (
+              <button key={test.name} type="button" aria-pressed={picked.has(test.name)} onClick={() => toggle(test.name)}>
+                {test.question}
+              </button>
+            ))}
           </div>
-          <div className="pk-anno pk-anno-1">
-            <span className="pk-anno-dot" />
-            <div>
-              <span className="pk-anno-k">Assessment Builder</span>
-              <span className="pk-anno-v">21 Pre-built Tests or Custom CSV</span>
-            </div>
-          </div>
-          <div className="pk-anno pk-anno-2">
-            <span className="pk-anno-dot pk-anno-dot-blue" />
-            <div>
-              <span className="pk-anno-k">Tokenized Battery</span>
-              <span className="pk-anno-v">Single Link /b/hiring-batch-2026</span>
-            </div>
-          </div>
-          <div className="pk-anno pk-anno-3">
-            <span className="pk-anno-dot pk-anno-dot-orange" />
-            <div>
-              <span className="pk-anno-k">ATS Kanban Pipeline</span>
-              <span className="pk-anno-v">Screen across 6 hiring stages</span>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* TICKER */}
-      <div className="pk-ticker">
-        <div className="pk-ticker-track">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <span key={i}>{tickerItems.join('  ')}&nbsp;&nbsp;</span>
-          ))}
-        </div>
-      </div>
-
-      {/* STATS */}
-      <Reveal as="section" className="pk-stats">
-        <div className="pk-stats-head">
-          <span className="pk-eyebrow">[ WHY PSIKOTEST ]</span>
-          <h2>
-            Purpose-built for hiring.
-            <br />
-            <em>Engineered</em> for psychometrics.
-          </h2>
-        </div>
-        <StaggerGroup className="pk-stats-grid">
-          <StaggerItem className="pk-stat-card">
-            <span className="pk-stat-n">21</span>
-            <h3>Ready instruments &amp; CSV</h3>
-            <p>DISC, IQ ICAR, Kraepelin, Big 5, 16PF, and proprietary uploads</p>
-          </StaggerItem>
-          <StaggerItem className="pk-stat-card pk-stat-ink">
-            <span className="pk-stat-n">80%</span>
-            <h3>Admin time saved</h3>
-            <p>Automated test scoring, ATS stage progression &amp; PDF reports</p>
-          </StaggerItem>
-          <StaggerItem className="pk-stat-card pk-stat-blue">
-            <span className="pk-stat-n">100%</span>
-            <h3>SIPP-compliant reports</h3>
-            <p>Licensed psychologist sign-off matching Indonesian UU PLP No. 23/2022</p>
-          </StaggerItem>
-        </StaggerGroup>
-      </Reveal>
-
-      {/* ASSESSMENT TYPES */}
-      <Reveal as="section" className="pk-types">
-        <div className="pk-types-head">
-          <div>
-            <span className="pk-eyebrow pk-eyebrow-light">[ ASSESSMENT LIBRARY ]</span>
-            <h2>
-              21 Ready instruments.
-              <br />
-              Plus <em>proprietary CSV import.</em>
-            </h2>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <p>
-              Deploy scientifically validated psychometric instruments out of the box, or import your
-              organization&apos;s custom questionnaires. Screen candidates in unified continuous test
-              batteries or run live interactive sessions.
-            </p>
-            <div>
-              <a
-                href="https://psikotest.vanaila.com/tests"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pk-btn-primary"
-                style={{ display: 'inline-flex' }}
-                onMouseEnter={() => setMode('link')}
-                onMouseLeave={() => setMode('default')}
-              >
-                <span>Browse All 21 Tests in Catalog</span>
-                <span className="pk-btn-arrow">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="pk-types-table">
-          {assessmentTypes.map((t) => (
-            <div
-              key={t.n}
-              className="pk-types-row"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span className="pk-types-n">{t.n}</span>
-              <span className="pk-types-name">{t.name}</span>
-              <p className="pk-types-desc">{t.desc}</p>
-              <div className="pk-types-tags">
-                {t.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* DEEP DIVES */}
-      {deepDives.map((d, i) => (
-        <Reveal
-          as="section"
-          key={i}
-          className={`pk-deep pk-deep-${d.tone} pk-deep-${d.side}`}
-        >
-          <div className="pk-deep-text">
-            <span className={`pk-eyebrow${d.tone === 'ink' ? ' pk-eyebrow-light' : ''}`}>
-              {d.eyebrow}
-            </span>
-            <span className="pk-deep-kicker">{d.kicker}</span>
-            <h2>{d.title}</h2>
-            <p>{d.desc}</p>
-            <ul className="pk-deep-bullets">
-              {d.bullets.map((b) => (
-                <li key={b}>
-                  <span className="pk-deep-tick">→</span> {b}
-                </li>
+          <div className="b-card" data-tone="white">
+            <h3 className="b-h3">Your test link</h3>
+            <div className="b-rows">
+              {chosen.map((test) => (
+                <div key={test.name} className="b-row">
+                  <span>{test.name}</span>
+                  <span>{test.minutes ? `about ${test.minutes} min` : test.note}</span>
+                </div>
               ))}
-            </ul>
-            <a
-              href={d.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pk-deep-link"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              {d.linkLabel} <span>→</span>
-            </a>
-          </div>
-          <div className="pk-deep-shot">
-            <div className="pk-shot-label">
-              <span className="pk-shot-dot" />
-              {d.eyebrow.split(']')[1]?.trim()}
             </div>
-            <Image
-              src={d.img}
-              alt={d.kicker}
-              width={1024}
-              height={640}
-              style={{ display: 'block', width: '100%', height: 'auto' }}
-            />
-          </div>
-        </Reveal>
-      ))}
-
-      {/* WORKFLOW */}
-      <Reveal as="section" className="pk-flow">
-        <div className="pk-flow-head">
-          <span className="pk-eyebrow">[ ASSESSMENT LIFECYCLE ]</span>
-          <h2>
-            Five steps from
-            <br />
-            invite to <em>released report.</em>
-          </h2>
-          <p>
-            Every assessment moves through the same auditable path. Psychologists own
-            interpretation; HR owns candidate screening; candidates never need an account.
-          </p>
-        </div>
-        <StaggerGroup className="pk-flow-steps">
-          {flowSteps.map((f) => (
-            <StaggerItem key={f.n} className="pk-flow-step">
-              <span className="pk-flow-step-n">{f.n}</span>
-              <h3>{f.t}</h3>
-              <p>{f.d}</p>
-              <span className="pk-flow-actor">{f.actor}</span>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Reveal>
-
-      {/* ROLES */}
-      <Reveal as="section" className="pk-roles">
-        <div className="pk-roles-head">
-          <span className="pk-eyebrow">[ BUILT FOR FOUR ROLES ]</span>
-          <h2>
-            One workspace.
-            <br />
-            <em>Four</em> distinct experiences.
-          </h2>
-        </div>
-        <StaggerGroup className="pk-roles-grid">
-          {roles.map((r) => (
-            <StaggerItem key={r.t} className={`pk-role-card ${r.tone}`}>
-              <span className="pk-role-tag">{r.tag}</span>
-              <h3>{r.t}</h3>
-              <p>{r.d}</p>
-              <ul>
-                {r.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Reveal>
-
-      {/* CTA */}
-      <Reveal as="section" className="pk-cta">
-        <div className="pk-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="pk-grid-col" />
-          ))}
-        </div>
-        <span className="pk-eyebrow pk-cta-eye">[ READY TO SCALE HIRING ]</span>
-        <h2>
-          Launch your psychometric
-          <br />
-          <span className="pk-cta-blue">hiring pipeline —</span>
-          <br />
-          in less than 5 minutes.
-        </h2>
-        <div className="pk-cta-foot">
-          <p>
-            Start with your free HR workspace. Deploy DISC, IQ, and Kraepelin tests or import
-            proprietary instruments via CSV. Save 80% admin time with automated ATS screening and
-            SIPP-compliant reports.
-          </p>
-          <div className="pk-cta-actions">
-            <a
-              href="https://psikotest.vanaila.com/signup"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pk-btn-primary pk-btn-lg"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>Start Free HR Workspace</span>
-              <span className="pk-btn-arrow">→</span>
-            </a>
-            <a
-              href="https://psikotest.vanaila.com/white-label"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pk-btn-ghost"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              Explore White-label
-            </a>
-            <Link
-              href="/contact?interest=psikotest"
-              className="pk-cta-mail"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              or contact enterprise sales
-            </Link>
+            <p className="total" role="status">
+              {chosen.length ? (
+                <>
+                  <strong>{summary}</strong> {sitting}
+                </>
+              ) : (
+                'Tick at least one question and the matching test appears here.'
+              )}
+            </p>
+            <Action href={productLinks.psikotest} track="Psikotest test picker">
+              Set this up in Psikotest
+            </Action>
           </div>
         </div>
-      </Reveal>
+        <p className="b-lead all">
+          There are 21 ready-made tests: 5 on personality, 2 on thinking skills, 11 on workplace and safety culture, and
+          3 on wellbeing. Your own questionnaire can go in as a CSV file.
+        </p>
+      </section>
+
+      <article className="b-band" data-tone="mango">
+        <div className="b-tell">
+          <h2 className="b-h2--big">Take a test yourself first.</h2>
+          <p>Sit where your candidate sits. The public demo tests are free and need no account.</p>
+          <Action href={demoTestsUrl} track="Psikotest demo test">
+            Take a free demo test
+          </Action>
+        </div>
+        <div className="b-shot">
+          <img
+            src="/psikotest/demo-tests.png"
+            alt="Psikotest start screen listing DISC at about 15 minutes, Big 5 at about 12 and IQ at about 25"
+            width={584}
+            height={389}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </article>
+      <article className="b-band b-band--flip" data-tone="pink">
+        <div className="b-tell">
+          <h2 className="b-h2--big">Nothing for candidates to install.</h2>
+          <p>They open your link on a phone or laptop, agree to the terms and start.</p>
+          <ul className="b-ticks">
+            <li>No app and no account</li>
+            <li>English or Indonesian, their choice</li>
+            <li>One page at a time, with copying blocked</li>
+          </ul>
+        </div>
+        <div className="b-shot">
+          <img
+            src="/psikotest/candidate-consent.png"
+            alt="The consent screen a candidate reads before the test starts"
+            width={948}
+            height={632}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </article>
+
+      <section className="b-sec b-stack" data-tone="plum" id="board">
+        <div className="b-two">
+          <h2 className="b-h2--big">Everyone you&apos;re hiring, on one board.</h2>
+          <p className="b-lead">
+            Drag people from one stage to the next. Their scores travel with them, so nobody has to dig through email
+            before a decision.
+          </p>
+        </div>
+        <ol className="b-plain stages">
+          {stages.map((stage) => (
+            <li key={stage.name}>
+              <h3>{stage.name}</h3>
+              <p>{stage.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="b-cols two">
+        <article data-tone="sky">
+          <h2 className="b-h2">A report with a psychologist&apos;s signature.</h2>
+          <p>
+            Scores are automatic. A licensed psychologist can then review them, write the interpretation and sign the PDF
+            inside Psikotest.
+          </p>
+        </article>
+        <article data-tone="coral">
+          <h2 className="b-h2">Your company&apos;s name on all of it.</h2>
+          <p>Put your logo on the reports, or run the whole test portal under your own brand and web address.</p>
+          <Action href={whiteLabelUrl} track="Psikotest white-label" className="b-btn b-btn--line">
+            See the white-label version
+          </Action>
+        </article>
+      </section>
+
+      <section className="b-sec" data-tone="paper" id="price">
+        <div className="b-two">
+          <div className="b-col">
+            <h2 className="cost">
+              <span>From</span> IDR {productPrices.psikotestMonthlyThousand}k <span>a month</span>
+            </h2>
+            <p className="b-lead">Sign up online and set up your first test today. No sales call needed.</p>
+            <Action href={productLinks.psikotest} track="Psikotest price" className="b-btn b-btn--lg">
+              Try Psikotest
+            </Action>
+          </div>
+          <ol className="b-steps two-up">
+            {steps.map((step) => (
+              <li key={step.title}>
+                <h3 className="b-h4">{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="b-sec" data-tone="lilac" id="questions">
+        <div className="b-two">
+          <div className="b-col">
+            <h2 className="b-h2--big">Before you sign up.</h2>
+            <p className="b-lead">
+              Wondering about something else? A founder replies within 24&nbsp;business&nbsp;hours.
+            </p>
+            <Action
+              href={whatsApp('Hi Vanaila, I have a question about Psikotest.')}
+              track="Psikotest question"
+              className="b-btn b-btn--line"
+            >
+              Ask on WhatsApp
+            </Action>
+          </div>
+          <div className="b-faq">
+            {questions.map((item, index) => (
+              <details key={item.ask} open={index === 0}>
+                <summary>{item.ask}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Closing tone="violet" title="Your next hire is one link away.">
+        <Action href={productLinks.psikotest} track="Psikotest closing" className="b-btn b-btn--lg">
+          Try Psikotest
+        </Action>
+        <span>{price}.</span>
+      </Closing>
     </main>
   );
 }

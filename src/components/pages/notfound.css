@@ -1,0 +1,9 @@
+.pg-notfound .nf a{display:flex;justify-content:space-between;align-items:center;gap:8px 40px;background:var(--bg);color:var(--fg);padding:clamp(26px,3vw,44px) var(--b-x);text-decoration:none;transition:padding .22s ease}
+.pg-notfound .nf a:hover{padding-top:clamp(34px,4vw,60px);padding-bottom:clamp(34px,4vw,60px)}
+.pg-notfound .nf a:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.pg-notfound .nf a:focus-visible{outline-offset:-8px}
+.pg-notfound .nf strong{font-size:clamp(28px,4vw,56px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.pg-notfound .nf span{flex:none;width:300px;font-size:18px}
+.pg-notfound .nf b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+@media(max-width:740px){.pg-notfound .nf a{flex-direction:column;align-items:flex-start}.pg-notfound .nf span{width:auto;font-size:17px}.pg-notfound .nf b{font-size:19px}}
+.pg-notfound .nf b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;margin-bottom:4px}

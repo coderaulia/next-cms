@@ -1,0 +1,25 @@
+.pg-vanailachat p { text-wrap: pretty; }
+.b-site .pg-vanailachat .b-screen { border-color: #54486e; }
+.pg-vanailachat .route { gap: 30px; }
+.pg-vanailachat dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px 32px; }
+.pg-vanailachat dl>div { border-top: 2px solid var(--b-ink); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.pg-vanailachat dt { color: #54486e; }
+.pg-vanailachat dd { font-size: 24px; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.pg-vanailachat .projects { display: flex; flex-direction: column; gap: clamp(32px,4vw,56px); }
+.b-site .pg-vanailachat .projects img { width: 100%; aspect-ratio: 1024/460; object-fit: cover; object-position: top left; border-radius: 24px; box-shadow: var(--b-frame); }
+.pg-vanailachat .keeps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px 40px; }
+.pg-vanailachat .keeps h3 { margin-bottom: 6px; }
+.b-site .pg-vanailachat .asks { gap: 22px; font-size: 20px; line-height: 1.4; }
+.pg-vanailachat .asks strong { display: block; font-size: 24px; letter-spacing: -.02em; line-height: 1.2; }
+.pg-vanailachat .setup h3 { margin-bottom: 12px; }
+.pg-vanailachat code { font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 17px; }
+.pg-vanailachat code>span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .pg-vanailachat dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 740px) {
+  .pg-vanailachat .keeps { grid-template-columns: minmax(0,1fr); }
+  .pg-vanailachat dl { gap: 20px; grid-template-columns: minmax(0,1fr); }
+  .b-site .pg-vanailachat .projects img { aspect-ratio: 551/423; }
+  .pg-vanailachat code { font-size: 15px; }
+}

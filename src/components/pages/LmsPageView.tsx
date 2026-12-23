@@ -1,283 +1,237 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
+import { useState } from 'react';
 
-import { Reveal } from '@/components/animations/Reveal';
-import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
-import { useCursorMode } from '@/components/CustomCursor';
+import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
+import { productLinks, productPrices } from '@/config/offers';
 
-import styles from './lms-page-view.module.css';
+import './lms.css';
 
-const pillars = [
-  {
-    number: '01',
-    title: 'Multi-Tenant White-Label',
-    text: 'Run private corporate academies or commercial course marketplaces. Custom domains, isolated student databases, and tailored branded aesthetics.',
-  },
-  {
-    number: '02',
-    title: 'Zero-Buffering Video Pipeline',
-    text: 'Engineered on high-speed CDN and modern web standards. Embed video lessons from YouTube, Vimeo, or private S3 buckets with sub-200ms TTFB globally.',
-  },
-  {
-    number: '03',
-    title: 'Automated Quizzes & Certs',
-    text: 'Assess comprehension with modular multiple-choice and practical evaluations. Automatically generate tamper-proof digital completion certificates.',
-  },
-  {
-    number: '04',
-    title: 'Local Commerce & HRIS Ready',
-    text: 'Native support for Indonesian payment gateways (Midtrans, Xendit, QRIS) and direct integration with corporate employee directories.',
-  },
+const price = `IDR ${productPrices.lmsLifetimeMillion}\u00a0million`;
+
+const learnerSteps = [
+  { title: 'Find a course', text: 'They search or filter by topic on their phone, tablet or laptop.' },
+  { title: 'Watch the lessons', text: 'They learn at their own pace and continue where they stopped.' },
+  { title: 'Take the quiz', text: 'You find out what they understood, without marking papers.' },
+  { title: 'Get the certificate', text: 'Certificates go out automatically, so nobody has to ask for one.' }
 ];
 
-const tickerItems = [
-  'Course Authoring',
-  'Curriculum Builder',
-  'Video Lesson Player',
-  'Quiz Engine',
-  'Automated Certificates',
-  'Multi-Tenant LMS',
-  'Instructor Studio',
-  'Student Analytics',
-  'Indonesian Payment Gateways',
+const audiences = [
+  { label: 'My own team', message: 'my own team', plan: 'your own team' },
+  { label: 'Students', message: 'students', plan: 'students' },
+  { label: 'The public', message: 'the public', plan: 'the public' }
 ];
 
-export function LmsPageView() {
-  const { setMode } = useCursorMode();
+const questions = [
+  {
+    question: 'Can I try it before I talk to you?',
+    answer: 'Yes. Open briliamind.asia, search for a course and look around. It is the live LMS, not a video.'
+  },
+  {
+    question: 'Do I need my videos ready?',
+    answer: 'No. You can build the course outline first and add the videos when they are done.'
+  },
+  {
+    question: 'Can it do something extra for us?',
+    answer: 'Tell us what you need. Extra features get a fixed quote before any work starts.'
+  }
+];
+
+function CoursePlanner() {
+  const whatsApp = useWhatsApp();
+  const [topic, setTopic] = useState('Customer service basics');
+  const [audience, setAudience] = useState(audiences[0]);
+  const [lessons, setLessons] = useState(6);
+  const [quiz, setQuiz] = useState(true);
+  const [certificate, setCertificate] = useState(true);
+
+  const name = topic.trim();
+  const extras = [quiz && 'a quiz', certificate && 'a certificate'].filter(Boolean).join(' and ');
+  const lessonCount = `${lessons} ${lessons === 1 ? 'lesson' : 'lessons'}`;
+  const ending = extras ? `, with ${extras}` : '';
+  const message = `Hi Vanaila, I want to teach ${name ? `"${name}"` : 'a course'} to ${audience.message}: ${lessonCount}${ending}. What would the LMS cost?`;
 
   return (
-    <main className={styles.root}>
-      {/* ── Hero ── */}
-      <Reveal as="section" className={styles.hero}>
-        <div className={styles.gridLines} aria-hidden>
-          {Array.from({ length: 12 }).map((_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-
-        <div className={styles.heroMeta}>
-          <span>[ 01 / PRODUCT ]</span>
-          <div className={styles.productPill}>
-            <span className={styles.statusDot} aria-hidden />
-            <span>VANAILA LMS · COMING SOON</span>
-          </div>
-          <span>Q4 2026 RELEASE</span>
-        </div>
-
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
-            Learn skills that open doors —
-            <br />
-            <em>managed in one unified LMS.</em>
-          </h1>
-          <p className={styles.heroDesc}>
-            Practical, expert-led online learning infrastructure for educators, corporate academies, and training providers.
-            Deliver self-paced video courses, track student progression in real time, and award verifiable credentials.
-          </p>
-
-          <div className={styles.heroActions}>
-            <Link
-              href="/contact?interest=lms"
-              className={styles.btnPrimary}
-              data-analytics-event="cta_click"
-              data-analytics-label="LMS Hero Waitlist CTA"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>Join Early Access Waitlist</span>
-              <span>-&gt;</span>
-            </Link>
-            <Link
-              href="/custom-business-tools"
-              className={styles.btnGhost}
-              data-analytics-event="cta_click"
-              data-analytics-label="LMS Hero Custom Tools CTA"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              Custom Platform Architecture
-            </Link>
-          </div>
-
-          <div className={styles.trustBadges}>
-            <span>✓ Multi-Tenant White-Label</span>
-            <span>✓ Zero-Buffering Video Delivery</span>
-            <span>✓ Verifiable PDF Certificates</span>
+    <div className="plan">
+      <div className="b-card plan__ask" data-tone="white">
+        <label className="b-field">
+          <span>What will you teach?</span>
+          <input
+            className="b-input"
+            type="text"
+            value={topic}
+            maxLength={80}
+            placeholder="For example: food safety"
+            onChange={(event) => setTopic(event.target.value)}
+          />
+        </label>
+        <div className="b-field">
+          <span id="lms-audience">Who will learn?</span>
+          <div role="group" aria-labelledby="lms-audience" className="b-pills">
+            {audiences.map((option) => (
+              <button
+                key={option.label}
+                type="button"
+                className="b-pill"
+                aria-pressed={option.label === audience.label}
+                onClick={() => setAudience(option)}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
         </div>
-
-        <div className={styles.heroVisual}>
-          <Image
-            src="/lms/lms-marketing.png"
-            alt="Vanaila LMS Multi-Interface Showcase"
-            width={1920}
-            height={1080}
-            className={styles.heroImg}
-            priority
+        <div className="b-field">
+          <div className="plan__count">
+            <label htmlFor="lms-lessons">How many lessons?</label>
+            <output htmlFor="lms-lessons">{lessons}</output>
+          </div>
+          <input
+            id="lms-lessons"
+            type="range"
+            min={1}
+            max={12}
+            value={lessons}
+            onChange={(event) => setLessons(Number(event.target.value))}
           />
         </div>
-      </Reveal>
-
-      {/* ── Ticker ── */}
-      <div className={styles.ticker}>
-        <div className={styles.tickerTrack}>
-          {Array.from({ length: 3 }).map((_, i) => (
-            <span key={i}>
-              {tickerItems.join('  ◆  ')}  ◆  
-            </span>
-          ))}
+        <div className="b-field">
+          <span id="lms-ending">How does it end?</span>
+          <div role="group" aria-labelledby="lms-ending" className="b-pills">
+            <button type="button" className="b-pill" aria-pressed={quiz} onClick={() => setQuiz(!quiz)}>
+              Quiz
+            </button>
+            <button type="button" className="b-pill" aria-pressed={certificate} onClick={() => setCertificate(!certificate)}>
+              Certificate
+            </button>
+          </div>
         </div>
       </div>
-
-      {/* ── Deep Dive 1: Learner Discovery ── */}
-      <Reveal as="section" className={styles.section} id="learner-experience">
-        <div className={styles.sectionHead}>
-          <div>
-            <span className={styles.sectionEyebrow}>[ 02 / LEARNER PORTAL ]</span>
-            <h2 className={styles.sectionTitle}>
-              Student-centric discovery that <em>actually drives completion.</em>
-            </h2>
-          </div>
-          <p className={styles.sectionDesc}>
-            Frictionless course navigation with instant search, category filters, and cross-device lesson tracking
-            so learners stay motivated from registration to graduation.
-          </p>
-        </div>
-
-        <div className={styles.deepDiveCard}>
-          <div className={styles.deepDiveImgWrap}>
-            <Image
-              src="/lms/lms-homepage.png"
-              alt="Vanaila LMS Course Catalog and Learner Portal"
-              width={1440}
-              height={900}
-              className={styles.deepDiveImg}
-            />
-          </div>
-
-          <div className={styles.deepDiveInfo}>
-            <span className={styles.deepDiveTag}>STUDENT EXPERIENCE</span>
-            <h3 className={styles.deepDiveH3}>Catalog, Search &amp; Structured Curriculum</h3>
-            <p className={styles.deepDiveText}>
-              Learners explore topic-based tracks across Design, Development, Analytics, and Business.
-              Each course showcases lesson counts, instructor credentials, and average ratings with continuous progress resuming.
-            </p>
-
-            <div className={styles.pillList}>
-              <span className={styles.pillItem}>⚡ 250+ Expert-Led Courses</span>
-              <span className={styles.pillItem}>🔍 Instant Filter &amp; Search</span>
-              <span className={styles.pillItem}>📱 Mobile &amp; Tablet Responsive</span>
-              <span className={styles.pillItem}>🎓 One-Click Certificate Release</span>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* ── Deep Dive 2: Instructor Studio ── */}
-      <Reveal as="section" className={styles.section} id="instructor-studio">
-        <div className={styles.sectionHead}>
-          <div>
-            <span className={styles.sectionEyebrow}>[ 03 / INSTRUCTOR STUDIO ]</span>
-            <h2 className={styles.sectionTitle}>
-              Course authoring designed for <em>educators, not engineers.</em>
-            </h2>
-          </div>
-          <p className={styles.sectionDesc}>
-            Build structured multi-chapter syllabi in minutes. Embed video lessons, publish learning modules,
-            and monitor enrolled learner engagement without writing a line of code.
-          </p>
-        </div>
-
-        <div className={`${styles.deepDiveCard} ${styles.deepDiveCardRev}`}>
-          <div className={styles.deepDiveInfo}>
-            <span className={styles.deepDiveTag}>COURSE CREATOR</span>
-            <h3 className={styles.deepDiveH3}>Curriculum Builder &amp; Student Analytics</h3>
-            <p className={styles.deepDiveText}>
-              Instructors manage active courses, edit chapters and lesson descriptions, embed video streams from YouTube or private S3,
-              and inspect detailed enrolled rosters to identify drop-off points.
-            </p>
-
-            <div className={styles.pillList}>
-              <span className={styles.pillItem}>📝 Modular Curriculum Editor</span>
-              <span className={styles.pillItem}>🎥 Multi-Source Video Embeds</span>
-              <span className={styles.pillItem}>👥 Enrolled Learner Management</span>
-              <span className={styles.pillItem}>📊 Per-Lesson Progress Tracking</span>
-            </div>
-          </div>
-
-          <div className={styles.deepDiveImgWrap}>
-            <Image
-              src="/lms/lms-instructor.png"
-              alt="Vanaila LMS Instructor Studio Course Creator"
-              width={1440}
-              height={900}
-              className={styles.deepDiveImg}
-            />
-          </div>
-        </div>
-      </Reveal>
-
-      {/* ── Platform Architecture ── */}
-      <Reveal as="section" className={styles.section} id="architecture">
-        <div className={styles.sectionHead}>
-          <div>
-            <span className={styles.sectionEyebrow}>[ 04 / ENTERPRISE FOUNDATION ]</span>
-            <h2 className={styles.sectionTitle}>
-              Engineered for <em>scale, security, and white-labeling.</em>
-            </h2>
-          </div>
-          <p className={styles.sectionDesc}>
-            Built on the same enterprise-grade TypeScript, Drizzle ORM, and PostgreSQL stack powering our custom business tools.
-          </p>
-        </div>
-
-        <StaggerGroup className={styles.pillarsGrid}>
-          {pillars.map((item) => (
-            <StaggerItem as="article" className={styles.pillarCard} key={item.number}>
-              <span className={styles.pillarNum}>{item.number}</span>
-              <h3 className={styles.pillarTitle}>{item.title}</h3>
-              <p className={styles.pillarText}>{item.text}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Reveal>
-
-      {/* ── CTA Banner ── */}
-      <Reveal as="section" className={styles.ctaSection}>
-        <span className={styles.ctaEye}>[ EARLY ACCESS ]</span>
-        <h2 className={styles.ctaHeading}>
-          Ready to launch your own <em>online academy?</em>
-        </h2>
-        <p className={styles.ctaBody}>
-          Vanaila LMS is launching in Q4 2026. Join the early access program today to reserve a staging instance,
-          request custom features, and lock in founding partner pricing.
+      <div className="b-card plan__out" data-tone="sky">
+        <h3 className="b-h3">{name || 'Your course'}</h3>
+        <p aria-live="polite">
+          {lessonCount} for {audience.plan}
+          {ending}.
         </p>
-        <div className={styles.ctaActions}>
-          <Link
-            href="/contact?interest=lms"
-            className={styles.btnPrimary}
-            data-analytics-event="cta_click"
-            data-analytics-label="LMS Footer Waitlist CTA"
-            onMouseEnter={() => setMode('link')}
-            onMouseLeave={() => setMode('default')}
-          >
-            <span>Request Early Access Brief</span>
-            <span>-&gt;</span>
-          </Link>
-          <Link
-            href="/portfolio"
-            className={styles.btnGhost}
-            data-analytics-event="cta_click"
-            data-analytics-label="LMS Footer Portfolio CTA"
-            onMouseEnter={() => setMode('link')}
-            onMouseLeave={() => setMode('default')}
-          >
-            Explore Delivered Platforms
-          </Link>
+        <ul className="b-plain">
+          {Array.from({ length: lessons }, (_, index) => (
+            <li key={index}>Lesson {index + 1}</li>
+          ))}
+          {quiz ? <li className="is-end">Quiz</li> : null}
+          {certificate ? <li className="is-end">Certificate</li> : null}
+        </ul>
+        <Action href={whatsApp(message)} track="LMS course plan">
+          Send my plan on WhatsApp
+        </Action>
+      </div>
+    </div>
+  );
+}
+
+export function LmsPageView() {
+  const whatsApp = useWhatsApp();
+
+  return (
+    <main className="pg-lms">
+      <section className="b-hero" data-tone="sky" style={{ '--next': '#fff' } as React.CSSProperties}>
+        <div className="b-hero__top b-hero__top--mid">
+          <h1 className="b-h1">Teach it once. Train everyone.</h1>
         </div>
-      </Reveal>
+        <div className="b-stage">
+          <div className="b-say">
+            <p>Vanaila LMS puts your courses, quizzes and certificates on one learning site that you own.</p>
+            <strong className="b-price">From {price}, lifetime, on premise</strong>
+            <Action href={productLinks.lms} track="LMS hero">
+              See the LMS live
+            </Action>
+          </div>
+          <img
+            className="b-screen"
+            src="/lms/lms-live.jpg"
+            alt="Briliamind, a live learning site running on Vanaila LMS"
+            style={{ objectPosition: 'top center' }}
+            fetchPriority="high"
+          />
+        </div>
+        <HeroCut />
+      </section>
+
+      <section className="b-sec b-stack" data-tone="white">
+        <div className="b-head">
+          <h2 className="b-h2--big">Your learners do the rest themselves.</h2>
+        </div>
+        <ol className="b-steps">
+          {learnerSteps.map((step) => (
+            <li key={step.title}>
+              <h3 className="b-h4">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="b-sec b-stack" data-tone="lilac">
+        <div className="b-head">
+          <h2 className="b-h2--big">Plan your first course now.</h2>
+          <p className="b-lead">Four quick answers. Your plan becomes a WhatsApp message, so we know exactly what to quote.</p>
+        </div>
+        <CoursePlanner />
+      </section>
+
+      <section className="b-sec b-stack" data-tone="plum">
+        <div className="b-head">
+          <h2 className="b-h2--big">Two buttons run each course.</h2>
+        </div>
+        <img
+          className="studio"
+          src="/lms/lms-instructor-courses.png"
+          alt="Course cards for instructors, each with a Learners button and a Curriculum button"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="b-two">
+          <div className="b-col">
+            <h3 className="b-h3">Learners</h3>
+            <p className="b-lead">See who enrolled and how far each person got, lesson by lesson. You’ll know where people stop.</p>
+          </div>
+          <div className="b-col">
+            <h3 className="b-h3">Curriculum</h3>
+            <p className="b-lead">Add chapters, write lesson notes and drop in your YouTube videos. There is no code to write.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="b-sec" data-tone="mango">
+        <div className="b-two">
+          <div className="b-col">
+            <h2 className="b-h2--big">
+              From {price}.<br />
+              Lifetime.
+            </h2>
+            <p className="b-lead">On premise, so the learning site runs on your own server with your courses and learner records.</p>
+            <Action href={whatsApp('Hi Vanaila, I want a quote for the LMS.')} track="LMS price">
+              Get an LMS quote
+            </Action>
+          </div>
+          <div className="b-faq">
+            {questions.map((item, index) => (
+              <details key={item.question} open={index === 0}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Closing tone="sky" title="Go on, take a look inside.">
+        <Action href={productLinks.lms} track="LMS closing" className="b-btn b-btn--lg">
+          See the LMS live
+        </Action>
+        <Action href={whatsApp('Hi Vanaila, I have a question about the LMS.')} track="LMS closing: question" className="b-link">
+          Ask a founder on WhatsApp
+        </Action>
+      </Closing>
     </main>
   );
 }

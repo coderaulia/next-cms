@@ -1,449 +1,314 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import type { CSSProperties } from 'react';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useState } from 'react';
 
-import type { HeroBlock, LandingPage, PortfolioProject, PrimaryCtaBlock, SolutionsGridBlock, ValueTripletBlock, WhySplitBlock } from '@/features/cms/types';
-
-import { Reveal } from '@/components/animations/Reveal';
-import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
-import { useCursorMode } from '@/components/CustomCursor';
+import { Action, Closing, HeroCut, useWhatsApp, type Tone } from '@/components/brand';
+import { productLinks, servicePricesMillion } from '@/config/offers';
+import type {
+  LandingPage,
+  PortfolioProject,
+  PrimaryCtaBlock,
+  SolutionsGridBlock,
+  WhySplitBlock
+} from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
-import { siteProfile } from '@/config/site-profile';
+
+import './home.css';
 
 type VanailaRedesignHomeProps = {
   page: LandingPage;
   projects: PortfolioProject[];
 };
 
-const serviceAccents = ['#0033FF', '#FF5B22', '#0A0E1A', '#C8E64B', '#2D5FFF'];
-const productAccents = ['#2D5FFF', '#FF5B22', '#C8E64B', '#F4F4F0'];
-const fallbackClients = ['Vanaila Psikotest', 'Maza Adventure', 'BDO.CLTH', 'Greenretech', 'VanailaChat', 'HR Performance'];
-const whyTones = ['ink', 'blue', 'cream', 'lime', 'orange'] as const;
+type ProblemCopy = {
+  label: string;
+  product: string;
+  fix: string;
+  price: string;
+  cta: string;
+  before: string;
+  after: string;
+  ask: string;
+  options: string[];
+  message: string;
+};
+
+type ProblemLook = { tone: Tone; image: string; bandImage: string; imagePosition: string; page: string; href?: string };
+
+// Same order as home.problems in messages/*.json. Without an href, the button opens WhatsApp with the problem written out.
+const problemLooks: ProblemLook[] = [
+  { tone: 'violet', image: '/psikotest/psikotest-saas.png', bandImage: '/psikotest/dashboard.png', imagePosition: 'top left', page: '/psikotest', href: productLinks.psikotest },
+  { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', bandImage: '/hris/hris-kpi-management.jpeg', imagePosition: 'top left', page: '/hris' },
+  { tone: 'mango', image: '/flowraze/dashboard.png', bandImage: '/flowraze/deals.png', imagePosition: 'top left', page: '/flowraze', href: productLinks.flowraze },
+  { tone: 'sky', image: '/lms/lms-live.jpg', bandImage: '/lms/lms-live.jpg', imagePosition: 'top center', page: '/lms', href: productLinks.lms },
+  { tone: 'plum', image: '/portfolio/Greenretech.jpg', bandImage: '/portfolio/Greenretech.jpg', imagePosition: 'top center', page: '/service' }
+];
+
+const freeLooks: Array<{ tone: Tone; image: string; href: string }> = [
+  { tone: 'pink', image: '/atelier/atelier-home.png', href: productLinks.studio },
+  { tone: 'ink', image: '/vanailachat/hero-mockup.png', href: productLinks.vanailachat },
+  { tone: 'magenta', image: '/muzikplayer/muzikplayer-hero.png', href: productLinks.muzikplayer }
+];
+
+const servicePrices: Record<string, number> = {
+  '/website-development': servicePricesMillion['service-website-development'],
+  '/secure-online-shops': servicePricesMillion['service-secure-online-shops'],
+  '/custom-business-tools': servicePricesMillion['service-custom-business-tools'],
+  '/mobile-business-app': servicePricesMillion['service-mobile-business-app'],
+  '/official-business-email': servicePricesMillion['service-official-business-email']
+};
+
+const caseLooks = [
+  { key: 'maza', slug: 'maza-adventure', image: '/portfolio/maza.jpg' },
+  { key: 'greenretech', slug: 'greenretech', image: '/portfolio/Greenretech.jpg' }
+] as const;
 
 function findBlock<T extends { type: string }>(page: LandingPage, type: T['type']): T | null {
   return (page.homeBlocks?.find((block) => block.enabled && block.type === type) as T | undefined) ?? null;
 }
 
-function splitHeroTitle(page: LandingPage) {
-  const hero = findBlock<HeroBlock>(page, 'hero');
-  const primary = hero?.titlePrimary || 'Your business online.';
-  const accent = hero?.titleAccent || 'Faster, smarter, and built to scale.';
-  return { hero, primary, accent };
-}
-
-const TOP_FEATURED_ORDER = [
-  'vanaila-psikotest',
-  'maza-adventure',
-  'bdo-clth',
-  'greenretech',
-];
-
-function getProjectRank(project: PortfolioProject): number {
-  const slug = (project.seo?.slug || '').toLowerCase();
-  const title = (project.title || '').toLowerCase();
-  const id = (project.id || '').toLowerCase();
-
-  const idx = TOP_FEATURED_ORDER.findIndex(
-    (key) => slug.includes(key) || title.includes(key.replace('-', ' ')) || id.includes(key)
-  );
-  return idx !== -1 ? idx : 999;
-}
-
 export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps) {
-  const { setMode } = useCursorMode();
   const t = useTranslations('home');
-  const tService = useTranslations('service');
-  const productCopy = tService.raw('products') as Array<{ title: string; desc: string }>;
-  const { hero } = splitHeroTitle(page);
-  const values = findBlock<ValueTripletBlock>(page, 'value_triplet');
+  const locale = useLocale();
+  const format = useFormatter();
+  const whatsApp = useWhatsApp();
+  const [active, setActive] = useState(0);
+  const [answer, setAnswer] = useState<string | null>(null);
+
+  const problems = (t.raw('problems') as ProblemCopy[]).map((copy, index) => ({
+    ...copy,
+    ...problemLooks[index],
+    href: problemLooks[index].href ?? whatsApp(copy.message)
+  }));
+  const current = problems[active];
+  const message = answer ? `${current.message} (${answer})` : current.message;
+  const free = t.raw('free') as Array<{ name: string; line: string; cta: string }>;
+  const serviceNames = t.raw('serviceNames') as Record<string, string>;
+
+  // The CMS holds one language, so its texts lead on the English page and the translations lead elsewhere.
+  const english = locale === 'en';
   const solutions = findBlock<SolutionsGridBlock>(page, 'solutions_grid');
   const why = findBlock<WhySplitBlock>(page, 'why_split');
   const cta = findBlock<PrimaryCtaBlock>(page, 'primary_cta');
+  const services = solutions?.items.length
+    ? solutions.items.map((item) => ({ href: item.ctaHref, name: (!english && serviceNames[item.ctaHref]) || item.title }))
+    : Object.keys(servicePrices).map((href) => ({ href, name: serviceNames[href] }));
+  const closingLines = ((english && cta?.heading) || t('closingTitle')).split(/(?<=[.!?])\s+/);
 
-  const sortedProjects = [...projects].sort((a, b) => {
-    const rankA = getProjectRank(a);
-    const rankB = getProjectRank(b);
-    if (rankA !== rankB) return rankA - rankB;
+  const caseBySlug = (slug: string) => projects.some((project) => project.seo.slug === slug);
 
-    if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
-    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
-    return a.updatedAt < b.updatedAt ? 1 : -1;
-  });
-
-  const featuredProjects = sortedProjects.slice(0, 4);
-  const spotlightProject = sortedProjects.find((project) => project.featured) || sortedProjects[0] || null;
-  const clientNames =
-    sortedProjects.length > 0
-      ? sortedProjects.slice(0, 8).map((project) => project.clientName || project.title)
-      : fallbackClients;
+  const caseCard = ({ key, slug, image }: (typeof caseLooks)[number]) => (
+    <article className="b-col" key={slug}>
+      <img className="b-pic" src={image} alt="" loading="lazy" decoding="async" />
+      <h3 className="b-h4 home-case">
+        {caseBySlug(slug) ? <Link href={`/portfolio/${slug}`}>{t(`cases.${key}.title`)}</Link> : t(`cases.${key}.title`)}
+      </h3>
+      <p>{t(`cases.${key}.text`)}</p>
+    </article>
+  );
 
   return (
-    <main className="v-home">
-      {/* ── Hero ── */}
-      <Reveal as="section" className="v-home-hero">
-        <div className="v-home-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-        <div className="v-home-hero-meta">
-          <span>[ 01 / Home ]</span>
-          <span>{t('metaStats')}</span>
-          <span className="v-home-status">{t('metaStatus')}</span>
-        </div>
-
-        <div className="v-home-hero-body">
-          <div className="v-home-hero-main">
-            <h1 className="v-home-hero-title">
-              {t('h1Line1')}
-              <br />
-              <span>{t('h1Accent')}</span>
-            </h1>
-
-            <p className="v-home-hero-desc">{hero?.description || t('heroDescription')}</p>
-
-            <div className="v-home-actions">
-              <Link
-                className="v-home-btn v-home-btn-primary"
-                href={hero?.primaryCtaHref || '/contact'}
-                data-analytics-event="cta_click"
-                data-analytics-label="Home hero primary CTA"
-                onMouseEnter={() => setMode('link')}
-                onMouseLeave={() => setMode('default')}
+    <main>
+      <section className="b-hero" data-tone={current.tone}>
+        <div className="b-hero__top b-hero__top--mid">
+          <h1 className="b-h1">{t('title')}</h1>
+          <div role="group" aria-label={t('choose')} className="b-pills home-pills">
+            {problems.map((problem, index) => (
+              <button
+                key={problem.label}
+                type="button"
+                className="b-pill"
+                aria-pressed={index === active}
+                onClick={() => {
+                  setActive(index);
+                  setAnswer(null);
+                }}
               >
-                {hero?.primaryCtaLabel || t('heroPrimaryCta')}
-                <span>-&gt;</span>
-              </Link>
-              <Link
-                className="v-home-btn v-home-btn-ghost"
-                href={hero?.secondaryCtaHref || '/portfolio'}
-                data-analytics-event="cta_click"
-                data-analytics-label="Home hero secondary CTA"
-                onMouseEnter={() => setMode('link')}
-                onMouseLeave={() => setMode('default')}
-              >
-                {hero?.secondaryCtaLabel || t('heroSecondaryCta')}
-              </Link>
-            </div>
-
-            <p className="v-home-trust">{t('heroTrust')}</p>
-          </div>
-
-          {spotlightProject ? (
-            <div className="v-home-hero-aside">
-              <Link
-                href={`/portfolio/${spotlightProject.seo.slug}`}
-                className="v-home-spotlight-card"
-                onMouseEnter={() => setMode('view')}
-                onMouseLeave={() => setMode('default')}
-                data-analytics-event="cta_click"
-                data-analytics-label="Hero spotlight case study"
-              >
-                <div className="v-home-spotlight-top">
-                  <span className="v-home-spotlight-tag">
-                    <span className="v-home-spotlight-pulse" aria-hidden />
-                    {t('spotlightEyebrow')}
-                  </span>
-                  <span className="v-home-spotlight-link">
-                    {t('spotlightAction')} <b>-&gt;</b>
-                  </span>
-                </div>
-                <div className="v-home-spotlight-visual">
-                  {spotlightProject.coverImage ? (
-                    <img
-                      src={spotlightProject.coverImage}
-                      alt={spotlightProject.title}
-                      className="v-home-spotlight-img"
-                      decoding="async"
-                      loading="eager"
-                    />
-                  ) : (
-                    <div className="v-home-spotlight-placeholder">
-                      <span>{spotlightProject.serviceType || 'Web Platform'}</span>
-                    </div>
-                  )}
-                  <div className="v-home-spotlight-gradient" />
-                </div>
-                <div className="v-home-spotlight-content">
-                  <div className="v-home-spotlight-meta">
-                    <span className="v-home-spotlight-type">{spotlightProject.serviceType || 'Custom System'}</span>
-                    {spotlightProject.clientName ? (
-                      <span className="v-home-spotlight-client">{spotlightProject.clientName}</span>
-                    ) : null}
-                  </div>
-                  <h3 className="v-home-spotlight-title">{spotlightProject.title}</h3>
-                  <p className="v-home-spotlight-summary">{spotlightProject.summary}</p>
-                  <div className="v-home-spotlight-metrics">
-                    <div className="v-home-spotlight-metric">
-                      <strong>⚡ {t('spotlightMetric1Val')}</strong>
-                      <small>{t('spotlightMetric1Lbl')}</small>
-                    </div>
-                    <div className="v-home-spotlight-metric">
-                      <strong>🔒 {t('spotlightMetric2Val')}</strong>
-                      <small>{t('spotlightMetric2Lbl')}</small>
-                    </div>
-                    <div className="v-home-spotlight-metric">
-                      <strong>🚀 {t('spotlightMetric3Val')}</strong>
-                      <small>{t('spotlightMetric3Lbl')}</small>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="v-home-ticker">
-          <div className="v-home-ticker-track">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <span key={index}>{t('ticker')}</span>
+                {problem.label}
+              </button>
             ))}
           </div>
         </div>
-      </Reveal>
-
-      {/* ── Promise ── */}
-      <Reveal as="section" className="v-home-promise">
-        <div className="v-home-section-head v-home-section-head-light">
-          <span>{t('promiseEyebrow')}</span>
-          <h2>
-            {t('promiseHeading')} <i>{t('promiseHeadingAccent')}</i>
-          </h2>
-          <p>{t('promiseBody')}</p>
-        </div>
-        <StaggerGroup className="v-home-promise-grid">
-          {(values?.items ?? []).slice(0, 3).map((item, index) => (
-            <StaggerItem as="article" className={`v-home-promise-card v-home-promise-card-${index + 1}`} key={item.id}>
-              <span>{t('promisePillar')} {index + 1}</span>
-              <strong>{item.title}</strong>
-              <p>{item.text}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Reveal>
-
-      {/* ── Services ── */}
-      <Reveal as="section" className="v-home-services" id="services">
-        <div className="v-home-section-head v-home-section-head-light v-home-section-head-split">
-          <div>
-            <span>{t('servicesEyebrow')}</span>
-            <h2>
-              {t('servicesHeading')} <i>{t('servicesHeadingAccent')}</i>
-            </h2>
+        <div className="b-stage">
+          <div className="b-say" aria-live="polite">
+            <div className="b-serif">{t('fixes', { product: current.product })}</div>
+            <p>{current.fix}</p>
+            <strong className="b-price">{current.price}</strong>
+            <Action href={current.href} track={`Home hero: ${current.product}`}>
+              {current.cta}
+            </Action>
           </div>
-          <p>{solutions?.subheading || t('servicesSubheading')}</p>
+          <img
+            className="b-screen"
+            src={current.image}
+            alt={t('screenshot', { product: current.product })}
+            style={{ objectPosition: current.imagePosition }}
+            fetchPriority="high"
+          />
         </div>
-        <StaggerGroup className="v-home-service-grid">
-          {(solutions?.items ?? []).map((service, index) => (
-            <StaggerItem key={service.id}>
-              <Link
-                className="v-home-service-card"
-                href={service.ctaHref || '/service'}
-                style={{ '--accent': serviceAccents[index % serviceAccents.length] } as CSSProperties}
-                onMouseEnter={() => setMode('link')}
-                onMouseLeave={() => setMode('default')}
-              >
-                <span className="v-home-service-top">
-                  <small>{service.number || String(index + 1).padStart(2, '0')}</small>
-                  <b>-&gt;</b>
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-                <span className="v-home-service-label">{service.ctaLabel}</span>
-                <span className="v-home-service-bar" />
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-        <Reveal>
-          <Link
-            className="v-home-text-link v-home-text-link-light"
-            href="/service"
-            data-analytics-event="cta_click"
-            data-analytics-label="Home explore all solutions"
-          >
-            {t('servicesAllLink')} <span>-&gt;</span>
-          </Link>
-        </Reveal>
-      </Reveal>
+        <HeroCut />
+      </section>
 
-      {/* ── Products ── */}
-      <Reveal as="section" className="v-home-services v-home-products" id="products">
-        <div className="v-home-section-head v-home-section-head-light v-home-section-head-split">
-          <div>
-            <span>{t('productsEyebrow')}</span>
-            <h2>
-              {t('productsHeading')} <i>{t('productsHeadingAccent')}</i>
-            </h2>
+      <section className="b-sec" data-tone="lilac">
+        <div className="b-two b-two--mid">
+          <div className="b-col">
+            <h2 className="b-h2--big">{current.before}</h2>
+            <p className="b-lead">{current.after}</p>
           </div>
-          <p>{t('productsSubheading')}</p>
+          <div className="b-card home-ask" data-tone="white">
+            <div className="home-ask__who">
+              <img src="/brand/vanaila-mark.png" alt="" />
+              <strong>{current.ask}</strong>
+            </div>
+            <div role="group" aria-label={t('answer')} className="b-pills">
+              {current.options.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className="b-pill"
+                  aria-pressed={option === answer}
+                  onClick={() => setAnswer(option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite" className="b-well">
+              {answer ? `“${message}”` : t('pickFirst')}
+            </div>
+            <Action href={whatsApp(message)} track={`Home question: ${current.product}`}>
+              {t('continue')}
+            </Action>
+          </div>
         </div>
-        <StaggerGroup className="v-home-service-grid v-home-product-grid">
-          {siteProfile.navigation.productLinks.map((product, index) => (
-            <StaggerItem key={product.href}>
-              <Link
-                className="v-home-service-card"
-                href={product.href}
-                style={{ '--accent': productAccents[index % productAccents.length] } as CSSProperties}
-                onMouseEnter={() => setMode('link')}
-                onMouseLeave={() => setMode('default')}
-              >
-                <span className="v-home-service-top">
-                  <small>{String(index + 1).padStart(2, '0')}</small>
-                  <b>-&gt;</b>
-                </span>
-                <h3>{productCopy[index]?.title ?? product.label}</h3>
-                <p>{productCopy[index]?.desc}</p>
-                <span className="v-home-service-label">{tService('learnMore')}</span>
-                <span className="v-home-service-bar" />
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-        <Reveal>
-          <Link
-            className="v-home-text-link v-home-text-link-light"
-            href="/products"
-            data-analytics-event="cta_click"
-            data-analytics-label="Home explore all products"
-          >
-            {t('productsAllLink')} <span>-&gt;</span>
-          </Link>
-        </Reveal>
-      </Reveal>
+      </section>
 
-      {/* ── Work ── */}
-      <Reveal as="section" className="v-home-work">
-        <div className="v-home-section-head v-home-section-head-split">
-          <div>
-            <span>{t('workEyebrow')}</span>
-            <h2>
-              {t('workHeading')} <i>{t('workHeadingAccent')}</i>
-            </h2>
-          </div>
-          <p>{projects.length > 0 ? t('workSubheadWithCount', { count: projects.length }) : t('workSubheadNoCount')}</p>
+      <section className="b-sec b-sec--edge b-stack" id="products" data-tone="paper">
+        <div className="b-head">
+          <h2 className="b-h2">{t('productsHeading')}</h2>
         </div>
-        <StaggerGroup className="v-home-work-grid">
-          {featuredProjects.map((project, index) => (
-            <StaggerItem key={project.id}>
-              <Link
-                className={`v-home-work-card v-home-work-card-${index + 1}`}
-                href={`/portfolio/${project.seo.slug}`}
-                onMouseEnter={() => setMode('view')}
-                onMouseLeave={() => setMode('default')}
-              >
-                <div className="v-home-work-image">
-                  {project.coverImage ? (
-                    <img src={project.coverImage} alt={project.title} decoding="async" loading="lazy" />
-                  ) : (
-                    <span>{project.serviceType}</span>
-                  )}
+        <div>
+          {problems.slice(0, 4).map((product, index) => (
+            <article key={product.product} className={`b-band${index % 2 ? ' b-band--flip' : ''}`} data-tone={product.tone}>
+              <div className="b-tell">
+                <h3 className="b-h2--big">{product.product}</h3>
+                <p>{product.fix}</p>
+                <strong className="b-price">{product.price}</strong>
+                <div className="b-btns">
+                  <Action href={product.href} track={`Home product: ${product.product}`}>
+                    {product.cta}
+                  </Action>
                 </div>
-                <div className="v-home-work-meta">
-                  <span>{project.serviceType}</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                </div>
+                <Link className="b-link" href={product.page}>
+                  {t('details', { product: product.product })}
+                </Link>
+              </div>
+              <div className="b-shot">
+                <img src={product.bandImage} alt={t('screenshot', { product: product.product })} loading="lazy" decoding="async" />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="b-sec" data-tone="plum" id="services">
+        <div className="b-two">
+          <div className="b-col">
+            <h2 className="b-h2--big">{(english && solutions?.heading) || t('servicesHeading')}</h2>
+            <p className="b-lead">{(english && solutions?.subheading) || t('servicesBody')}</p>
+            <Action href={whatsApp(t('servicesMessage'))} track="Home services">
+              {t('servicesCta')}
+            </Action>
+          </div>
+          <div className="b-rows">
+            {services.map((service) => (
+              <Link key={service.href} className="b-row" href={service.href || '/service'}>
+                <span>{service.name}</span>
+                {servicePrices[service.href] ? (
+                  <span>{t('from', { price: format.number(servicePrices[service.href]) })}</span>
+                ) : null}
               </Link>
-            </StaggerItem>
+            ))}
+            <p className="b-note home-note">{t('servicesNote')}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="b-sec b-sec--edge b-stack" id="free" data-tone="paper">
+        <div className="b-head">
+          <h2 className="b-h2">{t('freeHeading')}</h2>
+        </div>
+        <div className="b-cols home-free">
+          {free.map((tool, index) => (
+            <article key={tool.name} data-tone={freeLooks[index].tone}>
+              <h3 className="b-h3">{tool.name}</h3>
+              <p>{tool.line}</p>
+              <img src={freeLooks[index].image} alt={t('screenshot', { product: tool.name })} loading="lazy" decoding="async" />
+              <Action href={freeLooks[index].href} track={`Home free tool: ${tool.name}`} className="b-btn b-btn--sm">
+                {tool.cta}
+              </Action>
+            </article>
           ))}
-        </StaggerGroup>
-        <Reveal>
-          <Link
-            className="v-home-text-link"
-            href="/portfolio"
-            data-analytics-event="cta_click"
-            data-analytics-label="Home view full portfolio"
-          >
-            {t('workAllLink')} <span>-&gt;</span>
+        </div>
+      </section>
+
+      {english && why && why.bullets.length > 0 ? (
+        <section className="b-sec b-stack" data-tone="lilac">
+          <div className="b-head">
+            <h2 className="b-h2">{why.heading}</h2>
+            <p className="b-lead">{why.description}</p>
+          </div>
+          <div className="b-cards">
+            {why.bullets.map((bullet) => (
+              <article key={bullet.id} className="b-card" data-tone="white">
+                <h3 className="b-h4">{bullet.title}</h3>
+                <p>{bullet.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="b-sec b-stack" id="work" data-tone="paper">
+        <div className="b-head">
+          <h2 className="b-h2">{t('workHeading')}</h2>
+        </div>
+        <div className="b-cards home-work">
+          {caseCard(caseLooks[0])}
+          <figure className="b-quote" data-tone="pink">
+            <blockquote>“{t('quote')}”</blockquote>
+            <figcaption>
+              <strong>{t('quoteName')}</strong>
+              <span>{t('quoteRole')}</span>
+            </figcaption>
+          </figure>
+          {caseCard(caseLooks[1])}
+        </div>
+        <div>
+          <Link className="b-link" href="/portfolio">
+            {t('workAll')}
           </Link>
-        </Reveal>
-      </Reveal>
-
-      {/* ── Why ── */}
-      <Reveal as="section" className="v-home-why">
-        <div className="v-home-section-head v-home-section-head-split">
-          <span>{t('whyEyebrow')}</span>
-          <h2>
-            {t('whyHeading')} <i>{t('whyHeadingAccent')}</i>
-          </h2>
         </div>
-        <StaggerGroup className="v-home-why-grid">
-          {(why?.bullets ?? []).slice(0, 5).map((item, index) => (
-            <StaggerItem
-              as="article"
-              className={`v-home-why-card v-home-why-${whyTones[index % whyTones.length]}`}
-              key={item.id}
-            >
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <b aria-hidden />
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Reveal>
+      </section>
 
-      {/* ── Logos ── */}
-      <Reveal as="section" className="v-home-logos">
-        <div className="v-home-logos-head">
-          <span>{t('logosEyebrow')}</span>
-          <span>{t('logosSegments')}</span>
-        </div>
-        <Reveal className="v-home-logo-marquee" preset="fadeIn">
-          <div className="v-home-logo-track">
-            {[...clientNames, ...clientNames].map((client, index) => (
-              <span key={`${client}-${index}`}>
-                {client}
-                <i aria-hidden />
+      <Closing
+        tone={current.tone}
+        title={
+          <>
+            {closingLines.map((line) => (
+              <span key={line} style={{ display: 'block' }}>
+                {line}
               </span>
             ))}
-          </div>
-        </Reveal>
-        <div className="v-home-logo-actions">
-          <Link href="/portfolio" data-analytics-event="cta_click" data-analytics-label="Home logos portfolio link">
-            {t('logosPortfolioLink')} -&gt;
-          </Link>
-          <Link href="/contact?interest=website" data-analytics-event="cta_click" data-analytics-label="Home logos contact link">
-            {t('logosTalkLink')} -&gt;
-          </Link>
-        </div>
-      </Reveal>
-
-      {/* ── CTA ── */}
-      <Reveal as="section" className="v-home-cta">
-        <div className="v-home-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-        <span className="v-home-cta-eye">{t('ctaEyebrow')}</span>
-        <h2>
-          {cta?.heading || t('ctaHeading')}
-          <br />
-          <span>{cta?.description || t('ctaHeadingAccent')}</span>
-        </h2>
-        <div className="v-home-cta-foot">
-          <p>{cta?.accentText || t('ctaAccentText')}</p>
-          <div className="v-home-cta-actions">
-            <Link
-              className="v-home-btn v-home-btn-primary v-home-btn-large"
-              href={cta?.ctaHref || '/contact'}
-              data-analytics-event="cta_click"
-              data-analytics-label="Home footer primary CTA"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              {cta?.ctaLabel || t('ctaButton')}
-              <span>-&gt;</span>
-            </Link>
-            <p className="v-home-trust v-home-trust-light">
-              {t('ctaTrust')}
-            </p>
-          </div>
-        </div>
-      </Reveal>
+          </>
+        }
+      >
+        <Action href={whatsApp(message)} track="Home closing" className="b-btn b-btn--lg">
+          {(english && cta?.ctaLabel) || t('closingCta')}
+        </Action>
+        <span>{(english && cta?.description) || t('closingNote')}</span>
+      </Closing>
     </main>
   );
 }

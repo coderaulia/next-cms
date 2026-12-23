@@ -8,12 +8,12 @@ export const siteProfile = {
   navigation: {
     productsIndex: { href: '/products', label: 'All Products' },
     productLinks: [
-      { href: '/vanailachat', label: 'VanailaChat' },
-      { href: '/hris', label: 'Vanaila HRIS' },
       { href: '/psikotest', label: 'Psikotest' },
-      { href: '/flowraze', label: 'Flowraze CRM' },
-      { href: '/atelier', label: 'Vanaila Studio' },
+      { href: '/hris', label: 'Vanaila HRIS' },
+      { href: '/flowraze', label: 'Flowraze' },
       { href: '/lms', label: 'Vanaila LMS' },
+      { href: '/atelier', label: 'Vanaila Studio' },
+      { href: '/vanailachat', label: 'VanailaChat' },
       { href: '/muzikplayer', label: 'MuzikPlayer' }
     ],
     primaryPageOrder: ['home', 'about', 'service', 'product-hris', 'partnership', 'contact'] as const satisfies readonly PageId[],
@@ -27,12 +27,12 @@ export const siteProfile = {
       { href: '/contact', label: 'Contact' }
     ],
     fallbackServices: [
-      { href: '/templates', label: 'Templates' },
-      { href: '/website-development', label: 'Website Development' },
-      { href: '/secure-online-shops', label: 'Secure Online Shops' },
-      { href: '/mobile-business-app', label: 'Mobile Business App' },
-      { href: '/official-business-email', label: 'Official Business Email' },
-      { href: '/custom-business-tools', label: 'Custom Business Tools' }
+      { href: '/website-development', label: 'Business websites' },
+      { href: '/secure-online-shops', label: 'Online shops' },
+      { href: '/custom-business-tools', label: 'Custom business tools' },
+      { href: '/mobile-business-app', label: 'Mobile apps' },
+      { href: '/official-business-email', label: 'Business email' },
+      { href: '/templates', label: 'Templates' }
     ]
   },
   routing: {
@@ -85,7 +85,7 @@ export function withProductsMenu<T extends MenuLink>(links: readonly T[]): MenuL
 
   if (existing) return links.map((link, i) => (i === index ? group : link));
   const serviceIndex = links.findIndex((link) => /\/service/.test(link.href));
-  const at = serviceIndex >= 0 ? serviceIndex + 1 : Math.min(3, links.length);
+  const at = serviceIndex >= 0 ? serviceIndex : Math.min(3, links.length);
   return [...links.slice(0, at), group, ...links.slice(at)];
 }
 

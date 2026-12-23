@@ -2,15 +2,14 @@ import type { Metadata } from 'next';
 
 import { ProductHrisPageView } from '@/components/pages/ProductHrisPageView';
 
+const title = 'Vanaila HRIS | KPI, Reviews and HR Letters in One Record';
+const description =
+  'Human Resource Information System for Indonesian teams: KPIs, skill assessments, probation and HR letters in one record. From IDR 5 million, lifetime.';
+
 export const metadata: Metadata = {
-  title: 'Vanaila HRIS — Human Resource Information System',
-  description:
-    'End-to-end HR management platform for Indonesian organizations. Attendance, payroll, leaves, KPI, TNA, and employee database in one integrated system.',
-  openGraph: {
-    title: 'Vanaila HRIS — Human Resource Information System',
-    description:
-      'Manage your entire workforce from a single platform. Built for growing Indonesian organizations.',
-  },
+  title,
+  description,
+  openGraph: { title, description, images: ['/hris/hris-documents.jpeg'] }
 };
 
 export default function HrisPage() {

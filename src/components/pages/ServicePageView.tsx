@@ -1,373 +1,246 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import type { CSSProperties } from 'react';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useState } from 'react';
 
-import { useCursorMode } from '@/components/CustomCursor';
-import { siteProfile } from '@/config/site-profile';
-import { Link } from '@/i18n/navigation';
+import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
+import { productPrices, servicePricesMillion } from '@/config/offers';
+import { serviceEstimator } from '@/config/service-estimator';
 import type { LandingPage } from '@/features/cms/types';
+import { Link } from '@/i18n/navigation';
 
-import { sectionWithFallback } from './sectionContent';
+import './services.css';
 
 type ServicePageViewProps = {
   page: LandingPage;
 };
 
-type ServiceText = {
-  title: string;
-  sub: string;
-  lede: string;
-  blocks: { k: string; v: string }[];
-};
+type EstimatorCopy = { label: string; need: string; plans: string[]; features: string[] };
+type CardCopy = { name: string; text: string; link: string; alt: string };
 
-// Structural (non-translatable) service metadata. Display copy lives in
-// messages under `service.items` (same order) and is pulled via t.raw().
-const SERVICE_META: Array<{
-  n: string;
-  accent: string;
-  tone: 'cream' | 'ink' | 'blue' | 'lime';
-  tag: string;
-  tags: string[];
-  href?: string;
-  templateHref?: string;
-}> = [
-  { n: '01', accent: '#0033FF', tone: 'cream', tag: 'WEB', tags: ['React', 'Next.js', 'WordPress', 'Headless CMS'], href: '/website-development', templateHref: '/templates' },
-  { n: '02', accent: '#FF5B22', tone: 'ink', tag: 'WEB-APP', tags: ['Python', 'React', 'PostgreSQL', 'REST', 'CRM'], href: '/custom-business-tools', templateHref: '/templates' },
-  { n: '03', accent: '#C8E64B', tone: 'blue', tag: 'COMMERCE', tags: ['WooCommerce', 'Midtrans', 'Stripe', 'Inventory'], href: '/secure-online-shops', templateHref: '/templates' },
-  { n: '04', accent: '#0033FF', tone: 'lime', tag: 'GROWTH', tags: ['A/B testing', 'Analytics', 'Lead capture', 'SEO'] },
-  { n: '05', accent: '#FF5B22', tone: 'ink', tag: 'MOBILE', tags: ['React Native', 'iOS', 'Android'], href: '/mobile-business-app' },
-  { n: '06', accent: '#0A0E1A', tone: 'cream', tag: 'INFRASTRUCTURE', tags: ['Google Workspace', 'M365', 'DNS', 'Deliverability'], href: '/official-business-email' },
+// Same order as service.cards in messages/*.json.
+const cardLooks: Array<{ tone: Tone; href: string; price: number; image?: string; position?: string }> = [
+  { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: '/portfolio/maza.jpg', position: 'center 40%' },
+  { tone: 'coral', href: '/secure-online-shops', price: servicePricesMillion['service-secure-online-shops'], image: '/portfolio/Greenretech.jpg', position: 'center 55%' },
+  { tone: 'violet', href: '/custom-business-tools', price: servicePricesMillion['service-custom-business-tools'] },
+  { tone: 'sky', href: '/mobile-business-app', price: servicePricesMillion['service-mobile-business-app'] },
+  { tone: 'pink', href: '/official-business-email', price: servicePricesMillion['service-official-business-email'] }
 ];
 
-const TRUST_META = [
-  { tone: 'ink', glyph: '◐' },
-  { tone: 'blue', glyph: '◑' },
-  { tone: 'lime', glyph: '◒' },
-];
-
-const PRODUCT_META = siteProfile.navigation.productLinks.map((product, index) => ({
-  n: String(index + 1).padStart(2, '0'),
-  href: product.href,
-}));
 export function ServicePageView({ page }: ServicePageViewProps) {
-  const { setMode } = useCursorMode();
   const t = useTranslations('service');
-  const serviceItems = t.raw('items') as ServiceText[];
-  const trustItems = t.raw('trust') as Array<{ k: string; v: string }>;
-  const productItems = t.raw('products') as Array<{ title: string; desc: string }>;
-  const templateItems = t.raw('templates') as Array<{ title: string; desc: string }>;
+  const english = useLocale() === 'en';
+  const format = useFormatter();
+  const whatsApp = useWhatsApp();
+  const cards = t.raw('cards') as CardCopy[];
+  const steps = t.raw('steps') as Array<{ title: string; text: string }>;
+  const faq = t.raw('faq') as Array<{ q: string; a: string }>;
+  // The CMS holds one language, so its texts lead on the English page only.
+  const intro = english ? page.sections[0] : undefined;
 
-  const heroSection = sectionWithFallback(page, 0, {
-    id: 'service-hero',
-    heading: 'Built to grow your business, not just your tech stack.',
-    body: t('heroBody'),
-    ctaLabel: t('heroCta'),
-    ctaHref: '/contact',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked',
-  });
+  const ready = [
+    { key: 'psikotest', href: '/psikotest', price: t('monthly', { price: productPrices.psikotestMonthlyThousand }) },
+    { key: 'hris', href: '/hris', price: t('lifetime', { price: productPrices.hrisLifetimeMillion }) },
+    { key: 'flowraze', href: '/flowraze', price: t('freeToTry') },
+    { key: 'lms', href: '/lms', price: t('lifetime', { price: productPrices.lmsLifetimeMillion }) }
+  ] as const;
 
   return (
-    <main className="v-svc">
-      {/* HERO */}
-      <section className="v-svc-hero">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i} />
-          ))}
+    <main className="pg-services">
+      <section className="b-hero b-hero--plain" data-tone="plum">
+        <div className="b-hero__top">
+          <h1 className="b-h1">{intro?.heading || t('title')}</h1>
+          <p className="b-lead">{intro?.body || t('lead')}</p>
         </div>
-
-        <nav className="v-svc-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/" onMouseEnter={() => setMode('link')} onMouseLeave={() => setMode('default')}>
-            Home
-          </Link>
-          <span>/</span>
-          <span>Solutions</span>
-        </nav>
-
-        <div className="v-svc-hero-meta">
-          <span>[ SOLUTIONS / 06 SERVICES ]</span>
-          <span>END-TO-END · STACK-AGNOSTIC</span>
-          <span className="v-svc-status">● BOOKING NEW PROJECTS</span>
-        </div>
-
-        <h1 className="v-svc-h1">
-          {t('h1Line1')}
-          <br />
-          <em>{t('h1Accent1')}</em>,
-          <br />
-          not just <del>{t('h1Strike')}</del>
-          <br />
-          <em>{t('h1Accent2')}</em>
-        </h1>
-
-        <div className="v-svc-hero-foot">
-          <p>{heroSection.body}</p>
-          <div className="v-svc-actions">
-            <Link
-              href="/contact?interest=website"
-              className="v-svc-btn-primary"
-              data-analytics-event="cta_click"
-              data-analytics-label="Service hero primary CTA"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>{t('heroCta')}</span>
-              <span>→</span>
-            </Link>
-            <Link
-              href="/portfolio"
-              className="v-svc-btn-ghost"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              {t('heroSecondaryCta')}
-            </Link>
-          </div>
-        </div>
-
-        <div className="v-svc-index">
-          {SERVICE_META.map((svc) => (
-            <a
-              key={svc.n}
-              href={`#svc-${svc.n}`}
-              className="v-svc-pill"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span className="v-svc-pill-n">{svc.n}</span>
-              <span>{svc.tag}</span>
-            </a>
-          ))}
-        </div>
+        <Estimator />
+        <Corners />
       </section>
 
-      {/* SERVICE BLOCKS */}
-      {SERVICE_META.map((svc, index) => {
-        const text = serviceItems[index];
-
-        return (
-          <section
-            id={`svc-${svc.n}`}
-            key={svc.n}
-            className={`v-svc-block v-svc-block-${svc.tone}`}
-            style={{ '--accent': svc.accent } as CSSProperties}
-          >
-            <div className="v-svc-block-marker">
-              <span className="v-svc-block-n">{svc.n}</span>
-              <span className="v-svc-block-tag">{svc.tag}</span>
-            </div>
-
-            <div className="v-svc-block-head">
-              <h2>{text.title}</h2>
-              <span className="v-svc-block-sub">{text.sub}</span>
-            </div>
-
-            <p className="v-svc-lede">{text.lede}</p>
-
-            <div className="v-svc-deliverables">
-              {text.blocks.map((block, bi) => (
-                <div key={bi} className="v-svc-deliverable">
-                  <div className="v-svc-deliverable-header">
-                    <span>{String(bi + 1).padStart(2, '0')}</span>
-                    <span className="v-svc-deliverable-bar" />
-                  </div>
-                  <h3>{block.k}</h3>
-                  <p>{block.v}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="v-svc-block-foot">
-              <div className="v-svc-tags">
-                {svc.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-              <div className="v-svc-block-links">
-                {svc.href && (
-                  <Link
-                    href={svc.href}
-                    className="v-svc-discuss-link"
-                    onMouseEnter={() => setMode('link')}
-                    onMouseLeave={() => setMode('default')}
-                  >
-                    {t('learnMore')} <span>→</span>
-                  </Link>
-                )}
-                {svc.templateHref && (
-                  <Link
-                    href={svc.templateHref}
-                    className="v-svc-discuss-link"
-                    onMouseEnter={() => setMode('link')}
-                    onMouseLeave={() => setMode('default')}
-                  >
-                    Templates <span>→</span>
-                  </Link>
-                )}
-                <Link
-                  href="/contact?interest=website"
-                  className="v-svc-discuss-link"
-                  onMouseEnter={() => setMode('link')}
-                  onMouseLeave={() => setMode('default')}
-                >
-                  {t('discussLink')} <span>→</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      {/* PRODUCTS CROSS-REFERENCE */}
-      <section className="v-svc-block v-svc-block-cream" style={{ '--accent': '#0A0E1A' } as CSSProperties}>
-        <div className="v-svc-block-marker">
-          <span className="v-svc-block-n">●</span>
-          <span className="v-svc-block-tag">{t('productsTag')}</span>
-        </div>
-
-        <div className="v-svc-block-head">
-          <h2>{t('productsHeading')}</h2>
-          <span className="v-svc-block-sub">{t('productsSub')}</span>
-        </div>
-
-        <p className="v-svc-lede">{t('productsLede')}</p>
-
-        <div className="v-svc-deliverables">
-          {PRODUCT_META.map((product, index) => (
-            <div key={product.n} className="v-svc-deliverable">
-              <div className="v-svc-deliverable-header">
-                <span>{product.n}</span>
-                <span className="v-svc-deliverable-bar" />
-              </div>
-              <h3>{productItems[index].title}</h3>
-              <p>{productItems[index].desc}</p>
-              <Link
-                href={product.href}
-                className="v-svc-discuss-link"
-                style={{ marginTop: 8 }}
-                onMouseEnter={() => setMode('link')}
-                onMouseLeave={() => setMode('default')}
-              >
-                {t('learnMore')} <span>→</span>
+      <section className="b-sec b-stack" data-tone="lilac" id="services">
+        <h2 className="b-h2--big">{t('cardsHeading')}</h2>
+        <div className="sx-grid">
+          {cards.map((card, index) => {
+            const look = cardLooks[index];
+            return (
+              <Link key={look.href} className="b-card" data-tone={look.tone} href={look.href}>
+                <h3 className="b-h2">{card.name}</h3>
+                <p>{card.text}</p>
+                <strong className="b-price">{t('fromPrice', { price: format.number(look.price) })}</strong>
+                <span className="b-link">{card.link}</span>
+                {look.image ? <img src={look.image} alt={card.alt} style={{ objectPosition: look.position }} loading="lazy" decoding="async" /> : null}
               </Link>
-            </div>
-          ))}
-        </div>
-
-        <Link
-          href="/products"
-          className="v-svc-discuss-link"
-          style={{ marginTop: 32, display: 'inline-flex' }}
-          onMouseEnter={() => setMode('link')}
-          onMouseLeave={() => setMode('default')}
-        >
-          {t('productsAllLink')} <span>→</span>
-        </Link>
-      </section>
-
-      {/* TEMPLATES CROSS-REFERENCE */}
-      <section className="v-svc-block v-svc-block-ink" style={{ '--accent': '#C8E64B' } as CSSProperties}>
-        <div className="v-svc-block-marker">
-          <span className="v-svc-block-n">◈</span>
-          <span className="v-svc-block-tag">{t('templatesTag')}</span>
-        </div>
-
-        <div className="v-svc-block-head">
-          <h2>{t('templatesHeading')}</h2>
-          <span className="v-svc-block-sub">{t('templatesSub')}</span>
-        </div>
-
-        <p className="v-svc-lede">{t('templatesLede')}</p>
-
-        <div className="v-svc-deliverables">
-          {templateItems.map((item, index) => (
-            <div key={index} className="v-svc-deliverable">
-              <div className="v-svc-deliverable-header">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <span className="v-svc-deliverable-bar" />
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <Link
-          href="/templates"
-          className="v-svc-discuss-link"
-          style={{ marginTop: 32, display: 'inline-flex' }}
-          onMouseEnter={() => setMode('link')}
-          onMouseLeave={() => setMode('default')}
-        >
-          {t('templatesAllLink')} <span>→</span>
-        </Link>
-      </section>
-
-      {/* WHY US */}
-      <section className="v-svc-why">
-        <div className="v-svc-why-head">
-          <span className="v-svc-why-eyebrow">{t('trustEyebrow')}</span>
-          <h2>
-            {t('trustHeadingLine1')}
-            <br />
-            {t('trustHeadingLine2')} <em>{t('trustHeadingAccent')}</em>
-          </h2>
-        </div>
-        <div className="v-svc-why-grid">
-          {trustItems.map((trust, i) => (
-            <div key={trust.k} className={`v-svc-why-cell v-svc-why-${TRUST_META[i].tone}`}>
-              <span className="v-svc-why-n">0{i + 1}</span>
-              <h3>{trust.k}</h3>
-              <p>{trust.v}</p>
-              <div className="v-svc-why-glyph">{TRUST_META[i].glyph}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="v-svc-cta">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i} />
+      <section className="b-sec b-stack" data-tone="white">
+        <h2 className="b-h2">{t('stepsHeading')}</h2>
+        <ol className="b-steps">
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3 className="b-h4">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
           ))}
-        </div>
-        <span className="v-svc-cta-eye">[ NEXT STEP ]</span>
-        <h2>
-          {t('ctaHeadingLine1')}
-          <br />
-          {t('ctaHeadingLine2')} <span className="v-svc-cta-blue">{t('ctaHeadingAccent')}</span>
-        </h2>
-        <div className="v-svc-cta-foot">
-          <p>{t('ctaBody')}</p>
-          <div className="v-svc-cta-actions">
-            <Link
-              href="/contact?interest=website"
-              className="v-svc-btn-primary v-svc-btn-primary-lg"
-              data-analytics-event="cta_click"
-              data-analytics-label="Service footer primary CTA"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>{t('ctaButton')}</span>
-              <span>→</span>
-            </Link>
-            <a
-              href="mailto:care@vanaila.com"
-              className="v-svc-cta-mail"
-              data-analytics-event="cta_click"
-              data-analytics-label="Service footer email CTA"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              {t('ctaEmail')}
-            </a>
+        </ol>
+      </section>
+
+      <section className="b-sec" data-tone="mango">
+        <div className="b-two">
+          <div className="b-col">
+            <h2 className="b-h2--big">{t('readyHeading')}</h2>
+            <p className="b-lead">{t('readyText')}</p>
+          </div>
+          <div className="b-rows">
+            {ready.map((item) => (
+              <Link key={item.key} className="b-row" href={item.href}>
+                <span>{t(`ready.${item.key}`)}</span>
+                <span>{item.price}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
+
+      <section className="b-sec b-stack" data-tone="paper">
+        <h2 className="b-h2">{t('workHeading')}</h2>
+        <div className="b-cards sx-work">
+          <figure className="b-quote" data-tone="pink">
+            <blockquote>“{t('quote')}”</blockquote>
+            <figcaption>
+              <strong>{t('quoteName')}</strong>
+              <span>{t('quoteRole')}</span>
+            </figcaption>
+          </figure>
+          <article className="b-col">
+            <img className="b-pic" src="/portfolio/rumah-psikologi.jpg" alt={t('workAlt')} loading="lazy" decoding="async" />
+            <h3 className="b-h4">{t('workTitle')}</h3>
+            <p>{t('workText')}</p>
+            <Link className="b-link" href="/portfolio">
+              {t('workAll')}
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      <section className="b-sec" data-tone="lilac">
+        <div className="b-two">
+          <h2 className="b-h2">{t('faqHeading')}</h2>
+          <div className="b-faq">
+            {faq.map((item, index) => (
+              <details key={item.q} open={index === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Closing tone="violet" title={t('closingTitle')}>
+        <Action href={whatsApp(t('closingMessage'))} track="Services closing" className="b-btn b-btn--lg">
+          {t('closingCta')}
+        </Action>
+        <span>{t('closingNote')}</span>
+      </Closing>
     </main>
+  );
+}
+
+/** Shows the smallest plan that already includes every picked feature. It never prices a single feature. */
+function Estimator() {
+  const t = useTranslations('service');
+  const format = useFormatter();
+  const whatsApp = useWhatsApp();
+  const copy = t.raw('estimator') as EstimatorCopy[];
+  const [active, setActive] = useState(0);
+  const [picked, setPicked] = useState<number[]>([]);
+
+  const service = copy[active];
+  const { prices, features } = serviceEstimator[active];
+  const names = (indexes: number[]) => indexes.map((index) => service.features[index]).join(', ');
+  const included = picked.filter((index) => features[index] !== null);
+  const extras = picked.filter((index) => features[index] === null);
+  const plan = Math.max(0, ...included.map((index) => features[index] ?? 0));
+  const amount = prices[plan];
+  const price = amount === null ? t('customQuote') : t('priceValue', { price: format.number(amount) });
+  const summary = { service: service.need, plan: service.plans[plan], price: amount === null ? price : t('fromPrice', { price: format.number(amount) }) };
+  const message = picked.length ? t('messageWith', { ...summary, features: names(picked) }) : t('message', summary);
+
+  return (
+    <div className="b-two sx-est">
+      <div className="sx-ask">
+        <h2 className="b-h4" id="estimator-service">
+          {t('pickOne')}
+        </h2>
+        <div role="group" aria-labelledby="estimator-service" className="b-pills">
+          {copy.map((item, index) => (
+            <button
+              key={item.label}
+              type="button"
+              className="b-pill"
+              aria-pressed={index === active}
+              onClick={() => {
+                setActive(index);
+                setPicked([]);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <h2 className="b-h4" id="estimator-features">
+          {t('whatDo')}
+        </h2>
+        <div role="group" aria-labelledby="estimator-features" className="b-pills">
+          {service.features.map((feature, index) => (
+            <button
+              key={feature}
+              type="button"
+              className="b-pill"
+              aria-pressed={picked.includes(index)}
+              onClick={() =>
+                setPicked((current) => (current.includes(index) ? current.filter((item) => item !== index) : [...current, index].sort((a, b) => a - b)))
+              }
+            >
+              {feature}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="b-card" data-tone="white">
+        <div aria-live="polite" className="sx-result">
+          <div>
+            <h2 className="b-h3">{service.plans[plan]}</h2>
+            <p className="sx-price">
+              <span>{amount === null ? t('pricedForYou') : t('from')}</span> {price}
+            </p>
+          </div>
+          {picked.length ? (
+            <dl>
+              {included.length ? (
+                <div>
+                  <dt>{t('inPlan')}</dt>
+                  <dd>{names(included)}</dd>
+                </div>
+              ) : null}
+              {extras.length ? (
+                <div>
+                  <dt>{t('extra')}</dt>
+                  <dd>{names(extras)}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : (
+            <p className="b-well">{t('hint')}</p>
+          )}
+        </div>
+        <Action href={whatsApp(message)} track={`Services estimator: ${serviceEstimator[active].id}`}>
+          {t('send')}
+        </Action>
+        <p className="b-note">{amount === null ? t('noteCustom') : t('note')}</p>
+      </div>
+    </div>
   );
 }

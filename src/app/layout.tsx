@@ -9,6 +9,7 @@ import { siteProfile } from '@/config/site-profile';
 import { getSiteSettings } from '@/features/cms/publicApi';
 
 import './globals.css';
+import './brand.css';
 
 const fallbackMetadataBase = 'http://localhost:3000';
 

@@ -4,15 +4,18 @@ import { VanailaRedesignHome } from '@/components/home/VanailaRedesignHome';
 import { MarketingPageRenderer } from '@/components/MarketingPageRenderer';
 import { buildMetadata } from '@/features/cms/seo';
 import { getPublishedPage, getPublishedPortfolioProjects, getSiteSettings } from '@/features/cms/publicApi';
+import { localizedSeo } from '@/i18n/localizedSeo';
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   const [settings, page] = await Promise.all([getSiteSettings(), getPublishedPage('home')]);
   if (!page) {
     return {
       title: 'Not found'
     };
   }
-  return buildMetadata(settings, page.seo, page.title, page.seo.metaDescription);
+  const seo = await localizedSeo(page.seo, locale, 'home');
+  return buildMetadata(settings, seo, page.title, seo.metaDescription);
 }
 
 export default async function HomePage() {

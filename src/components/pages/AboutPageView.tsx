@@ -1,304 +1,183 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import type { CSSProperties } from 'react';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useState } from 'react';
 
-import { Reveal } from '@/components/animations/Reveal';
-import { useCursorMode } from '@/components/CustomCursor';
-import { Link } from '@/i18n/navigation';
+import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
+import { productPrices } from '@/config/offers';
 import type { LandingPage } from '@/features/cms/types';
+import { Link } from '@/i18n/navigation';
 
-import { paragraphs, sectionWithFallback, splitAccent } from './sectionContent';
+import { paragraphs } from './sectionContent';
+
+import './about.css';
 
 type AboutPageViewProps = {
   page: LandingPage;
 };
 
-const pillarTones = ['ink', 'blue', 'lime'] as const;
+// Same order as about.products in messages/*.json.
+const productLooks: Array<{ tone: Tone; href: string; price: 'monthly' | 'lifetime' | 'trial' | 'free'; amount?: number }> = [
+  { tone: 'violet', href: '/psikotest', price: 'monthly', amount: productPrices.psikotestMonthlyThousand },
+  { tone: 'coral', href: '/hris', price: 'lifetime', amount: productPrices.hrisLifetimeMillion },
+  { tone: 'mango', href: '/flowraze', price: 'trial' },
+  { tone: 'sky', href: '/lms', price: 'lifetime', amount: productPrices.lmsLifetimeMillion },
+  { tone: 'pink', href: '/atelier', price: 'free' },
+  { tone: 'ink', href: '/vanailachat', price: 'free' },
+  { tone: 'magenta', href: '/muzikplayer', price: 'free' }
+];
 
 export function AboutPageView({ page }: AboutPageViewProps) {
-  const { setMode } = useCursorMode();
   const t = useTranslations('about');
+  const locale = useLocale();
+  const format = useFormatter();
+  const whatsApp = useWhatsApp();
+  const [active, setActive] = useState(0);
 
-  const storyStats = [
-    { k: '8+', v: t('stat1') },
-    { k: '30+', v: t('stat2') },
-    { k: '3', v: t('stat3') }
-  ];
+  // The CMS holds one language: its texts lead in English, the translations lead elsewhere.
+  const section = (id: string) => (locale === 'en' ? page.sections.find((item) => item.id === id) : undefined);
+  const hero = section('about-hero');
+  const story = section('about-story');
+  const cta = section('about-cta');
 
-  const hero = sectionWithFallback(page, 0, {
-    id: 'about-hero',
-    heading: t('heroHeading'),
-    body: t('heroBody'),
-    ctaLabel: 'About Vanaila',
-    ctaHref: '/about',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked'
-  });
-  const story = sectionWithFallback(page, 1, {
-    id: 'about-story',
-    heading: t('storyHeading'),
-    body: t('storyBody'),
-    ctaLabel: t('storyTag'),
-    ctaHref: t('storySub'),
-    mediaImage: '',
-    mediaAlt: 'We prioritize speed, security, and stability above all else, ensuring your digital presence is as reliable as it is beautiful.',
-    layout: 'split'
-  });
-  const vision = sectionWithFallback(page, 2, {
-    id: 'about-vision',
-    heading: t('visionHeading'),
-    body: t('visionBody'),
-    ctaLabel: 'Vision',
-    ctaHref: '',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked'
-  });
-  const mission = sectionWithFallback(page, 3, {
-    id: 'about-mission',
-    heading: t('missionHeading'),
-    body: t('missionBody'),
-    ctaLabel: 'Mission',
-    ctaHref: '',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked'
-  });
-  const pillarsIntro = sectionWithFallback(page, 4, {
-    id: 'about-pillars-intro',
-    heading: t('pillarsHeading'),
-    body: 'Three principles that guide every decision we make — for every client, every sprint, and every launch.',
-    ctaLabel: t('pillarsEyebrowLabel'),
-    ctaHref: '',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked'
-  });
-  const pillars = [
-    sectionWithFallback(page, 5, {
-      id: 'about-pillar-1',
-      heading: t('pillar1Heading'),
-      body: t('pillar1Body'),
-      ctaLabel: '01',
-      ctaHref: '',
-      mediaImage: '',
-      mediaAlt: '',
-      layout: 'stacked'
-    }),
-    sectionWithFallback(page, 6, {
-      id: 'about-pillar-2',
-      heading: t('pillar2Heading'),
-      body: t('pillar2Body'),
-      ctaLabel: '02',
-      ctaHref: '',
-      mediaImage: '',
-      mediaAlt: '',
-      layout: 'stacked'
-    }),
-    sectionWithFallback(page, 7, {
-      id: 'about-pillar-3',
-      heading: t('pillar3Heading'),
-      body: t('pillar3Body'),
-      ctaLabel: '03',
-      ctaHref: '',
-      mediaImage: '',
-      mediaAlt: '',
-      layout: 'stacked'
-    })
-  ];
-  const quote = sectionWithFallback(page, 8, {
-    id: 'about-quote',
-    heading: t('quoteHeading'),
-    body: t('quoteBody'),
-    ctaLabel: t('quoteTag'),
-    ctaHref: '',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked'
-  });
-  const cta = sectionWithFallback(page, 9, {
-    id: 'about-cta',
-    heading: "Let's build|something that lasts",
-    body: t('ctaBody'),
-    ctaLabel: t('ctaButton'),
-    ctaHref: '/contact',
-    mediaImage: '',
-    mediaAlt: '',
-    layout: 'stacked'
-  });
-
-  const { primary: heroPrimary, accent: heroAccent } = splitAccent(hero.heading, 'Engineering Excellence');
-  const { primary: ctaPrimary, accent: ctaAccent } = splitAccent(cta.heading, 'Digital Potential');
-  const storyParts = paragraphs(story.body);
+  const products = t.raw('products') as Array<{ name: string; line: string }>;
+  const questions = t.raw('questions') as Array<{ ask: string; head: string; text: string }>;
+  const answer = questions[active];
+  const facts = t.raw('facts') as Array<{ label: string; value: string }>;
+  // Without its own address in the CMS (or with the old default), the closing button opens WhatsApp.
+  const closingHref = cta?.ctaHref && cta.ctaHref !== '/contact' ? cta.ctaHref : whatsApp(t('message'));
+  const closing = (cta?.heading || t('closingTitle')).split('|');
 
   return (
-    <main className="v-svc">
-      <Reveal as="section" className="v-svc-hero">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-
-        <nav className="v-svc-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/" onMouseEnter={() => setMode('link')} onMouseLeave={() => setMode('default')}>
-            Home
-          </Link>
-          <span>/</span>
-          <span>About</span>
-        </nav>
-
-        <div className="v-svc-hero-meta">
-          <span>[ ABOUT / VANAILA DIGITAL ]</span>
-          <span>{t('metaCulture')}</span>
-          <span className="v-svc-status">{t('metaStatus')}</span>
-        </div>
-
-        <h1 className="v-svc-h1">
-          {heroPrimary}
-          <br />
-          <em>{heroAccent}</em>
-          <br />
-          {t('h1Mid')} <del>{t('h1Strike')}</del>
-          <br />
-          <em>{t('h1Accent')}</em>
-        </h1>
-
-        <div className="v-svc-hero-foot">
-          <p>{hero.body}</p>
-          <div className="v-svc-actions">
-            <Link
-              href="#story"
-              className="v-svc-btn-primary"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>{t('readStory')}</span>
-              <span>-&gt;</span>
-            </Link>
-            <Link
-              href="/service"
-              className="v-svc-btn-ghost"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              {t('exploreServices')}
-            </Link>
+    <main className="pg-about">
+      <section className="b-hero b-hero--plain" data-tone="lilac">
+        <div className="b-hero__top">
+          <h1 className="b-h1">{(hero?.heading || t('title')).replace('|', ' ')}</h1>
+          <div className="ab-intro">
+            <p className="b-lead">{hero?.body || t('intro')}</p>
+            <div className="b-btns">
+              <Action href={whatsApp(t('message'))} track="About hero" className="b-btn b-btn--lg">
+                {t('askFounder')}
+              </Action>
+              <Action href="/service" track="About hero services" className="b-btn b-btn--lg b-btn--line">
+                {t('seeServices')}
+              </Action>
+            </div>
           </div>
         </div>
-      </Reveal>
+        <Corners />
+      </section>
 
-      <Reveal as="section" className="v-svc-block v-svc-block-ink" id="story" style={{ '--accent': '#C8E64B' } as CSSProperties}>
-        <div className="v-svc-block-marker">
-          <span className="v-svc-block-n">01</span>
-          <span className="v-svc-block-tag">{story.ctaLabel || t('storyTag')}</span>
-        </div>
-        <div className="v-svc-block-head">
-          <h2>{story.heading}</h2>
-          <span className="v-svc-block-sub">{story.ctaHref || t('storySub')}</span>
-        </div>
-        <p className="v-svc-lede">{storyParts[0] || story.body}</p>
-        <div className="v-svc-deliverables">
-          {storyStats.map((item) => (
-            <article className="v-svc-deliverable" key={item.k}>
-              <div className="v-svc-deliverable-header">
-                <span>{item.k}</span>
-                <span className="v-svc-deliverable-bar" />
-              </div>
-              <h3>{item.v}</h3>
-              <p>{storyParts[1] || story.mediaAlt}</p>
-            </article>
-          ))}
-        </div>
-      </Reveal>
+      <section className="ab-tiles" aria-label={t('productsLabel')}>
+        {products.map((product, index) => {
+          const look = productLooks[index];
+          return (
+            <Link key={product.name} href={look.href} data-tone={look.tone}>
+              <h2 className="b-h3">{product.name}</h2>
+              <p>{product.line}</p>
+              <strong>{t(`price.${look.price}`, { amount: format.number(look.amount ?? 0) })}</strong>
+            </Link>
+          );
+        })}
+      </section>
 
-      <Reveal as="section" className="v-svc-block v-svc-block-cream" id="direction" style={{ '--accent': '#0033FF' } as CSSProperties}>
-        <div className="v-svc-block-marker">
-          <span className="v-svc-block-n">02</span>
-          <span className="v-svc-block-tag">{t('directionTag')}</span>
-        </div>
-        <div className="v-svc-block-head">
-          <h2>{t('directionHeading')}</h2>
-          <span className="v-svc-block-sub">{t('directionSub')}</span>
-        </div>
-        <div className="v-svc-deliverables">
-          {[vision, mission].map((item, index) => (
-            <article className="v-svc-deliverable" key={item.id}>
-              <div className="v-svc-deliverable-header">
-                <span>0{index + 1}</span>
-                <span className="v-svc-deliverable-bar" />
-              </div>
-              <h3>{item.heading}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </Reveal>
-
-      <Reveal as="section" className="v-svc-why" id="values">
-        <div className="v-svc-why-head">
-          <span className="v-svc-why-eyebrow">[ 03 ] {pillarsIntro.ctaLabel || t('pillarsEyebrowLabel')}</span>
-          <h2>
-            {pillarsIntro.heading}
-            <br />
-            <em>{t('pillarsAccent')}</em>
-          </h2>
-        </div>
-        <div className="v-svc-why-grid">
-          {pillars.map((item, index) => (
-            <article className={`v-svc-why-cell v-svc-why-${pillarTones[index % pillarTones.length]}`} key={item.id}>
-              <span className="v-svc-why-n">{item.ctaLabel || `0${index + 1}`}</span>
-              <h3>{item.heading}</h3>
-              <p>{item.body}</p>
-              <div className="v-svc-why-glyph" aria-hidden>
-                {index + 1}
-              </div>
-            </article>
-          ))}
-        </div>
-      </Reveal>
-
-      <Reveal as="section" className="v-svc-block v-svc-block-blue" style={{ '--accent': '#C8E64B' } as CSSProperties}>
-        <div className="v-svc-block-marker">
-          <span className="v-svc-block-n">04</span>
-          <span className="v-svc-block-tag">{quote.ctaLabel || t('quoteTag')}</span>
-        </div>
-        <div className="v-svc-block-head">
-          <h2>{quote.heading.replace(/"/g, '').trim()}</h2>
-          <span className="v-svc-block-sub">{t('quoteSub')}</span>
-        </div>
-        <p className="v-svc-lede">{quote.body}</p>
-      </Reveal>
-
-      <Reveal as="section" className="v-svc-cta">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-        <span className="v-svc-cta-eye">[ NEXT STEP ]</span>
-        <h2>
-          {ctaPrimary}
-          <br />
-          <span className="v-svc-cta-blue">{ctaAccent}</span>
-        </h2>
-        <div className="v-svc-cta-foot">
-          <p>{cta.body}</p>
-          <div className="v-svc-cta-actions">
-            <Link
-              href={cta.ctaHref || '/contact'}
-              className="v-svc-btn-primary v-svc-btn-primary-lg"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>{cta.ctaLabel || t('ctaButton')}</span>
-              <span>-&gt;</span>
+      <section className="b-sec" data-tone="white">
+        <div className="ab-why">
+          <div className="b-col">
+            <h2 className="b-h2--big">{story?.heading || t('storyHeading')}</h2>
+            {paragraphs(story?.body || t('storyBody')).map((text) => (
+              <p className="b-lead" key={text}>
+                {text}
+              </p>
+            ))}
+            <Link className="b-link" href={story?.ctaHref || '/portfolio'}>
+              {story?.ctaLabel || t('storyLink')}
             </Link>
           </div>
+          <figure className="b-quote" data-tone="pink">
+            <blockquote>“{t('quote')}”</blockquote>
+            <figcaption>
+              <strong>{t('quoteName')}</strong>
+              <span>{t('quoteRole')}</span>
+            </figcaption>
+          </figure>
+          <img
+            className="b-pic"
+            src="/portfolio/maza.jpg"
+            alt={t('storyImageAlt')}
+            width={800}
+            height={683}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-      </Reveal>
+      </section>
+
+      <section className="b-sec b-stack" data-tone="plum">
+        <div className="b-head">
+          <h2 className="b-h2--big">{t('askHeading')}</h2>
+          <p className="b-lead">{t('askBody')}</p>
+        </div>
+        <div className="ab-ask">
+          <div className="ab-qs" role="group" aria-label={t('askLabel')}>
+            {questions.map((question, index) => (
+              <button key={question.ask} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>
+                {question.ask}
+              </button>
+            ))}
+          </div>
+          <div className="b-card ab-answer" data-tone="mango">
+            <div aria-live="polite">
+              <div className="b-serif">{answer.head}</div>
+              <p className="b-lead">{answer.text}</p>
+            </div>
+            <Action href={whatsApp(t('followUpMessage', { question: answer.ask }))} track="About question">
+              {t('followUp')}
+            </Action>
+          </div>
+        </div>
+      </section>
+
+      <section className="b-sec" data-tone="lilac">
+        <div className="b-two">
+          <div className="b-col">
+            <h2 className="b-h2">{t('factsHeading')}</h2>
+            <p className="b-lead">{t('factsBody')}</p>
+          </div>
+          <dl className="b-rows ab-facts">
+            {facts.map((fact) => (
+              <div className="b-row" key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+            <div className="b-row">
+              <dt>{t('emailLabel')}</dt>
+              <dd>
+                <a className="b-link" href="mailto:care@vanaila.com">
+                  care@vanaila.com
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <Closing
+        tone="violet"
+        title={
+          <>
+            {closing[0]}
+            {closing[1] ? <br /> : null}
+            {closing[1]}
+          </>
+        }
+      >
+        <Action href={closingHref} track="About closing" className="b-btn b-btn--lg">
+          {cta?.ctaLabel || t('closingCta')}
+        </Action>
+        <span>{cta?.body || t('closingNote')}</span>
+      </Closing>
     </main>
   );
 }

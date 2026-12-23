@@ -1,0 +1,27 @@
+.pg-muzikplayer p { text-wrap: pretty; }
+.b-site .pg-muzikplayer .player { background: #121212; object-position: right top; }
+.pg-muzikplayer .check { gap: 28px; }
+.pg-muzikplayer .ask { display: flex; flex-direction: column; gap: 12px; }
+.pg-muzikplayer .verdict { min-height: 400px; justify-content: space-between; padding: clamp(28px,3.6vw,52px); }
+.pg-muzikplayer .yes { font-size: clamp(84px,11vw,168px); line-height: .85; letter-spacing: -.06em; }
+.b-site .pg-muzikplayer .verdict .b-btn { margin-top: 0; }
+.pg-muzikplayer .lyrics { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 40px 64px; align-items: center; }
+.pg-muzikplayer .lines { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.b-site .pg-muzikplayer .lines button { font-family: var(--font-serif,'Instrument Serif'),Georgia,serif; font-size: clamp(30px,3.7vw,56px); line-height: 1.1; text-align: left; text-wrap: balance; color: #8d7fae; background: none; border: 0; padding: 6px 0; cursor: pointer; transition: color .25s; }
+.b-site .pg-muzikplayer .lines button:hover { color: #cfc5e6; }
+.b-site .pg-muzikplayer .lines [aria-current] { color: #ffa8d9; }
+.pg-muzikplayer code { font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 17px; align-self: stretch; }
+.pg-muzikplayer code>span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.pg-muzikplayer .cmd { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.b-site .pg-muzikplayer .small .b-row { display: grid; grid-template-columns: 9em minmax(0,1fr); }
+.b-site .pg-muzikplayer .small .b-row>:first-child { font-size: 24px; }
+.b-site .pg-muzikplayer .small .b-row>:last-child { text-align: left; white-space: normal; font-size: 17px; }
+@media (max-width: 1000px) {
+  .pg-muzikplayer .lyrics { grid-template-columns: minmax(0,1fr); }
+  .pg-muzikplayer .verdict { min-height: 340px; }
+}
+@media (max-width: 740px) {
+  .pg-muzikplayer code { font-size: 15px; }
+  .pg-muzikplayer .verdict { min-height: 0; gap: 22px; }
+  .b-site .pg-muzikplayer .small .b-row { grid-template-columns: minmax(0,1fr); padding: 14px 0; }
+}

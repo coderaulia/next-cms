@@ -36,3 +36,6 @@ drizzle/
 
 
 dev-server.log
+
+# Copies of live texts saved by scripts/update-site-copy.ts
+/backups/

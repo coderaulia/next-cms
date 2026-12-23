@@ -1,399 +1,286 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
+import { useState } from 'react';
 
-import { Reveal } from '@/components/animations/Reveal';
-import { useCursorMode } from '@/components/CustomCursor';
+import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
+import { productLinks, productPrices } from '@/config/offers';
+import { Link } from '@/i18n/navigation';
 
-const products = [
+import './products.css';
+
+const psikotestPrice = `IDR ${productPrices.psikotestMonthlyThousand}k`;
+const hrisPrice = `IDR\u00a0${productPrices.hrisLifetimeMillion}\u00a0million`;
+const lmsPrice = `IDR\u00a0${productPrices.lmsLifetimeMillion}\u00a0million`;
+
+type BusinessProduct = {
+  id: string;
+  tone: Tone;
+  name: string;
+  job: string;
+  jobPrice: string;
+  image: string;
+  problem: string;
+  fix: string;
+  price: string;
+  cta: string;
+  /** Without an href, the button opens WhatsApp with this message. */
+  href?: string;
+  message?: string;
+};
+
+const businessProducts: BusinessProduct[] = [
   {
-    n: 'PRODUCT 01',
-    pill: 'Assessment & Hiring',
+    id: 'psikotest',
+    tone: 'violet',
     name: 'Psikotest',
-    tagline: (
-      <>
-        The Complete <em>Psychometric Hiring</em> &amp; Talent Assessment Platform.
-      </>
-    ),
-    desc: 'Deploy 21 pre-built psychometric tests (DISC, IQ, Kraepelin) or import your proprietary instruments via CSV. Screen candidates on an interactive ATS Kanban pipeline, save 80% on admin time, and generate SIPP-compliant branded PDF reports automatically.',
-    features: ['21 Instruments & CSV', 'ATS Kanban Pipeline', 'Multi-Test Batteries', 'SIPP Psychologist Sign-Off', 'DISC', 'IQ Screening', 'Live Quizzes', 'White-label'],
-    img: '/psikotest/psikotest-saas.png',
-    shotLabel: 'HIRING PIPELINE',
-    tone: 'blue',
-    dotColor: '#C8E64B',
-    href: '/psikotest',
-    cta: 'Explore Psikotest',
+    job: 'Hire people',
+    jobPrice: `from ${psikotestPrice} a month`,
+    image: '/psikotest/dashboard.png',
+    problem: 'You have more candidates than time.',
+    fix: 'Send one link with the tests you choose. Scores arrive ready to compare on one hiring board.',
+    price: `From ${psikotestPrice} a month`,
+    cta: 'Try Psikotest',
+    href: productLinks.psikotest
   },
   {
-    n: 'PRODUCT 02',
-    pill: 'Performance',
-    name: 'HR Suite',
-    tagline: (
-      <>
-        KPIs, competencies, and <em>HR letters</em> — finally in one record.
-      </>
-    ),
-    desc: 'Replaces the spreadsheet your HR team is quietly maintaining. Performance management, training need analysis, and HR documents — engineered around one employee record, one approval workflow, one audit trail.',
-    features: ['KPI Management', 'TNA', 'HR Documents', 'Probation', 'PIP', 'Division Insights', 'A4 Export'],
-    img: '/hris/hris-kpi-management.jpeg',
-    shotLabel: 'KPI MANAGEMENT',
-    tone: 'orange',
-    dotColor: '#0A0E1A',
-    href: '/hris',
-    cta: 'Explore HR Suite',
+    id: 'hris',
+    tone: 'coral',
+    name: 'Vanaila HRIS',
+    job: 'Review my team',
+    jobPrice: `from ${hrisPrice}, lifetime`,
+    image: '/hris/hris-documents.jpeg',
+    problem: 'Your reviews and HR letters live in ten files.',
+    fix: 'Keep targets, skill reviews, probation and contracts in one employee record.',
+    price: `From ${hrisPrice}, lifetime, on premise`,
+    cta: 'Book an HRIS demo',
+    message: 'Hi Vanaila, I want an HRIS demo.'
   },
   {
-    n: 'PRODUCT 03',
-    pill: 'Growth',
+    id: 'flowraze',
+    tone: 'mango',
     name: 'Flowraze',
-    tagline: (
-      <>
-        The CRM that shows you what&apos;s <em>driving revenue</em> — and what&apos;s draining it.
-      </>
-    ),
-    desc: 'Unifies leads, deals, campaigns, and team performance into one clear system. Stop juggling spreadsheets. Start making decisions that move the number.',
-    features: ['Leads', 'Deals Pipeline', 'Campaigns', 'Analytics', 'Targets', 'Team Performance', 'API'],
-    img: '/flowraze/dashboard.png',
-    shotLabel: 'DASHBOARD',
-    tone: 'ink',
-    dotColor: '#FF5B22',
-    href: '/flowraze',
-    cta: 'Explore Flowraze',
+    job: 'Follow up leads',
+    jobPrice: 'free to try',
+    image: '/flowraze/leads.png',
+    problem: 'Leads go cold in someone’s inbox.',
+    fix: 'See every lead and deal in one pipeline, and open WhatsApp from the lead list.',
+    price: 'Free to try',
+    cta: 'Start Flowraze free',
+    href: productLinks.flowraze
   },
   {
-    n: 'PRODUCT 04',
-    pill: 'Browser Studio',
-    name: 'Vanaila Studio',
-    tagline: (
-      <>
-        One tab. Every <em>creative &amp; document tool</em> you actually use.
-      </>
-    ),
-    desc: '18 in-browser utilities including Document Studio, CV & Resume Builder, Social Content Generator, Client-Side PDF Merge, and WASM OCR. Zero server uploads, zero accounts needed, 100% client-side privacy.',
-    features: ['Document Studio', 'ATS Resume Builder', 'Social Content', 'PDF Merge & Split', 'PDF to Image', 'WASM OCR', 'Zero Server Uploads'],
-    img: '/atelier/atelier-home.png',
-    shotLabel: 'CREATOR SUITE',
-    tone: 'orange',
-    dotColor: '#C8581A',
-    href: '/atelier',
-    cta: 'Explore Vanaila Studio',
-  },
-  {
-    n: 'PRODUCT 05',
-    pill: 'Online Learning · Coming Soon',
+    id: 'lms',
+    tone: 'sky',
     name: 'Vanaila LMS',
-    tagline: (
-      <>
-        Learn skills that open doors — <em>managed in one unified LMS</em>.
-      </>
-    ),
-    desc: 'Complete learning management system for academies, corporate training, and online educators. Feature-packed course catalog, video lesson player, curriculum builder, quiz engine, and automated verifiable certificates.',
-    features: ['Course Catalog', 'Curriculum Authoring', 'Video Lessons', 'Quiz Engine', 'Automated Certs', 'Multi-Tenant', 'Indonesian Gateways'],
-    img: '/lms/lms-marketing.png',
-    shotLabel: 'LMS PLATFORM',
-    tone: 'blue',
-    dotColor: '#06B6D4',
-    href: '/lms',
-    cta: 'Explore Vanaila LMS (Coming Soon)',
-  },
-  {
-    n: 'PRODUCT 06',
-    pill: 'Desktop Audio',
-    name: 'MuzikPlayer',
-    tagline: (
-      <>
-        Pure Hi-Fi sound, <em>Libadwaita Slate design</em> — for Linux audiophiles.
-      </>
-    ),
-    desc: 'A modern desktop music player for local libraries, built with Compose Desktop (Kotlin/JVM). Features bit-perfect PipeWire direct streaming, LRC synchronized lyrics, peak waveform rendering, and instant library navigation.',
-    features: ['PipeWire Direct', '1:1 Bit-Perfect', 'LRC Lyrics', 'Waveform Cache', 'FLAC / ALAC / DSD', 'Compose Desktop', 'MPRIS', 'ListenBrainz'],
-    img: '/muzikplayer/muzikplayer-hero.png',
-    shotLabel: 'AUDIO ENGINE',
-    tone: 'slate',
-    dotColor: '#00E5FF',
-    href: '/muzikplayer',
-    cta: 'Explore MuzikPlayer',
-  },
-  {
-    n: 'PRODUCT 07',
-    pill: 'AI Workstation',
-    name: 'VanailaChat',
-    tagline: (
-      <>
-        Privacy-first AI workspace &amp; native desktop client for <em>local and cloud LLMs</em>.
-      </>
-    ),
-    desc: 'Brings ChatGPT, Claude, and GitHub Copilot directly into your local machine and web workstation with zero telemetry. 100% offline with Ollama, swappable Pi and DeepSeek live coding harnesses, persistent vector memory, and native Linux desktop support.',
-    features: ['100% Free & Local AI', 'Pi & DeepSeek Coding Harnesses', 'Native Linux Edition', 'Zero Telemetry & Local SQLite', 'Multi-Model Cloud', 'Persistent Memory'],
-    img: '/vanailachat/hero-mockup.png',
-    shotLabel: 'AI WORKSTATION',
-    tone: 'blue',
-    dotColor: '#0033FF',
-    href: '/vanailachat',
-    cta: 'Explore VanailaChat',
-  },
+    job: 'Train people',
+    jobPrice: `from ${lmsPrice}, lifetime`,
+    image: '/lms/lms-live.jpg',
+    problem: 'You repeat the same training every month.',
+    fix: 'Put it in a course with video lessons, a quiz and a certificate. See it live at briliamind.asia.',
+    price: `From ${lmsPrice}, lifetime, on premise`,
+    cta: 'See the LMS live',
+    href: productLinks.lms
+  }
 ];
 
-const approach = [
+const freeTools: Array<{ tone: Tone; name: string; image: string; text: string; cta: string; href: string; page: string }> = [
   {
-    n: '01',
-    t: 'Problem-first',
-    d: "We don't start with a framework — we start with the pain point your team is drowning in. The product comes from understanding the workflow, not imposing one.",
-    g: '◎',
+    tone: 'pink',
+    name: 'Vanaila Studio',
+    image: '/atelier/atelier-home.png',
+    text: 'CVs, PDFs, documents and social posts, all from one browser tab.',
+    cta: 'Open Studio free',
+    href: productLinks.studio,
+    page: '/atelier'
   },
   {
-    n: '02',
-    t: 'Multi-tenant from day one',
-    d: "Every product ships with workspace isolation, role-based access, and audit trails. You don't outgrow us — we scale with your org chart.",
-    g: '◬',
-  },
-  {
-    n: '03',
-    t: 'Indonesian-first',
-    d: 'Built for the regulatory landscape, employment law, and business customs of Indonesia. Bilingual where needed, compliant where required.',
-    g: '◈',
-  },
-  {
-    n: '04',
-    t: 'Engineered, not assembled',
-    d: "Type-safe codebases, automated tests, real CI/CD. These aren't agency projects — they're products we operate and maintain alongside you.",
-    g: '◉',
-  },
-];
-
-const upcoming = [
-  {
-    tag: 'Exploring',
-    title: (
-      <>
-        Attendance <em>&amp; Time</em>
-      </>
-    ),
-    desc: 'Selfie-verified, geofence-locked clock-in. Photo + GPS attached to every punch, with shift rosters and overtime calc.',
-    tone: 'cream',
-    g: '◐',
-  },
-  {
-    tag: 'Planned',
-    title: (
-      <>
-        Recruitment <em>ATS</em>
-      </>
-    ),
-    desc: 'Job requisitions, candidate pipeline, interview scorecards — closing the loop into the Employee Directory once a hire confirms.',
     tone: 'ink',
-    g: '◑',
+    name: 'VanailaChat',
+    image: '/vanailachat/workspace-chat.png',
+    text: 'An AI workspace for your own computer. Run local models offline, or connect the cloud models you already use.',
+    cta: 'Download VanailaChat',
+    href: productLinks.vanailachat,
+    page: '/vanailachat'
   },
   {
-    tag: 'Your idea here',
-    title: (
-      <>
-        Custom <em>product</em>
-      </>
-    ),
-    desc: "Have a workflow that no off-the-shelf tool covers? We scope, design, and ship custom SaaS products — quoted per engagement.",
-    tone: 'blue',
-    g: '◒',
-  },
+    tone: 'magenta',
+    name: 'MuzikPlayer',
+    image: '/muzikplayer/muzikplayer-hero.png',
+    text: 'A Linux music player for the files you own, with bit-perfect sound and synced lyrics.',
+    cta: 'Get MuzikPlayer',
+    href: productLinks.muzikplayer,
+    page: '/muzikplayer'
+  }
+];
+
+type Filter = 'all' | 'online' | 'own' | 'free';
+
+const filters: Array<{ id: Filter; label: string }> = [
+  { id: 'all', label: 'Show all' },
+  { id: 'online', label: 'Opens online' },
+  { id: 'own', label: 'Runs on our own machines' },
+  { id: 'free', label: 'Free to start' }
+];
+
+const columns = ['For', 'What you pay', 'Where it runs', 'How you start'];
+
+const comparison: Array<{ name: string; cells: string[]; tags: Filter[] }> = [
+  { name: 'Psikotest', cells: ['Hiring', `Monthly, from ${psikotestPrice}`, 'Online', 'Create an account'], tags: ['online'] },
+  { name: 'Vanaila HRIS', cells: ['Reviews and HR letters', `Lifetime, from ${hrisPrice}`, 'Your own server', 'Book a demo'], tags: ['own'] },
+  { name: 'Flowraze', cells: ['Leads and sales', 'Free to try', 'Online', 'Create an account'], tags: ['online', 'free'] },
+  { name: 'Vanaila LMS', cells: ['Training', `Lifetime, from ${lmsPrice}`, 'Your own server', 'Look around the live version'], tags: ['own'] },
+  { name: 'Vanaila Studio', cells: ['Documents and posts', 'Free', 'Your browser', 'Open it'], tags: ['online', 'free'] },
+  { name: 'VanailaChat', cells: ['Private AI chat', 'Free', 'Your own computer', 'Download it'], tags: ['own', 'free'] },
+  { name: 'MuzikPlayer', cells: ['Music', 'Free', 'Your Linux computer', 'Download it'], tags: ['own', 'free'] }
 ];
 
 export function ProductsPageView() {
-  const { setMode } = useCursorMode();
+  const whatsApp = useWhatsApp();
+  const [filter, setFilter] = useState<Filter>('all');
+  const rows = comparison.filter((row) => filter === 'all' || row.tags.includes(filter));
 
   return (
-    <main className="prods-page">
-      {/* HERO */}
-      <Reveal as="section" className="prods-hero">
-        <div className="prods-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="prods-grid-col" />
-          ))}
-        </div>
-        <div className="prods-hero-meta">
-          <span>[ PRODUCTS ]</span>
-          <span>MULTI-TENANT · ENGINEERED · INDONESIA-FIRST</span>
-          <span className="prods-hero-status">● 6 PRODUCTS LIVE · 1 COMING SOON</span>
-        </div>
-        <h1 className="prods-hero-h1">
-          Software that
-          <br />
-          <em>runs</em> your business —
-          <br />
-          not the other way around.
-        </h1>
-        <div className="prods-hero-foot">
-          <p>
-            Dedicated software platforms and creative utilities, one engineering bar. Built to solve
-            specific operational bottlenecks or empower creative workflows — psychometric assessments,
-            workforce management, revenue CRM, in-browser document tools, online learning academies, and privacy-first AI.
-          </p>
-          <div className="prods-hero-counts">
-            <div className="prods-hero-count">
-              <span className="prods-hero-count-n">6</span>
-              <span className="prods-hero-count-label">Live products</span>
-            </div>
-            <div className="prods-hero-count">
-              <span className="prods-hero-count-n">1</span>
-              <span className="prods-hero-count-label">Coming soon</span>
-            </div>
+    <main className="pg-products">
+      <section className="b-hero b-hero--plain" data-tone="lilac" style={{ '--next': 'var(--b-paper)' } as React.CSSProperties}>
+        <div className="b-hero__top pick">
+          <div className="b-col">
+            <h1 className="b-h1 b-h1--mid">Software for the work you’re tired of.</h1>
+            <p className="b-lead">Four products to run your business, each with its price on this page. Three more are free.</p>
           </div>
-        </div>
-        <div className="prods-ticker">
-          <div className="prods-ticker-track">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <span key={i}>
-                PSIKOTEST &nbsp;◆&nbsp; HR SUITE &nbsp;◆&nbsp; FLOWRAZE &nbsp;◆&nbsp; VANAILA STUDIO &nbsp;◆&nbsp;
-                VANAILA LMS &nbsp;◆&nbsp; MUZIKPLAYER &nbsp;◆&nbsp; VANAILACHAT &nbsp;◆&nbsp;
-              </span>
-            ))}
-          </div>
-        </div>
-      </Reveal>
-
-      {/* PRODUCT CARDS */}
-      <section className="prods-products">
-        <Reveal className="prods-products-head">
-          <span className="prods-eyebrow">[ 01 ] OUR PRODUCTS</span>
-          <h2>
-            Purpose-built software.
-            <br />
-            One engineering <em>bar.</em>
-          </h2>
-        </Reveal>
-
-        {products.map((p) => (
-          <Reveal key={p.n}>
-            <Link
-              href={p.href}
-              className={`prods-card prods-card-${p.tone}`}
-              onMouseEnter={() => setMode('view')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <div className="prods-card-info">
-                <div className="prods-card-top">
-                  <span className="prods-card-n">{p.n}</span>
-                  <span className="prods-card-pill">{p.pill}</span>
-                </div>
-                <div className="prods-card-name">{p.name}</div>
-                <h3 className="prods-card-tagline">{p.tagline}</h3>
-                <p className="prods-card-desc">{p.desc}</p>
-                <div className="prods-card-features">
-                  {p.features.map((f) => (
-                    <span key={f}>{f}</span>
-                  ))}
-                </div>
-                <span className="prods-card-cta">
-                  {p.cta} <span className="prods-arrow">→</span>
+          <nav className="jobs" aria-labelledby="products-jobs">
+            <p className="b-h4" id="products-jobs">
+              What do you want to do?
+            </p>
+            {businessProducts.map((product) => (
+              <Action
+                key={product.id}
+                href={`#${product.id}`}
+                track={`Products hero: ${product.name}`}
+                className="b-card job"
+                data-tone={product.tone}
+              >
+                <strong>{product.job}</strong>
+                <span>
+                  {product.name}, {product.jobPrice}
                 </span>
-              </div>
-              <div className="prods-card-shot">
-                <div className="prods-card-shot-label">
-                  <span className="prods-card-shot-dot" style={{ background: p.dotColor }} />
-                  {p.shotLabel}
-                </div>
-                <div className="prods-card-shot-frame">
-                  <Image
-                    src={p.img}
-                    alt={p.name}
-                    width={1200}
-                    height={800}
-                    style={{ display: 'block', width: '100%', height: 'auto' }}
-                  />
-                </div>
-              </div>
-            </Link>
-          </Reveal>
-        ))}
+              </Action>
+            ))}
+            <Action href="#free" track="Products hero: free tools" className="b-link more">
+              I just want a free tool
+            </Action>
+          </nav>
+        </div>
+        <Corners />
       </section>
 
-      {/* APPROACH */}
-      <Reveal as="section" className="prods-approach">
-        <div className="prods-approach-head">
-          <div>
-            <span className="prods-eyebrow prods-eyebrow-light">[ 02 ] HOW WE BUILD</span>
-            <h2>
-              Product <em>principles</em>
-              <br />
-              we ship by.
-            </h2>
+      <section className="b-sec b-stack" data-tone="paper">
+        <div className="b-head">
+          <h2 className="b-h2">Four that run your business.</h2>
+        </div>
+        <div className="prods">
+          {businessProducts.map((product) => (
+            <article key={product.id} className="prod" id={product.id} data-tone="white">
+              <div className="prod__pic" data-tone={product.tone}>
+                <img src={product.image} alt={`${product.name} screenshot`} loading="lazy" decoding="async" />
+              </div>
+              <div className="prod__say">
+                <h3 className="b-h3">{product.name}</h3>
+                <p>
+                  <strong>{product.problem}</strong> {product.fix}
+                </p>
+                <strong className="b-price">{product.price}</strong>
+                <div className="b-btns">
+                  <Action href={product.href ?? whatsApp(product.message ?? '')} track={`Products card: ${product.name}`}>
+                    {product.cta}
+                  </Action>
+                  <Link className="b-link" href={`/${product.id}`}>
+                    See {product.name} in detail
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="b-sec b-stack" data-tone="plum" id="free">
+        <div className="b-head">
+          <h2 className="b-h2">Three you can have for free.</h2>
+        </div>
+        <div className="frees">
+          {freeTools.map((tool) => (
+            <article key={tool.name} className="b-card free" data-tone={tool.tone}>
+              <img src={tool.image} alt={`${tool.name} screenshot`} loading="lazy" decoding="async" />
+              <div className="free__say">
+                <h3 className="b-h3">{tool.name}</h3>
+                <p>{tool.text}</p>
+              </div>
+              <div className="free__go">
+                <Action href={tool.href} track={`Products free tool: ${tool.name}`}>
+                  {tool.cta}
+                </Action>
+                <Link className="b-link" href={tool.page} aria-label={`See ${tool.name} details`}>
+                  See details
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="b-sec b-stack" data-tone="lilac" id="compare">
+        <div className="b-head">
+          <h2 className="b-h2">Compare all seven.</h2>
+          <div role="group" aria-label="Filter the table" className="b-pills">
+            {filters.map(({ id, label }) => (
+              <button key={id} type="button" className="b-pill" aria-pressed={id === filter} onClick={() => setFilter(id)}>
+                {label}
+              </button>
+            ))}
           </div>
-          <p>
-            Every Vanaila product shares the same engineering DNA — multi-tenant isolation,
-            role-based access, audit trails, and Indonesian-first compliance. The bar doesn&apos;t
-            lower because the product is different.
+          <p className="b-note" role="status">
+            Showing {rows.length} of {comparison.length} products
           </p>
         </div>
-        <div className="prods-approach-grid">
-          {approach.map((a) => (
-            <div key={a.n} className="prods-approach-cell">
-              <span className="prods-approach-n">{a.n}</span>
-              <h3>{a.t}</h3>
-              <p>{a.d}</p>
-              <span className="prods-approach-glyph">{a.g}</span>
-            </div>
-          ))}
+        <div className="b-card" data-tone="white">
+          <table className="cmp">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                {columns.map((column) => (
+                  <th key={column} scope="col">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.name}>
+                  <th scope="row">{row.name}</th>
+                  {row.cells.map((cell, index) => (
+                    <td key={columns[index]} data-label={columns[index]}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </Reveal>
+      </section>
 
-      {/* COMING SOON */}
-      <Reveal as="section" className="prods-soon">
-        <div className="prods-soon-head">
-          <span className="prods-eyebrow">[ 03 ] WHAT&apos;S NEXT</span>
-          <h2>
-            On the <em>build board.</em>
-          </h2>
-        </div>
-        <div className="prods-soon-grid">
-          {upcoming.map((u) => (
-            <div key={u.tag} className={`prods-soon-card prods-soon-card-${u.tone}`}>
-              <span className="prods-soon-tag">
-                <span className="prods-soon-dot" />
-                {u.tag}
-              </span>
-              <h3>{u.title}</h3>
-              <p>{u.desc}</p>
-              <span className="prods-soon-glyph">{u.g}</span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* CTA */}
-      <Reveal as="section" className="prods-cta">
-        <div className="prods-grid prods-cta-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="prods-grid-col" />
-          ))}
-        </div>
-        <span className="prods-eyebrow prods-cta-eye">[ NEED SOMETHING DIFFERENT? ]</span>
-        <h2>
-          Let&apos;s build the
-          <br />
-          product your team
-          <br />
-          <span className="prods-cta-blue">actually needs.</span>
-        </h2>
-        <div className="prods-cta-foot">
-          <p>
-            Don&apos;t see the tool that fits? We scope, design, and ship custom SaaS products for
-            Indonesian businesses — same engineering bar, same multi-tenant architecture, quoted per
-            engagement.
-          </p>
-          <div className="prods-cta-actions">
-            <Link
-              href="/contact?interest=webapp"
-              className="prods-btn-primary"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>Brief us on your workflow</span>
-              <span className="prods-arrow">→</span>
-            </Link>
-            <span className="prods-cta-mail">or email care@vanaila.com</span>
-          </div>
-        </div>
-      </Reveal>
+      <Closing tone="violet" title="Not sure which one? Ask us.">
+        <p>Tell us the job. If none of the seven fits, we can build it for you, with a fixed quote first.</p>
+        <Action
+          href={whatsApp('Hi Vanaila, help me choose the right product. The job I want to fix is: ')}
+          track="Products closing"
+          className="b-btn b-btn--lg"
+        >
+          Chat on WhatsApp
+        </Action>
+        <span>A founder replies within 24 business hours.</span>
+      </Closing>
     </main>
   );
 }

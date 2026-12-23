@@ -1,12 +1,28 @@
 import type { ComponentType } from 'react';
 import { HtmlTemplateViewer } from './HtmlTemplateViewer';
 
+/** Filters on /templates, in this order. */
+export const templateGroups = [
+  'Food and drink',
+  'Shops and brands',
+  'Companies and law',
+  'Health and fitness',
+  'Travel and hotels',
+  'Automotive',
+  'Homes and property',
+  'Schools and courses'
+] as const;
+
 export type TemplateMetadata = {
   slug: string;
   name: string;
   category: string;
+  /** The kind of business, as shown next to the name. */
+  trade: string;
+  group: (typeof templateGroups)[number];
   description: string;
   tags: string[];
+  /** 16:10 picture of the design. */
   previewImage?: string;
 };
 
@@ -83,8 +99,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/rawat-bulu.jpg',
     name: 'Rawat Bulu',
     category: 'Pet Care',
-    description:
-      "Vet clinic organised by the pet's age. Illustrated life-stage hero, care calendar built from the birth month, price list per age, opening hours and emergency signs.",
+    trade: 'Vet clinic',
+    group: 'Health and fitness',
+    description: 'Prices by the pet’s age, a care calendar and opening hours.',
     tags: ['vet', 'pets', 'green', 'calendar'],
     component: staticTemplate('/templates-static/rawat-bulu.html', 'Rawat Bulu'),
   },
@@ -93,8 +110,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/beres-rumah.jpg',
     name: 'Beres Rumah',
     category: 'Home Services',
-    description:
-      'Home repair service where the price list is the page. Tap jobs to build a receipt with a live total, pick a visit slot, 30-day guarantee and WhatsApp order.',
+    trade: 'Home repair',
+    group: 'Homes and property',
+    description: 'Tap jobs to build a price list, then pick a visit time.',
     tags: ['repair', 'home', 'price-list', 'yellow'],
     component: staticTemplate('/templates-static/beres-rumah.html', 'Beres Rumah'),
   },
@@ -103,8 +121,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/paham-dulu.jpg',
     name: 'Paham Dulu',
     category: 'Education',
-    description:
-      'Small-class tutoring centre. Opens with a real maths problem and explains every answer, plus parent report, program fees and a bookable class timetable.',
+    trade: 'Tutoring',
+    group: 'Schools and courses',
+    description: 'A sample lesson, class fees and a timetable to book from.',
     tags: ['tutoring', 'school', 'timetable', 'crimson'],
     component: staticTemplate('/templates-static/paham-dulu.html', 'Paham Dulu'),
   },
@@ -113,18 +132,20 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/lumen-studio.jpg',
     name: 'Lumen',
     category: 'Interior Design',
-    description:
-      'Interior design studio. Large serif headline, arched hero, project gallery with filters, service packages, 4-step process and a brief form.',
+    trade: 'Interior design',
+    group: 'Homes and property',
+    description: 'Project gallery, service packages and a form for the design brief.',
     tags: ['interior', 'studio', 'serif', 'terracotta'],
     component: staticTemplate('/templates-static/lumen-studio.html', 'Lumen'),
   },
   {
     slug: 'distro-kota',
     previewImage: '/templates-static/previews/distro-kota.jpg',
-    name: 'DISTRO KOTA',
+    name: 'Distro Kota',
     category: 'Streetwear',
-    description:
-      'Local streetwear store. Outlined mega headline, live marquee, product grid with category tabs, size-ready order form.',
+    trade: 'Clothing',
+    group: 'Shops and brands',
+    description: 'Products by category and an order form that asks for the size.',
     tags: ['streetwear', 'fashion', 'bold'],
     component: staticTemplate('/templates-static/distro-kota.html', 'DISTRO KOTA'),
   },
@@ -133,8 +154,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/dapur-bunda.jpg',
     name: 'Dapur Bunda',
     category: 'Catering',
-    description:
-      'Home-style catering. Tumpeng hero, package pricing (nasi box, buffet, tumpeng), menu tabs, 3-step ordering and event request form.',
+    trade: 'Catering',
+    group: 'Food and drink',
+    description: 'Package prices, a menu in tabs and a form for event requests.',
     tags: ['catering', 'food', 'orange'],
     component: staticTemplate('/templates-static/dapur-bunda.html', 'Dapur Bunda'),
   },
@@ -143,8 +165,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/rasa-nusantara.jpg',
     name: 'Rasa Nusantara',
     category: 'Restaurant',
-    description:
-      'Indonesian fine dining. Dark saffron palette, tasting-menu showcase by course, chef story, private dining and table reservation form.',
+    trade: 'Restaurant',
+    group: 'Food and drink',
+    description: 'The tasting menu by course, private dining and table booking.',
     tags: ['restaurant', 'fine-dining', 'dark'],
     component: staticTemplate('/templates-static/rasa-nusantara.html', 'Rasa Nusantara'),
   },
@@ -153,18 +176,20 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/firma-hukum.jpg',
     name: 'Wibisono & Rekan',
     category: 'Law Firm',
-    description:
-      'Modern law firm in navy and gold. Practice-area list with consultation buttons, firm story with counters, process steps and consultation form.',
+    trade: 'Law firm',
+    group: 'Companies and law',
+    description: 'Practice areas, the story of the firm and a consultation form.',
     tags: ['law', 'corporate', 'navy', 'gold'],
     component: staticTemplate('/templates-static/firma-hukum.html', 'Wibisono & Rekan'),
   },
   {
     slug: 'hotel-arunika',
     previewImage: '/templates-static/previews/hotel-arunika.jpg',
-    name: 'ARUNIKA',
+    name: 'Arunika',
     category: 'Hospitality',
-    description:
-      'Boutique resort. Full-bleed sunset hero with a working availability bar, room and villa showcase, amenities grid and reservation form.',
+    trade: 'Resort',
+    group: 'Travel and hotels',
+    description: 'Rooms and villas, a date picker up front and a reservation form.',
     tags: ['hotel', 'resort', 'luxury', 'dark'],
     component: staticTemplate('/templates-static/hotel-arunika.html', 'ARUNIKA'),
   },
@@ -173,8 +198,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/semesta-yoga.jpg',
     name: 'semesta.yoga',
     category: 'Wellness',
-    description:
-      'Yoga and meditation studio. Pastel gradient hero, class schedule tabs, class packages, instructor story and first-class booking form.',
+    trade: 'Yoga studio',
+    group: 'Health and fitness',
+    description: 'Class schedule, class packages and a form to book a first class.',
     tags: ['yoga', 'wellness', 'pastel'],
     component: staticTemplate('/templates-static/semesta-yoga.html', 'semesta.yoga'),
   },
@@ -183,8 +209,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/bumi-skincare.jpg',
     name: 'bumi',
     category: 'E-commerce',
-    description:
-      'Natural skincare brand. Arched product hero, product tabs with add-to-order, 3-step routine, brand story and skin-consultation form.',
+    trade: 'Skincare',
+    group: 'Shops and brands',
+    description: 'Products in tabs, a three-step routine and a consultation form.',
     tags: ['skincare', 'organic', 'green'],
     component: staticTemplate('/templates-static/bumi-skincare.html', 'bumi'),
   },
@@ -193,18 +220,20 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/bengkel-maju.jpg',
     name: 'Bengkel Maju',
     category: 'Automotive',
-    description:
-      'Car workshop with transparent pricing. Booking form in the hero, service price tabs, guarantees, 4-step service flow and booking form.',
+    trade: 'Car workshop',
+    group: 'Automotive',
+    description: 'Service prices in tabs and a booking form right at the top.',
     tags: ['automotive', 'workshop', 'dark', 'orange'],
     component: staticTemplate('/templates-static/bengkel-maju.html', 'Bengkel Maju'),
   },
   {
     slug: 'iron-fit',
     previewImage: '/templates-static/previews/iron-fit.jpg',
-    name: 'IRONFIT',
+    name: 'Ironfit',
     category: 'Fitness',
-    description:
-      '24-hour gym. Neon-lime hero with a dumbbell, class tabs, bento facilities, monthly/yearly pricing toggle and free-trial form.',
+    trade: 'Gym',
+    group: 'Health and fitness',
+    description: 'Class list, membership prices by month or year and a free trial form.',
     tags: ['gym', 'fitness', 'bold', 'lime'],
     component: staticTemplate('/templates-static/iron-fit.html', 'IRONFIT'),
   },
@@ -213,8 +242,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/senyum-klinik.jpg',
     name: 'Klinik Senyum',
     category: 'Healthcare',
-    description:
-      'Family dental clinic. Booking widget in the hero, service cards, transparent treatment packages, doctor story and appointment form.',
+    trade: 'Dental clinic',
+    group: 'Health and fitness',
+    description: 'Treatments, package prices, the doctors and booking up front.',
     tags: ['dental', 'clinic', 'teal'],
     component: staticTemplate('/templates-static/senyum-klinik.html', 'Klinik Senyum'),
   },
@@ -223,8 +253,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/roti-pagi.jpg',
     name: 'Roti Pagi',
     category: 'Cafe & Bakery',
-    description:
-      'Neighbourhood bakery. Playful tile hero, product tabs, hamper and gathering packages, pre-order steps and pre-order form.',
+    trade: 'Bakery',
+    group: 'Food and drink',
+    description: 'Products in tabs, hampers for events and a pre-order form.',
     tags: ['bakery', 'food', 'pink', 'yellow'],
     component: staticTemplate('/templates-static/roti-pagi.html', 'Roti Pagi'),
   },
@@ -233,8 +264,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/kopi-senja.jpg',
     name: 'Kopi Senja',
     category: 'Cafe & Bakery',
-    description:
-      'Coffee roastery and cafe. Terracotta hero with floating cards, menu tabs with order buttons, story with counters, reviews slider and order form.',
+    trade: 'Coffee roastery',
+    group: 'Food and drink',
+    description: 'The menu in tabs, the story behind the beans and an order form.',
     tags: ['cafe', 'coffee', 'warm'],
     component: staticTemplate('/templates-static/kopi-senja.html', 'Kopi Senja'),
   },
@@ -243,8 +275,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/maritim-corp.jpg',
     name: 'Maritim Corp',
     category: 'Corporate',
-    description:
-      'Professional consulting & advisory firm. Animated wave hero, navy palette, services grid, stats counter, testimonial carousel.',
+    trade: 'Consulting',
+    group: 'Companies and law',
+    description: 'Services, the team, selected projects and a contact form.',
     tags: ['consulting', 'corporate', 'navy'],
     component: MaritimCorp,
   },
@@ -253,8 +286,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/vela.jpg',
     name: 'Vela',
     category: 'SaaS',
-    description:
-      'Modern workspace platform landing page. Dashboard hero mockup, feature cards, 3-tier pricing table with toggle, testimonials.',
+    trade: 'Software',
+    group: 'Companies and law',
+    description: 'The product shown up front, its features and a table of price plans.',
     tags: ['saas', 'startup', 'violet'],
     component: Vela,
   },
@@ -263,8 +297,9 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/kantor-hukum.jpg',
     name: 'Kantor Hukum',
     category: 'Law Firm',
-    description:
-      'Indonesian law firm in serif + dark navy. Practice area grid, attorney profiles, stats band, bilingual nav tweaks.',
+    trade: 'Law firm',
+    group: 'Companies and law',
+    description: 'Practice areas, lawyer profiles, client reviews and a consultation form.',
     tags: ['law', 'corporate', 'gold'],
     component: KantorHukum,
   },
@@ -273,28 +308,31 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/dcosta.jpg',
     name: "D'costa",
     category: 'FMCG',
-    description:
-      'Beauty & personal care brand. Vibrant gradient hero, product category cards, sustainability section, distribution breakdown.',
+    trade: 'Beauty brand',
+    group: 'Shops and brands',
+    description: 'Product categories, the brand story, where to buy and a contact form.',
     tags: ['beauty', 'fmcg', 'colorful'],
     component: Dcosta,
   },
   {
     slug: 'aura-property',
     previewImage: '/templates-static/previews/aura-property.jpg',
-    name: 'AURA.',
+    name: 'Aura',
     category: 'Real Estate',
-    description:
-      'Luxury property showcase. Full-screen hero with gold accent, architectural spotlight grid, dark/light mode, elegant Playfair Display typography.',
+    trade: 'Property',
+    group: 'Homes and property',
+    description: 'One large photo up front, then each home with its picture and price.',
     tags: ['luxury', 'property', 'gold'],
     component: AuraProperty,
   },
   {
     slug: 'javanesa',
     previewImage: '/templates-static/previews/javanesa.jpg',
-    name: 'Javanesa.',
+    name: 'Javanesa',
     category: 'E-commerce',
-    description:
-      'Javanese organic skincare brand. Earthy green palette, organic shapes, product grid, hero with illustrated botanicals.',
+    trade: 'Skincare',
+    group: 'Shops and brands',
+    description: 'Shopping by category, products with prices and the brand story.',
     tags: ['skincare', 'organic', 'green'],
     component: Javanesa,
   },
@@ -303,78 +341,86 @@ export const templateRegistry: TemplateEntry[] = [
     previewImage: '/templates-static/previews/bdo-clth.jpg',
     name: 'BDO.CLTH',
     category: 'Streetwear',
-    description:
-      'Bandung streetwear apparel. Bold Inter + Oswald type, horizontal scroll product strip, dark hero, testimonials, local brand vibes.',
+    trade: 'Clothing',
+    group: 'Shops and brands',
+    description: 'A new arrival up front, a row of trending items and customer reviews.',
     tags: ['fashion', 'streetwear', 'local'],
     component: BdoClth,
   },
   {
     slug: 'po-bus-bahari-alam',
-    previewImage: '/templates-static/previews/po-bus-bahari-alam.png',
+    previewImage: '/templates-static/previews/po-bus-bahari-alam-card.jpg',
     name: 'PO Bus Bahari Alam',
     category: 'Transportation',
-    description:
-      'Executive bus transportation service. Animated hero with route highlights, fleet showcase, ticket booking CTA, Plus Jakarta Sans + Work Sans typography.',
+    trade: 'Bus travel',
+    group: 'Travel and hotels',
+    description: 'Route search up front and two bus classes side by side with prices.',
     tags: ['transportation', 'travel', 'blue'],
     component: PoBusBahariAlam,
   },
   {
     slug: 'nusa-jaya-heritage',
-    previewImage: '/templates-static/previews/nusa-jaya-heritage.png',
+    previewImage: '/templates-static/previews/nusa-jaya-heritage-card.jpg',
     name: 'Nusa Jaya Heritage',
     category: 'Restaurant',
-    description:
-      'Heritage Indonesian fine dining. EB Garamond serif headlines, gold accent palette, dark refined aesthetic, menu showcase and reservation flow.',
+    trade: 'Restaurant',
+    group: 'Food and drink',
+    description: 'The story of the kitchen, a photo menu and private dining.',
     tags: ['restaurant', 'fine-dining', 'gold'],
     component: NusaJayaHeritage,
   },
   {
     slug: 'nusa-jaya-modern',
-    previewImage: '/templates-static/previews/nusa-jaya-modern.png',
+    previewImage: '/templates-static/previews/nusa-jaya-modern-card.jpg',
     name: 'Nusa Jaya Modern',
     category: 'Restaurant',
-    description:
-      'Modern Nusantara dining. Animated slide-up hero, vertical progress bar, warm amber accents, EB Garamond + Plus Jakarta Sans pairing.',
+    trade: 'Restaurant',
+    group: 'Food and drink',
+    description: 'A dark look with large food photos, signature dishes and brunch.',
     tags: ['restaurant', 'modern', 'amber'],
     component: NusaJayaModern,
   },
   {
     slug: 'budi-mobil',
-    previewImage: '/templates-static/previews/budi-mobil.png',
+    previewImage: '/templates-static/previews/budi-mobil-card.jpg',
     name: 'Budi Mobil Shop',
     category: 'Automotive',
-    description:
-      'Modern automotive workshop. Bold Montserrat + JetBrains Mono, dark mechanical hero, services grid, red accent CTA, trust-badge section.',
+    trade: 'Car workshop',
+    group: 'Automotive',
+    description: 'Services, reasons to trust the workshop, reviews and appointments.',
     tags: ['automotive', 'workshop', 'dark'],
     component: BudiMobil,
   },
   {
     slug: 'toko-meubel-rahayu',
-    previewImage: '/templates-static/previews/toko-meubel-rahayu.png',
+    previewImage: '/templates-static/previews/toko-meubel-rahayu-card.jpg',
     name: 'Toko Meubel Rahayu',
     category: 'Furniture',
-    description:
-      'Jakarta heritage furniture store. Source Serif 4 + Work Sans, warm walnut palette, editorial product grid, generous whitespace, Heritage Modernist design system.',
+    trade: 'Furniture',
+    group: 'Shops and brands',
+    description: 'Featured furniture with prices, the workshop story and the showroom.',
     tags: ['furniture', 'e-commerce', 'walnut'],
     component: TokoMeubelRahayu,
   },
   {
     slug: 'sinar-agen-travel',
-    previewImage: '/templates-static/previews/sinar-agen-travel.png',
+    previewImage: '/templates-static/previews/sinar-agen-travel-card.jpg',
     name: 'Sinar Agen Travel',
     category: 'Travel Agency',
-    description:
-      'Adventure travel agency. Bold orange primary, destination cards, package pricing, Plus Jakarta Sans + Work Sans, energetic hero with search widget.',
+    trade: 'Travel agency',
+    group: 'Travel and hotels',
+    description: 'Trip search up front, tour packages with photos and a newsletter.',
     tags: ['travel', 'adventure', 'orange'],
     component: SinarAgenTravel,
   },
   {
     slug: 'catering-mama-fadil',
-    previewImage: '/templates-static/previews/catering-mama-fadil.png',
+    previewImage: '/templates-static/previews/catering-mama-fadil-card.jpg',
     name: 'Catering Mama Fadil',
     category: 'Catering',
-    description:
-      "Bogor home catering service. Warm coral palette, Literata + Be Vietnam Pro, menu gallery, testimonials, WhatsApp order CTA, home-cooked tradition story.",
+    trade: 'Catering',
+    group: 'Food and drink',
+    description: 'Event types, the family story and best-selling dishes with prices.',
     tags: ['catering', 'food', 'coral'],
     component: CateringMamaFadil,
   },

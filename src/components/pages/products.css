@@ -1,0 +1,53 @@
+.pg-products :is(p, td) { text-wrap: pretty; }
+.pg-products .pick { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 96px); align-items: center; padding-top: 48px; }
+.pg-products .jobs { display: flex; flex-direction: column; gap: 12px; }
+.pg-products .jobs .b-link { align-self: flex-start; }
+.pg-products .job { flex-direction: row; align-items: center; justify-content: space-between; gap: 4px 20px; border-radius: 20px; padding: 20px 26px; }
+.pg-products .job strong { font-size: 26px; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; }
+.pg-products .job span { text-align: right; text-wrap: balance; }
+.pg-products .prods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); }
+.pg-products .prod { display: flex; flex-direction: column; border-radius: 28px; overflow: clip; background: var(--bg); color: var(--fg); box-shadow: var(--b-card); }
+.pg-products :is(.prod, #free, #compare) { scroll-margin-top: 100px; }
+.pg-products .prod__pic { background: var(--bg); padding: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) 0; }
+.pg-products .prod__pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-radius: 14px 14px 0 0; background: #fff; box-shadow: var(--b-frame); }
+.pg-products .prod__say { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(24px, 3vw, 44px); font-size: 19px; }
+.pg-products .prod .b-btns { align-items: center; margin-top: auto; padding-top: 8px; gap: 8px 24px; }
+.pg-products .frees { display: flex; flex-direction: column; gap: 20px; }
+.pg-products .free { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) auto; gap: 20px clamp(24px, 3.4vw, 52px); align-items: center; padding: 20px clamp(24px, 3vw, 44px) 20px 20px; }
+.pg-products .free img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), var(--b-frame); }
+.pg-products .free__say { display: flex; flex-direction: column; gap: 10px; font-size: 19px; }
+.pg-products .free__say p { max-width: 30em; }
+.pg-products .free__go { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 250px; }
+.pg-products .cmp { width: 100%; border-collapse: collapse; text-align: left; }
+.pg-products .cmp :is(th, td) { padding: 17px 20px 17px 0; border-bottom: 1px solid var(--line); font-weight: 400; vertical-align: baseline; }
+.pg-products .cmp thead th { color: var(--muted); padding-top: 0; }
+.pg-products .cmp tbody th { font-size: 20px; font-weight: 600; letter-spacing: -.015em; white-space: nowrap; }
+.pg-products .cmp tbody tr:last-child > * { border: 0; padding-bottom: 0; }
+.pg-products .b-closing__go { max-width: 420px; }
+@media (min-width: 1001px) {
+  .pg-products .cmp { table-layout: fixed; } /* columns stay put when the filter removes rows */
+}
+@media (max-width: 1000px) {
+  .pg-products .pick { grid-template-columns: minmax(0, 1fr); }
+  .pg-products .free { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); }
+  .pg-products .free img { grid-row: span 2; }
+  .pg-products .free__go { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+}
+@media (max-width: 740px) {
+  .pg-products .pick { padding-top: 20px; gap: 30px; }
+  .pg-products .job { padding: 15px 20px; }
+  .pg-products .job strong { font-size: 19px; }
+  .pg-products .job span { font-size: 16px; }
+  .pg-products .prods { grid-template-columns: minmax(0, 1fr); }
+  .pg-products :is(.prod__say, .free__say) { font-size: 17px; }
+  .pg-products .free { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  .pg-products .free img { display: none; }
+  .pg-products .cmp thead { display: none; }
+  .pg-products .cmp :is(tbody, tr, th) { display: block; }
+  .pg-products .cmp tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pg-products .cmp tr:first-child { padding-top: 0; }
+  .pg-products .cmp tr:last-child { border: 0; padding-bottom: 0; }
+  .pg-products .cmp tr > :is(th, td) { border: 0; padding: 2px 0; }
+  .pg-products .cmp td { display: grid; grid-template-columns: 7.4em 1fr; }
+  .pg-products .cmp td::before { content: attr(data-label); color: var(--muted); }
+}

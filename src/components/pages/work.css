@@ -1,0 +1,21 @@
+.b-site .pg-work .wk-top { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: end; gap: 28px 48px; }
+.b-site .pg-work .wk-say p { -webkit-line-clamp: 5; }
+.b-site .pg-work .wk-say h2 { font-size: inherit; line-height: 1; overflow-wrap: anywhere; }
+.b-site .pg-work .b-screen { object-position: center top; }
+.b-site .pg-work .wk-even { align-items: stretch; }
+.b-site .pg-work .wk-own h3 a { display: inline-block; padding: 8px 0; }
+.b-site .pg-work .wk-own img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: var(--b-frame); margin: 6px 0; }
+.b-site .pg-work .wk-own .wk-sum { -webkit-line-clamp: 4; }
+@media (min-width: 741px) {
+  /* a short last row stretches, so no empty column shows */
+  .b-site .pg-work .wk-own > :last-child:nth-child(3n + 1):not(:first-child) { grid-column: 1 / -1; }
+  .b-site .pg-work .wk-own > :last-child:nth-child(3n + 2):not(:nth-child(2)) { grid-column: span 2; }
+  .b-site .pg-work .wk-own > :last-child img { max-width: 600px; }
+}
+@media (max-width: 1000px) {
+  .b-site .pg-work .wk-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 741px) and (max-width: 1000px) {
+  .b-site .pg-work .wk-own .b-btn { font-size: 15px; padding: 12px 16px; }
+  .b-site .pg-work .wk-own .wk-sum { -webkit-line-clamp: 6; }
+}

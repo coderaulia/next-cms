@@ -15,17 +15,17 @@ export async function generateMetadata() {
   return buildMetadata(
     settings,
     {
-      metaTitle: 'Portfolio | Case Studies, Web Development, and Digital Infrastructure Results',
+      metaTitle: 'Portfolio: Web Development and Online Shop Case Studies',
       metaDescription:
-        'Explore portfolio case studies across websites, automation systems, ecommerce, and mobile solutions.',
+        'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools made for clients, plus our own products and templates.',
       slug: 'portfolio',
       canonical: '',
       socialImage: settings.defaultOgImage,
       noIndex: false,
       keywords: ['portfolio case study', 'web development portfolio', 'digital agency projects']
     },
-    'Portfolio | Case Studies, Web Development, and Digital Infrastructure Results',
-    'Explore portfolio case studies across websites, automation systems, ecommerce, and mobile solutions.'
+    'Portfolio: Web Development and Online Shop Case Studies',
+    'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools made for clients, plus our own products and templates.'
   );
 }
 

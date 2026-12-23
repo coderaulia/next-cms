@@ -5,267 +5,637 @@
     "languageLabel": "Language"
   },
   "about": {
-    "metaCulture": "ENGINEERING CULTURE / BUSINESS CLARITY",
-    "metaStatus": "BOOKING NEW PROJECTS",
-    "heroHeading": "A Decade of|Engineering Excellence",
-    "heroBody": "For 8+ years we have built websites, apps, and tools for businesses that need them to actually work — fast, secure, and built to grow. No jargon, no disappearing after launch.",
-    "h1Mid": "for brands that",
-    "h1Strike": "guess.",
-    "h1Accent": "grow.",
-    "readStory": "Read our story",
-    "exploreServices": "Explore services",
-    "storyTag": "2018",
-    "storySub": "Founded in Indonesia",
-    "storyHeading": "How we got here",
-    "storyBody": "Vanaila Digital started with one observation: too many businesses were forced to choose between a site that looked good and one that actually worked.\n\nFor 8+ years we've built both into the same product — and stuck around to maintain it long after launch.",
-    "stat1": "Years building and shipping software",
-    "stat2": "Projects across web, app, and commerce",
-    "stat3": "Standards we never cut: speed, security, scale",
-    "directionTag": "Direction",
-    "directionHeading": "What we are building toward.",
-    "directionSub": "Vision / Mission",
-    "visionHeading": "Our Vision",
-    "visionBody": "A web where fast, reliable, well-built software is normal for every business — not a luxury only big companies can afford.",
-    "missionHeading": "Our Mission",
-    "missionBody": "Give growing businesses software that scales without drama — clear pricing, plain-language updates, and code they fully own.",
-    "pillarsEyebrowLabel": "Principles",
-    "pillarsHeading": "What we stand for",
-    "pillarsAccent": "in practice.",
-    "pillar1Heading": "We build for next year, not just launch day",
-    "pillar1Body": "Every project is built to scale and stay easy to maintain — so you're not paying to rebuild it from scratch in 12 months.",
-    "pillar2Heading": "We treat your project like our own",
-    "pillar2Body": "From how it looks on a phone to how fast the database responds, the details get the same care we give our own products.",
-    "pillar3Heading": "We measure what actually matters",
-    "pillar3Body": "Success is your load times, your conversion rates, and your growth — not how clever the tech looks under the hood.",
-    "quoteTag": "Founder Note",
-    "quoteSub": "Build with care.",
-    "quoteHeading": "The best software disappears — your team just gets their time back, and your customers just get what they came for.",
-    "quoteBody": "Whether you are a startup finding your footing or an established company cleaning up years of patchwork tools, we turn the messy problem into software that quietly works.",
-    "ctaButton": "Start your project",
-    "ctaBody": "Work with a team that builds software like it has to last — because what we build, we maintain."
+    "title": "We built every product we sell.",
+    "intro": "Vanaila is a software company in Bogor, Indonesia. We make our own products for hiring, HR, sales and training, and we build custom software when nothing ready‑made fits.",
+    "askFounder": "Ask a founder",
+    "seeServices": "See what we build",
+    "message": "Hi Vanaila, I have a question about your company.",
+    "productsLabel": "Our products",
+    "products": [
+      {
+        "name": "Psikotest",
+        "line": "Test candidates and compare them on one board."
+      },
+      {
+        "name": "Vanaila HRIS",
+        "line": "Targets, reviews and HR letters in one record."
+      },
+      {
+        "name": "Flowraze",
+        "line": "Every lead in one sales pipeline."
+      },
+      {
+        "name": "Vanaila LMS",
+        "line": "Courses, quizzes and certificates together."
+      },
+      {
+        "name": "Vanaila Studio",
+        "line": "CVs, PDFs and social posts in one browser tab."
+      },
+      {
+        "name": "VanailaChat",
+        "line": "A private AI workspace on your own computer."
+      },
+      {
+        "name": "MuzikPlayer",
+        "line": "Bit-perfect local music for Linux."
+      }
+    ],
+    "price": {
+      "monthly": "From IDR {amount}k a month",
+      "lifetime": "From IDR {amount} million, lifetime",
+      "trial": "Free to try",
+      "free": "Free"
+    },
+    "storyHeading": "Good looks or good software? Take both.",
+    "storyBody": "We started because too many businesses had to choose: a website that looked good, or one that worked. We put both in the same build.\n\nThe aim has not changed. Fast, reliable software should be normal for a small business too.",
+    "storyLink": "See our client work",
+    "storyImageAlt": "The Maza Adventure website, built by Vanaila",
+    "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
+    "quoteName": "Hawin",
+    "quoteRole": "CEO, Maza Adventure",
+    "askHeading": "Ask us the awkward questions.",
+    "askBody": "Put these to any software company before you pay. Pick one to see our answer.",
+    "askLabel": "Choose a question",
+    "questions": [
+      {
+        "ask": "Who owns the code?",
+        "head": "You do.",
+        "text": "When we build something custom for you, the code belongs to you."
+      },
+      {
+        "ask": "Will the price change halfway?",
+        "head": "No surprises.",
+        "text": "You get a fixed quote before we start. Extra features are quoted before anyone builds them."
+      },
+      {
+        "ask": "Who will I be talking to?",
+        "head": "A founder.",
+        "text": "Write to us on WhatsApp or by email and a founder replies within 24 business hours."
+      },
+      {
+        "ask": "What happens after launch?",
+        "head": "We stay.",
+        "text": "We maintain what we build, and we explain updates in plain language."
+      },
+      {
+        "ask": "Will I pay every month?",
+        "head": "Often not.",
+        "text": "Vanaila HRIS and Vanaila LMS are lifetime licences. Psikotest is monthly, from IDR 99k."
+      }
+    ],
+    "followUp": "Ask a follow-up",
+    "followUpMessage": "Hi Vanaila, I read your answer to “{question}” and I want to know more.",
+    "factsHeading": "Here is who you would be dealing with.",
+    "factsBody": "A registered Indonesian company with a founder on the other end of the chat.",
+    "facts": [
+      {
+        "label": "Company",
+        "value": "PT Vanaila Digital Vision"
+      },
+      {
+        "label": "Based in",
+        "value": "Bogor, West Java, Indonesia"
+      },
+      {
+        "label": "Reply time",
+        "value": "Within 24 business hours"
+      }
+    ],
+    "emailLabel": "Email",
+    "closingTitle": "Got a question?|Ask a founder.",
+    "closingCta": "Chat on WhatsApp",
+    "closingNote": "You get a reply within 24 business hours.",
+    "metaTitle": "About Vanaila Digital | Software Company in Bogor",
+    "metaDescription": "Vanaila Digital is a software team in Bogor, Indonesia. We make our own products and build websites and custom software for small and growing businesses."
   },
   "service": {
-    "heroBody": "Six ways we help your business win more customers and waste less time online — from the website people judge you by to the internal tools your team runs on. We pick the right stack for your goal, build it, and keep it fast. No templates, no bloated retainers.",
-    "heroCta": "Get a free project scope",
-    "h1Line1": "Built to grow",
-    "h1Accent1": "your business",
-    "h1Strike": "your tech.",
-    "h1Accent2": "your revenue.",
-    "heroSecondaryCta": "Explore our portfolio",
-    "discussLink": "Discuss this solution",
-    "learnMore": "Learn more",
-    "items": [
+    "title": "What should we build for you?",
+    "lead": "Pick what you need and see where the price starts. No call needed.",
+    "pickOne": "Pick one",
+    "whatDo": "What should it do?",
+    "from": "From",
+    "priceValue": "IDR {price} million",
+    "fromPrice": "From IDR {price} million",
+    "customQuote": "Custom quote",
+    "pricedForYou": "Priced for you",
+    "inPlan": "In this plan",
+    "extra": "Quoted as an extra",
+    "hint": "Pick a few things and we show the plan that already includes them.",
+    "send": "Send this on WhatsApp",
+    "note": "This is a starting price. You get one fixed quote before work starts.",
+    "noteCustom": "This one depends on the details. You get one fixed quote before work starts.",
+    "message": "Hi Vanaila, I need {service}. Please send me a quote. ({plan}, {price})",
+    "messageWith": "Hi Vanaila, I need {service}. It should do this: {features}. Please send me a quote. ({plan}, {price})",
+    "estimator": [
       {
-        "title": "Website Development",
-        "sub": "React & WordPress",
-        "lede": "A fast, modern site that makes the right first impression — and loads before visitors lose patience and leave.",
-        "blocks": [
-          { "k": "Framework-Powered Sites", "v": "React-based builds for projects that demand maximum speed and SEO. We shift work from the browser to a build step — ultra-lightweight, instantly fast." },
-          { "k": "Custom WordPress Solutions", "v": "For teams that need an intuitive CMS, we build secure, custom-themed WordPress environments — content updates without technical friction." }
+        "label": "Website",
+        "need": "a website",
+        "plans": [
+          "Landing page",
+          "Company site",
+          "Growing site",
+          "Large site"
+        ],
+        "features": [
+          "More than one page",
+          "Edit it ourselves",
+          "More than 5 pages",
+          "Show up on Google",
+          "Connect to another system",
+          "Take bookings",
+          "Two languages"
         ]
       },
       {
-        "title": "Custom Business Tools",
-        "sub": "Python & React",
-        "lede": "Replace the spreadsheets and manual steps eating your team's week with software built around exactly how you work.",
-        "blocks": [
-          { "k": "Frontend", "v": "React and modern JavaScript for dynamic, responsive interfaces that hold up under real-world load." },
-          { "k": "Backend", "v": "Python for secure, scalable server-side logic and clean API design — built to integrate." },
-          { "k": "Ecosystem Integration", "v": "We connect your app with the CRMs, databases, and automation workflows you already rely on." }
+        "label": "Online shop",
+        "need": "an online shop",
+        "plans": [
+          "Small shop",
+          "Starter shop",
+          "Growing shop",
+          "Large retail"
+        ],
+        "features": [
+          "Up to 50 products",
+          "Connect WhatsApp",
+          "Automatic payments",
+          "Keep stock in sync",
+          "Loyalty programme",
+          "Sell to resellers",
+          "Two languages"
         ]
       },
       {
-        "title": "Secure Online Shops",
-        "sub": "WooCommerce & Custom Stores",
-        "lede": "Sell online without the headaches — checkout that converts, payments that clear, and stock that stays in sync.",
-        "blocks": [
-          { "k": "Payment Gateway Integration", "v": "Seamless Midtrans for the Indonesian market, Stripe for international transactions — checkout that just works." },
-          { "k": "Operational Stability", "v": "Architectures built to handle high-traffic sales events and complex multi-channel inventory without breaking." }
+        "label": "Custom tool",
+        "need": "a custom business tool",
+        "plans": [
+          "One process",
+          "Whole operation",
+          "Many systems"
+        ],
+        "features": [
+          "Automate one job",
+          "A dashboard",
+          "Access by role",
+          "Custom reports",
+          "Replace old software",
+          "Use AI"
         ]
       },
       {
-        "title": "High-Conversion Landing Pages",
-        "sub": "Marketing-led builds",
-        "lede": "Stop burning ad budget on pages that don't convert. Built to turn paid clicks into leads you can actually close.",
-        "blocks": [
-          { "k": "Performance Focused", "v": "Engineered for speed so paid clicks and social traffic don't bounce before the page paints." },
-          { "k": "Conversion Optimization", "v": "Structured around UX principles that lift lead generation, sign-ups, and engagement — measurable, iterable." }
+        "label": "Mobile app",
+        "need": "a mobile app",
+        "plans": [
+          "First app",
+          "Everyday app",
+          "Connected app"
+        ],
+        "features": [
+          "iPhone and Android",
+          "Notifications",
+          "Works offline",
+          "Fingerprint login",
+          "Payments in the app",
+          "Connect to our systems"
         ]
       },
       {
-        "title": "Mobile Business App",
-        "sub": "React Native",
-        "lede": "Put your business in your customers' pocket — one app on both iOS and Android, at a fraction of the two-team cost.",
-        "blocks": [
-          { "k": "Cross-Platform Efficiency", "v": "React Native delivers native-like performance with the cost-efficiency of one codebase — ship once, run everywhere." },
-          { "k": "Enterprise Features", "v": "Push notifications, location services, and offline data sync — your app keeps working anywhere your users are." }
-        ]
-      },
-      {
-        "title": "Official Business Email",
-        "sub": "Email · Domain · Workspace",
-        "lede": "Look credible from the first email. Professional addresses on your own domain, set up to land in inboxes — not spam.",
-        "blocks": [
-          { "k": "Company Email Setup", "v": "Professional Google Workspace deployment — enterprise-grade email, cloud storage, and collaboration on yourcompany.com." },
-          { "k": "Professional Mail Services", "v": "Reliable business email on your own domain, configured for high deliverability and security from day one." }
+        "label": "Business email",
+        "need": "business email",
+        "plans": [
+          "Own address",
+          "Whole company",
+          "High security"
+        ],
+        "features": [
+          "Move our old email",
+          "Spam protection",
+          "Matching signatures",
+          "Shared calendars",
+          "Email archive",
+          "Phishing tests"
         ]
       }
     ],
-    "trustHeadingLine1": "Eight years of",
-    "trustHeadingLine2": "engineering,",
-    "trustHeadingAccent": "compounding.",
-    "trustEyebrow": "[ TRUST ] WHY ORGANIZATIONS CHOOSE VANAILA",
-    "trust": [
-      { "k": "30+ projects shipped", "v": "SMEs, corporates, and non-profits across industries. You're not our practice run — we've solved problems like yours before." },
-      { "k": "Built for Indonesia", "v": "Midtrans, local logistics, WhatsApp-first workflows — your tools work with the providers your customers already use." },
-      { "k": "8+ years, still hands-on", "v": "Nearly a decade building and maintaining real software. We write code you won't have to rip out and rebuild in a year." }
+    "cardsHeading": "Pick a service, see its plans.",
+    "cards": [
+      {
+        "name": "Business websites",
+        "text": "For people who look you up before they call.",
+        "link": "See website plans",
+        "alt": "Maza Adventure website"
+      },
+      {
+        "name": "Online shops",
+        "text": "For sellers who answer the same price question all day.",
+        "link": "See shop plans",
+        "alt": "Greenretech online shop"
+      },
+      {
+        "name": "Custom business tools",
+        "text": "For teams that run on spreadsheets and memory.",
+        "link": "See tool plans",
+        "alt": ""
+      },
+      {
+        "name": "Mobile apps",
+        "text": "For customers or staff who need you on their phone.",
+        "link": "See app plans",
+        "alt": ""
+      },
+      {
+        "name": "Business email",
+        "text": "For owners still writing from a free address.",
+        "link": "See email plans",
+        "alt": ""
+      }
     ],
-    "productsTag": "PRODUCTS",
-    "productsHeading": "Our Products",
-    "productsSub": "Ready-to-deploy platforms built by Vanaila",
-    "productsLede": "Beyond custom development, we build and maintain standalone products that solve specific business challenges out of the box.",
-    "productsAllLink": "See all products",
-    "products": [
-      { "title": "VanailaChat", "desc": "Privacy-first AI workspace and native desktop client for local and cloud LLMs — offline with Ollama, persistent memory, and zero telemetry." },
-      { "title": "Vanaila HRIS", "desc": "End-to-end HR management — attendance, payroll, KPI, and employee database for Indonesian organizations." },
-      { "title": "Psikotest", "desc": "The complete psychometric hiring platform. Deploy 21 pre-built tests (DISC, IQ, Kraepelin) or custom CSV, screen on ATS Kanban, and export SIPP-compliant reports." },
-      { "title": "Flowraze", "desc": "CRM & sales platform — leads, deals, campaigns, and team performance. WhatsApp-first, built for Indonesian SMB teams." },
-      { "title": "Vanaila Studio", "desc": "18 in-browser creator & document tools — Document Studio, CV Builder, Social Content, and WASM OCR with 100% client-side privacy." },
-      { "title": "Vanaila LMS", "desc": "Complete learning management system for online academies, educators, and enterprise training with automated verifiable certification." },
-      { "title": "MuzikPlayer", "desc": "Modern desktop music player for local Hi-Fi libraries — bit-perfect PipeWire direct streaming, synchronized lyrics, and Libadwaita Slate UI." }
+    "stepsHeading": "No surprises on the way.",
+    "steps": [
+      {
+        "title": "You tell us",
+        "text": "Describe the problem in your own words. A founder replies within 24 business hours."
+      },
+      {
+        "title": "We send one quote",
+        "text": "You see the scope and a fixed price before anything starts."
+      },
+      {
+        "title": "We build and test",
+        "text": "We design it, build it and check it before it goes live."
+      },
+      {
+        "title": "It’s yours",
+        "text": "You own the code, and you keep it."
+      }
     ],
-    "templatesTag": "TEMPLATES",
-    "templatesHeading": "Need a head start?",
-    "templatesSub": "Vanaila Atelier originals",
-    "templatesLede": "Production-ready websites built on the Vanaila design system — with full scroll animations, design tokens, and clean React + Tailwind code. Pick a template. Own it completely.",
-    "templatesAllLink": "Browse template collection",
-    "templates": [
-      { "title": "Design-first", "desc": "Every template ships with the full Vanaila token set — spacing, typography, motion, colour. Not a theme. A system." },
-      { "title": "Fully editable", "desc": "Plain React and Tailwind. No black-box theme system. Your devs can modify everything from day one." },
-      { "title": "Production-ready", "desc": "Not prototypes. Each template is built and verified to perform in real deployments — fast, accessible, and maintainable." }
+    "readyHeading": "Maybe you don’t need custom.",
+    "readyText": "We already sell software for four common jobs. If one fits, you can skip the build.",
+    "ready": {
+      "psikotest": "Test candidates with Psikotest",
+      "hris": "Run HR with Vanaila HRIS",
+      "flowraze": "Follow up leads with Flowraze",
+      "lms": "Train people with Vanaila LMS"
+    },
+    "monthly": "from IDR {price}k a month",
+    "lifetime": "from IDR {price} million, lifetime",
+    "freeToTry": "free to try",
+    "workHeading": "Built for real businesses.",
+    "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
+    "quoteName": "Hawin",
+    "quoteRole": "CEO, Maza Adventure",
+    "workTitle": "Rumah Psikologi: a softer first step.",
+    "workText": "A company website for a psychology practice, with a clear path to a consultation.",
+    "workAlt": "Rumah Psikologi website",
+    "workAll": "See all client work",
+    "faqHeading": "Asked before every project.",
+    "faq": [
+      {
+        "q": "What does “from” mean?",
+        "a": "It is the price the smallest version starts at. Extra features add to it, and we quote them before any work begins."
+      },
+      {
+        "q": "I don’t know the technical words. Is that a problem?",
+        "a": "No. Tell us what goes wrong in your day. We choose the technology and explain it plainly."
+      },
+      {
+        "q": "Can we start small?",
+        "a": "Yes. A landing page starts at IDR 1.5 million and a small shop at IDR 3.5 million. Add more when you need it."
+      },
+      {
+        "q": "Who owns the result?",
+        "a": "You do, including the code."
+      }
     ],
-    "ctaHeadingLine1": "Not sure which",
-    "ctaHeadingLine2": "you need?",
-    "ctaHeadingAccent": "Let's talk.",
-    "ctaBody": "Tell us what you're building — or just what operational bottleneck is slowing you down. We'll reply within 24 hours with a recommended technical stack, fixed timeline, and transparent investment scope. Free, no commitment.",
-    "ctaButton": "Get a free project scope",
-    "ctaEmail": "or email care@vanaila.com"
+    "closingTitle": "Explain it badly. We’ll understand.",
+    "closingCta": "Tell us on WhatsApp",
+    "closingMessage": "Hi Vanaila, I am not sure what I need. Here is my problem: ",
+    "closingNote": "A founder replies within 24 business hours.",
+    "metaTitle": "Digital Services: Websites, Ecommerce, Mobile Apps | Vanaila",
+    "metaDescription": "Website development, online shops, custom software, mobile app services and business email. See the starting price of each and get a fixed quote."
   },
   "contact": {
-    "metaResponse": "RESPONSE WITHIN 24 BUSINESS HOURS",
-    "metaStatus": "● BOOKING NEW PROJECTS",
-    "h1Line1": "Build your",
-    "h1Accent1": "competitive edge",
-    "h1Strike": "offline.",
-    "h1Accent2": "online.",
-    "heroBody": "From lightning-fast React web apps to scalable WordPress stores — Vanaila Digital turns your idea into a product that actually performs.",
-    "heroBriefCta": "Submit a project brief",
-    "heroMeetCta": "Or book a Google Meet",
-    "formEyebrow": "[ 01 ] LEAD QUALIFIER",
-    "formHeading": "Start with a brief,",
-    "formHeadingAccent": "not a vendor request.",
-    "formSubtitle": "Tell us what you're building — we'll tell you how to make it work.",
-    "successTitle": "Brief received.",
-    "successBody": "A founder — not a bot — will read your brief and respond within 24 business hours. Check {email} in your inbox.",
+    "title": "Your first message, almost written.",
+    "sentenceLabel": "Fill in your WhatsApp message",
+    "sentence": "Hi Vanaila, I run {business} and I need {need}. I want to start {start}.",
+    "blanks": {
+      "business": "Your business",
+      "need": "What you need",
+      "start": "When you want to start"
+    },
+    "options": {
+      "business": [
+        "a small business",
+        "an online store",
+        "a service company",
+        "a school or training centre",
+        "a growing company"
+      ],
+      "need": [
+        "a website",
+        "an online shop",
+        "a custom business tool",
+        "a mobile app",
+        "business email",
+        "hiring tests",
+        "HR software",
+        "a sales pipeline",
+        "a training platform",
+        "a partner",
+        "some advice first"
+      ],
+      "start": [
+        "this month",
+        "as soon as possible",
+        "in a few months",
+        "once I know the price"
+      ]
+    },
+    "sendWhatsApp": "Send it on WhatsApp",
+    "writeBrief": "Write a longer brief",
+    "heroNote": "Change the white boxes to fit. A founder replies within 24 business hours.",
+    "briefHeading": "More to explain? Write it here.",
+    "briefBody": "Rough notes are fine. These three things help us give you a useful answer:",
+    "briefTips": [
+      "What you want to change in your business",
+      "What is in the way right now",
+      "When you need it"
+    ],
     "labelName": "Your name",
-    "placeholderName": "Full name",
-    "labelCompany": "Company name",
-    "placeholderCompany": "Company / organization",
-    "labelEmail": "Business email",
+    "labelEmail": "Email",
     "placeholderEmail": "you@company.com",
-    "labelInterest": "I'm interested in",
-    "labelOverview": "Project overview",
-    "overviewHint": "What are you trying to achieve, and what's holding you back right now?",
-    "overviewPlaceholder": "A few honest paragraphs beat a 30-page RFP. Tell us the goal, the obstacle, and the timeline.",
-    "submitError": "Failed to submit. Please try again.",
-    "submitting": "Submitting…",
-    "submit": "Submit my project brief →",
-    "noteSelectService": "Select at least one service above to submit.",
-    "noteHuman": "Reviewed by a human. No auto-replies.",
-    "scheduleEyebrow": "[ 02 ] PRIORITY SCHEDULING",
-    "scheduleHeading": "Ready to talk architecture and timelines?",
-    "scheduleBody": "Skip the form. If your project is defined and you're ready to move, book a 15-minute discovery call directly.",
-    "scheduleCta": "Invite us to a Google Meet",
-    "promiseEyebrow": "[ 03 ] OUR PROMISE",
-    "promiseHeading": "Every brief, read by a human.",
-    "promiseBody": "We respond within 24 business hours — no auto-replies, no telephone game, no runaround.",
-    "promiseStat": "Average response: under 9 hours",
-    "channelsEyebrow": "[ 04 ] DIRECT CHANNELS",
-    "channelsHeading": "Faster than a form.",
-    "channelEmail": "Email",
-    "channelWhatsapp": "WhatsApp",
-    "channelMeet": "Google Meet",
-    "channelMeetValue": "15-min discovery",
-    "globalEyebrow": "[ 05 ] GLOBAL REACH, LOCAL ROOTS",
-    "globalHeading": "Bogor-built.",
-    "globalHeadingAccent": "Worldwide-shipped.",
-    "globalEntityLabel": "Legal Entity",
-    "globalEntityBody": "Registered in Indonesia as PT Vanaila Digital Vision. Serving SMEs and innovators worldwide.",
-    "globalHqLabel": "Headquarters",
-    "globalHqBody": "West Java · GMT+7. Working remote across Southeast Asia, Europe, and the Americas.",
-    "globalReachLabel": "Reach Us"
+    "labelCompany": "Company (optional)",
+    "labelInterest": "What do you need? Pick one or more.",
+    "services": {
+      "website": "Business website",
+      "landing": "Landing page",
+      "shop": "Online shop",
+      "tool": "Custom business tool",
+      "mobile": "Mobile app",
+      "email": "Business email",
+      "partnership": "Partnership"
+    },
+    "labelOverview": "Your project",
+    "placeholderOverview": "We take orders by chat and lose track of them. We want them in one place by March.",
+    "submit": "Send my brief",
+    "submitting": "Sending…",
+    "errorInterest": "Pick at least one, so the right person reads it.",
+    "errorSend": "Your brief did not go through. Your text is still here, so you can try again.",
+    "errorTooMany": "That was a few briefs in a row. Wait ten minutes and try again.",
+    "errorWhatsApp": "Send it on WhatsApp instead",
+    "successTitle": "We have your brief.",
+    "successBody": "A founder will read it and reply to {email} within 24 business hours.",
+    "stepsHeading": "What happens after you press send.",
+    "steps": [
+      {
+        "heading": "A founder reads it",
+        "body": "You get a personal reply within 24 business hours."
+      },
+      {
+        "heading": "We talk it through",
+        "body": "On WhatsApp, by email, or in a 15-minute Google Meet call."
+      },
+      {
+        "heading": "You get a fixed quote",
+        "body": "You know the price before any work starts. Then you decide."
+      }
+    ],
+    "channelsHeading": "Pick the way you like to talk.",
+    "channelsBody": "WhatsApp is the quickest. Email suits files and longer notes.",
+    "message": "Hi Vanaila, I have a question.",
+    "meetValue": "Ask for a 15-minute call",
+    "meetSubject": "Google Meet call",
+    "meetMessage": "Hi Vanaila, I'd like a 15-minute call. These times suit me: ",
+    "officeLabel": "Office",
+    "officeValue": "Bogor, Indonesia (GMT+7)",
+    "faqHeading": "Before you write, you may want to know.",
+    "costQuestion": "What does a project cost?",
+    "costAnswer": "Business websites start at IDR {website} million for a landing page, online shops at IDR {shop} million, custom business tools at IDR {tool} million and mobile apps at IDR {mobile} million. Your own price is fixed before we begin.",
+    "faq": [
+      {
+        "ask": "What if I don't know what I need?",
+        "answer": "Describe the problem in your own words. We will tell you what we would do, whether that is one of our products or a custom build."
+      },
+      {
+        "ask": "Who owns the finished work?",
+        "answer": "You own the code of anything we build for you."
+      },
+      {
+        "ask": "Can I try your products without talking to anyone?",
+        "answer": "Yes. You can sign up for Psikotest, start Flowraze free, and use Vanaila Studio, VanailaChat and MuzikPlayer at no cost."
+      }
+    ],
+    "closingTitle": "One message|is enough to start.",
+    "closingCta": "Chat on WhatsApp",
+    "closingNote": "A founder replies within 24 business hours.",
+    "prefillTemplate": "Hi, I like the “{name}” template. I want a website with this design.",
+    "prefill": {
+      "hris": "Hi, I want to know more about Vanaila HRIS for my team: the modules and the price.",
+      "hris-custom": "Hi, I need an HRIS built around how my company works. These are the parts we need:",
+      "psikotest": "Hi, I want to use Vanaila Psikotest for hiring and assessments at my company.",
+      "flowraze": "Hi, I want to manage our leads and deals in Flowraze. Can you help us get started?",
+      "lms": "Hi, I want to use Vanaila LMS for our courses or staff training.",
+      "vanailachat": "Hi, I want to use VanailaChat with my team. I have questions about setup and support.",
+      "muzikplayer": "Hi, I found you through MuzikPlayer and I need a desktop app built. This is what it should do:",
+      "atelier": "Hi, I found you through Vanaila Studio and I want to talk about a website. This is what I have in mind:",
+      "website": "Hi, I want to talk about a website for my business.",
+      "webapp": "Hi, I need a custom web app. This is what it should do:",
+      "mobile": "Hi, I need a mobile app. This is the idea:",
+      "landing": "Hi, I need a landing page for my product or campaign.",
+      "shop": "Hi, I want an online shop for my business.",
+      "blog": "Hi, I read your blog and want to talk about a project.",
+      "portfolio": "Hi, I saw your client work and want something similar for my business."
+    },
+    "metaTitle": "Contact Vanaila Digital | Get a Fixed Quote",
+    "metaDescription": "Contact Vanaila Digital on WhatsApp, by email or with a short brief about your website or software. A founder replies within 24 business hours."
   },
   "footer": {
     "company": "Company",
-    "solutions": "Solutions",
-    "connect": "Connect",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service",
-    "dataCollection": "Data Collection"
+    "products": "Products",
+    "services": "Services",
+    "connect": "Talk to us",
+    "legal": "Legal",
+    "about": "Software for hiring, HR, sales and training, plus custom builds. Made in Bogor, Indonesia.",
+    "privacyPolicy": "Privacy",
+    "termsOfService": "Terms",
+    "dataCollection": "Data collection"
   },
   "home": {
-    "metaStats": "Since 2018 / 30+ projects shipped / Built in weeks, not months",
-    "metaStatus": "Booking new projects now",
-    "h1Line1": "We build websites & custom software",
-    "h1Accent": "that scale revenue.",
-    "h1Strike": "",
-    "h1Line3": "",
-    "heroDescription": "Vanaila Digital engineers lightning-fast websites, custom web applications, and internal tools that scale business operations. Shipped in weeks with fixed-scope milestones, guaranteed performance, and 100% code ownership.",
-    "heroPrimaryCta": "Start your project brief",
-    "heroSecondaryCta": "Explore 30+ case studies",
-    "heroTrust": "✓ Response within 24 hours · ✓ Fixed quote, no surprises · ✓ 100% Code Ownership",
-    "spotlightEyebrow": "Featured Delivery",
-    "spotlightAction": "View Case Study",
-    "spotlightMetric1Val": "Sub-200ms",
-    "spotlightMetric1Lbl": "Core Vitals",
-    "spotlightMetric2Val": "100%",
-    "spotlightMetric2Lbl": "Code Ownership",
-    "spotlightMetric3Val": "Fixed Scope",
-    "spotlightMetric3Lbl": "Milestones",
-    "ticker": "High-speed websites / Custom business software / E-commerce systems / Mobile apps / Business email / ",
-    "promiseEyebrow": "[ 02 ] The Vanaila Promise",
-    "promiseHeading": "Tech that",
-    "promiseHeadingAccent": "just works.",
-    "promiseBody": "You shouldn't have to worry about server crashes, slow load times, or fragile code. You run the business — we engineer the digital infrastructure so technology never holds you back.",
-    "promisePillar": "Pillar",
-    "servicesEyebrow": "[ 03 ] Solutions",
-    "servicesHeading": "Solutions built for your",
-    "servicesHeadingAccent": "growth.",
-    "servicesSubheading": "Whatever your business needs to win online and automate operations — we architect it, ship it, and keep it fast.",
-    "servicesAllLink": "Explore all solutions",
-    "productsEyebrow": "[ + ] Our Products",
-    "productsHeading": "Ready-to-deploy platforms,",
-    "productsHeadingAccent": "built by Vanaila.",
-    "productsSubheading": "Beyond custom builds, we ship and maintain our own products — from AI workspaces to HR, hiring, CRM, and learning.",
-    "productsAllLink": "See all products",
-    "workEyebrow": "[ 04 ] Selected Work",
-    "workHeading": "Real businesses,",
-    "workHeadingAccent": "real results.",
-    "workSubheadWithCount": "A few of the {count}+ businesses we've helped grow.",
-    "workSubheadNoCount": "A few of the 30+ businesses we've helped grow.",
-    "workAllLink": "View our full portfolio",
-    "whyEyebrow": "[ 05 ] Why Vanaila Digital",
-    "whyHeading": "Five reasons growing businesses",
-    "whyHeadingAccent": "choose us.",
-    "logosEyebrow": "[ 06 ] Trusted by 30+ growing businesses",
-    "logosSegments": "SMEs / Corporations / Non-profits",
-    "logosPortfolioLink": "View our portfolio",
-    "logosTalkLink": "Let's talk growth",
-    "ctaEyebrow": "[ 07 ] Ready to grow?",
-    "ctaHeading": "Let's build something",
-    "ctaHeadingAccent": "worth showing off.",
-    "ctaAccentText": "Tell us about your project. We'll send back exactly how we'd approach it, what it costs, and how fast we can ship — free, no strings.",
-    "ctaButton": "Start your project brief",
-    "ctaTrust": "No commitment — a founder (not a bot) replies within 24 hours."
+    "title": "What's slowing your business down today?",
+    "choose": "Choose your problem",
+    "fixes": "{product} fixes that.",
+    "screenshot": "{product} screenshot",
+    "answer": "Your answer",
+    "pickFirst": "Pick one and we'll write the WhatsApp message for you.",
+    "continue": "Continue on WhatsApp",
+    "problems": [
+      {
+        "label": "Hiring takes too long",
+        "product": "Psikotest",
+        "fix": "Send one test link to every candidate and compare them on one hiring board.",
+        "price": "From IDR 99k a month",
+        "cta": "Try Psikotest",
+        "before": "Stop reading every CV twice.",
+        "after": "21 ready-made tests, automatic scoring and a report you can hand to the hiring manager.",
+        "ask": "How big is your team?",
+        "options": [
+          "1 to 10 people",
+          "11 to 50 people",
+          "More than 50"
+        ],
+        "message": "Hi Vanaila, hiring takes us too long. I want to try Psikotest."
+      },
+      {
+        "label": "I manage my team in spreadsheets",
+        "product": "Vanaila HRIS",
+        "fix": "Targets, reviews and HR letters live in one employee record.",
+        "price": "From IDR 5 million, lifetime, on premise",
+        "cta": "Book an HRIS demo",
+        "before": "Retire the HR spreadsheet.",
+        "after": "KPIs, probation reviews and HR letters follow one approval flow, with a record of every change.",
+        "ask": "How big is your team?",
+        "options": [
+          "1 to 10 people",
+          "11 to 50 people",
+          "More than 50"
+        ],
+        "message": "Hi Vanaila, we run HR in spreadsheets. I want an HRIS demo."
+      },
+      {
+        "label": "Leads get lost before we reply",
+        "product": "Flowraze",
+        "fix": "Every lead lands in one pipeline, so you always know who to call next.",
+        "price": "Free to try",
+        "cta": "Start Flowraze free",
+        "before": "Every lead gets an answer.",
+        "after": "See each deal by stage, know which campaign brought it in, and spot what is stuck.",
+        "ask": "How many leads a month?",
+        "options": [
+          "Under 50",
+          "50 to 500",
+          "More than 500"
+        ],
+        "message": "Hi Vanaila, we keep losing leads. I want to try Flowraze."
+      },
+      {
+        "label": "Training my people is messy",
+        "product": "Vanaila LMS",
+        "fix": "Courses, quizzes and certificates in one place. Live now at briliamind.asia.",
+        "price": "From IDR 5 million, lifetime, on premise",
+        "cta": "See the LMS live",
+        "before": "Teach once. Train everyone.",
+        "after": "Build a course, add a quiz and let certificates go out automatically.",
+        "ask": "How many learners?",
+        "options": [
+          "Under 50",
+          "50 to 500",
+          "More than 500"
+        ],
+        "message": "Hi Vanaila, training our people is messy. I want to know more about the LMS."
+      },
+      {
+        "label": "No software fits how we work",
+        "product": "Custom build",
+        "fix": "We design and build it around your workflow, and you own the code.",
+        "price": "From IDR 1.5 million, fixed quote",
+        "cta": "Start a custom build",
+        "before": "Software shaped like your business.",
+        "after": "Websites, online shops, mobile apps and internal tools, with a fixed quote before we start.",
+        "ask": "What do you need first?",
+        "options": [
+          "A website",
+          "An online shop",
+          "A custom tool"
+        ],
+        "message": "Hi Vanaila, I need something custom built."
+      }
+    ],
+    "productsHeading": "Know the price before you call.",
+    "details": "See how {product} works",
+    "servicesHeading": "Software shaped like your business.",
+    "servicesBody": "We design and build it around your workflow, with a fixed quote before we start. You own the code.",
+    "servicesCta": "Start a custom build",
+    "servicesMessage": "Hi Vanaila, I need something custom built.",
+    "servicesNote": "Starting prices. Extra features are quoted before any work begins.",
+    "from": "from IDR {price} million",
+    "serviceNames": {
+      "/website-development": "Business websites",
+      "/secure-online-shops": "Online shops",
+      "/custom-business-tools": "Custom business tools",
+      "/mobile-business-app": "Mobile apps",
+      "/official-business-email": "Business email setup"
+    },
+    "freeHeading": "Free tools, no sales call.",
+    "free": [
+      {
+        "name": "Vanaila Studio",
+        "line": "CVs, PDFs and social posts, all from one browser tab.",
+        "cta": "Open Studio free"
+      },
+      {
+        "name": "VanailaChat",
+        "line": "A private AI workspace that can run entirely on your own computer.",
+        "cta": "Download VanailaChat"
+      },
+      {
+        "name": "MuzikPlayer",
+        "line": "Bit-perfect local music for Linux, with synced lyrics.",
+        "cta": "Get MuzikPlayer"
+      }
+    ],
+    "workHeading": "What we made for others.",
+    "workAll": "See all client work",
+    "cases": {
+      "maza": {
+        "title": "Maza Adventure: tours and packages, easy to find.",
+        "text": "A website that presents outdoor programs and travel packages with clear next steps."
+      },
+      "greenretech": {
+        "title": "Greenretech: wood pellets, ready for export.",
+        "text": "An online shop for wood pellets, built for export inquiries."
+      }
+    },
+    "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
+    "quoteName": "Hawin",
+    "quoteRole": "CEO, Maza Adventure",
+    "closingTitle": "Tell us what hurts. We'll fix it.",
+    "closingCta": "Chat on WhatsApp",
+    "closingNote": "A founder replies within 24 business hours.",
+    "metaTitle": "Vanaila | HR, Hiring, CRM and Custom Software in Indonesia",
+    "metaDescription": "Ready-made software for hiring, HR, sales and training, plus websites, online shops and custom business tools. Clear starting prices from Bogor, Indonesia."
+  },
+  "nav": {
+    "main": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "chat": "Chat on WhatsApp",
+    "chatMessage": "Hi Vanaila, I have a question.",
+    "productNotes": {
+      "/products": "Compare them side by side",
+      "/psikotest": "Hiring tests, from IDR 99k a month",
+      "/hris": "HR records and reviews, from IDR 5 million",
+      "/flowraze": "Sales pipeline, free to try",
+      "/lms": "Online training, from IDR 5 million",
+      "/atelier": "Documents, PDFs and posts, free",
+      "/vanailachat": "Private AI on your computer, free",
+      "/muzikplayer": "Music player for Linux, free"
+    },
+    "links": {
+      "/about": "About",
+      "/service": "Services",
+      "/blog": "Insights",
+      "/partnership": "Partnership",
+      "/portfolio": "Client work",
+      "/contact": "Contact",
+      "/templates": "Templates",
+      "/products": "All products",
+      "#products": "Products",
+      "/website-development": "Business websites",
+      "/secure-online-shops": "Online shops",
+      "/custom-business-tools": "Custom business tools",
+      "/mobile-business-app": "Mobile apps",
+      "/official-business-email": "Business email"
+    }
   }
 }

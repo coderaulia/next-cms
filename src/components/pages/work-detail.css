@@ -1,0 +1,24 @@
+.b-site .pg-work-detail .wk-h1 { max-width: 12em; overflow-wrap: anywhere; }
+.b-site .pg-work-detail .wk-h1--long { font-size: clamp(38px, 5vw, 76px); line-height: 1; max-width: 16em; }
+.b-site .pg-work-detail .b-hero .b-lead { max-width: 40em; }
+.b-site .pg-work-detail .b-crumb a { text-decoration: underline; text-underline-offset: 4px; }
+.b-site .pg-work-detail .b-screen { object-position: center top; }
+.b-site .pg-work-detail .wk-facts { display: flex; flex-direction: column; gap: 14px; margin: 0 0 10px; }
+.b-site .pg-work-detail .wk-facts dt { font-size: 16px; color: var(--muted); }
+.b-site .pg-work-detail .wk-facts dd { font-weight: 600; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+.b-site .pg-work-detail .wk-line { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
+.b-site .pg-work-detail .wk-line .wk-facts { flex-flow: row wrap; gap: 18px 48px; margin: 0; }
+.b-site .pg-work-detail .wk-story > .b-two { gap: 14px 64px; padding: clamp(28px, 3.4vw, 48px) 0; }
+.b-site .pg-work-detail .wk-story > .b-two + .b-two { border-top: 1px solid var(--line); }
+.b-site .pg-work-detail .wk-story > .b-two:first-child { padding-top: 0; }
+.b-site .pg-work-detail .wk-story > .b-two:last-child { padding-bottom: 0; }
+.b-site .pg-work-detail .wk-story p { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.42; letter-spacing: -.01em; text-wrap: pretty; }
+.b-site .pg-work-detail .wk-praise figure { display: flex; flex-direction: column; gap: 32px; }
+.b-site .pg-work-detail .wk-praise blockquote { font-family: var(--font-serif, 'Instrument Serif'), Georgia, serif; font-size: clamp(42px, 6.4vw, 96px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; }
+.b-site .pg-work-detail .wk-praise figcaption { font-size: 20px; }
+.b-site .pg-work-detail .wk-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); }
+.b-site .pg-work-detail .wk-gallery img { width: 100%; border-radius: 20px; box-shadow: var(--b-frame); }
+.b-site .pg-work-detail .wk-gallery > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 740px) {
+  .b-site .pg-work-detail .wk-gallery { grid-template-columns: minmax(0, 1fr); }
+}

@@ -27,7 +27,7 @@ export const customPageRegistry: CustomPageEntry[] = [
     seo: {
       metaTitle: 'Flowraze | Simple CRM for Growing Sales Teams',
       metaDescription:
-        'Flowraze helps sales teams manage leads, track deals, and close more business with a clean visual pipeline and zero learning curve.',
+        'Flowraze is a CRM for sales teams: lead management, a visual sales pipeline and WhatsApp follow-ups in one place. Free to try.',
       socialImage: '',
       noIndex: false,
       keywords: ['crm software', 'sales pipeline', 'lead management', 'flowraze'],
@@ -41,12 +41,12 @@ export const customPageRegistry: CustomPageEntry[] = [
     title: 'Vanaila Studio',
     navLabel: 'Vanaila Studio',
     seo: {
-      metaTitle: 'Vanaila Studio | In-Browser Document & Creator Suite',
+      metaTitle: 'Vanaila Studio | Free PDF, CV and document tools online',
       metaDescription:
-        'Documents, CVs, image and PDF conversions, OCR, and social content — all running in your browser with 100% client-side privacy.',
+        'Vanaila Studio puts document, CV, PDF, image, OCR and social post tools in one browser tab. Free to use, nothing to install, no account needed to begin.',
       socialImage: '/atelier/atelier-home.png',
       noIndex: false,
-      keywords: ['vanaila studio', 'atelier', 'browser tools', 'pdf tools', 'client-side ocr', 'document studio', 'cv builder'],
+      keywords: ['vanaila studio', 'atelier', 'browser tools', 'pdf tools', 'online ocr', 'document studio', 'cv builder'],
     },
     loadView: () =>
       import('@/components/pages/AtelierPageView').then((m) => m.AtelierPageView),
@@ -57,10 +57,10 @@ export const customPageRegistry: CustomPageEntry[] = [
     title: 'Vanaila LMS',
     navLabel: 'Vanaila LMS',
     seo: {
-      metaTitle: 'Vanaila LMS | Online Learning & Academy Platform',
+      metaTitle: 'Vanaila LMS | Online Learning and Academy Platform',
       metaDescription:
-        'Next-generation LMS for educators, training providers, and corporate academies. Deliver video courses, manage curricula, and award verifiable certificates.',
-      socialImage: '/lms/lms-marketing.png',
+        'Run online courses with video lessons, quizzes and certificates on your own learning platform. Live at briliamind.asia, from IDR 5 million, lifetime.',
+      socialImage: '/lms/lms-live.jpg',
       noIndex: false,
       keywords: ['vanaila lms', 'learning management system', 'online academy', 'course platform', 'edtech indonesia'],
     },
@@ -73,9 +73,9 @@ export const customPageRegistry: CustomPageEntry[] = [
     title: 'MuzikPlayer',
     navLabel: 'MuzikPlayer',
     seo: {
-      metaTitle: 'MuzikPlayer | Pure Hi-Fi Sound & Libadwaita Slate Design',
+      metaTitle: 'MuzikPlayer | Bit-Perfect Music Player for Linux',
       metaDescription:
-        'A modern desktop music player for local libraries, built with Compose Desktop (Kotlin/JVM). Features bit-perfect PipeWire direct streaming and synchronized lyrics.',
+        'Free, open source music player for Linux. Plays your FLAC, DSD and MP3 files at original quality, with synced lyrics that scroll along.',
       socialImage: '/muzikplayer/muzikplayer-hero.png',
       noIndex: false,
       keywords: ['muzikplayer', 'linux audio player', 'pipewire direct', 'compose desktop', 'hi-fi music player', 'flac player', 'bit-perfect audio'],

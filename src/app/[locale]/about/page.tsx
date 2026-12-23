@@ -3,15 +3,18 @@ import { notFound, redirect } from 'next/navigation';
 import { AboutPageView } from '@/components/pages/AboutPageView';
 import { buildMetadata } from '@/features/cms/seo';
 import { getPublishedPage, getSiteSettings } from '@/features/cms/publicApi';
+import { localizedSeo } from '@/i18n/localizedSeo';
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   const [settings, page] = await Promise.all([getSiteSettings(), getPublishedPage('about')]);
   if (!page) {
     return {
       title: 'Not found'
     };
   }
-  return buildMetadata(settings, page.seo, page.title, page.seo.metaDescription);
+  const seo = await localizedSeo(page.seo, locale, 'about');
+  return buildMetadata(settings, seo, page.title, seo.metaDescription);
 }
 
 export default async function AboutPage() {

@@ -4,7 +4,7 @@ import { LegalPageLayout } from '@/components/pages/LegalPageLayout';
 import { getSiteSettings } from '@/features/cms/publicApi';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Vanaila Digital',
+  title: 'Privacy Policy | Vanaila',
   description:
     'Learn how Vanaila Digital collects, uses, and protects your personal information when you use our website and services.',
   robots: { index: true, follow: true }
@@ -20,9 +20,8 @@ export default async function PrivacyPolicyPage() {
     <LegalPageLayout
       title="Privacy Policy"
       subtitle={`${companyName} respects your privacy and is committed to protecting your personal data. This policy explains what we collect, why we collect it, and your rights.`}
-      tag="LEGAL / PRIVACY"
       effectiveDate="January 1, 2025"
-      breadcrumb="Privacy Policy"
+      email={email}
       sections={[
         {
           heading: 'Who We Are',
@@ -32,7 +31,7 @@ export default async function PrivacyPolicyPage() {
               &quot;our&quot;) operates the website at vanaila.com and related subdomains. We are
               registered in Indonesia and our primary office is located at {address}. For any
               privacy-related enquiries, contact us at{' '}
-              <a href={`mailto:${email}`} style={{ color: '#0033FF' }}>
+              <a href={`mailto:${email}`}>
                 {email}
               </a>
               .
@@ -42,7 +41,7 @@ export default async function PrivacyPolicyPage() {
         {
           heading: 'Information We Collect',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <>
               <p>
                 We collect only the information necessary to provide our services and improve your
                 experience. We do <strong>not</strong> sell your data to third parties.
@@ -65,15 +64,15 @@ export default async function PrivacyPolicyPage() {
                 data including your IP address, browser type, operating system, and timestamp. This
                 data is used only for security monitoring and is not linked to your identity.
               </p>
-            </div>
+            </>
           )
         },
         {
           heading: 'How We Use Your Information',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>We use the information we collect for the following purposes:</p>
-              <ul style={{ margin: '8px 0 8px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ul>
                 <li>To respond to your project brief or enquiry and provide consultation services</li>
                 <li>To understand which pages and content are most useful to our visitors</li>
                 <li>To measure the effectiveness of marketing campaigns via UTM parameters</li>
@@ -81,18 +80,18 @@ export default async function PrivacyPolicyPage() {
                 <li>To fulfil any legal obligations we may have under applicable law</li>
               </ul>
               <p>We do not use your data for automated decision-making or profiling.</p>
-            </div>
+            </>
           )
         },
         {
           heading: 'Legal Basis for Processing (GDPR / UU PDP)',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 Depending on your location, different legal frameworks may apply. Our legal basis
                 for processing personal data is:
               </p>
-              <ul style={{ margin: '8px 0 8px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ul>
                 <li>
                   <strong>Contractual necessity</strong> — to respond to and fulfil your project
                   enquiry
@@ -110,13 +109,13 @@ export default async function PrivacyPolicyPage() {
                 Where required, we will ask for your consent. You may withdraw consent at any time
                 by contacting us.
               </p>
-            </div>
+            </>
           )
         },
         {
           heading: 'Data Storage and Retention',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 Contact form submissions are stored in our secure database hosted on Supabase
                 (PostgreSQL), which is operated on infrastructure within or proxied through the
@@ -128,13 +127,13 @@ export default async function PrivacyPolicyPage() {
                 Analytics records (visitor and session identifiers) are anonymised and retained for
                 up to 12 months to allow us to identify usage trends over time.
               </p>
-            </div>
+            </>
           )
         },
         {
           heading: 'Cookies and Local Storage',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 Our website does <strong>not</strong> use tracking cookies. We do use the
                 browser&apos;s <code>localStorage</code> to store a randomly generated visitor
@@ -149,18 +148,18 @@ export default async function PrivacyPolicyPage() {
                 Google Fonts are loaded through our own server (self-proxied) — your browser does
                 not make requests directly to Google&apos;s servers.
               </p>
-            </div>
+            </>
           )
         },
         {
           heading: 'Third-Party Services',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 We use a minimal set of third-party services. These may process data as part of
                 providing their service:
               </p>
-              <ul style={{ margin: '8px 0 8px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ul>
                 <li>
                   <strong>Supabase</strong> — database and media storage hosting. Your contact form
                   data is stored here. Supabase is GDPR-compliant and data is processed under a
@@ -175,18 +174,18 @@ export default async function PrivacyPolicyPage() {
                 We do not integrate Facebook Pixel, Google Analytics, Hotjar, Intercom, or any
                 advertising network trackers.
               </p>
-            </div>
+            </>
           )
         },
         {
           heading: 'Your Rights',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 Depending on your jurisdiction, you may have the following rights regarding your
                 personal data:
               </p>
-              <ul style={{ margin: '8px 0 8px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <ul>
                 <li>
                   <strong>Right of access</strong> — request a copy of the personal data we hold
                   about you
@@ -213,13 +212,13 @@ export default async function PrivacyPolicyPage() {
               </ul>
               <p>
                 To exercise any of these rights, email{' '}
-                <a href={`mailto:${email}`} style={{ color: '#0033FF' }}>
+                <a href={`mailto:${email}`}>
                   {email}
                 </a>
                 . We will respond within 30 days. For residents of Indonesia, these rights are
                 recognised under UU PDP (Government Regulation on Personal Data Protection).
               </p>
-            </div>
+            </>
           )
         },
         {
@@ -246,7 +245,7 @@ export default async function PrivacyPolicyPage() {
         {
           heading: 'Contact and Complaints',
           content: (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <>
               <p>
                 For any privacy-related questions, data requests, or complaints, contact our data
                 controller:
@@ -257,7 +256,7 @@ export default async function PrivacyPolicyPage() {
                 {address}
                 <br />
                 Email:{' '}
-                <a href={`mailto:${email}`} style={{ color: '#0033FF' }}>
+                <a href={`mailto:${email}`}>
                   {email}
                 </a>
               </p>
@@ -265,7 +264,7 @@ export default async function PrivacyPolicyPage() {
                 If you are located in the European Union and are not satisfied with our response,
                 you have the right to lodge a complaint with your local data protection authority.
               </p>
-            </div>
+            </>
           )
         }
       ]}

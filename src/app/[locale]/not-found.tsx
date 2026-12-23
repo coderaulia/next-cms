@@ -1,13 +1,12 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+
+import { NotFoundPageView } from '@/components/pages/NotFoundPageView';
+
+export const metadata: Metadata = {
+  title: 'Page not found | Vanaila',
+  description: 'This page does not exist. Find the right Vanaila product or service, or ask us on WhatsApp.'
+};
 
 export default function NotFoundPage() {
-  return (
-    <main className="not-found">
-      <div className="container">
-        <h1>Page not found</h1>
-        <p>The page you requested does not exist or is currently unpublished.</p>
-        <Link href="/">Back to home</Link>
-      </div>
-    </main>
-  );
+  return <NotFoundPageView />;
 }

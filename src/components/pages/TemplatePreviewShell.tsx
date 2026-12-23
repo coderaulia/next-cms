@@ -1,48 +1,45 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Link } from '@/i18n/navigation';
+
+import { Action, useWhatsApp } from '@/components/brand';
 import type { TemplateMetadata } from '@/components/templates/registry';
+import { servicePricesMillion } from '@/config/offers';
+import { Link } from '@/i18n/navigation';
+
+import './template-preview.css';
 
 type TemplatePreviewShellProps = {
   template: TemplateMetadata;
   children: ReactNode;
 };
 
+/** Full-screen preview: a slim Vanaila bar above the live design. Needs a BrandContactProvider around it. */
 export function TemplatePreviewShell({ template, children }: TemplatePreviewShellProps) {
-  const ctaHref = `/contact?interest=template&template=${encodeURIComponent(template.slug)}`;
+  const whatsApp = useWhatsApp();
 
   return (
-    <div className="v-tmpl-preview-root">
-      <header className="v-tmpl-preview-bar">
-        <Link href="/templates" className="v-tmpl-preview-back">
-          <span aria-hidden>←</span>
-          <span>Templates</span>
+    <div className="b-site pg-preview">
+      <header className="pv-bar" data-tone="mango">
+        <Link href="/templates#designs" className="b-link">
+          All designs
         </Link>
-        <div className="v-tmpl-preview-info">
-          <span className="v-tmpl-preview-name">{template.name}</span>
-          <span className="v-tmpl-preview-pill">{template.category}</span>
+        <div className="pv-name">
+          <h1>{template.name}</h1>
+          <span>{template.trade}</span>
         </div>
-        <div className="v-tmpl-preview-tags">
-          {template.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="v-tmpl-tag v-tmpl-tag-dark">{tag}</span>
-          ))}
+        <div className="pv-go">
+          <strong>From IDR {servicePricesMillion['service-website-development']} million</strong>
+          <Action
+            href={whatsApp(`Hi Vanaila, I want the ${template.name} design for my website.`)}
+            track={`Template preview: ${template.name}`}
+            className="b-btn b-btn--sm"
+          >
+            Get this design
+          </Action>
         </div>
-        <Link href={ctaHref} className="v-tmpl-preview-cta">
-          <span>I want this website!</span>
-          <span aria-hidden>→</span>
-        </Link>
       </header>
-
-      <div className="v-tmpl-preview-body">
-        {children ?? (
-          <div className="v-tmpl-preview-coming-soon">
-            <span className="v-tmpl-empty-glyph">◈</span>
-            <h2>{template.name}</h2>
-            <p>Template file not yet attached. Drop the component into the registry.</p>
-          </div>
-        )}
-      </div>
+      <main className="pv-body">{children ?? <p>This preview isn&apos;t ready yet.</p>}</main>
     </div>
   );
 }

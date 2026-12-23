@@ -2,15 +2,14 @@ import type { Metadata } from 'next';
 
 import { PsikotestPageView } from '@/components/pages/PsikotestPageView';
 
+const title = 'Psikotest | Psychometric Hiring & Talent Assessment';
+const description =
+  'Send DISC, IQ and Kraepelin tests in one link, score them automatically and see every candidate on one ATS hiring board. From IDR 99k a month.';
+
 export const metadata: Metadata = {
-  title: 'Psikotest — The Complete Psychometric Hiring & Talent Assessment Platform',
-  description:
-    'Deploy 21 pre-built psychometric tests (DISC, IQ, Kraepelin) or import custom CSV instruments. Screen candidates on an interactive ATS Kanban pipeline, save 80% on admin time, and generate SIPP-compliant branded PDF reports.',
-  openGraph: {
-    title: 'Psikotest — The Complete Psychometric Hiring & Talent Assessment Platform',
-    description:
-      'Deploy 21 pre-built psychometric tests (DISC, IQ, Kraepelin) or import custom CSV instruments. Screen candidates on an interactive ATS Kanban pipeline, save 80% on admin time, and generate SIPP-compliant branded PDF reports.',
-  },
+  title,
+  description,
+  openGraph: { title, description, images: ['/psikotest/new-assessment.png'] },
 };
 
 export default function PsikotestPage() {

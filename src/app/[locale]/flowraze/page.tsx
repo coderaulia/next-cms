@@ -2,16 +2,14 @@ import type { Metadata } from 'next';
 
 import { FlowrazePageView } from '@/components/pages/FlowrazePageView';
 
+const title = 'Flowraze | CRM & Sales Platform for Indonesian Teams';
+const description =
+  'A CRM that keeps leads, deals, campaigns and follow-ups in one place, with WhatsApp on every lead. Free to try for growing sales teams.';
+
 export const metadata: Metadata = {
-  title: 'Flowraze — CRM & Sales Platform for Indonesian Teams',
-  description:
-    'Flowraze unifies leads, deals, campaigns, and team performance in one clear system. See what drives revenue — and what holds it back. Built for Indonesian SMB sales teams.',
-  openGraph: {
-    title: 'Flowraze — CRM & Sales Platform for Indonesian Teams',
-    description:
-      'Manage leads, close deals, track campaigns, and hit revenue targets. WhatsApp-first CRM built for growing Indonesian sales teams.',
-    images: ['/flowraze/home.png'],
-  },
+  title,
+  description,
+  openGraph: { title, description, images: ['/flowraze/deals.png'] },
 };
 
 export default function FlowrazePage() {

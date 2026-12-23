@@ -1,0 +1,59 @@
+/* Shared by the client work and insights pages: cards, filters, paging, WhatsApp question. */
+.b-site .wk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px); }
+.b-site .wk-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.b-site .wk-card { padding: 0; gap: 0; overflow: hidden; }
+.b-site .wk-card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.b-site .wk-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(24px, 2.6vw, 38px); }
+.b-site .wk-text h3 { overflow-wrap: anywhere; }
+.b-site .wk-meta { font-weight: 500; }
+.b-site .wk-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 34em; }
+.b-site :is(.wk-sum, .wk-ask p, .wk-lead) { text-wrap: pretty; }
+.b-site .wk-text .b-link { margin-top: auto; padding-bottom: 0; }
+/* no usable cover: the card itself becomes the picture */
+.b-site .wk-card--plain { min-height: 380px; }
+.b-site .wk-card--plain h3 { font-size: clamp(38px, 4.6vw, 66px); line-height: .98; margin-bottom: auto; padding-bottom: 28px; }
+.b-site .wk-card--plain .b-link { margin-top: 0; }
+.b-site .wk-grid--3 .wk-card--plain { min-height: 360px; }
+.b-site .wk-grid--3 .wk-card h3 { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.06; }
+.b-site .wk-nb { white-space: nowrap; }
+
+.b-site .wk-tools { display: flex; flex-direction: column; gap: 20px; }
+.b-site .wk-tools__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px; }
+.b-site .wk-search { display: flex; gap: 10px; flex: 0 1 460px; }
+.b-site .wk-search .b-btn { flex: none; }
+.b-site .wk-topics { position: relative; }
+.b-site .wk-more summary { list-style: none; display: flex; align-items: center; gap: 10px; }
+.b-site .wk-more summary::-webkit-details-marker { display: none; }
+.b-site .wk-more summary::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.b-site .wk-more > .b-card { position: absolute; z-index: 5; top: calc(100% + 10px); left: 0; width: min(520px, 100%); padding: 20px; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.b-site .wk-more:not([open]) > .b-card { display: none; }
+.b-site .wk-more > .b-card .b-pill { font-size: 16px; padding: 8px 14px; }
+.b-site .wk-pages { justify-content: center; }
+.b-site .wk-pages .b-pill { min-width: 50px; text-align: center; padding: 9px 15px; }
+.b-site .wk-empty { align-items: flex-start; gap: 18px; padding: clamp(28px, 4vw, 56px); }
+.b-site .wk-list { scroll-margin-top: 60px; }
+
+.b-site .wk-ask { justify-content: center; gap: 18px; padding: clamp(24px, 3vw, 44px); }
+.b-site .wk-ask .b-btn { align-self: flex-start; margin-top: 0; }
+.b-site .wk-ask textarea.b-input { resize: vertical; line-height: 1.45; }
+
+@media (min-width: 741px) {
+  /* an odd last project fills the whole row, picture beside words */
+  .b-site .wk-grid--fill > :last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; min-height: 400px; }
+  .b-site .wk-grid--fill > :last-child:nth-child(odd) > img { width: 56%; aspect-ratio: auto; height: auto; min-height: 100%; }
+  .b-site .wk-grid--fill > :last-child:nth-child(odd):not(.wk-card--plain) .wk-text { justify-content: center; }
+  .b-site .wk-grid--fill > :last-child:nth-child(odd):not(.wk-card--plain) .b-link { margin-top: 0; }
+}
+@media (max-width: 1000px) {
+  .b-site .wk-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .b-site .wk-grid { grid-template-columns: minmax(0, 1fr); }
+  .b-site .wk-card--plain { min-height: 300px; }
+  .b-site .wk-grid--3 .wk-card--plain { min-height: 240px; }
+  .b-site .wk-search { flex: 1 1 100%; }
+  .b-site .wk-topics { gap: 8px; }
+  .b-site .wk-topics .b-pill, .b-site .wk-ask .b-pill { font-size: 16px; padding: 8px 14px; }
+  .b-site .wk-ask .b-pills { gap: 8px; }
+  .b-site .wk-ask .b-btn { align-self: stretch; }
+}

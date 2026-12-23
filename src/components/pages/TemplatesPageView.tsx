@@ -1,356 +1,305 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
+import { templateGroups, type TemplateMetadata } from '@/components/templates/registry';
+import { servicePricesMillion } from '@/config/offers';
 import { Link } from '@/i18n/navigation';
 
-import { Reveal } from '@/components/animations/Reveal';
-import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
-import { useCursorMode } from '@/components/CustomCursor';
-import type { TemplateMetadata } from '@/components/templates/registry';
+import './templates.css';
 
 type TemplatesPageViewProps = {
   templates: TemplateMetadata[];
 };
 
-const CATEGORY_ACCENT: Record<string, string> = {
-  landing: '#0033FF',
-  portfolio: '#C8E64B',
-  saas: '#8B5CF6',
-  blog: '#8B5CF6',
-  'e-commerce': '#06B6D4',
-  ecommerce: '#06B6D4',
-  corporate: '#1a2d4c',
-  'law firm': '#C5A880',
-  fmcg: '#EC4899',
-  'real estate': '#D97706',
-  streetwear: '#EF4444',
-  transportation: '#2563EB',
-  restaurant: '#F59E0B',
-  automotive: '#DC2626',
-  furniture: '#78350F',
-  'travel agency': '#FF5B22',
-  catering: '#F97316',
-  'cafe & bakery': '#C8643B',
-  healthcare: '#0FB5A6',
-  fitness: '#84CC16',
-  wellness: '#8A63D2',
-  hospitality: '#C9A45C',
-  'interior design': '#B5654A',
-  'pet care': '#0B6B4F',
-  'home services': '#D9A800',
-  education: '#C41E4C',
-};
+type Group = (typeof templateGroups)[number];
 
-function categoryAccent(category: string) {
-  return CATEGORY_ACCENT[category.toLowerCase()] ?? '#0033FF';
-}
+const FIRST_SHOWN = 8;
+const SUGGESTED = 'dapur-bunda';
 
-const MAX_QUERY_LEN = 100;
+const heroPictures = [
+  { slug: 'senyum-klinik', alt: 'Website design for a dental clinic' },
+  { slug: 'kopi-senja', alt: 'Website design for a coffee roastery' },
+  { slug: 'iron-fit', alt: 'Website design for a gym' }
+];
 
-function sanitizeQuery(raw: string): string {
-  return raw.slice(0, MAX_QUERY_LEN).trimStart();
-}
+const landingPrice = `IDR ${servicePricesMillion['service-website-development']} million`;
+const shopPrice = `IDR ${servicePricesMillion['service-secure-online-shops']} million`;
 
-function filterTemplates(
-  templates: TemplateMetadata[],
-  query: string,
-  category: string | null,
-  validCategories: Set<string>,
-): TemplateMetadata[] {
-  const safeCategory = category && validCategories.has(category) ? category : null;
-  const q = query.trim().toLowerCase();
+const needs = [
+  { label: 'One landing page', price: `from ${landingPrice}`, words: 'one landing page' },
+  { label: 'A site with more pages', price: 'fixed quote', words: 'a site with more pages' },
+  { label: 'An online shop', price: `from ${shopPrice}`, words: 'an online shop' }
+];
 
-  return templates.filter((t) => {
-    if (safeCategory && t.category !== safeCategory) return false;
-    if (!q) return true;
-    return (
-      t.name.toLowerCase().includes(q) ||
-      t.description.toLowerCase().includes(q) ||
-      t.category.toLowerCase().includes(q) ||
-      t.tags.some((tag) => tag.toLowerCase().includes(q))
-    );
-  });
-}
-
-function EmptyState() {
-  return (
-    <div className="v-tmpl-empty">
-      <span className="v-tmpl-empty-glyph">◎</span>
-      <h3>Templates are being crafted.</h3>
-      <p>Vanaila Atelier is designing the first collection. Check back soon.</p>
-    </div>
-  );
-}
-
-function TemplateCard({ template }: { template: TemplateMetadata }) {
-  const { setMode } = useCursorMode();
-  const accent = categoryAccent(template.category);
-
-  return (
-    <StaggerItem>
-      <Link
-        href={`/templates/${template.slug}`}
-        className="v-tmpl-card"
-        onMouseEnter={() => setMode('link')}
-        onMouseLeave={() => setMode('default')}
-      >
-        <div className="v-tmpl-card-preview" style={{ '--tmpl-accent': accent } as React.CSSProperties}>
-          {template.previewImage ? (
-            <img src={template.previewImage} alt={template.name} />
-          ) : (
-            <div className="v-tmpl-card-placeholder" aria-hidden>
-              <span className="v-tmpl-card-glyph">◈</span>
-            </div>
-          )}
-          <span className="v-tmpl-card-category">{template.category}</span>
-        </div>
-        <div className="v-tmpl-card-body">
-          <h3 className="v-tmpl-card-name">{template.name}</h3>
-          <p className="v-tmpl-card-desc">{template.description}</p>
-          <div className="v-tmpl-card-tags">
-            {template.tags.slice(0, 4).map((tag) => (
-              <span key={tag} className="v-tmpl-tag">{tag}</span>
-            ))}
-          </div>
-        </div>
-        <div className="v-tmpl-card-cta">
-          <span>View template</span>
-          <span aria-hidden>→</span>
-        </div>
-      </Link>
-    </StaggerItem>
-  );
-}
+const questions = [
+  {
+    ask: `What do I get for ${landingPrice}?`,
+    answer:
+      'One landing page based on the design you pick. More pages, a shop or special features are quoted first, so you know the full price before we start.'
+  },
+  {
+    ask: 'Can the colours and pictures change?',
+    answer:
+      'Yes. The design is a starting point. We change the name, words, pictures and colours to match your business.'
+  },
+  {
+    ask: 'Can my design become an online shop?',
+    answer: `Yes. A shop for a small business starts at ${shopPrice}. The price goes up with the features you add.`
+  },
+  {
+    ask: 'Are the businesses in the designs real?',
+    answer:
+      'No. The names, prices, reviews and numbers are samples. Your website shows only what is true for you.'
+  }
+];
 
 export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
-  const { setMode } = useCursorMode();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const whatsApp = useWhatsApp();
+  const [group, setGroup] = useState<Group | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [need, setNeed] = useState(0);
+  const [business, setBusiness] = useState('');
+  const gridRef = useRef<HTMLDivElement>(null);
+  const pickRef = useRef<HTMLHeadingElement>(null);
 
-  const validCategories = useMemo(
-    () => new Set(templates.map((t) => t.category)),
-    [templates],
+  const matching = useMemo(
+    () => (group ? templates.filter((template) => template.group === group) : templates),
+    [templates, group]
   );
+  const shown = showAll ? matching : matching.slice(0, FIRST_SHOWN);
+  const hidden = matching.length - shown.length;
+  const choice =
+    templates.find((template) => template.slug === (picked ?? SUGGESTED)) ?? templates[0];
 
-  const categories = useMemo(
-    () => Array.from(validCategories).sort(),
-    [validCategories],
-  );
+  // The "show more" button disappears, so keyboard users continue at the first design it added.
+  useEffect(() => {
+    if (showAll) gridRef.current?.querySelectorAll('button')[FIRST_SHOWN]?.focus({ preventScroll: true });
+  }, [showAll]);
 
-  const filtered = useMemo(
-    () => filterTemplates(templates, searchQuery, activeCategory, validCategories),
-    [templates, searchQuery, activeCategory, validCategories],
-  );
+  const choose = (slug: string) => {
+    setPicked(slug);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pickRef.current?.focus({ preventScroll: true });
+    pickRef.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const name = business.trim();
+  const message = choice
+    ? `Hi Vanaila, I want the ${choice.name} design for ${needs[need].words}.${name ? ` My business is called ${name}.` : ''}`
+    : '';
 
   return (
-    <main className="v-svc">
-      {/* Hero */}
-      <Reveal as="section" className="v-svc-hero">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i} />
+    <main className="pg-templates">
+      <section className="b-hero b-hero--plain" data-tone="mango" style={{ '--next': 'var(--b-paper)' } as React.CSSProperties}>
+        <div className="b-hero__top tpl-top">
+          <h1 className="b-h1">
+            Pick a design.
+            <br />
+            We make it yours.
+          </h1>
+          <div className="b-col">
+            <p className="b-lead">
+              Choose from {templates.length} website designs. We build yours with your name, your words and your
+              pictures, and you own the code.
+            </p>
+            <strong className="b-price">Landing pages from {landingPrice}</strong>
+            <Action href="#designs" track="Templates hero" className="b-btn b-btn--lg">
+              See the designs
+            </Action>
+          </div>
+        </div>
+        <div className="tpl-trio">
+          {heroPictures.map(({ slug, alt }, index) => (
+            <img
+              key={slug}
+              src={`/templates-static/previews/${slug}.jpg`}
+              alt={alt}
+              width={1440}
+              height={900}
+              {...(index === 1 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+            />
           ))}
         </div>
-
-        <nav className="v-svc-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/" onMouseEnter={() => setMode('link')} onMouseLeave={() => setMode('default')}>
-            Home
-          </Link>
-          <span>/</span>
-          <span>Templates</span>
-        </nav>
-
-        <div className="v-svc-hero-meta">
-          <span>[ TEMPLATES / VANAILA ATELIER ]</span>
-          <span>DESIGN-FIRST / PRODUCTION-READY</span>
-          <span className="v-svc-status">COLLECTION IN PROGRESS</span>
-        </div>
-
-        <h1 className="v-svc-h1">
-          Ready-made sites,
-          <br />
-          <em>built to last.</em>
-          <br />
-          Not themes.
-          <br />
-          <em>Systems.</em>
-        </h1>
-
-        <div className="v-svc-hero-foot">
-          <p>
-            Every Vanaila template is engineered with the full design system — motion, layout,
-            and typography tuned for conversion and clarity. Pick a foundation. Own it completely.
-          </p>
-          <div className="v-svc-actions">
-            <a
-              href="#collection"
-              className="v-svc-btn-primary"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              <span>Browse collection</span>
-              <span>-&gt;</span>
-            </a>
-            <Link
-              href="/atelier"
-              className="v-svc-btn-ghost"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
-            >
-              Vanaila Studio
-            </Link>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* Stats bar */}
-      <Reveal as="section" className="v-svc-block v-svc-block-cream">
-        <div className="v-svc-block-marker">
-          <span className="v-svc-block-n">01</span>
-          <span className="v-svc-block-tag">What you get</span>
-        </div>
-        <div className="v-svc-block-head">
-          <h2>Not a starter kit. A finished product.</h2>
-          <span className="v-svc-block-sub">Built on the Vanaila design system</span>
-        </div>
-        <div className="v-svc-deliverables">
-          {[
-            { k: 'Design system', v: 'Every template ships with the full Vanaila token set — spacing, typography, motion, colour.' },
-            { k: 'Scroll animations', v: 'Reveal and stagger primitives baked in. No external animation libraries.' },
-            { k: 'Fully editable', v: 'Plain React and Tailwind. No black-box theme system. Your devs can change anything.' },
-          ].map((item) => (
-            <article className="v-svc-deliverable" key={item.k}>
-              <div className="v-svc-deliverable-header">
-                <span>◎</span>
-                <span className="v-svc-deliverable-bar" />
-              </div>
-              <h3>{item.k}</h3>
-              <p>{item.v}</p>
-            </article>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* Collection grid */}
-      <section className="v-svc-block v-svc-block-ink" id="collection">
-        <Reveal>
-          <div className="v-svc-block-marker">
-            <span className="v-svc-block-n">02</span>
-            <span className="v-svc-block-tag">Collection</span>
-          </div>
-          <div className="v-svc-block-head">
-            <h2>
-              {templates.length === 0
-                ? 'The first drop is coming.'
-                : `${templates.length} template${templates.length === 1 ? '' : 's'} available.`}
-            </h2>
-            <span className="v-svc-block-sub">Vanaila Atelier originals</span>
-          </div>
-        </Reveal>
-
-        {templates.length > 0 && (
-          <div className="v-tmpl-filters">
-            <div className="v-tmpl-search-wrap">
-              <span className="v-tmpl-search-icon" aria-hidden>⌕</span>
-              <input
-                className="v-tmpl-search"
-                type="search"
-                placeholder="Search templates…"
-                value={searchQuery}
-                maxLength={MAX_QUERY_LEN}
-                autoComplete="off"
-                spellCheck={false}
-                onChange={(e) => setSearchQuery(sanitizeQuery(e.target.value))}
-                aria-label="Search templates"
-              />
-              {searchQuery && (
-                <button
-                  className="v-tmpl-search-clear"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search"
-                  type="button"
-                >
-                  ×
-                </button>
-              )}
-            </div>
-            <div className="v-tmpl-cats" role="group" aria-label="Filter by category">
-              <button
-                className={`v-tmpl-cat${activeCategory === null ? ' is-active' : ''}`}
-                onClick={() => setActiveCategory(null)}
-                type="button"
-              >
-                All
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  className={`v-tmpl-cat${activeCategory === cat ? ' is-active' : ''}`}
-                  onClick={() => setActiveCategory(cat)}
-                  type="button"
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-            {(searchQuery || activeCategory) && (
-              <p className="v-tmpl-filter-count">
-                {filtered.length === 0
-                  ? 'No templates match.'
-                  : `${filtered.length} of ${templates.length} shown`}
-              </p>
-            )}
-          </div>
-        )}
-
-        {templates.length === 0 ? (
-          <EmptyState />
-        ) : filtered.length === 0 ? (
-          <div className="v-tmpl-empty">
-            <span className="v-tmpl-empty-glyph">◎</span>
-            <h3>No match found.</h3>
-            <p>Try a different search term or clear the category filter.</p>
-          </div>
-        ) : (
-          <StaggerGroup className="v-tmpl-grid">
-            {filtered.map((template) => (
-              <TemplateCard key={template.slug} template={template} />
-            ))}
-          </StaggerGroup>
-        )}
+        <Corners />
       </section>
 
-      {/* CTA */}
-      <Reveal as="section" className="v-svc-cta">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, i) => (
-            <span key={i} />
-          ))}
-        </div>
-        <span className="v-svc-cta-eye">[ CUSTOM BUILD ]</span>
-        <h2>
-          Need something
-          <br />
-          <span className="v-svc-cta-blue">bespoke?</span>
-        </h2>
-        <div className="v-svc-cta-foot">
-          <p>
-            Templates are a starting point. If your brief calls for something entirely custom,
-            Vanaila Atelier builds from scratch.
+      <section className="b-sec b-stack" data-tone="paper" id="designs">
+        <div className="b-head">
+          <h2 className="b-h2">What kind of business is it for?</h2>
+          <div role="group" aria-label="Filter designs by business" className="b-pills">
+            {[null, ...templateGroups].map((option) => (
+              <button
+                key={option ?? 'all'}
+                type="button"
+                className="b-pill"
+                aria-pressed={option === group}
+                onClick={() => setGroup(option)}
+              >
+                {option ?? 'All designs'}{' '}
+                <span className="tpl-n">
+                  {option ? templates.filter((template) => template.group === option).length : templates.length}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="sr-only" aria-live="polite">
+            Showing {shown.length} of {matching.length} designs
           </p>
-          <div className="v-svc-cta-actions">
-            <Link
-              href="/contact?interest=template"
-              className="v-svc-btn-primary v-svc-btn-primary-lg"
-              onMouseEnter={() => setMode('link')}
-              onMouseLeave={() => setMode('default')}
+        </div>
+
+        <div className="b-cards tpl-grid" ref={gridRef}>
+          {shown.map((template) => {
+            const isPicked = template.slug === picked;
+            return (
+              <article key={template.slug} className="b-card tpl-card" data-tone="white">
+                <Link href={`/templates/${template.slug}`} tabIndex={-1} aria-hidden="true" data-cursor="view">
+                  <img src={template.previewImage} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+                </Link>
+                <h3 className="b-h4">
+                  {template.name} <span>{template.trade}</span>
+                </h3>
+                <p>{template.description}</p>
+                <div className="tpl-do">
+                  <button type="button" className="b-pill" aria-pressed={isPicked} onClick={() => choose(template.slug)}>
+                    {isPicked ? 'Chosen' : 'Choose this one'}
+                    <span className="sr-only"> {template.name}</span>
+                  </button>
+                  <Link className="b-link" href={`/templates/${template.slug}`}>
+                    See it live<span className="sr-only"> {template.name}</span>
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+          <article className="b-card tpl-none" data-tone="pink">
+            <h3 className="b-h3">None of these fit?</h3>
+            <p>Tell us what your business does. We can design your website from scratch and quote it before we start.</p>
+            <Action
+              href={whatsApp('Hi Vanaila, I looked at the templates but I need my own design. My business is:')}
+              track="Templates own design"
             >
-              <span>Start a project</span>
-              <span>-&gt;</span>
-            </Link>
+              Describe your business
+            </Action>
+          </article>
+        </div>
+
+        {hidden > 0 ? (
+          <button type="button" className="b-btn b-btn--lg tpl-more" onClick={() => setShowAll(true)}>
+            Show {hidden} more designs
+          </button>
+        ) : null}
+      </section>
+
+      {choice ? (
+        <section className="b-sec" data-tone="plum" id="yours">
+          <div className="b-two b-two--mid">
+            <div className="b-col tpl-pick">
+              <h2 className="b-h2--big" ref={pickRef} tabIndex={-1}>
+                {picked ? `Your pick: ${choice.name}.` : `Start with ${choice.name}?`}
+              </h2>
+              <img
+                src={choice.previewImage}
+                alt={`${choice.name} website design`}
+                width={1440}
+                height={900}
+                loading="lazy"
+                decoding="async"
+              />
+              <a className="b-link" href="#designs">
+                Choose another design
+              </a>
+            </div>
+            <div className="b-card tpl-ask" data-tone="white">
+              <h3 className="b-h4" id="tpl-need">
+                What do you need?
+              </h3>
+              <div role="group" aria-labelledby="tpl-need" className="tpl-opts">
+                {needs.map(({ label, price }, index) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className="b-pill"
+                    aria-pressed={index === need}
+                    onClick={() => setNeed(index)}
+                  >
+                    <span>{label}</span> <span>{price}</span>
+                  </button>
+                ))}
+              </div>
+              <label className="b-field">
+                Your business name
+                <input
+                  className="b-input"
+                  type="text"
+                  placeholder="For example, Dapur Bu Rini"
+                  autoComplete="organization"
+                  maxLength={80}
+                  value={business}
+                  onChange={(event) => setBusiness(event.target.value)}
+                />
+              </label>
+              <div className="b-well" aria-live="polite">
+                {message}
+              </div>
+              <Action href={whatsApp(message)} track={`Templates pick: ${choice.name}`}>
+                Send this on WhatsApp
+              </Action>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="b-sec b-stack" data-tone="lilac">
+        <div className="b-head">
+          <h2 className="b-h2">From picture to your own website.</h2>
+        </div>
+        <ol className="b-steps">
+          <li>
+            <h3 className="b-h4">Choose a design</h3>
+            <p>Send us its name on WhatsApp. Torn between two? Send both.</p>
+          </li>
+          <li>
+            <h3 className="b-h4">Agree on the price</h3>
+            <p>Tell us which pages and features you need. You get a fixed quote before work starts.</p>
+          </li>
+          <li>
+            <h3 className="b-h4">Send your content</h3>
+            <p>Your logo, words and pictures replace the samples in the design.</p>
+          </li>
+          <li>
+            <h3 className="b-h4">Own the result</h3>
+            <p>The website and its code are yours to keep.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section className="b-sec" data-tone="white">
+        <div className="b-two">
+          <h2 className="b-h2">Before you choose.</h2>
+          <div className="b-faq">
+            {questions.map(({ ask, answer }, index) => (
+              <details key={ask} open={index === 0}>
+                <summary>{ask}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
           </div>
         </div>
-      </Reveal>
+      </section>
+
+      <Closing tone="mango" title="Found one you like?">
+        <Action
+          href={whatsApp(picked ? message : 'Hi Vanaila, I found a website design I like:')}
+          track="Templates closing"
+          className="b-btn b-btn--lg"
+        >
+          Send us your pick
+        </Action>
+        <span>A founder replies within 24 business hours.</span>
+      </Closing>
     </main>
   );
 }

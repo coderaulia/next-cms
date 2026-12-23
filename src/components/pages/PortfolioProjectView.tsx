@@ -1,8 +1,13 @@
-import { SymbolIcon } from '@/components/ui/symbol-icon';
-import type { PortfolioProject } from '@/features/cms/types';
+import type { CSSProperties } from 'react';
+
+import { Action, Closing, Corners, HeroCut } from '@/components/brand';
+import { servicePricesMillion } from '@/config/offers';
+import type { PortfolioProject, ServiceDetailPageId } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
-import { Reveal } from '@/components/animations/Reveal';
+import { AnswerPicker, WhatsAppAction } from './AskOnWhatsApp';
+import { hasRealCover, isOwnProject, ownProjectInfo, ProjectGrid, titleText } from './listing';
+import './work-detail.css';
 
 type PortfolioProjectViewProps = {
   project: PortfolioProject;
@@ -13,187 +18,254 @@ type PortfolioProjectViewProps = {
   } | null;
 };
 
+type ServiceCopy = {
+  cta: string;
+  link: string;
+  cost: string;
+  question: string;
+  /** Button text, then how it continues "I want …" in the message. */
+  answers: Array<[string, string]>;
+  closing: string;
+};
+
+const price = (id: ServiceDetailPageId) => `IDR ${servicePricesMillion[id]} million`;
+const fixedQuote = 'You get a fixed quote before we start, and the code is yours.';
+
+const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
+  'service-website-development': {
+    cta: 'Get a website like this',
+    link: 'How we build business websites',
+    cost: `Business websites start at ${price('service-website-development')} for a landing page. ${fixedQuote}`,
+    question: 'What should your website do first?',
+    answers: [
+      ['Show what we offer', 'a website that shows what we offer'],
+      ['Bring in bookings', 'a website that brings in bookings'],
+      ['Sell products online', 'a website that sells our products'],
+      ['Something else', 'a website']
+    ],
+    closing: 'Your website could look this good.'
+  },
+  'service-secure-online-shops': {
+    cta: 'Get a shop like this',
+    link: 'How we build online shops',
+    cost: `Online shops start at ${price('service-secure-online-shops')} for a small business. Extra features are quoted before we start.`,
+    question: 'What should your shop do first?',
+    answers: [
+      ['Sell to local buyers', 'an online shop for local buyers'],
+      ['Reach buyers abroad', 'an online shop for buyers abroad'],
+      ['Add to our marketplace store', 'our own online shop next to our marketplace store'],
+      ['Something else', 'an online shop']
+    ],
+    closing: 'Your shop could look this good.'
+  },
+  'service-custom-business-tools': {
+    cta: 'Get a tool like this',
+    link: 'How we build business tools',
+    cost: `Custom business tools start at ${price('service-custom-business-tools')}. ${fixedQuote}`,
+    question: 'What should your tool fix first?',
+    answers: [
+      ['Replace our spreadsheets', 'a tool that replaces our spreadsheets'],
+      ['Track team targets', 'a tool that tracks team targets'],
+      ['Show clear reports', 'a tool that shows clear reports'],
+      ['Something else', 'a business tool']
+    ],
+    closing: 'Your team could have this too.'
+  },
+  'service-mobile-business-app': {
+    cta: 'Get an app like this',
+    link: 'How we build mobile apps',
+    cost: `Mobile apps start at ${price('service-mobile-business-app')}. ${fixedQuote}`,
+    question: 'What should your app do first?',
+    answers: [
+      ['Take orders', 'an app that takes orders'],
+      ['Take bookings', 'an app that takes bookings'],
+      ['Help our team at work', 'an app that helps our team at work'],
+      ['Something else', 'a mobile app']
+    ],
+    closing: 'Your app could be next.'
+  },
+  'service-official-business-email': {
+    cta: 'Set up my business email',
+    link: 'How we set up business email',
+    cost: `Business email setup starts at ${price('service-official-business-email')}. You get a fixed quote before we start.`,
+    question: 'What do you need first?',
+    answers: [
+      ['Email on our own domain', 'email on our own domain'],
+      ['Move our old email', 'to move our old email'],
+      ['Something else', 'help with business email']
+    ],
+    closing: 'Your email could look this official.'
+  }
+};
+
+const clientQuotes: Record<string, { text: string; name: string; role: string }> = {
+  'maza-adventure': {
+    text: 'Excellent service, and fast. Everything I wanted on my business website was delivered well.',
+    name: 'Hawin',
+    role: 'CEO, Maza Adventure'
+  }
+};
+
 export function PortfolioProjectView({ project, related, relatedServiceLink = null }: PortfolioProjectViewProps) {
-  const gallery = project.gallery.length > 0 ? project.gallery : [project.coverImage].filter(Boolean);
+  const own = isOwnProject(project) ? ownProjectInfo(project) : null;
+  const copy = serviceCopy[project.relatedServicePageIds?.[0] ?? 'service-website-development'] ?? serviceCopy['service-website-development'];
+  const quote = clientQuotes[project.seo.slug];
+  const message = (want: string) => `Hi Vanaila, I saw your ${project.title} project. I want ${want}.`;
+  const picture = hasRealCover(project.coverImage);
+  const gallery = project.gallery.filter((url) => hasRealCover(url) && url !== project.coverImage);
+
+  const facts = [
+    // Our own products have no client.
+    ['Client', own ? '' : project.clientName],
+    ['Service', project.serviceType],
+    ['Industry', project.industry]
+  ].filter(([, value]) => value);
+  const story = [
+    ['The problem', project.challenge],
+    ['What we built', project.solution],
+    [own ? 'The result' : 'What changed', project.outcome]
+  ].filter(([, value]) => value);
+
+  const mainAction = (place: string, large = false) => {
+    const className = large ? 'b-btn b-btn--lg' : 'b-btn';
+    return own ? (
+      <Action href={project.projectUrl} track={`Project ${place}: ${project.title}`} className={className}>
+        {own.cta}
+      </Action>
+    ) : (
+      <WhatsAppAction message={message(copy.answers[copy.answers.length - 1][1])} track={`Project ${place}: ${project.title}`} className={className}>
+        {copy.cta}
+      </WhatsAppAction>
+    );
+  };
+
+  const factList = (
+    <dl className="wk-facts">
+      {facts.map(([name, value]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const liveSite = /^https?:/.test(project.projectUrl) ? (
+    <Action className="b-link" href={project.projectUrl} track={`Project live site: ${project.title}`}>
+      Visit the live site
+    </Action>
+  ) : null;
 
   return (
-    <main className="bg-slate-50/30">
-      <Reveal as="section" className="relative h-[60vh] min-h-[500px] w-full overflow-hidden bg-deepSlate">
-        {project.coverImage ? (
-          <img
-            src={project.coverImage}
-            alt={project.title}
-            className="absolute inset-0 w-full h-full object-cover opacity-40"
-            decoding="async"
-          />
-        ) : null}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-deepSlate/20 to-deepSlate/60" />
-
-        <div className="relative h-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col justify-end pb-24">
-          <div className="glass-panel p-8 md:p-12 max-w-4xl rounded-[2.5rem] bg-white/90 backdrop-blur-2xl shadow-2xl border border-white/40">
-            <div className="flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-electricBlue/10 border border-electricBlue/20 text-electricBlue text-[10px] font-bold uppercase tracking-widest mb-8 w-fit">
-              <span>{project.serviceType || 'Implementation'}</span>
-              <span>•</span>
-              <span>{project.industry || 'Industry'}</span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-display font-black text-deepSlate leading-tight mb-6 tracking-tighter">
-              {project.title}
-            </h1>
-            <p className="text-slate-600 text-lg font-light leading-relaxed mb-8">{project.summary}</p>
-            <div className="flex flex-wrap gap-3">
-              {project.tags.map((tag) => (
-                <span
-                  key={`${project.id}-${tag}`}
-                  className="px-3 py-1 bg-slate-50 border border-slate-100 rounded-full text-[9px] font-bold uppercase tracking-wider text-slate-500"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+    <main className="pg-work-detail">
+      <section
+        className={`b-hero${picture ? '' : ' b-hero--plain'}`}
+        data-tone="plum"
+        style={{ '--next': 'var(--b-paper)' } as CSSProperties}
+      >
+        <div className="b-hero__top">
+          <nav className="b-crumb" aria-label="Breadcrumb">
+            <Link href="/portfolio">Client work</Link>
+            <span aria-current="page">{project.title}</span>
+          </nav>
+          <h1 className={`b-h1 wk-h1${project.title.length > 28 ? ' wk-h1--long' : ''}`}>{titleText(project.title)}</h1>
+          <p className="b-lead wk-lead">{project.summary}</p>
         </div>
-      </Reveal>
+        {picture ? (
+          <>
+            <div className="b-stage">
+              <div className="b-say">
+                {factList}
+                {mainAction('hero')}
+                {liveSite}
+              </div>
+              <img className="b-screen" src={project.coverImage} alt={`${project.title} project`} fetchPriority="high" />
+            </div>
+            <HeroCut />
+          </>
+        ) : (
+          <>
+            <div className="wk-line">
+              {factList}
+              <div className="b-col">
+                {mainAction('hero')}
+                {liveSite}
+              </div>
+            </div>
+            <Corners />
+          </>
+        )}
+      </section>
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-24">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <article className="admin-card lg:col-span-2">
-            <h2>Challenge</h2>
-            <p>{project.challenge || 'No challenge details provided yet.'}</p>
-          </article>
-          <article className="admin-card">
-            <h2>Client</h2>
-            <p>{project.clientName || 'Confidential client'}</p>
-            <p className="admin-subtle">{project.serviceType || 'Implementation'}</p>
-            <p className="admin-subtle">{project.industry || 'Industry not specified'}</p>
+      {story.length > 0 ? (
+        <section className="b-sec wk-story" data-tone="paper">
+          {story.map(([heading, text]) => (
+            <div className="b-two" key={heading}>
+              <h2 className="b-h2">{heading}</h2>
+              <p>{text}</p>
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      {gallery.length > 0 ? (
+        <section className="b-sec b-stack" data-tone={quote ? 'white' : 'sky'}>
+          <h2 className="b-h2">A closer look.</h2>
+          <div className="wk-gallery">
+            {gallery.map((url, index) => (
+              <img key={url} src={url} alt={`${project.title}, picture ${index + 2}`} loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {quote ? (
+        <section className="b-sec wk-praise" data-tone="pink">
+          <figure>
+            <blockquote>“{quote.text}”</blockquote>
+            <figcaption>
+              <strong>{quote.name}</strong>, {quote.role}
+            </figcaption>
+          </figure>
+        </section>
+      ) : null}
+
+      <section className="b-sec" data-tone="lilac">
+        <div className="b-two b-two--mid">
+          <div className="b-col">
+            <h2 className="b-h2--big">What would yours cost?</h2>
+            <p className="b-lead wk-lead">{copy.cost}</p>
             {relatedServiceLink ? (
-              <Link href={relatedServiceLink.href} className="v2-btn v2-btn-secondary">
-                View {relatedServiceLink.label}
+              <Link className="b-link" href={relatedServiceLink.href}>
+                {copy.link}
               </Link>
             ) : null}
-            {project.projectUrl && (!relatedServiceLink || project.projectUrl !== relatedServiceLink.href) ? (
-              <Link
-                href={project.projectUrl}
-                className="v2-btn v2-btn-secondary"
-                {...(project.projectUrl.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })}
-              >
-                {project.projectUrl.includes('/templates/') ? 'View Live Template' : project.projectUrl.startsWith('/') ? 'Open Project Link' : 'Visit Project'}
-              </Link>
-            ) : null}
-          </article>
-          <article className="admin-card lg:col-span-3">
-            <h2>Solution</h2>
-            <p>{project.solution || 'No solution details provided yet.'}</p>
-          </article>
-          <article className="admin-card lg:col-span-3">
-            <h2>Outcome</h2>
-            <p>{project.outcome || 'No outcome details provided yet.'}</p>
-          </article>
+          </div>
+          <AnswerPicker
+            question={copy.question}
+            heading="h3"
+            options={copy.answers.map(([label, want]) => ({ label, message: message(want) }))}
+            cta="Send this on WhatsApp"
+            track={`Project picker: ${project.title}`}
+          />
         </div>
       </section>
 
-      {gallery.length > 0 ? (
-        <Reveal as="section" className="pb-24">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <h2 className="text-3xl font-display font-black text-deepSlate mb-8">Project Gallery</h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              {gallery.map((imageUrl, index) => (
-                <div key={`${project.id}-gallery-${index}`} className="rounded-[2rem] overflow-hidden border border-slate-100 bg-white shadow-lg shadow-slate-200/60">
-                  <img
-                    src={imageUrl}
-                    alt={`${project.title} visual ${index + 1}`}
-                    className="w-full h-full object-cover"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      ) : null}
-
       {related.length > 0 ? (
-        <Reveal as="section" className="bg-white border-t border-slate-100 py-24">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="flex justify-between items-end mb-12">
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-electricBlue mb-4">More Projects</h4>
-                <h2 className="text-4xl font-display font-black text-deepSlate">
-                  Related <span className="text-electricBlue italic">Case Studies</span>
-                </h2>
-              </div>
-              <Link href="/portfolio" className="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-deepSlate transition-colors">
-                View All
-                <SymbolIcon className="text-sm" name="arrow_forward" />
-              </Link>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {related.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/portfolio/${item.seo.slug}`}
-                  className="glass-panel p-4 rounded-[2rem] bg-white hover:shadow-xl transition-all"
-                >
-                  <div className="aspect-video rounded-[1.5rem] bg-slate-100 overflow-hidden mb-4">
-                    {item.coverImage ? (
-                      <img
-                        src={item.coverImage}
-                        alt={item.title}
-                        className="w-full h-full object-cover"
-                        decoding="async"
-                        loading="lazy"
-                      />
-                    ) : null}
-                  </div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-electricBlue mb-2">
-                    {item.serviceType || 'Implementation'}
-                  </p>
-                  <h3 className="text-lg font-display font-black text-deepSlate leading-tight mb-2">{item.title}</h3>
-                  <p className="text-slate-500 text-sm">{item.summary}</p>
-                </Link>
-              ))}
-            </div>
+        <section className="b-sec b-stack" data-tone="paper">
+          <div className="wk-tools__top">
+            <h2 className="b-h2">See more of our work.</h2>
+            <Link className="b-link" href="/portfolio">
+              All projects
+            </Link>
           </div>
-        </Reveal>
+          <ProjectGrid projects={related} />
+        </section>
       ) : null}
 
-      <Reveal as="section" className="v-svc-cta">
-        <div className="v-svc-grid" aria-hidden>
-          {Array.from({ length: 12 }).map((_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-        <span className="v-svc-cta-eye">[ BUILD WITH US ]</span>
-        <h2>
-          Have a similar project
-          <br />
-          <span className="v-svc-cta-blue">in mind?</span>
-        </h2>
-        <div className="v-svc-cta-foot">
-          <p>
-            From custom web applications to scalable digital infrastructure, we deliver production-ready code with guaranteed milestones and 100% IP ownership.
-          </p>
-          <div className="v-svc-cta-actions">
-            <Link
-              href="/contact?interest=portfolio"
-              className="v-svc-btn-primary v-svc-btn-primary-lg"
-              data-analytics-event="cta_click"
-              data-analytics-label="Portfolio detail footer primary CTA"
-            >
-              <span>Start your project brief</span>
-              <span>-&gt;</span>
-            </Link>
-            <Link
-              href="/services"
-              className="v-svc-btn-ghost"
-              data-analytics-event="cta_click"
-              data-analytics-label="Portfolio detail footer services CTA"
-            >
-              Explore services
-            </Link>
-          </div>
-        </div>
-      </Reveal>
+      <Closing tone="violet" title={own ? 'Have a look for yourself.' : copy.closing}>
+        {mainAction('closing', true)}
+        {own ? null : <span>A founder replies within 24 business hours.</span>}
+      </Closing>
     </main>
   );
 }

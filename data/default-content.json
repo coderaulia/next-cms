@@ -14,27 +14,21 @@
     "navigation": {
       "headerLinks": [
         {
-          "id": "nav-home",
-          "label": "Home",
-          "href": "/",
-          "enabled": true
-        },
-        {
-          "id": "nav-about",
-          "label": "About",
-          "href": "/about",
-          "enabled": true
-        },
-        {
           "id": "nav-services",
           "label": "Services",
           "href": "/service",
           "enabled": true
         },
         {
-          "id": "nav-hris",
-          "label": "HRIS",
-          "href": "/hris",
+          "id": "nav-portfolio",
+          "label": "Client work",
+          "href": "/portfolio",
+          "enabled": true
+        },
+        {
+          "id": "nav-templates",
+          "label": "Templates",
+          "href": "/templates",
           "enabled": true
         },
         {
@@ -44,15 +38,9 @@
           "enabled": true
         },
         {
-          "id": "nav-partnership",
-          "label": "Partnership",
-          "href": "/partnership",
-          "enabled": true
-        },
-        {
-          "id": "nav-portfolio",
-          "label": "Portfolio",
-          "href": "/portfolio",
+          "id": "nav-about",
+          "label": "About",
+          "href": "/about",
           "enabled": true
         }
       ],
@@ -60,27 +48,21 @@
       "headerCtaHref": "/contact",
       "footerNavigatorLinks": [
         {
-          "id": "footer-nav-home",
-          "label": "Home",
-          "href": "/",
-          "enabled": true
-        },
-        {
           "id": "footer-nav-about",
-          "label": "About Us",
+          "label": "About",
           "href": "/about",
           "enabled": true
         },
         {
-          "id": "footer-nav-services",
-          "label": "Services",
-          "href": "/service",
+          "id": "footer-nav-products",
+          "label": "All products",
+          "href": "/products",
           "enabled": true
         },
         {
-          "id": "footer-nav-hris",
-          "label": "Vanaila HRIS",
-          "href": "/hris",
+          "id": "footer-nav-portfolio",
+          "label": "Client work",
+          "href": "/portfolio",
           "enabled": true
         },
         {
@@ -100,25 +82,13 @@
           "label": "Contact",
           "href": "/contact",
           "enabled": true
-        },
-        {
-          "id": "footer-nav-portfolio",
-          "label": "Portfolio",
-          "href": "/portfolio",
-          "enabled": true
-        },
-        {
-          "id": "footer-nav-products",
-          "label": "Products",
-          "href": "/products",
-          "enabled": true
         }
       ],
       "footerServiceLinks": [
         {
-          "id": "footer-service-vanailachat",
-          "label": "VanailaChat",
-          "href": "/vanailachat",
+          "id": "footer-service-psikotest",
+          "label": "Psikotest",
+          "href": "/psikotest",
           "enabled": true
         },
         {
@@ -128,15 +98,15 @@
           "enabled": true
         },
         {
-          "id": "footer-service-psikotest",
-          "label": "Psikotest",
-          "href": "/psikotest",
+          "id": "footer-service-flowraze",
+          "label": "Flowraze",
+          "href": "/flowraze",
           "enabled": true
         },
         {
-          "id": "footer-service-flowraze",
-          "label": "Flowraze CRM",
-          "href": "/flowraze",
+          "id": "footer-service-lms",
+          "label": "Vanaila LMS",
+          "href": "/lms",
           "enabled": true
         },
         {
@@ -146,9 +116,9 @@
           "enabled": true
         },
         {
-          "id": "footer-service-lms",
-          "label": "Vanaila LMS",
-          "href": "/lms",
+          "id": "footer-service-vanailachat",
+          "label": "VanailaChat",
+          "href": "/vanailachat",
           "enabled": true
         },
         {
@@ -159,38 +129,38 @@
         },
         {
           "id": "footer-service-web",
-          "label": "Website Development",
+          "label": "Business websites",
           "href": "/website-development",
+          "enabled": true
+        },
+        {
+          "id": "footer-service-shop",
+          "label": "Online shops",
+          "href": "/secure-online-shops",
+          "enabled": true
+        },
+        {
+          "id": "footer-service-tools",
+          "label": "Custom business tools",
+          "href": "/custom-business-tools",
+          "enabled": true
+        },
+        {
+          "id": "footer-service-mobile",
+          "label": "Mobile apps",
+          "href": "/mobile-business-app",
+          "enabled": true
+        },
+        {
+          "id": "footer-service-email",
+          "label": "Business email",
+          "href": "/official-business-email",
           "enabled": true
         },
         {
           "id": "footer-service-templates",
           "label": "Templates",
           "href": "/templates",
-          "enabled": true
-        },
-        {
-          "id": "footer-service-shop",
-          "label": "Secure Online Shops",
-          "href": "/secure-online-shops",
-          "enabled": true
-        },
-        {
-          "id": "footer-service-mobile",
-          "label": "Mobile Business App",
-          "href": "/mobile-business-app",
-          "enabled": true
-        },
-        {
-          "id": "footer-service-email",
-          "label": "Official Business Email",
-          "href": "/official-business-email",
-          "enabled": true
-        },
-        {
-          "id": "footer-service-tools",
-          "label": "Custom Business Tools",
-          "href": "/custom-business-tools",
           "enabled": true
         }
       ]
@@ -291,12 +261,12 @@
   "pages": {
     "home": {
       "id": "home",
-      "title": "Faster Tech. Smarter Work. Scaled Results.",
+      "title": "What's slowing your business down today?",
       "navLabel": "Home",
       "published": true,
       "seo": {
-        "metaTitle": "Vanaila Digital | Web Development, Custom Software & Business Automation",
-        "metaDescription": "Vanaila Digital helps growing companies scale with high-performance websites, custom web applications, ecommerce platforms, and digital tools.",
+        "metaTitle": "Vanaila | HR, Hiring, CRM and Custom Software in Indonesia",
+        "metaDescription": "Ready-made software for hiring, HR, sales and training, plus websites, online shops and custom business tools. Clear starting prices from Bogor, Indonesia.",
         "slug": "",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -318,21 +288,21 @@
           "type": "hero",
           "enabled": true,
           "theme": "light",
-          "badge": "Engineering-First Digital Agency",
-          "titlePrimary": "High-Performance Websites & Custom Software.",
-          "titleAccent": "Built to Scale Your Revenue.",
-          "description": "Vanaila Digital engineers lightning-fast websites, custom business tools, and scalable web applications for ambitious companies. Shipped in weeks, built to perform, with zero technical debt.",
-          "primaryCtaLabel": "Start your project brief",
+          "badge": "",
+          "titlePrimary": "What's slowing your business down today?",
+          "titleAccent": "",
+          "description": "Software for hiring, HR, sales and training, plus custom builds.",
+          "primaryCtaLabel": "Chat on WhatsApp",
           "primaryCtaHref": "/contact",
           "primaryCtaStyle": "primary",
-          "secondaryCtaLabel": "Explore 30+ case studies",
+          "secondaryCtaLabel": "See client work",
           "secondaryCtaHref": "/portfolio",
           "secondaryCtaStyle": "secondary"
         },
         {
           "id": "home-values",
           "type": "value_triplet",
-          "enabled": true,
+          "enabled": false,
           "theme": "light",
           "items": [
             {
@@ -360,47 +330,47 @@
           "type": "solutions_grid",
           "enabled": true,
           "theme": "mist",
-          "heading": "Our Solutions",
-          "subheading": "Engineered solutions for modern business infrastructure. We build for performance, scale, and uncompromising quality.",
+          "heading": "Software shaped like your business.",
+          "subheading": "We design and build it around your workflow, with a fixed quote before we start. You own the code.",
           "items": [
             {
               "id": "solution-01",
               "number": "01",
-              "title": "Professional Business Website",
-              "text": "Clean, fast-loading digital authority. We architect modern websites built to convert and scale.",
-              "ctaLabel": "Brand authority",
+              "title": "Business websites",
+              "text": "A clear website that brings enquiries, from one landing page to a full company site.",
+              "ctaLabel": "See prices",
               "ctaHref": "/website-development"
             },
             {
-              "id": "solution-02",
+              "id": "solution-03",
               "number": "02",
-              "title": "Custom Business Tools",
-              "text": "Bespoke automation systems engineered to streamline internal workflows and reduce operational friction.",
-              "ctaLabel": "Automation",
-              "ctaHref": "/custom-business-tools"
+              "title": "Online shops",
+              "text": "A shop your customers can order from without asking the price first.",
+              "ctaLabel": "See prices",
+              "ctaHref": "/secure-online-shops"
             },
             {
-              "id": "solution-03",
+              "id": "solution-02",
               "number": "03",
-              "title": "Secure Online Shops",
-              "text": "Robust commerce systems built for secure payments and performance-driven growth.",
-              "ctaLabel": "Revenue growth",
-              "ctaHref": "/secure-online-shops"
+              "title": "Custom business tools",
+              "text": "Internal software for the work your team still does in spreadsheets.",
+              "ctaLabel": "See prices",
+              "ctaHref": "/custom-business-tools"
             },
             {
               "id": "solution-04",
               "number": "04",
-              "title": "Mobile Business App",
-              "text": "Professional iOS and Android experiences with responsive architecture and native-feel interaction.",
-              "ctaLabel": "Custom access",
+              "title": "Mobile apps",
+              "text": "An app for your customers or your field team.",
+              "ctaLabel": "See prices",
               "ctaHref": "/mobile-business-app"
             },
             {
               "id": "solution-05",
               "number": "05",
-              "title": "Official Business Email",
-              "text": "Complete domain and email setup engineered for deliverability and professional trust.",
-              "ctaLabel": "Professionalization",
+              "title": "Business email setup",
+              "text": "Email at your own domain, set up so it reaches the inbox.",
+              "ctaLabel": "See prices",
               "ctaHref": "/official-business-email"
             }
           ]
@@ -408,7 +378,7 @@
         {
           "id": "home-why",
           "type": "why_split",
-          "enabled": true,
+          "enabled": false,
           "theme": "blue-soft",
           "heading": "Why Vanaila Digital?",
           "description": "We don't just build software; we build the engine for your future growth. Here's what sets our consultancy apart.",
@@ -446,7 +416,7 @@
         {
           "id": "home-logos",
           "type": "logo_cloud",
-          "enabled": true,
+          "enabled": false,
           "theme": "light",
           "heading": "Trusted by Innovators",
           "logos": [
@@ -481,10 +451,10 @@
           "type": "primary_cta",
           "enabled": true,
           "theme": "blue-soft",
-          "heading": "Ready to Scale?",
-          "accentText": "Partner with an engineering team that builds for compounding growth.",
-          "description": "Tell us what you are building. We will deliver a technical roadmap, realistic timeline, and fixed-scope investment quote within 24 hours.",
-          "ctaLabel": "Claim your free project consultation",
+          "heading": "Tell us what hurts. We'll fix it.",
+          "accentText": "",
+          "description": "A founder replies within 24 business hours.",
+          "ctaLabel": "Chat on WhatsApp",
           "ctaHref": "/contact",
           "ctaStyle": "primary"
         }
@@ -492,12 +462,12 @@
     },
     "about": {
       "id": "about",
-      "title": "About Our Team",
+      "title": "About Vanaila",
       "navLabel": "About",
       "published": true,
       "seo": {
-        "metaTitle": "About Vanaila Digital | Engineering-First Digital Partner",
-        "metaDescription": "Learn about Vanaila Digital, an engineering team with 8+ years experience building scalable software, high-speed websites, and business systems.",
+        "metaTitle": "About Vanaila Digital | Software Company in Bogor",
+        "metaDescription": "Vanaila Digital is a software team in Bogor, Indonesia. We make our own products and build websites and custom software for small and growing businesses.",
         "slug": "about",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -511,14 +481,44 @@
       },
       "sections": [
         {
+          "id": "about-hero",
+          "heading": "We built every product we sell.",
+          "body": "Vanaila is a software company in Bogor, Indonesia. We make our own products for hiring, HR, sales and training, and we build custom software when nothing ready‑made fits.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
           "id": "about-story",
-          "heading": "A practical team focused on execution",
-          "body": "We combine content, engineering, and SEO to deliver compounding results for service businesses.",
-          "ctaLabel": "Read our blog",
-          "ctaHref": "/blog",
-          "mediaImage": "https://placehold.co/960x640/png",
-          "mediaAlt": "A practical team focused on execution",
+          "heading": "Good looks or good software? Take both.",
+          "body": "We started because too many businesses had to choose: a website that looked good, or one that worked. We put both in the same build.\n\nThe aim has not changed. Fast, reliable software should be normal for a small business too.",
+          "ctaLabel": "See our client work",
+          "ctaHref": "/portfolio",
+          "mediaImage": "/portfolio/maza.jpg",
+          "mediaAlt": "The Maza Adventure website, built by Vanaila",
           "layout": "split",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "about-cta",
+          "heading": "Got a question?|Ask a founder.",
+          "body": "You get a reply within 24 business hours.",
+          "ctaLabel": "Chat on WhatsApp",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
@@ -534,8 +534,8 @@
       "navLabel": "Services",
       "published": true,
       "seo": {
-        "metaTitle": "Digital Services | Website, Custom Software, Ecommerce, Mobile Apps",
-        "metaDescription": "Explore Vanaila Digital services: website development, custom business tools, secure online shops, mobile apps, and business email infrastructure.",
+        "metaTitle": "Digital Services: Websites, Ecommerce, Mobile Apps | Vanaila",
+        "metaDescription": "Website development, online shops, custom software, mobile app services and business email. See the starting price of each and get a fixed quote.",
         "slug": "service",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -551,12 +551,12 @@
       "sections": [
         {
           "id": "service-offers",
-          "heading": "Services built for measurable growth",
-          "body": "We provide page strategy, CMS implementation, technical SEO, and analytics reporting.",
-          "ctaLabel": "Start a project",
+          "heading": "What should we build for you?",
+          "body": "Pick what you need and see where the price starts. No call needed.",
+          "ctaLabel": "Send this on WhatsApp",
           "ctaHref": "/contact",
-          "mediaImage": "https://placehold.co/960x640/png",
-          "mediaAlt": "Services built for measurable growth",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
@@ -565,7 +565,7 @@
           }
         }
       ],
-      "updatedAt": "2026-05-16T05:25:39.095Z"
+      "updatedAt": "2026-12-23T07:10:29.000Z"
     },
     "product-hris": {
       "id": "product-hris",
@@ -573,11 +573,11 @@
       "navLabel": "HRIS",
       "published": true,
       "seo": {
-        "metaTitle": "Vanaila HRIS | Performance Management Software for Indonesian Teams",
-        "metaDescription": "Manage appraisals, KPI reviews, probation workflows, PIP tracking, and HR document generation in one role-aware HRIS platform.",
+        "metaTitle": "Vanaila HRIS | KPI, Reviews and HR Letters in One Record",
+        "metaDescription": "Human Resource Information System for Indonesian teams: KPIs, skill assessments, probation and HR letters in one record. From IDR 5 million, lifetime.",
         "slug": "hris",
         "canonical": "",
-        "socialImage": "https://placehold.co/1200x630/png",
+        "socialImage": "/hris/hris-documents.jpeg",
         "noIndex": false,
         "keywords": [
           "hris indonesia",
@@ -927,8 +927,8 @@
       "navLabel": "Website Development",
       "published": true,
       "seo": {
-        "metaTitle": "Website Development Services | Fast, SEO-Ready Business Websites",
-        "metaDescription": "Get a fast, responsive, SEO-ready business website built for conversions and long-term growth.",
+        "metaTitle": "Website Development Services for Business | Vanaila",
+        "metaDescription": "Business website design and development from IDR 1.5 million. Fast loading, ready for SEO, with a fixed quote before we start. You own the code.",
         "slug": "website-development",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -943,12 +943,12 @@
       "sections": [
         {
           "id": "hero",
-          "heading": "Website Development|Engineering Your Digital Growth",
-          "body": "Transform your online presence into a performance-driven asset. We build infrastructure that scales with your ambition.",
-          "ctaLabel": "Engineering Excellence Since 2018",
+          "heading": "Customers look you up first.|Give them a good reason to call.",
+          "body": "We design and build your business website, so people see what you do and how to reach you.",
+          "ctaLabel": "Get a website quote",
           "ctaHref": "/contact",
-          "mediaImage": "",
-          "mediaAlt": "",
+          "mediaImage": "/portfolio/maza.jpg",
+          "mediaAlt": "Maza Adventure website, built by Vanaila",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -957,55 +957,70 @@
           }
         },
         {
-          "id": "plan-1",
-          "heading": "Startup",
-          "body": "5 Premium Pages\nMobile-First Responsive Design\nCore Web Vitals Optimized\nStandard CMS Integration",
-          "ctaLabel": "Base Tier",
+          "id": "plan-landing",
+          "heading": "Landing page",
+          "body": "One page with one clear goal\nMade for phones first\nA clear way to contact you",
+          "ctaLabel": "For one offer, one campaign or a first step online.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 3.5M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 1.5 million",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Select Package"
+            "accent": "Ask about this plan"
           }
         },
         {
-          "id": "plan-2",
-          "heading": "Professional",
-          "body": "Up to 12 Advanced Pages\nCustom UX/UI Research\nTechnical SEO Architecture\nConversion Rate Optimization\nAPI Integration",
-          "ctaLabel": "Growth Tier",
+          "id": "plan-1",
+          "heading": "Company site",
+          "body": "5 pages\nMade for phones first\nBuilt to load fast\nEdit the content yourself",
+          "ctaLabel": "For a business that needs a proper home online.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 7.5M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 3.5 million",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Get Started Now"
+            "accent": "Ask about this plan"
           }
         },
         {
-          "id": "plan-3",
-          "heading": "Enterprise",
-          "body": "Unlimited Build & Pages\nCustom Backend Engineering\nEnterprise-Grade Security\nDedicated DevOps Support",
-          "ctaLabel": "Scale Tier",
+          "id": "plan-2",
+          "heading": "Growing site",
+          "body": "Up to 12 pages\nDesign based on user research\nTechnical setup for Google search\nPages planned to win enquiries\nConnects to your other systems",
+          "ctaLabel": "For companies that want enquiries from search.",
           "ctaHref": "/contact",
-          "mediaImage": "Infrastructure Focus",
-          "mediaAlt": "Custom Pricing",
+          "mediaImage": "",
+          "mediaAlt": "IDR 7.5 million",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Contact Architecture Team"
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-3",
+          "heading": "Large site",
+          "body": "As many pages as you need\nCustom features behind the scenes\nExtra security\nDedicated server support",
+          "ctaLabel": "For many pages, many editors or special functions.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "Custom quote",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "why-intro",
-          "heading": "Why Choose Vanaila?",
-          "body": "Differentiation",
-          "ctaLabel": "Differentiation",
+          "heading": "A website should answer before you do.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1018,9 +1033,9 @@
         },
         {
           "id": "why-1",
-          "heading": "24-Hour SLA",
-          "body": "Critical technical support and updates with guaranteed response windows.",
-          "ctaLabel": "schedule",
+          "heading": "People get it quickly",
+          "body": "Clear pages say what you sell, who it is for and what to do next.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1033,9 +1048,9 @@
         },
         {
           "id": "why-2",
-          "heading": "8+ Years Pedigree",
-          "body": "A decade of engineering experience building digital assets.",
-          "ctaLabel": "history_edu",
+          "heading": "It works in their hand",
+          "body": "We design for the phone screen first, then for the desktop.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1048,9 +1063,9 @@
         },
         {
           "id": "why-3",
-          "heading": "Best Price Guarantee",
-          "body": "Premium engineering at competitive rates.",
-          "ctaLabel": "verified",
+          "heading": "You can change it yourself",
+          "body": "With the Company site plan and its content editor, you update your pages without calling a developer.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1063,9 +1078,9 @@
         },
         {
           "id": "why-4",
-          "heading": "Ecosystem Ready",
-          "body": "Modular builds designed for your existing stack.",
-          "ctaLabel": "hub",
+          "heading": "It belongs to you",
+          "body": "You own the code. Take it to another developer whenever you like.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1078,9 +1093,9 @@
         },
         {
           "id": "lifecycle-intro",
-          "heading": "Development Lifecycle",
-          "body": "Methodology",
-          "ctaLabel": "Methodology",
+          "heading": "From first chat to live site.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1093,9 +1108,9 @@
         },
         {
           "id": "lifecycle-1",
-          "heading": "Discovery",
-          "body": "Requirements and business audit",
-          "ctaLabel": "search",
+          "heading": "Talk",
+          "body": "You tell us about your business, your customers and your goal.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1108,9 +1123,9 @@
         },
         {
           "id": "lifecycle-2",
-          "heading": "Architecture",
-          "body": "Technical design and sitemap",
-          "ctaLabel": "architecture",
+          "heading": "Plan",
+          "body": "We agree on the pages and what goes on each one.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1123,9 +1138,9 @@
         },
         {
           "id": "lifecycle-3",
-          "heading": "Development",
-          "body": "Clean engineering and UI build",
-          "ctaLabel": "code",
+          "heading": "Build",
+          "body": "We design and build the site with your content.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1138,9 +1153,9 @@
         },
         {
           "id": "lifecycle-4",
-          "heading": "QA & Testing",
-          "body": "Stress test and UX validation",
-          "ctaLabel": "fact_check",
+          "heading": "Check",
+          "body": "We test the site and how easy it is to use.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1153,9 +1168,9 @@
         },
         {
           "id": "lifecycle-5",
-          "heading": "Deployment",
-          "body": "Go-live and cloud configuration",
-          "ctaLabel": "rocket_launch",
+          "heading": "Go live",
+          "body": "We put it online and set up the hosting.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1168,12 +1183,12 @@
         },
         {
           "id": "cta",
-          "heading": "Ready to Build Your|Digital Future?",
-          "body": "Whether you are a scaling startup or an established enterprise, technical clarity will guide your next breakthrough.",
-          "ctaLabel": "Book a Strategy Call",
+          "heading": "Ready to be easy to find?",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Get a website quote",
           "ctaHref": "/contact",
-          "mediaImage": "/contact",
-          "mediaAlt": "Get a Free Technical Audit",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -1182,7 +1197,7 @@
           }
         }
       ],
-      "updatedAt": "2026-05-16T05:25:39.094Z"
+      "updatedAt": "2026-12-23T07:10:29.000Z"
     },
     "service-custom-business-tools": {
       "id": "service-custom-business-tools",
@@ -1190,8 +1205,8 @@
       "navLabel": "Custom Business Tools",
       "published": true,
       "seo": {
-        "metaTitle": "Custom Business Tools | Workflow Automation and Internal Systems",
-        "metaDescription": "Build custom dashboards, internal tools, and workflow automation systems tailored to your business operations.",
+        "metaTitle": "Custom Business Tools and Workflow Automation | Vanaila",
+        "metaDescription": "Internal dashboards, workflow automation and custom software built around how your team works. From IDR 5.5 million, fixed quote first.",
         "slug": "custom-business-tools",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -1206,12 +1221,12 @@
       "sections": [
         {
           "id": "hero",
-          "heading": "Custom Business Tools|Automate Your Unique Workflows",
-          "body": "We build bespoke internal tools and automation systems that become the technical backbone of your operations.",
-          "ctaLabel": "Engineering Excellence Since 2018",
+          "heading": "Your spreadsheet has had enough.|Build the tool instead.",
+          "body": "We turn the job your team repeats by hand into one tool, built around the way you already work.",
+          "ctaLabel": "Describe your process",
           "ctaHref": "/contact",
-          "mediaImage": "",
-          "mediaAlt": "",
+          "mediaImage": "/portfolio/hris/employees.jpeg",
+          "mediaAlt": "Staff directory in an HR tool built by Vanaila",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -1221,54 +1236,54 @@
         },
         {
           "id": "plan-1",
-          "heading": "Process Boost",
-          "body": "Workflow Automation\nInternal Dashboard\nAPI Integration\nStandard Maintenance Support",
-          "ctaLabel": "Automation Tier",
+          "heading": "One process",
+          "body": "The workflow runs automatically\nA dashboard for your team\nConnects to another system\nStandard maintenance support",
+          "ctaLabel": "Take a single repeated job off your team’s desk.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 5.5M",
-          "layout": "stacked",
-          "theme": {
-            "background": "#f9fafb",
-            "text": "#111827",
-            "accent": "Select Package"
-          }
-        },
-        {
-          "id": "plan-2",
-          "heading": "Operational Core",
-          "body": "Comprehensive Ops Portal\nRole-Based Access Control\nComplex Database Architecture\nCustom Reporting",
-          "ctaLabel": "Infrastructure Tier",
-          "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 12.5M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 5.5 million",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Build My System"
+            "accent": "Ask about this plan"
           }
         },
         {
-          "id": "plan-3",
-          "heading": "Enterprise Hub",
-          "body": "Legacy Modernization\nSecure Data Pipelines\nCustom AI Integration\nPriority Support",
-          "ctaLabel": "Ecosystem Tier",
+          "id": "plan-2",
+          "heading": "Whole operation",
+          "body": "One portal for daily operations\nAccess by role\nA database planned around your data\nReports made for you",
+          "ctaLabel": "Put daily work, data and approvals in one place.",
           "ctaHref": "/contact",
-          "mediaImage": "Architecture Focus",
-          "mediaAlt": "Custom Pricing",
+          "mediaImage": "",
+          "mediaAlt": "IDR 12.5 million",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Architect Our Solution"
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-3",
+          "heading": "Many systems",
+          "body": "Old systems rebuilt\nSecure data flow between systems\nAI added where you need it\nPriority support",
+          "ctaLabel": "Replace old software and join up the rest.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "Custom quote",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "why-intro",
-          "heading": "Engineered for Efficiency",
-          "body": "Differentiation",
-          "ctaLabel": "Differentiation",
+          "heading": "Built around you, not the other way round.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1281,9 +1296,9 @@
         },
         {
           "id": "why-1",
-          "heading": "Rapid ROI",
-          "body": "Tools pay for themselves by reducing manual time.",
-          "ctaLabel": "bolt",
+          "heading": "Type it once",
+          "body": "Your tool can share data with Slack, Google Workspace and your CRM.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1296,9 +1311,9 @@
         },
         {
           "id": "why-2",
-          "heading": "Bank-Grade Security",
-          "body": "Strict encryption and audit protocols.",
-          "ctaLabel": "security",
+          "heading": "Everyone sees their part",
+          "body": "Roles decide who can view, edit and approve.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1311,9 +1326,9 @@
         },
         {
           "id": "why-3",
-          "heading": "Custom Tailored",
-          "body": "No generic templates. Built for your logic.",
-          "ctaLabel": "settings_suggest",
+          "heading": "Your process stays yours",
+          "body": "We start from how your team works today. No generic template.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1326,9 +1341,9 @@
         },
         {
           "id": "why-4",
-          "heading": "Ecosystem Integration",
-          "body": "Sync with Slack, GWS, and your CRM stack.",
-          "ctaLabel": "sync_alt",
+          "heading": "It belongs to you",
+          "body": "You own the code. Take it to another developer whenever you like.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1341,9 +1356,9 @@
         },
         {
           "id": "lifecycle-intro",
-          "heading": "Development Lifecycle",
-          "body": "Methodology",
-          "ctaLabel": "Methodology",
+          "heading": "From messy process to working tool.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1356,9 +1371,9 @@
         },
         {
           "id": "lifecycle-1",
-          "heading": "Workflow Audit",
-          "body": "Identify manual bottlenecks",
-          "ctaLabel": "troubleshoot",
+          "heading": "Watch",
+          "body": "We look at how the job is done now and where it gets stuck.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1371,9 +1386,9 @@
         },
         {
           "id": "lifecycle-2",
-          "heading": "Database Design",
-          "body": "Data integrity architecture",
-          "ctaLabel": "schema",
+          "heading": "Map",
+          "body": "We plan the data, so nothing gets lost or doubled.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1386,9 +1401,9 @@
         },
         {
           "id": "lifecycle-3",
-          "heading": "Core Engineering",
-          "body": "Bespoke logic and backend",
-          "ctaLabel": "terminal",
+          "heading": "Build",
+          "body": "We build the tool around your rules.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1401,9 +1416,9 @@
         },
         {
           "id": "lifecycle-4",
-          "heading": "Stress Testing",
-          "body": "QA in real-world scenarios",
-          "ctaLabel": "bug_report",
+          "heading": "Try",
+          "body": "We test it with the situations your team really meets.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1416,9 +1431,9 @@
         },
         {
           "id": "lifecycle-5",
-          "heading": "Deployment",
-          "body": "Secure migration and training",
-          "ctaLabel": "dns",
+          "heading": "Switch",
+          "body": "We move your data over and train your team.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1431,12 +1446,12 @@
         },
         {
           "id": "cta",
-          "heading": "Ready to automate your|operational friction?",
-          "body": "Turn technical complexity into a competitive advantage.",
-          "ctaLabel": "Book a Strategy Call",
+          "heading": "Tell us the job nobody likes.",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Describe your process",
           "ctaHref": "/contact",
-          "mediaImage": "/contact",
-          "mediaAlt": "Get a Free Technical Audit",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -1445,7 +1460,7 @@
           }
         }
       ],
-      "updatedAt": "2026-05-16T05:25:39.095Z"
+      "updatedAt": "2026-12-23T07:10:29.000Z"
     },
     "service-secure-online-shops": {
       "id": "service-secure-online-shops",
@@ -1453,8 +1468,8 @@
       "navLabel": "Secure Online Shops",
       "published": true,
       "seo": {
-        "metaTitle": "Secure Online Shop Development | Ecommerce Website Solutions",
-        "metaDescription": "Launch a secure ecommerce website with reliable payments, inventory sync, and performance-focused architecture.",
+        "metaTitle": "Online Shop Development with WooCommerce | Vanaila",
+        "metaDescription": "Ecommerce website development for small and growing sellers, from IDR 3.5 million. Payments, stock sync and a secure online store.",
         "slug": "secure-online-shops",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -1469,12 +1484,12 @@
       "sections": [
         {
           "id": "hero",
-          "heading": "Secure Online Shops|Your 24/7 Global Sales Machine",
-          "body": "We build robust systems designed for conversion and scalability. Secure, fast, and engineered to grow your brand.",
-          "ctaLabel": "Engineering Excellence Since 2018",
+          "heading": "Stop selling one chat at a time.|Open a shop that stays open.",
+          "body": "Customers see your products and prices on their own, even while you are busy packing.",
+          "ctaLabel": "Get a shop quote",
           "ctaHref": "/contact",
-          "mediaImage": "",
-          "mediaAlt": "",
+          "mediaImage": "/portfolio/Greenretech.jpg",
+          "mediaAlt": "Greenretech online shop, built by Vanaila",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -1483,55 +1498,70 @@
           }
         },
         {
-          "id": "plan-1",
-          "heading": "The Startup Shop",
-          "body": "WooCommerce Setup\nUp to 50 Products\nWhatsApp Integration\nPerformance Optimization",
-          "ctaLabel": "Beginner Started",
+          "id": "plan-small-shop",
+          "heading": "Small shop",
+          "body": "Your products with photos and prices\nMade for phones first\nProduct count and way of ordering agreed in your quote",
+          "ctaLabel": "For UMKM and first-time online sellers.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 6.5M",
-          "layout": "stacked",
-          "theme": {
-            "background": "#f9fafb",
-            "text": "#111827",
-            "accent": "Select Plan"
-          }
-        },
-        {
-          "id": "plan-2",
-          "heading": "The Growth Merchant",
-          "body": "Headless Ecommerce\nAutomated Payments\nInventory Sync\nSecurity Layer\nAdvanced Analytics",
-          "ctaLabel": "Modern Architecture",
-          "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 18.5M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 3.5 million",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Scale My Store"
+            "accent": "Ask about this plan"
           }
         },
         {
-          "id": "plan-3",
-          "heading": "The Enterprise Retailer",
-          "body": "Custom Frontends\nNative Mobile Apps\nLoyalty Systems\nB2B Portals",
-          "ctaLabel": "Bespoke Ecosystem",
+          "id": "plan-1",
+          "heading": "Starter shop",
+          "body": "Built on WooCommerce\nUp to 50 products\nWhatsApp connected\nBuilt to load fast",
+          "ctaLabel": "For sellers with a steady catalogue.",
           "ctaHref": "/contact",
-          "mediaImage": "Architecture Focus",
-          "mediaAlt": "Custom Pricing",
+          "mediaImage": "",
+          "mediaAlt": "IDR 6.5 million",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Consult Enterprise"
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-2",
+          "heading": "Growing shop",
+          "body": "Automatic payments\nStock kept in sync\nExtra security layer\nDetailed sales analytics\nA custom-built storefront",
+          "ctaLabel": "For shops where manual work slows sales.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "IDR 18.5 million",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-3",
+          "heading": "Large retail",
+          "body": "A storefront designed for you\nYour own mobile app\nA loyalty programme\nA portal for business buyers",
+          "ctaLabel": "For brands with resellers or loyal members.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "Custom quote",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "why-intro",
-          "heading": "Built for Reliability & Speed",
-          "body": "Differentiation",
-          "ctaLabel": "Differentiation",
+          "heading": "Less chasing. More packing.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1544,9 +1574,9 @@
         },
         {
           "id": "why-1",
-          "heading": "8+ Years Reliability",
-          "body": "High-uptime sales platforms for diverse industries.",
-          "ctaLabel": "verified_user",
+          "heading": "Payments your buyers know",
+          "body": "We connect Midtrans for buyers in Indonesia and Stripe for buyers abroad.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1559,9 +1589,9 @@
         },
         {
           "id": "why-2",
-          "heading": "Ecosystem Experts",
-          "body": "Seamless local payment and logistics integration.",
-          "ctaLabel": "storefront",
+          "heading": "Stock that matches the shelf",
+          "body": "With stock sync, the shop and your inventory show the same number.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1574,9 +1604,9 @@
         },
         {
           "id": "why-3",
-          "heading": "Best Price Guarantee",
-          "body": "Maximum performance per cost ratio.",
-          "ctaLabel": "payments",
+          "heading": "Delivery that fits Indonesia",
+          "body": "We can connect the local logistics services your customers already use.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1589,9 +1619,9 @@
         },
         {
           "id": "why-4",
-          "heading": "The 24-Hour SLA",
-          "body": "Rapid response for critical ecommerce incidents.",
-          "ctaLabel": "support_agent",
+          "heading": "It belongs to you",
+          "body": "You own the code. Take it to another developer whenever you like.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1604,9 +1634,9 @@
         },
         {
           "id": "lifecycle-intro",
-          "heading": "Development Lifecycle",
-          "body": "Methodology",
-          "ctaLabel": "Methodology",
+          "heading": "From product list to first order.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1619,9 +1649,9 @@
         },
         {
           "id": "lifecycle-1",
-          "heading": "Strategy & Audit",
-          "body": "Inventory and goal mapping",
-          "ctaLabel": "strategy",
+          "heading": "List",
+          "body": "We go through your products, stock and sales goals.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1634,9 +1664,9 @@
         },
         {
           "id": "lifecycle-2",
-          "heading": "Infrastructure",
-          "body": "Server and stack selection",
-          "ctaLabel": "storage",
+          "heading": "Choose",
+          "body": "We pick the shop system and hosting that fit your size.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1649,9 +1679,9 @@
         },
         {
           "id": "lifecycle-3",
-          "heading": "UX & Design",
-          "body": "High-conversion interfaces",
-          "ctaLabel": "brush",
+          "heading": "Design",
+          "body": "We design the product pages and the way to buy.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1664,9 +1694,9 @@
         },
         {
           "id": "lifecycle-4",
-          "heading": "Integration",
-          "body": "Payments and logistics sync",
-          "ctaLabel": "sync",
+          "heading": "Connect",
+          "body": "We link the payments and delivery in your plan.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1679,9 +1709,9 @@
         },
         {
           "id": "lifecycle-5",
-          "heading": "Launch & Support",
-          "body": "Go-live and maintenance",
-          "ctaLabel": "rocket",
+          "heading": "Open",
+          "body": "We launch the shop and support you after it opens.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1694,12 +1724,12 @@
         },
         {
           "id": "cta",
-          "heading": "Ready to dominate the|digital market?",
-          "body": "Build a shop that sells while you sleep with reliable ecommerce infrastructure.",
-          "ctaLabel": "Book a Strategy Call",
+          "heading": "Send us your product list.",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Get a shop quote",
           "ctaHref": "/contact",
-          "mediaImage": "/contact",
-          "mediaAlt": "Get a Free Technical Audit",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -1708,7 +1738,7 @@
           }
         }
       ],
-      "updatedAt": "2026-05-16T05:25:39.095Z"
+      "updatedAt": "2026-12-23T07:10:29.000Z"
     },
     "service-mobile-business-app": {
       "id": "service-mobile-business-app",
@@ -1716,8 +1746,8 @@
       "navLabel": "Mobile Business App",
       "published": true,
       "seo": {
-        "metaTitle": "Mobile Business App Development | iOS and Android Solutions",
-        "metaDescription": "Develop mobile business apps for iOS and Android with scalable backend integration and smooth user experience.",
+        "metaTitle": "Mobile App Development for iOS and Android | Vanaila",
+        "metaDescription": "Business mobile app development with React Native: one app for iPhone and Android, published in both stores. From IDR 15 million.",
         "slug": "mobile-business-app",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -1732,9 +1762,9 @@
       "sections": [
         {
           "id": "hero",
-          "heading": "Mobile Business App|Native Power, Cross-Platform Speed",
-          "body": "Reach users where they spend time with native-performing iOS and Android applications from a unified codebase.",
-          "ctaLabel": "Engineering Excellence Since 2018",
+          "heading": "Your business, one tap away.",
+          "body": "We build one app that runs on both iPhone and Android, then help you get it into the stores.",
+          "ctaLabel": "Get an app quote",
           "ctaHref": "/contact",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1747,54 +1777,54 @@
         },
         {
           "id": "plan-1",
-          "heading": "App Launchpad",
-          "body": "React Native Framework\niOS & Android\nCore Business Features\nStore Deployment",
-          "ctaLabel": "MVP Tier",
+          "heading": "First app",
+          "body": "One app for iPhone and Android\nYour core features\nBuilt with React Native\nPublished in both stores",
+          "ctaLabel": "Put your main idea in people’s hands.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 15.0M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 15 million",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Select Kickstart"
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "plan-2",
-          "heading": "Advanced Native",
-          "body": "Custom UI/UX\nPush Notifications\nOffline Sync\nBiometric Auth\nStore Approval Support",
-          "ctaLabel": "Engagement Tier",
+          "heading": "Everyday app",
+          "body": "Design made for your brand\nPush notifications\nWorks offline, then syncs\nFingerprint or face login\nHelp with store approval",
+          "ctaLabel": "For customers or staff who open it often.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 35.0M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 35 million",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Build Premium App"
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "plan-3",
-          "heading": "Enterprise Native",
-          "body": "Complex Backend Integration\nPayment SDKs\nCustom Analytics\nMulti-Region Hosting",
-          "ctaLabel": "Ecosystem Tier",
+          "heading": "Connected app",
+          "body": "Links to complex systems\nPayments inside the app\nCustom analytics\nHosting in several regions",
+          "ctaLabel": "For apps tied to payments and company systems.",
           "ctaHref": "/contact",
-          "mediaImage": "Infrastructure Focus",
-          "mediaAlt": "Custom Pricing",
+          "mediaImage": "",
+          "mediaAlt": "Custom quote",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Consult Architect"
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "why-intro",
-          "heading": "Why Go Mobile with Us?",
-          "body": "Differentiation",
-          "ctaLabel": "Differentiation",
+          "heading": "One app. Both kinds of phone.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1807,9 +1837,9 @@
         },
         {
           "id": "why-1",
-          "heading": "Single Base, Dual Power",
-          "body": "One codebase for both iOS and Android.",
-          "ctaLabel": "speed",
+          "heading": "Built once, not twice",
+          "body": "iPhone and Android share the same code, so you pay for one build.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1822,9 +1852,9 @@
         },
         {
           "id": "why-2",
-          "heading": "High-Fidelity UX",
-          "body": "Native-feel navigation and smooth interactions.",
-          "ctaLabel": "vibration",
+          "heading": "Feels right on a phone",
+          "body": "Menus and gestures behave the way people expect.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1837,9 +1867,9 @@
         },
         {
           "id": "why-3",
-          "heading": "Cloud-Synced",
-          "body": "Real-time sync between web and mobile.",
-          "ctaLabel": "cloud_done",
+          "heading": "In step with your website",
+          "body": "Data can sync between your app and the web in real time.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1852,9 +1882,9 @@
         },
         {
           "id": "why-4",
-          "heading": "App Store Ready",
-          "body": "We handle submission and optimization flows.",
-          "ctaLabel": "verified",
+          "heading": "We handle the stores",
+          "body": "We take care of submitting the app to the App Store and Google Play.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1867,9 +1897,9 @@
         },
         {
           "id": "lifecycle-intro",
-          "heading": "Development Lifecycle",
-          "body": "Methodology",
-          "ctaLabel": "Methodology",
+          "heading": "From sketch to app store.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1882,9 +1912,9 @@
         },
         {
           "id": "lifecycle-1",
-          "heading": "UX Wireframing",
-          "body": "User journey and interaction design",
-          "ctaLabel": "draw",
+          "heading": "Sketch",
+          "body": "We draw each screen and how people move through it.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1897,9 +1927,9 @@
         },
         {
           "id": "lifecycle-2",
-          "heading": "Native Dev",
-          "body": "Cross-platform programming",
-          "ctaLabel": "phone_android",
+          "heading": "Build",
+          "body": "We build the app for iPhone and Android together.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1912,9 +1942,9 @@
         },
         {
           "id": "lifecycle-3",
-          "heading": "Backend Bridge",
-          "body": "API and infrastructure sync",
-          "ctaLabel": "api",
+          "heading": "Connect",
+          "body": "We link it to your data and systems.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1927,9 +1957,9 @@
         },
         {
           "id": "lifecycle-4",
-          "heading": "Alpha/Beta Test",
-          "body": "Feedback-driven quality loops",
-          "ctaLabel": "touch_app",
+          "heading": "Test",
+          "body": "People try it, tell us what feels wrong, and we fix it.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1942,9 +1972,9 @@
         },
         {
           "id": "lifecycle-5",
-          "heading": "Store Launch",
-          "body": "Deployment to app stores",
-          "ctaLabel": "publish",
+          "heading": "Launch",
+          "body": "We submit it to the app stores.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -1957,12 +1987,12 @@
         },
         {
           "id": "cta",
-          "heading": "Ready to put your brand|in their pocket?",
-          "body": "Discuss your mobile strategy and start building high-performance apps today.",
-          "ctaLabel": "Book a Strategy Call",
+          "heading": "Got an app idea? Test it on us.",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Get an app quote",
           "ctaHref": "/contact",
-          "mediaImage": "/contact",
-          "mediaAlt": "Get a Free Technical Audit",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -1971,7 +2001,7 @@
           }
         }
       ],
-      "updatedAt": "2026-05-16T05:25:39.095Z"
+      "updatedAt": "2026-12-23T07:10:29.000Z"
     },
     "service-official-business-email": {
       "id": "service-official-business-email",
@@ -1979,8 +2009,8 @@
       "navLabel": "Official Business Email",
       "published": true,
       "seo": {
-        "metaTitle": "Official Business Email Setup | Secure Domain Email Infrastructure",
-        "metaDescription": "Set up secure domain-based business email with SPF, DKIM, and DMARC for stronger trust and deliverability.",
+        "metaTitle": "Business Email Setup with Google Workspace | Vanaila",
+        "metaDescription": "Email on your own domain, set up with Google Workspace, SPF, DKIM and DMARC. We help move your old mailbox. From IDR 1.5 million.",
         "slug": "official-business-email",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -1995,9 +2025,9 @@
       "sections": [
         {
           "id": "hero",
-          "heading": "Official Business Email|Establish Instant Trust & Authority",
-          "body": "We architect professional Google Workspace and custom domain email infrastructure for secure business communication.",
-          "ctaLabel": "Engineering Excellence Since 2018",
+          "heading": "Still sending quotes from @gmail.com?",
+          "body": "Get an address with your business name on it. We set up Google Workspace and move your old email across.",
+          "ctaLabel": "Set up my email",
           "ctaHref": "/contact",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2010,54 +2040,54 @@
         },
         {
           "id": "plan-1",
-          "heading": "Pro Identity",
-          "body": "GWS Setup\nDNS Configuration\nEmail Migration Support\nSpam Protection",
-          "ctaLabel": "Starter Tier",
+          "heading": "Own address",
+          "body": "Google Workspace setup\nDomain settings done for you\nHelp moving your old email\nSpam protection",
+          "ctaLabel": "For owners and small teams who need to look the part.",
           "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 1.5M",
-          "layout": "stacked",
-          "theme": {
-            "background": "#f9fafb",
-            "text": "#111827",
-            "accent": "Get Started"
-          }
-        },
-        {
-          "id": "plan-2",
-          "heading": "Corporate Comm",
-          "body": "Unlimited User Guide\nAdvanced Security Protocols\nSignature Design\nShared Calendars\nDeliverability Monitoring",
-          "ctaLabel": "Authority Tier",
-          "ctaHref": "/contact",
-          "mediaImage": "Starting From",
-          "mediaAlt": "IDR 4.5M",
+          "mediaImage": "",
+          "mediaAlt": "IDR 1.5 million",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Professionalize Now"
+            "accent": "Ask about this plan"
           }
         },
         {
-          "id": "plan-3",
-          "heading": "Secure Infrastructure",
-          "body": "Full DLP Setup\nArchival & eDiscovery\nPhishing Simulation\nManaged Security",
-          "ctaLabel": "Enterprise Tier",
+          "id": "plan-2",
+          "heading": "Whole company",
+          "body": "A guide for all your users\nAdvanced security settings\nMatching email signatures\nShared calendars\nDelivery monitoring",
+          "ctaLabel": "For teams that write to customers every day.",
           "ctaHref": "/contact",
-          "mediaImage": "Security Focus",
-          "mediaAlt": "Custom Pricing",
+          "mediaImage": "",
+          "mediaAlt": "IDR 4.5 million",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
-            "accent": "Secure My Domain"
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-3",
+          "heading": "High security",
+          "body": "Data loss prevention\nEmail archive and legal search\nPhishing tests for your staff\nSecurity managed for you",
+          "ctaLabel": "For companies with strict rules on data.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "Custom quote",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
           }
         },
         {
           "id": "why-intro",
-          "heading": "Professionalism by Design",
-          "body": "Differentiation",
-          "ctaLabel": "Differentiation",
+          "heading": "A small change customers notice.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2070,9 +2100,9 @@
         },
         {
           "id": "why-1",
-          "heading": "100% Trust Factor",
-          "body": "Domain-based identity improves response rates.",
-          "ctaLabel": "verified",
+          "heading": "They know it is you",
+          "body": "Your name after the @ tells people the message comes from your business.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2085,9 +2115,9 @@
         },
         {
           "id": "why-2",
-          "heading": "Inbox Defense",
-          "body": "SPF, DKIM, and DMARC for anti-spam deliverability.",
-          "ctaLabel": "security",
+          "heading": "Less chance of spam",
+          "body": "We set up SPF, DKIM and DMARC. These records help prove that a message is really yours.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2100,9 +2130,9 @@
         },
         {
           "id": "why-3",
-          "heading": "Seamless GWS",
-          "body": "Industry-standard collaboration and security tooling.",
-          "ctaLabel": "laptop_mac",
+          "heading": "Same inbox everywhere",
+          "body": "Read on your phone, reply on your laptop. Everything stays in sync.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2115,9 +2145,9 @@
         },
         {
           "id": "why-4",
-          "heading": "Device Sync",
-          "body": "Perfect sync across desktop and mobile clients.",
-          "ctaLabel": "sync",
+          "heading": "More than email",
+          "body": "Google Workspace also gives your team shared calendars and cloud storage.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2130,9 +2160,9 @@
         },
         {
           "id": "lifecycle-intro",
-          "heading": "Development Lifecycle",
-          "body": "Methodology",
-          "ctaLabel": "Methodology",
+          "heading": "From old address to new.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2145,9 +2175,9 @@
         },
         {
           "id": "lifecycle-1",
-          "heading": "Domain Audit",
-          "body": "DNS health and status checks",
-          "ctaLabel": "domain",
+          "heading": "Check",
+          "body": "We look at your domain and its current settings.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2160,9 +2190,9 @@
         },
         {
           "id": "lifecycle-2",
-          "heading": "Identity Setup",
-          "body": "GWS and user provisioning",
-          "ctaLabel": "badge",
+          "heading": "Create",
+          "body": "We set up Google Workspace and an account for each person.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2175,9 +2205,9 @@
         },
         {
           "id": "lifecycle-3",
-          "heading": "Security Protocols",
-          "body": "DKIM, SPF, and DMARC config",
-          "ctaLabel": "key",
+          "heading": "Protect",
+          "body": "We add the records that guard your domain name.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2190,9 +2220,9 @@
         },
         {
           "id": "lifecycle-4",
-          "heading": "Migration",
-          "body": "Transition existing mailbox data",
-          "ctaLabel": "move_to_inbox",
+          "heading": "Move",
+          "body": "We bring your existing email across.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2205,9 +2235,9 @@
         },
         {
           "id": "lifecycle-5",
-          "heading": "Verification",
-          "body": "Deliverability testing and QA",
-          "ctaLabel": "alternate_email",
+          "heading": "Test",
+          "body": "We check that your messages arrive where they should.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2220,12 +2250,12 @@
         },
         {
           "id": "cta",
-          "heading": "Ready to professionalize|your communication?",
-          "body": "Set up secure, high-authority email infrastructure and communicate with confidence.",
-          "ctaLabel": "Book a Strategy Call",
+          "heading": "Put your name after the @.",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Set up my email",
           "ctaHref": "/contact",
-          "mediaImage": "/contact",
-          "mediaAlt": "Get a Free Technical Audit",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -2234,7 +2264,7 @@
           }
         }
       ],
-      "updatedAt": "2026-05-16T05:25:39.095Z"
+      "updatedAt": "2026-12-23T07:10:29.000Z"
     },
     "partnership": {
       "id": "partnership",
@@ -2242,8 +2272,8 @@
       "navLabel": "Partnership",
       "published": true,
       "seo": {
-        "metaTitle": "Partnership Program | Agency & Technical Alliance with Vanaila Digital",
-        "metaDescription": "Partner with Vanaila Digital through referral and technical alliance programs to deliver high-performance digital solutions.",
+        "metaTitle": "Partnership Program: Referral and White Label | Vanaila",
+        "metaDescription": "Refer a client to Vanaila Digital, sell our white-label development under your own brand, or put your product in our client projects.",
         "slug": "partnership",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -2258,10 +2288,10 @@
       "sections": [
         {
           "id": "hero",
-          "heading": "Build the Future|Scale with Vanaila.",
-          "body": "Join our network of elite technical agencies and referral partners. Let us deliver extraordinary digital infrastructure together.",
-          "ctaLabel": "Ecosystem Partnership",
-          "ctaHref": "/partnership",
+          "heading": "Know a business that needs software?",
+          "body": "Introduce them to us. We quote it and build it, and you earn 30% of the net project profit.",
+          "ctaLabel": "",
+          "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
           "layout": "stacked",
@@ -2273,9 +2303,9 @@
         },
         {
           "id": "program-intro",
-          "heading": "Partnership Tracks",
-          "body": "Choose the model that fits your team and growth strategy.",
-          "ctaLabel": "Program",
+          "heading": "Three ways to work with us.",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2288,10 +2318,10 @@
         },
         {
           "id": "program-1",
-          "heading": "Referral Alpha",
-          "body": "Earn commissions by connecting clients with our engineering services.",
-          "ctaLabel": "handshake",
-          "ctaHref": "/contact",
+          "heading": "Refer a client",
+          "body": "For consultants, agencies and anyone people ask for advice.",
+          "ctaLabel": "",
+          "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
           "layout": "stacked",
@@ -2303,13 +2333,13 @@
         },
         {
           "id": "program-2",
-          "heading": "Technical Alliance",
-          "body": "Embed our lead architects into your project workflow with white-label support.",
-          "ctaLabel": "hub",
-          "ctaHref": "/contact",
+          "heading": "We build, your name on it",
+          "body": "For agencies with more work than developers.",
+          "ctaLabel": "",
+          "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
-          "layout": "split",
+          "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
             "text": "#111827",
@@ -2318,10 +2348,10 @@
         },
         {
           "id": "program-3",
-          "heading": "Service Expansion",
-          "body": "Offer cloud infra and mobile app delivery under your own brand.",
-          "ctaLabel": "rocket_launch",
-          "ctaHref": "/contact",
+          "heading": "Put your product in our projects",
+          "body": "For software, cloud and managed service companies.",
+          "ctaLabel": "",
+          "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
           "layout": "stacked",
@@ -2333,9 +2363,9 @@
         },
         {
           "id": "standards-intro",
-          "heading": "Our Selection Standard",
-          "body": "We partner with teams that share our standards for engineering quality.",
-          "ctaLabel": "Standards",
+          "heading": "What we ask of you",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2348,9 +2378,9 @@
         },
         {
           "id": "standard-1",
-          "heading": "Excellence",
-          "body": "Proven high-performance delivery track record.",
-          "ctaLabel": "01",
+          "heading": "Good work",
+          "body": "Care about the quality your client ends up with.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2363,9 +2393,9 @@
         },
         {
           "id": "standard-2",
-          "heading": "Integrity",
-          "body": "Transparent communication and milestone discipline.",
-          "ctaLabel": "02",
+          "heading": "Straight talk",
+          "body": "Say it early when a plan or a date changes.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2378,24 +2408,9 @@
         },
         {
           "id": "standard-3",
-          "heading": "Innovation",
-          "body": "Commitment to modern stacks and cloud-native delivery.",
-          "ctaLabel": "03",
-          "ctaHref": "",
-          "mediaImage": "",
-          "mediaAlt": "",
-          "layout": "stacked",
-          "theme": {
-            "background": "#f9fafb",
-            "text": "#111827",
-            "accent": "#0f766e"
-          }
-        },
-        {
-          "id": "standard-4",
-          "heading": "Growth",
-          "body": "Long-term vision for mutual ecosystem expansion.",
-          "ctaLabel": "04",
+          "heading": "Kept dates",
+          "body": "Hit the milestones we agree on together.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2408,9 +2423,9 @@
         },
         {
           "id": "perks-intro",
-          "heading": "Ecosystem Perks",
-          "body": "Beyond collaboration, we provide resources for partners to thrive.",
-          "ctaLabel": "Perks",
+          "heading": "What you can ask of us",
+          "body": "",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2423,9 +2438,9 @@
         },
         {
           "id": "perk-1",
-          "heading": "Architecture Audits",
-          "body": "Free consultation for complex cloud infrastructure designs.",
-          "ctaLabel": "architecture",
+          "heading": "Free cloud advice",
+          "body": "Talk to us when a client's cloud setup gets complicated.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2438,9 +2453,9 @@
         },
         {
           "id": "perk-2",
-          "heading": "Priority Support",
-          "body": "Direct line to senior architects for emergency escalations.",
-          "ctaLabel": "monitoring",
+          "heading": "A direct line",
+          "body": "Reach our senior people when something breaks.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2453,9 +2468,9 @@
         },
         {
           "id": "perk-3",
-          "heading": "Co-Marketing",
-          "body": "Join webinars and white papers to boost visibility.",
-          "ctaLabel": "local_atm",
+          "heading": "Shared promotion",
+          "body": "Your work shown in our case studies and joint campaigns.",
+          "ctaLabel": "",
           "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
@@ -2468,10 +2483,10 @@
         },
         {
           "id": "cta",
-          "heading": "Ready to Build Partner Value?|Join our ecosystem network.",
-          "body": "Tell us your capabilities and we will map the best collaboration model for your team.",
-          "ctaLabel": "Start Partnership Discussion",
-          "ctaHref": "/contact",
+          "heading": "Who should|we meet first?",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Introduce a client",
+          "ctaHref": "",
           "mediaImage": "",
           "mediaAlt": "",
           "layout": "stacked",
@@ -2490,8 +2505,8 @@
       "navLabel": "Contact",
       "published": true,
       "seo": {
-        "metaTitle": "Contact Vanaila Digital | Book a Strategy Call",
-        "metaDescription": "Contact Vanaila Digital to discuss your website, software, or automation goals and receive an actionable implementation plan.",
+        "metaTitle": "Contact Vanaila Digital | Get a Fixed Quote",
+        "metaDescription": "Contact Vanaila Digital on WhatsApp, by email or with a short brief about your website or software. A founder replies within 24 business hours.",
         "slug": "contact",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",
@@ -2505,13 +2520,28 @@
       },
       "sections": [
         {
+          "id": "contact-hero",
+          "heading": "Your first message, almost written.",
+          "body": "Change the white boxes to fit. A founder replies within 24 business hours.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
           "id": "contact-form",
-          "heading": "Let us know your goals",
-          "body": "Share your current website, timeline, and business target. We will respond with a practical plan.",
-          "ctaLabel": "Send inquiry",
-          "ctaHref": "mailto:hello@example.com",
-          "mediaImage": "https://placehold.co/960x640/png",
-          "mediaAlt": "Let us know your goals",
+          "heading": "More to explain? Write it here.",
+          "body": "Rough notes are fine. These three things help us give you a useful answer:",
+          "ctaLabel": "Send my brief",
+          "ctaHref": "mailto:care@vanaila.com",
+          "mediaImage": "",
+          "mediaAlt": "",
           "layout": "split",
           "theme": {
             "background": "#f9fafb",
@@ -2588,10 +2618,10 @@
     {
       "id": "portfolio-vanaila-psikotest",
       "title": "Vanaila Psikotest",
-      "summary": "The complete psychometric hiring and talent assessment platform featuring automated rubric scoring, validated test instruments (DISC, IQ, Big 5), and institutional reporting.",
-      "challenge": "Organizations and psychologists needed an automated, tamper-proof testing platform to deliver multi-dimensional psychological assessments at scale without paper workflows.",
-      "solution": "We architected a secure assessment infrastructure with guided candidate evaluation flows, instant rubric scoring, fraud prevention mechanisms, and enterprise analytics dashboards.",
-      "outcome": "Successfully deployed across multi-year assessment initiatives, delivering sub-second test report generation, 100% data integrity, and institutional compliance.",
+      "summary": "A psychometric testing platform for hiring and talent assessment, with ready-made tests such as DISC, IQ and Big 5, automatic scoring and reports for the people who decide.",
+      "challenge": "Organizations and psychologists needed a way to give many people several psychological tests online, without paper forms and manual scoring.",
+      "solution": "We built a platform that guides candidates through each test, stops timed tests when the time is up, scores the answers automatically and shows the results on a dashboard.",
+      "outcome": "Psikotest now runs as our own product. Teams send candidates one test link and read the scored results in one place.",
       "clientName": "Vanaila Psikotest",
       "serviceType": "Custom Web App",
       "industry": "Psychometric Testing & HR",
@@ -2677,10 +2707,10 @@
     {
       "id": "portfolio-bdo-clth",
       "title": "BDO.CLTH",
-      "summary": "High-energy streetwear ecommerce storefront with bold typography, smooth horizontal product strips, dynamic cart interactions, and high-conversion checkout for local fashion drops.",
-      "challenge": "The Bandung streetwear label required an online storefront that captured their bold brand identity, handled mobile-first shoppers during limited release drops, and eliminated checkout friction without heavy ecommerce bloat.",
-      "solution": "We engineered a performance-focused storefront featuring fluid horizontal product strips, high-contrast aesthetics, optimized mobile touch interactions, and frictionless checkout pathways.",
-      "outcome": "Delivered an ultra-fast ecommerce storefront with sub-second page loads, distinctive streetwear positioning, 99+ Core Web Vitals score, and an engaging mobile drop experience.",
+      "summary": "Streetwear online shop with bold typography, horizontal product strips, an interactive cart and a simple checkout, designed for local fashion drops.",
+      "challenge": "The Bandung streetwear label needed an online shop that shows its bold style and is easy to use on a phone during limited drops.",
+      "solution": "We built a storefront with horizontal product strips, a high-contrast design, touch-friendly controls on phones and a short path to checkout.",
+      "outcome": "The result is a storefront with a clear streetwear look that is easy to browse on a phone.",
       "clientName": "BDO.CLTH",
       "serviceType": "Online Shop Development",
       "industry": "Streetwear & Fashion",

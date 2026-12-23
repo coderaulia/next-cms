@@ -63,8 +63,8 @@ src/
     api/public/       # Public REST API (contact form, etc.)
   components/
     admin/            # Admin UI components
-    animations/       # Vanaila design system primitives: Reveal, StaggerGroup
-    home/blocks/      # Typed homepage block components (hero, value_triplet, etc.)
+    brand/            # Shared parts of the brand kit: Action, HeroCut, Closing, useWhatsApp
+    home/             # Homepage
     pages/            # Per-page view components (AboutPageView, ServicePageView, etc.)
     ui/               # Generic reusable UI
     AppShell.tsx      # Public layout wrapper (SiteHeader + SiteFooter + CustomCursor)
@@ -113,19 +113,21 @@ return NextResponse.json(result);
 
 ### Homepage block system
 
-`pagesTable.homeBlocks` stores a typed discriminated union: `hero | value_triplet | solutions_grid | why_split | logo_cloud | primary_cta`. Each block type has its own component in `src/components/home/blocks/`. The home page is rendered by `VanailaRedesignHome` — a fully custom component that fuses the block data with the Vanaila design system layout and motion primitives instead of going through `MarketingPageRenderer`.
+`pagesTable.homeBlocks` stores a typed discriminated union: `hero | value_triplet | solutions_grid | why_split | logo_cloud | primary_cta`. The home page is rendered by `VanailaRedesignHome`, a custom component: `solutions_grid` feeds the services list, `why_split` shows as cards when enabled, `primary_cta` feeds the closing. The other block types are not shown. The product and problem copy lives in `messages/*.json` (`home`).
 
 ### Vanaila design system
 
-The public-facing UI uses the Vanaila design system (branded to the current client). Key pieces:
+Public pages use one brand kit. Read these before changing a public page:
 
-- `src/components/animations/Reveal.tsx` — scroll-triggered reveal with CSS-class-based animation (`fadeUp`, `fadeIn`, `scaleInSoft` presets, no external motion library)
-- `src/components/animations/StaggerGroup.tsx` — stagger wrapper for list items
-- `src/components/CustomCursor.tsx` — branded cursor with `useCursorMode` hook
-- `src/app/globals.css` — design tokens, `reveal-motion-*` keyframes, `marketing-section` layout utilities
-- All public page views (`AboutPageView`, `ServicePageView`, etc.) in `src/components/pages/` follow Vanaila layout conventions
+- `src/app/brand.css` — the kit: tones (`data-tone="violet|coral|mango|sky|pink|plum|ink|magenta|lilac|paper|white"`), type, shadows, buttons, pills, hero with cut-out, bands, cards, header and footer. All classes start with `b-` and work inside `.b-site`
+- `src/components/brand/index.tsx` — `Action` (every call to action, with tracking), `HeroCut`, `Closing`, `useWhatsApp()` (builds WhatsApp links from the CMS contact settings; never hard-code the number)
+- `src/config/offers.ts` — starting prices and product links used across pages
+- `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
+- `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links
 
-When modifying public pages, keep animation and layout classes consistent with existing page views.
+Home, about, service and contact are bilingual: their copy lives in `messages/en.json` and `messages/id.json`. On the English page CMS text wins where a field exists; on the Indonesian page the messages win. Other public pages are English only.
+
+`npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
 
 ### Auth
 

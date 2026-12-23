@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: DynamicPageProps) {
     getSiteSettings(),
     isPreview ? getPreviewPageBySlug(slug) : getPublishedPageBySlug(slug)
   ]);
-  if (!page) return {};
+  if (!page) return { title: 'Page not found' };
   return buildMetadata(settings, page.seo, page.title, page.seo.metaDescription);
 }
 
