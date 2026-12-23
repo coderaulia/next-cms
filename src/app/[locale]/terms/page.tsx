@@ -5,6 +5,7 @@ import { getSiteSettings } from '@/features/cms/publicApi';
 import { Link } from '@/i18n/navigation';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms' },
   title: 'Terms of Service | Vanaila',
   description:
     'Read the terms and conditions governing your use of the Vanaila Digital website and services.',

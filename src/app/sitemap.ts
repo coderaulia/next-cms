@@ -7,6 +7,9 @@ import {
   getSiteSettings
 } from '@/features/cms/publicApi';
 
+// Pages with an Indonesian version under /id.
+const translatedPageIds = new Set(['home', 'about', 'service', 'contact']);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [settings, pages, posts, portfolioProjects] = await Promise.all([
     getSiteSettings(),
@@ -35,12 +38,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   const pageEntries: MetadataRoute.Sitemap = settings.sitemap.includePages
-    ? pages.map((page) => ({
-        url: `${settings.baseUrl}${page.seo.slug ? `/${page.seo.slug}` : ''}`,
-        lastModified: toLastModified(page.updatedAt),
-        changeFrequency: 'weekly',
-        priority: page.id === 'home' ? 1 : 0.7
-      }))
+    ? pages.flatMap((page) => {
+        const path = page.seo.slug ? `/${page.seo.slug}` : '';
+        const en = `${settings.baseUrl}${path}`;
+        const entry = {
+          url: en,
+          lastModified: toLastModified(page.updatedAt),
+          changeFrequency: 'weekly' as const,
+          priority: page.id === 'home' ? 1 : 0.7
+        };
+        if (!translatedPageIds.has(page.id)) return [entry];
+        const id = `${settings.baseUrl}/id${path}`;
+        const alternates = { languages: { en, id } };
+        return [
+          { ...entry, alternates },
+          { ...entry, url: id, alternates }
+        ];
+      })
     : [];
 
   const blogEntries: MetadataRoute.Sitemap = settings.sitemap.includePosts
@@ -73,5 +87,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${settings.baseUrl}/portfolio`, changeFrequency: 'weekly', priority: 0.7 }
   ];
 
-  return [...pageEntries, ...staticEntries, ...blogEntries, ...portfolioEntries];
+  // Product pages can exist in the CMS as well as in the fixed list: keep the first of each address.
+  const seen = new Set<string>();
+  return [...pageEntries, ...staticEntries, ...blogEntries, ...portfolioEntries].filter(
+    ({ url }) => !seen.has(url) && seen.add(url)
+  );
 }

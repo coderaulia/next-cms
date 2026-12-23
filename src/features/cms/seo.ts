@@ -35,6 +35,24 @@ export function buildCanonical(baseUrl: string, slug: string, explicitCanonical?
   return absoluteUrl(baseUrl, path);
 }
 
+/**
+ * For pages that exist in English and Indonesian: each version is its own main address,
+ * and both point to each other. A canonical set by an editor to another address keeps the last word.
+ */
+export function withLanguages(metadata: Metadata, site: SiteSettings, seo: SeoFields, locale: string): Metadata {
+  const path = seo.slug ? `/${seo.slug}` : '';
+  const en = absoluteUrl(site.general.baseUrl, path || '/');
+  const chosen = buildCanonical(site.general.baseUrl, seo.slug, seo.canonical);
+  if (chosen.replace(/\/$/, '') !== en.replace(/\/$/, '')) return metadata;
+  const id = absoluteUrl(site.general.baseUrl, `/id${path}`);
+  const canonical = locale === 'id' ? id : en;
+  return {
+    ...metadata,
+    alternates: { ...metadata.alternates, canonical, languages: { en, id, 'x-default': en } },
+    openGraph: { ...metadata.openGraph, url: canonical }
+  };
+}
+
 type ArticleMeta = {
   publishedTime?: string;
   modifiedTime?: string;

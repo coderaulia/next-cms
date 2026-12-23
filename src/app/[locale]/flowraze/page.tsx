@@ -7,6 +7,7 @@ const description =
   'A CRM that keeps leads, deals, campaigns and follow-ups in one place, with WhatsApp on every lead. Free to try for growing sales teams.';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/flowraze' },
   title,
   description,
   openGraph: { title, description, images: ['/flowraze/deals.png'] },

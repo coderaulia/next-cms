@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 
 import { VanailaRedesignHome } from '@/components/home/VanailaRedesignHome';
 import { MarketingPageRenderer } from '@/components/MarketingPageRenderer';
-import { buildMetadata } from '@/features/cms/seo';
+import { buildMetadata, withLanguages } from '@/features/cms/seo';
 import { getPublishedPage, getPublishedPortfolioProjects, getSiteSettings } from '@/features/cms/publicApi';
 import { localizedSeo } from '@/i18n/localizedSeo';
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     };
   }
   const seo = await localizedSeo(page.seo, locale, 'home');
-  return buildMetadata(settings, seo, page.title, seo.metaDescription);
+  return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
 }
 
 export default async function HomePage() {

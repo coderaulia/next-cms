@@ -4,6 +4,7 @@ import { LegalPageLayout, LegalTable } from '@/components/pages/LegalPageLayout'
 import { getSiteSettings } from '@/features/cms/publicApi';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/data-collection' },
   title: 'Data Collection | Vanaila',
   description:
     'A plain-language summary of exactly what data Vanaila Digital collects, where it goes, and how long it is kept.',

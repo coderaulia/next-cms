@@ -7,6 +7,7 @@ const description =
   'Free, open-source Linux audio player for your local FLAC, MP3 and DSD files. Bit-perfect sound through PipeWire, synced lyrics, waveforms and fast search.';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/muzikplayer' },
   title,
   description,
   openGraph: {

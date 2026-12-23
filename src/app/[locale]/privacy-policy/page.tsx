@@ -4,6 +4,7 @@ import { LegalPageLayout } from '@/components/pages/LegalPageLayout';
 import { getSiteSettings } from '@/features/cms/publicApi';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy-policy' },
   title: 'Privacy Policy | Vanaila',
   description:
     'Learn how Vanaila Digital collects, uses, and protects your personal information when you use our website and services.',

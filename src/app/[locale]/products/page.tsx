@@ -7,6 +7,7 @@ const description =
   'Compare Psikotest, Vanaila HRIS, Flowraze CRM and Vanaila LMS with prices, plus free tools: Vanaila Studio, VanailaChat and MuzikPlayer.';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/products' },
   title,
   description,
   openGraph: { title, description, images: ['/flowraze/leads.png'] }

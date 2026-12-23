@@ -7,6 +7,7 @@ const description =
   'Free, open-source AI chat for Linux. Run local models with Ollama or add cloud LLMs, keep projects apart and review AI coding changes before they land.';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/vanailachat' },
   title,
   description,
   openGraph: {
