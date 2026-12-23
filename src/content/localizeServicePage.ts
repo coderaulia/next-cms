@@ -21,7 +21,7 @@ export function localizeServicePage(
   locale: string
 ): { page: LandingPage; config: ServicePageConfig; trackNames: Record<string, string> } {
   const config = servicePages[page.id];
-  const trackNames = { ...Object.fromEntries(page.sections.map(({ id, heading }) => [id, heading])), page: page.title };
+  const trackNames = { ...Object.fromEntries(page.sections.map(({ id, heading }) => [id, heading])), page: page.title, noun: config.noun };
   if (locale !== 'id') return { page, config, trackNames };
 
   const text = servicePagesId[page.id];
@@ -49,7 +49,8 @@ export function localizeServicePage(
       plansIntro: text.plansIntro,
       answers: config.answers.map((answer) => ({ ...answer, label: text.answers[answer.plan] ?? answer.label })),
       relatedHeading: text.relatedHeading,
-      related: config.related.map((item, index) => ({ ...item, ...text.related[index] })),
+      related: config.related.map((item) => ({ ...item, ...text.related[item.href] })),
+      relatedAll: config.relatedAll && { ...config.relatedAll, label: text.relatedAll ?? config.relatedAll.label },
       faqHeading: text.faqHeading,
       faq: text.faq
     }

@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react';
 import ReactMarkdown from 'react-markdown';
 
-import { Closing, Corners } from '@/components/brand';
+import { Action, Closing, Corners } from '@/components/brand';
 import { servicePricesMillion } from '@/config/offers';
+import { spotlightCopy, spotlightFor } from '@/config/spotlight';
 import type { BlogPost } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -21,6 +22,7 @@ const topicHref = (tag: string) => listUrl({ path: '/blog', query: '', tag: tag.
 
 export function BlogPostView({ post, related }: BlogPostViewProps) {
   const quoteMessage = `Hi Vanaila, I read "${post.title}". I want a quote for a website.`;
+  const design = spotlightFor(post.id);
   const date = formatDateLabel(post.publishedAt || post.updatedAt);
 
   return (
@@ -52,6 +54,23 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
               <WhatsAppAction message={quoteMessage} track="Insights post sidebar">
                 Ask for a quote
               </WhatsAppAction>
+            </div>
+            <div className="b-card in-design" data-tone="white">
+              <Link href={`/templates/${design.slug}`} tabIndex={-1} aria-hidden="true" data-cursor="view">
+                <img src={design.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+              </Link>
+              <h2 className="b-h4">Start from a ready design</h2>
+              <p>
+                {design.trade.en}: {design.line.en}
+              </p>
+              <div className="in-design__go">
+                <Action href={`/templates/${design.slug}`} track={`Insights post design: ${design.name}`} className="b-link">
+                  Try it live
+                </Action>
+                <Action href="/templates" track="Insights post: all designs" className="b-link">
+                  {spotlightCopy.en.all}
+                </Action>
+              </div>
             </div>
             {post.tags.length > 0 ? (
               <nav className="b-pills" aria-label="Topics in this post">

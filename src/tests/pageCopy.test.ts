@@ -43,7 +43,8 @@ describe('Indonesian service pages', () => {
     const text = servicePagesId[id];
     expect(Object.keys(text.sections).sort()).toEqual(cmsPage(id).sections.map((section) => section.id).sort());
     expect(Object.keys(text.answers).sort()).toEqual(config.answers.map((answer) => answer.plan).sort());
-    expect(text.related).toHaveLength(config.related.length);
+    expect(Object.keys(text.related).sort()).toEqual(config.related.map((item) => item.href).sort());
+    expect(Boolean(text.relatedAll)).toBe(Boolean(config.relatedAll));
     expect(text.faq).toHaveLength(config.faq.length);
     for (const section of cmsPage(id).sections) {
       const words = text.sections[section.id];

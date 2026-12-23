@@ -4,6 +4,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp, type Tone } from '@/components/brand';
+import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { productLinks, servicePricesMillion } from '@/config/offers';
 import type {
   LandingPage,
@@ -235,6 +236,8 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
           </div>
         </div>
       </section>
+
+      <TemplateSpotlight place="Home" first="kantor-hukum" tone="ink" locale={locale} />
 
       <section className="b-sec b-sec--edge b-stack" id="free" data-tone="paper">
         <div className="b-head">

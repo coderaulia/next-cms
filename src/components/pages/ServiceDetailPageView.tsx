@@ -1,8 +1,10 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { Action, Closing, Corners, HeroCut, useWhatsApp } from '@/components/brand';
+import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
@@ -37,6 +39,7 @@ function numbered(page: LandingPage, prefix: string) {
 export function ServiceDetailPageView({ pageId, page, config, trackNames, portfolioProjects = [] }: ServiceDetailPageViewProps) {
   const whatsApp = useWhatsApp();
   const t = useCopy(serviceDetailCopy);
+  const locale = useLocale();
   const section = (id: string) => page.sections.find((item) => item.id === id);
   const plans = numbered(page, 'plan-');
   const suggested = plans.find((plan) => plan.layout === 'split') ?? plans[0];
@@ -201,6 +204,13 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
             </Link>
           ))}
         </div>
+        {config.relatedAll ? (
+          <div>
+            <Action href={config.relatedAll.href} track={`Service related: ${trackNames.page}`} className="b-link">
+              {config.relatedAll.label}
+            </Action>
+          </div>
+        ) : null}
         {projects.length > 0 ? (
           <div className="sv-work">
             <h3 className="b-h4">{t.moreWork}</h3>
@@ -215,6 +225,8 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
           </div>
         ) : null}
       </section>
+
+      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} locale={locale} /> : null}
 
       {steps.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.stepsTone}>

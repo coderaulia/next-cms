@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 
 import { Action, Closing, Corners, HeroCut } from '@/components/brand';
+import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
@@ -183,6 +184,8 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
           <AnswerPicker question="What do you need built?" heading="h2" options={needs} cta="Ask for a quote" track="Client work picker" />
         </div>
       </section>
+
+      <TemplateSpotlight place="Client work" first="putar" />
 
       {own.length > 0 ? (
         <section className="b-sec b-sec--edge b-stack" data-tone="paper" id="own">

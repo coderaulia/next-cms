@@ -1,463 +1,149 @@
 <!DOCTYPE html>
-
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Budi Mobil Shop | The Modern Workshop</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-secondary-fixed": "#1c1b1b",
-                        "inverse-on-surface": "#f1f1f1",
-                        "surface-container-lowest": "#ffffff",
-                        "on-surface-variant": "#5b403f",
-                        "primary-container": "#db313f",
-                        "on-primary": "#ffffff",
-                        "outline-variant": "#e4bebc",
-                        "on-secondary-fixed-variant": "#474746",
-                        "on-tertiary-fixed-variant": "#064c6b",
-                        "surface": "#f9f9f9",
-                        "tertiary-fixed-dim": "#98cdf2",
-                        "secondary-fixed": "#e5e2e1",
-                        "surface-tint": "#bb152c",
-                        "surface-container-low": "#f3f3f3",
-                        "surface-container-high": "#e8e8e8",
-                        "primary-fixed": "#ffdad8",
-                        "secondary-container": "#e2dfde",
-                        "secondary-fixed-dim": "#c8c6c5",
-                        "primary-fixed-dim": "#ffb3b1",
-                        "tertiary-fixed": "#c7e7ff",
-                        "surface-bright": "#f9f9f9",
-                        "on-error": "#ffffff",
-                        "on-tertiary": "#ffffff",
-                        "primary": "#b7102a",
-                        "inverse-surface": "#2f3131",
-                        "on-error-container": "#93000a",
-                        "on-primary-fixed": "#410007",
-                        "on-secondary-container": "#636262",
-                        "surface-dim": "#dadada",
-                        "error": "#ba1a1a",
-                        "on-background": "#1a1c1c",
-                        "on-primary-container": "#fffbff",
-                        "secondary": "#5f5e5e",
-                        "on-tertiary-fixed": "#001e2e",
-                        "surface-container": "#eeeeee",
-                        "tertiary": "#286182",
-                        "inverse-primary": "#ffb3b1",
-                        "on-secondary": "#ffffff",
-                        "tertiary-container": "#447a9c",
-                        "background": "#f9f9f9",
-                        "on-primary-fixed-variant": "#92001c",
-                        "surface-variant": "#e2e2e2",
-                        "on-tertiary-container": "#fcfcff",
-                        "surface-container-highest": "#e2e2e2",
-                        "on-surface": "#1a1c1c",
-                        "error-container": "#ffdad6",
-                        "outline": "#8f6f6e"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-desktop": "64px",
-                        "base": "8px",
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "max-width": "1280px"
-                    },
-                    "fontFamily": {
-                        "body-md": ["Inter"],
-                        "headline-lg": ["Montserrat"],
-                        "headline-lg-mobile": ["Montserrat"],
-                        "headline-md": ["Montserrat"],
-                        "body-lg": ["Inter"],
-                        "label-sm": ["JetBrains Mono"],
-                        "display-lg": ["Montserrat"]
-                    },
-                    "fontSize": {
-                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
-                    }
-                },
-            },
-        }
-    </script>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budi Mobil: bengkel di Tangerang Selatan</title>
+<meta name="description" content="Masukkan kilometer mobilmu, lihat bagian mana yang sudah aus, dan tahu biayanya sebelum datang.">
+<meta name="theme-color" content="#19B8B0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), umur dan harga suku cadang (const P), jam buka (const OPEN), contoh buku servis, alamat, dan email. -->
 <style>
-        .parallax-layer {
-            transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1);
-        }
-        .stagger-item {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .stagger-item.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .hard-shadow-hover:hover {
-            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
-        }
-    </style>
+:root{--x:clamp(16px,4.4vw,74px);--tq:#19B8B0;--ink:#081C1B;--hot:#FF5C39}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.5 Archivo,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;font-stretch:118%;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(34px,4.05vw,70px)}h2{font-size:clamp(34px,4.6vw,78px)}
+a{color:inherit}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--tq);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(26px,2.8vw,42px) var(--x) 20px}
+.logo{font-weight:900;font-stretch:125%;font-size:23px;letter-spacing:-.04em;text-decoration:none}
+.top nav{display:flex;gap:26px;font-weight:600}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;padding:clamp(26px,3.6vw,56px) var(--x) 26px}
+.kind{display:flex;background:var(--ink);border-radius:12px;padding:4px}
+.kind button{border:0;background:none;color:#fff;padding:10px 16px;border-radius:9px;font-weight:600}
+.kind button[aria-pressed=true]{background:#fff;color:var(--ink)}
+/* odometer */
+.odo{margin:0 var(--x);background:var(--ink);border-radius:clamp(16px,2vw,30px);padding:clamp(9px,1.2vw,18px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:clamp(4px,.6vw,9px);align-items:stretch;container-type:inline-size}
+.dr{position:relative;overflow:hidden;height:clamp(96px,22cqw,300px);border-radius:clamp(6px,.8vw,12px);background:#F4F6F3;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.dr div{position:absolute;left:0;right:0;top:0;will-change:transform}
+.dr b{display:grid;place-items:center;height:clamp(96px,22cqw,300px);font-weight:800;font-stretch:88%;font-size:clamp(84px,20.5cqw,280px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dr:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,28,27,.86),rgba(8,28,27,.28) 17%,transparent 36%,rgba(255,255,255,.12) 47%,transparent 60%,rgba(8,28,27,.3) 84%,rgba(8,28,27,.9));pointer-events:none}
+.odo span{color:#fff;font-weight:800;font-stretch:120%;font-size:clamp(17px,3cqw,44px);align-self:end;padding:0 clamp(4px,1cqw,16px) clamp(2px,.8cqw,12px) clamp(2px,.7cqw,10px)}
+.hint{padding:12px var(--x) 0;font-weight:500}
+/* jalan */
+.road{position:relative;height:clamp(150px,14vw,210px);margin-top:4px}
+.road .as{position:absolute;left:0;right:0;bottom:0;height:62px;background:#29383A}
+.road .as:after{content:"";position:absolute;left:0;right:0;top:29px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px);background-position-x:var(--m,0)}
+.road input{position:absolute;z-index:3;left:var(--x);right:var(--x);width:calc(100% - 2*var(--x));bottom:0;height:120px;margin:0;opacity:0;cursor:ew-resize}
+.road input:focus-visible~.car{filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(0 0 5px #fff)}
+.car{position:absolute;z-index:2;bottom:22px;left:0;width:clamp(150px,15vw,216px);pointer-events:none;will-change:transform}
+.pt{position:absolute;bottom:62px;width:46px;margin-left:-23px;height:50px;border-radius:23px 23px 0 0;background:#fff;text-align:center;font-weight:800;line-height:1;overflow:hidden;font-size:17px;padding-top:23px;border:2.5px solid var(--ink);border-bottom:0}
+.pt:before{content:"";position:absolute;left:0;right:0;top:0;height:17px;background:#FFD23E}
+/* bagian */
+.parts{padding:clamp(48px,6vw,90px) var(--x) clamp(40px,5vw,70px)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(24px,3vw,44px)}
+.ph p{max-width:26em}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pc{border:0;border-radius:20px;background:#E6F1EF;text-align:left;padding:16px 18px 18px;display:flex;flex-direction:column;transition:background .3s;position:relative}
+.pc svg{width:100%;height:clamp(130px,13.5vw,200px);display:block;margin-bottom:12px}
+.pc strong{font-weight:800;font-stretch:110%;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.025em;line-height:1.1}
+.pc small{font-size:16px;line-height:1.35;margin-top:4px}
+.pc.due{background:var(--hot)}
+.pc u{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;text-decoration:none}
+.pc u:after{content:"";width:14px;height:7px;border:solid #fff;border-width:0 0 3.5px 3.5px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.pc[aria-pressed=true] u{background:var(--ink)}.pc[aria-pressed=true] u:after{opacity:1}
+.bill{margin-top:12px;border-radius:20px;background:var(--ink);color:#fff;padding:clamp(20px,2.4vw,34px);display:grid;grid-template-columns:minmax(0,1.5fr) auto auto;gap:18px clamp(24px,4vw,60px);align-items:center}
+.bill b{display:block;font-weight:800;font-stretch:115%;font-size:clamp(34px,3.8vw,62px);letter-spacing:-.045em;line-height:1}
+.bill p{margin-top:8px}
+.bill label{display:grid;gap:6px}.bill select{height:52px;border:0;border-radius:11px;background:#fff;color:var(--ink);padding:0 14px;max-width:100%}
+.btn{display:inline-block;background:var(--hot);color:var(--ink);text-decoration:none;font-weight:700;border-radius:12px;padding:17px 24px;text-align:center}
+.btn:hover{background:#FFD23E}.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+/* buku */
+section{padding:clamp(60px,7.4vw,116px) var(--x)}
+.book{background:#FFD23E;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px clamp(32px,5vw,90px);align-items:start}
+.book p{margin-top:18px;max-width:27em}
+.book table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+.book caption{text-align:left;padding-bottom:10px;font-weight:600}
+.book td,.book th{padding:13px 16px;text-align:left;vertical-align:top;border-top:2px solid #FFD23E;font-weight:400}.book tr:first-child th{border:0;font-weight:700}.book td:first-child{font-weight:800;font-stretch:110%;white-space:nowrap}.book td:last-child,.book th:last-child{text-align:right;white-space:nowrap}
+.rule .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,64px);margin-top:46px}
+.rule h3{font-weight:800;font-stretch:112%;font-size:clamp(23px,1.9vw,30px);letter-spacing:-.03em;line-height:1.08;margin-bottom:8px}
+.loc{background:var(--tq);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px clamp(32px,5vw,90px);align-items:end}
+.loc p{margin-top:16px;max-width:29em}.loc .btn{background:var(--ink);color:#fff}.loc .btn:hover{background:#fff;color:var(--ink)}
+.loc ul{list-style:none;margin:0;padding:0}.loc li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:2px solid var(--ink)}
+footer{padding:22px var(--x);display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;font-size:16px}
+@media(max-width:900px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.bill,.book,.rule .g,.loc{grid-template-columns:minmax(0,1fr)}.top nav a:nth-child(n+2){display:none}}
+@media(max-width:600px){
+.dr,.dr b{height:27vw}.dr b{font-size:23vw}.odo{grid-template-columns:repeat(6,minmax(0,1fr));margin-inline:10px;gap:3px;padding:7px}.odo span{display:none}
+.pt:nth-child(even){display:none}.gr{gap:8px}.pc{padding:12px 13px 14px;border-radius:16px}.pc svg{height:112px}.pc u{right:10px;top:10px;width:30px;height:30px}
+.kind{width:100%}.kind button{flex:1;padding:10px 4px}.book td,.book th{padding:11px 10px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
-<!-- Top Navigation Bar -->
-<nav class="bg-surface sticky top-0 z-50 border-b-2 border-outline-variant w-full">
-<div class="max-w-max-width mx-auto px-margin-desktop py-4 flex justify-between items-center">
-<a class="text-headline-md font-extrabold text-primary tracking-tighter" href="#">Budi Mobil Shop</a>
-<div class="hidden md:flex gap-8 items-center">
-<a class="text-primary font-bold border-b-2 border-primary text-body-md" href="#services">Services</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors duration-200 text-body-md" href="#about">About</a>
-<a class="text-secondary font-medium hover:text-primary transition-colors duration-200 text-body-md" href="#testimonials">Testimonials</a>
-<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-headline-md text-[14px] uppercase tracking-wider hover:scale-95 transition-transform duration-150 shadow-sm">
-                    Book Appointment
-                </button>
+<body>
+<div class="hero" id="atas">
+<header class="top"><a class="logo" href="#atas">Budi Mobil</a><nav aria-label="Menu utama"><a href="#lokasi">Lokasi</a><a href="#bagian">Cek mobil</a><a href="#buku">Buku servis</a><a href="#cara">Cara kerja</a></nav></header>
+<div class="hd"><h1>Sudah jalan berapa kilometer?</h1><div class="kind" id="kd" role="group" aria-label="Jenis mobil"></div></div>
+<div class="odo" id="odo" aria-hidden="true"></div>
+<p class="hint">Putar angkanya, atau geser mobilnya.</p>
+<div class="road" id="road"><div class="as"></div><input id="km" type="range" min="0" max="200000" step="100" aria-label="Kilometer mobil"><svg class="car" id="car" viewBox="0 0 216 92" aria-hidden="true"><path d="M8 66Q4 64 5 52L9 40Q12 34 24 32L50 12Q56 7 68 7H122Q134 7 142 13L168 33 196 38Q208 41 210 52L211 62Q211 67 205 67H188A20 20 0 0 0 148 67H70A20 20 0 0 0 30 67Z" fill="#FF5C39" stroke="#081C1B" stroke-width="3" stroke-linejoin="round"/><path d="M38 32L56 17Q60 14 67 14H94V32ZM101 14H122Q130 14 135 18L153 32H101Z" fill="#DFF5F3" stroke="#081C1B" stroke-width="2.5"/><path d="M97 34V64M108 40H120" stroke="#081C1B" stroke-width="2.5" stroke-linecap="round"/><path d="M200 46L209 48V55H198Z" fill="#FFD23E" stroke="#081C1B" stroke-width="2"/><g id="w1"><circle cx="50" cy="70" r="17" fill="#081C1B"/><circle cx="50" cy="70" r="8.5" fill="#fff"/><path d="M50 61V79M41 70H59" stroke="#081C1B" stroke-width="3"/></g><g id="w2"><circle cx="168" cy="70" r="17" fill="#081C1B"/><circle cx="168" cy="70" r="8.5" fill="#fff"/><path d="M168 61V79M159 70H177" stroke="#081C1B" stroke-width="3"/></g></svg></div>
 </div>
-<!-- Mobile Menu Toggle (simplified for prototype) -->
-<button class="md:hidden text-primary">
-<span class="material-symbols-outlined">menu</span>
-</button>
-</div>
-</nav>
 <main>
-<!-- Hero Section -->
-<section class="relative overflow-hidden bg-surface py-20 lg:py-32">
-<div class="max-w-max-width mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
-<div class="z-10 stagger-item">
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-[0.2em] mb-4 block">Local Expertise in Tangerang Selatan</span>
-<h1 class="font-display-lg text-display-lg text-on-background mb-6 leading-tight">Your Trusted Partner on Every Road.</h1>
-<p class="font-body-lg text-body-lg text-secondary mb-10 max-w-lg">Experience automotive care where transparency meets technical precision. At Budi Mobil Shop, we treat every vehicle like our own.</p>
-<div class="flex flex-wrap gap-4">
-<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-headline-md text-body-md hover:brightness-110 transition-all flex items-center gap-2">
-                            Explore Services
-                            <span class="material-symbols-outlined">arrow_forward</span>
-</button>
-<button class="border-2 border-secondary text-secondary px-8 py-4 rounded-lg font-headline-md text-body-md hover:bg-secondary hover:text-on-primary transition-all">
-                            View Specials
-                        </button>
-</div>
-</div>
-<div class="relative mt-12 lg:mt-0 stagger-item" style="transition-delay: 200ms;">
-<div class="rounded-3xl overflow-hidden shadow-2xl relative z-20">
-<img alt="Professional Workshop" class="w-full h-full object-cover aspect-[4/3]" data-alt="A bright, modern, and high-tech automotive workshop in Tangerang Selatan. A friendly, professional mechanic in a clean uniform is smiling and explaining a car's diagnostic results to a satisfied customer. The lighting is airy and natural, emphasizing a light-mode aesthetic. The workspace is organized with precision tools, reflecting industrial modernism with subtle red brand accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqMhWKvg-5t3U7TNLoclUnIV38WN4lw_hgV0OsaqPRxU19CT9tXnFpH7t_L2H6SsJW0Je5ofxR8l41XrUQ3iR4_nAwfLSfdP_trScCjYodnc_H9EuDa4LotHrclyxBIKZZIzx6mPbskYY_ai1cRoS-DdFazNsSO9riFNHW_a4oxUtKX_IIYBnJPvlc4rAx6mDB6amk_gzc0SJDqWn_Q--JdvPdyI4ZKkanEOqD2hFK9fOisSZasgeUPEjTUPE7SZYmBcWVYRlqWrQ"/>
-</div>
-<!-- Decorative Elements -->
-<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl"></div>
-<div class="absolute -bottom-12 -left-12 w-64 h-64 bg-tertiary/10 rounded-full blur-3xl"></div>
-</div>
-</div>
-<!-- Parallax background shapes -->
-<div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-<div class="parallax-layer absolute top-20 right-[10%] opacity-20" data-speed="0.05">
-<span class="material-symbols-outlined text-[120px] text-outline">settings</span>
-</div>
-</div>
-</section>
-<!-- Trust Section (Bento Style) -->
-<section class="bg-surface-container-low py-24" id="about">
-<div class="max-w-max-width mx-auto px-margin-desktop">
-<div class="text-center mb-16 stagger-item">
-<h2 class="font-headline-lg text-headline-lg mb-4">Built on Trust &amp; Transparency</h2>
-<p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto">We've pioneered a modern approach to auto-repair, combining the grit of a traditional workshop with the polish of digital diagnostic precision.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-<!-- Column 1 -->
-<div class="bg-surface rounded-xl p-8 border border-outline-variant hard-shadow-hover transition-all stagger-item" style="transition-delay: 100ms;">
-<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined">verified</span>
-</div>
-<h3 class="font-headline-md text-headline-md mb-4">Certified Experts</h3>
-<p class="text-secondary">Our technicians are certified specialists with over 20 years of collective experience in European and Asian performance vehicles.</p>
-</div>
-<!-- Column 2 (Taller) -->
-<div class="md:row-span-2 bg-on-secondary-fixed text-on-primary rounded-xl p-8 border border-outline relative overflow-hidden stagger-item" style="transition-delay: 200ms;">
-<div class="relative z-10">
-<h3 class="font-headline-lg text-headline-lg mb-6">Local expertise in Tangerang Selatan</h3>
-<p class="opacity-80 mb-8">Serving our local community with pride since 2004. We understand the specific needs of Indonesian road conditions.</p>
-<div class="space-y-4">
-<div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-primary-fixed-dim">location_on</span>
-<span>Gading Serpong, Tangerang</span>
-</div>
-<div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-primary-fixed-dim">schedule</span>
-<span>Mon - Sat: 08:00 - 18:00</span>
-</div>
-</div>
-</div>
-<div class="absolute bottom-0 right-0 opacity-10">
-<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">directions_car</span>
-</div>
-</div>
-<!-- Column 3 -->
-<div class="bg-surface rounded-xl p-8 border border-outline-variant hard-shadow-hover transition-all stagger-item" style="transition-delay: 300ms;">
-<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined">visibility</span>
-</div>
-<h3 class="font-headline-md text-headline-md mb-4">Open-Bay Policy</h3>
-<p class="text-secondary">Watch us work. We believe in total visibility—see exactly what's happening with your car through our glass viewing area.</p>
-</div>
-<!-- Column 4 (Spanning) -->
-<div class="md:col-span-1 bg-surface rounded-xl p-8 border border-outline-variant hard-shadow-hover transition-all stagger-item" style="transition-delay: 400ms;">
-<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
-<span class="material-symbols-outlined">payments</span>
-</div>
-<h3 class="font-headline-md text-headline-md mb-4">Fair Pricing</h3>
-<p class="text-secondary">No hidden fees, no unnecessary upsells. Just honest repairs at market-competitive rates.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Services Section (Asymmetric) -->
-<section class="py-24 bg-surface" id="services">
-<div class="max-w-max-width mx-auto px-margin-desktop">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-<div class="lg:col-span-5 stagger-item">
-<h2 class="font-headline-lg text-display-lg text-primary mb-6">Premium Care for Every Part.</h2>
-<p class="font-body-lg text-body-lg text-secondary mb-8">From routine maintenance to complex engine diagnostics, we use industrial-grade technology to keep your vehicle performing at its peak.</p>
-<ul class="space-y-4 mb-10">
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="font-body-md">AI-Driven Engine Diagnostics</span>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="font-body-md">Genuine OEM Parts Replacement</span>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="font-body-md">Precision Wheel Alignment &amp; Balancing</span>
-</li>
-</ul>
-</div>
-<div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-<!-- Service Card 1 -->
-<div class="bg-white p-6 rounded-xl border border-outline-variant relative group overflow-hidden stagger-item" style="transition-delay: 100ms;">
-<div class="absolute left-0 top-0 w-1 h-full bg-primary transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
-<span class="material-symbols-outlined text-secondary mb-4 text-3xl">build</span>
-<h4 class="font-headline-md text-headline-md mb-2">Engine Tune-Up</h4>
-<p class="text-secondary text-sm">Optimize your power output and fuel efficiency with our high-performance tuning service.</p>
-</div>
-<!-- Service Card 2 -->
-<div class="bg-white p-6 rounded-xl border border-outline-variant relative group overflow-hidden stagger-item" style="transition-delay: 200ms;">
-<div class="absolute left-0 top-0 w-1 h-full bg-primary transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
-<span class="material-symbols-outlined text-secondary mb-4 text-3xl">electric_car</span>
-<h4 class="font-headline-md text-headline-md mb-2">Battery &amp; Hybrid</h4>
-<p class="text-secondary text-sm">Specialized maintenance for the latest electric and hybrid power systems.</p>
-</div>
-<!-- Service Card 3 -->
-<div class="bg-white p-6 rounded-xl border border-outline-variant relative group overflow-hidden mt-4 stagger-item" style="transition-delay: 300ms;">
-<div class="absolute left-0 top-0 w-1 h-full bg-primary transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
-<span class="material-symbols-outlined text-secondary mb-4 text-3xl">speed</span>
-<h4 class="font-headline-md text-headline-md mb-2">Brake Service</h4>
-<p class="text-secondary text-sm">Safety-first inspections and pad replacements using premium ceramic materials.</p>
-</div>
-<!-- Service Card 4 -->
-<div class="bg-white p-6 rounded-xl border border-outline-variant relative group overflow-hidden mt-4 stagger-item" style="transition-delay: 400ms;">
-<div class="absolute left-0 top-0 w-1 h-full bg-primary transform scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300"></div>
-<span class="material-symbols-outlined text-secondary mb-4 text-3xl">ac_unit</span>
-<h4 class="font-headline-md text-headline-md mb-2">Air Conditioning</h4>
-<p class="text-secondary text-sm">Stay cool in the tropical heat with our deep-cleaning and gas refill services.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Testimonials -->
-<section class="bg-surface-container-low py-24 overflow-hidden" id="testimonials">
-<div class="max-w-max-width mx-auto px-margin-desktop">
-<div class="flex flex-col md:flex-row justify-between items-end mb-12 stagger-item">
-<div>
-<h2 class="font-headline-lg text-headline-lg mb-2">Voices of Reliability</h2>
-<p class="text-secondary">Don't just take our word for it—listen to our long-term clients.</p>
-</div>
-<div class="hidden md:flex gap-4">
-<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
-<span class="material-symbols-outlined">chevron_left</span>
-</button>
-<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
-<span class="material-symbols-outlined">chevron_right</span>
-</button>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-<!-- Testimonial 1 -->
-<div class="bg-white p-8 rounded-2xl border border-outline-variant stagger-item" style="transition-delay: 100ms;">
-<div class="flex text-primary mb-6">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<p class="italic text-on-surface-variant mb-8">"The only place in Tangerang I trust with my BMW. They found an electrical issue three other shops missed. Clean, honest, and highly technical."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary-container"></div>
-<div>
-<h5 class="font-bold">Andi Pratama</h5>
-<p class="text-label-sm text-secondary">Tech Entrepreneur</p>
-</div>
-</div>
-</div>
-<!-- Testimonial 2 -->
-<div class="bg-white p-8 rounded-2xl border border-outline-variant stagger-item" style="transition-delay: 200ms;">
-<div class="flex text-primary mb-6">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<p class="italic text-on-surface-variant mb-8">"Budi and his team are phenomenal. The transparency of their pricing and the detailed reports they give after each service are game-changers."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary-container"></div>
-<div>
-<h5 class="font-bold">Santi Wijaya</h5>
-<p class="text-label-sm text-secondary">Marketing Director</p>
-</div>
-</div>
-</div>
-<!-- Testimonial 3 -->
-<div class="bg-white p-8 rounded-2xl border border-outline-variant stagger-item" style="transition-delay: 300ms;">
-<div class="flex text-primary mb-6">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-</div>
-<p class="italic text-on-surface-variant mb-8">"Fast turnaround without compromising quality. I appreciate the professional atmosphere—it feels more like a tech lab than a grease shop."</p>
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-secondary-container"></div>
-<div>
-<h5 class="font-bold">Rico Susanto</h5>
-<p class="text-label-sm text-secondary">Local Resident</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- CTA Section -->
-<section class="py-24 bg-surface">
-<div class="max-w-max-width mx-auto px-margin-desktop">
-<div class="bg-primary rounded-[2rem] p-12 lg:p-24 relative overflow-hidden text-center stagger-item">
-<div class="relative z-10">
-<h2 class="font-display-lg text-display-lg text-on-primary mb-8 max-w-3xl mx-auto">Ready to give your vehicle the care it deserves?</h2>
-<p class="font-body-lg text-body-lg text-on-primary/90 mb-12 max-w-xl mx-auto">Book your comprehensive multi-point inspection today and experience the Budi Mobil Shop difference.</p>
-<button class="bg-white text-primary px-10 py-5 rounded-xl font-bold text-lg hover:scale-105 transition-transform shadow-lg">
-                            Schedule Service Now
-                        </button>
-</div>
-<!-- Background texture -->
-<div class="absolute inset-0 opacity-10 pointer-events-none">
-<div class="grid grid-cols-12 h-full">
-<div class="col-span-1 border-r border-white"></div>
-<div class="col-span-1 border-r border-white"></div>
-<div class="col-span-1 border-r border-white"></div>
-<div class="col-span-1 border-r border-white"></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<div class="parts" id="bagian"><div class="ph"><h2 id="due" aria-live="polite"></h2><p>Gambarnya ikut menua sesuai kilometer, dengan anggapan servis sebelumnya tepat waktu. Centang yang mau dikerjakan.</p></div><div class="gr" id="gr"></div>
+<div class="bill"><div aria-live="polite"><b id="tot"></b><p id="lst"></p></div><label>Mau datang kapan?<select id="day"></select></label><a class="btn" id="go" target="_blank" rel="noopener">Pesan tempat lewat WhatsApp</a></div></div>
+<section class="book" id="buku"><div><h2>Mobilmu punya catatan sendiri</h2><p>Setiap kali selesai, kami tulis kilometernya, apa yang diganti, dan siapa yang mengerjakan. Dikirim ke WhatsApp, jadi tetap ada waktu mobilnya dijual.</p></div><table><caption>Contoh catatan sebuah Avanza 2019</caption><tbody><tr><th scope="col">Km</th><th scope="col">Dikerjakan</th><th scope="col">Oleh</th></tr><tr><td>10.200</td><td>Oli dan saringannya</td><td>Yanto</td></tr><tr><td>20.050</td><td>Oli, saringan udara</td><td>Yanto</td></tr><tr><td>29.800</td><td>Oli, wiper kiri</td><td>Rahmat</td></tr><tr><td>40.400</td><td>Oli, busi, kampas rem depan, air radiator</td><td>Pak Budi</td></tr></tbody></table></section>
+<section class="rule" id="cara"><h2>Tidak ada yang diganti tanpa kamu lihat</h2><div class="g"><div><h3>Difoto, baru ditanya</h3><p>Kami kirim foto bagian yang aus dan harganya. Baru dikerjakan setelah kamu balas “ya”.</p></div><div><h3>Barang lama dibawa pulang</h3><p>Kampas, busi, dan saringan bekas kami taruh di bagasi supaya kamu bisa lihat sendiri.</p></div><div><h3>Salah pasang, kami ulang</h3><p>Garansi kerja 3 bulan atau 5.000 km, mana yang lebih dulu. Suku cadang ikut garansi pabriknya.</p></div></div></section>
+<section class="loc" id="lokasi"><div><h2 id="opn"></h2><p>Jl. Raya Serpong No. 00, Tangerang Selatan. Seberang pom bensin, muat enam mobil. Kalau mogok, kami jemput sampai 15 km.</p><p><a class="btn" id="wa2" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p></div><ul><li><span>Senin sampai Jumat</span><b>08.00–17.00</b></li><li><span>Sabtu</span><b>08.00–15.00</b></li><li><span>Minggu</span><b>Tutup</b></li></ul></section>
 </main>
-<!-- Footer -->
-<footer class="bg-on-secondary-fixed text-primary border-t-4 border-primary">
-<div class="max-w-max-width mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-start gap-gutter">
-<div class="max-w-xs">
-<h2 class="text-headline-md font-bold text-on-primary mb-4">Budi Mobil Shop</h2>
-<p class="text-secondary-fixed-dim text-body-md mb-6">Premium auto-repair services tailored for the discerning driver. Experience the future of automotive care.</p>
-<div class="flex gap-4">
-<a class="text-secondary-fixed-dim hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
-<a class="text-secondary-fixed-dim hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
-</div>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-2 gap-12">
-<div>
-<h6 class="font-bold text-on-primary mb-4 uppercase tracking-widest text-sm">Company</h6>
-<ul class="space-y-3">
-<li><a class="text-secondary-fixed-dim hover:text-on-primary transition-colors text-label-sm" href="#">Privacy Policy</a></li>
-<li><a class="text-secondary-fixed-dim hover:text-on-primary transition-colors text-label-sm" href="#">Terms of Service</a></li>
-<li><a class="text-secondary-fixed-dim hover:text-on-primary transition-colors text-label-sm" href="#">Career</a></li>
-</ul>
-</div>
-<div>
-<h6 class="font-bold text-on-primary mb-4 uppercase tracking-widest text-sm">Connect</h6>
-<ul class="space-y-3">
-<li><a class="text-secondary-fixed-dim hover:text-on-primary transition-colors text-label-sm" href="#">Contact Us</a></li>
-<li><a class="text-secondary-fixed-dim hover:text-on-primary transition-colors text-label-sm" href="#">Support</a></li>
-<li><a class="text-secondary-fixed-dim hover:text-on-primary transition-colors text-label-sm" href="#">Partner Program</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="max-w-max-width mx-auto px-margin-desktop pb-8 border-t border-secondary-fixed-dim/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-<p class="text-label-sm text-secondary-fixed-dim">© 2024 Budi Mobil Shop. Premium Auto-Repair in Tangerang Selatan.</p>
-<div class="flex items-center gap-2 text-label-sm text-secondary-fixed-dim">
-<span class="material-symbols-outlined text-[14px]">bolt</span>
-                Driven by Excellence
-            </div>
-</div>
-</footer>
+<footer><span>© <span id="year"></span> Budi Mobil</span><span>halo@budimobil.example</span><span>Perkiraan umum, bukan pengganti buku manual. Template oleh Vanaila Digital</span></footer>
 <script>
-        // Intersection Observer for Staggered Entrance
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.stagger-item').forEach(item => {
-            observer.observe(item);
-        });
-
-        // Simple Parallax Effect
-        window.addEventListener('mousemove', (e) => {
-            const layers = document.querySelectorAll('.parallax-layer');
-            const mouseX = e.clientX;
-            const mouseY = e.clientY;
-
-            layers.forEach(layer => {
-                const speed = layer.getAttribute('data-speed') || 0.05;
-                const x = (window.innerWidth - mouseX * speed) / 100;
-                const y = (window.innerHeight - mouseY * speed) / 100;
-                layer.style.transform = `translateX(${x}px) translateY(${y}px)`;
-            });
-        });
-
-        // Smooth scroll for nav links
-        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-</body></html>
+(function(){
+const WA='6281200000000',OPEN={1:[8,17],2:[8,17],3:[8,17],4:[8,17],5:[8,17],6:[8,15]},$=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),rp=n=>'Rp'+n.toLocaleString('id-ID'),nf=n=>n.toLocaleString('id-ID'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const K=[['Mobil kecil',1],['MPV',1.18],['SUV',1.42]],I='#081C1B',mix=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),x=h(a),y=h(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')},L=(a,b,t)=>a+(b-a)*t;
+/* gambar suku cadang, w = aus 0 sampai 1. Bidang gambar 200 x 140 */
+const A={
+oli:w=>`<path d="M58 40H128V112Q128 126 114 126H72Q58 126 58 112Z" fill="#fff"/><path d="M58 ${L(56,74,w)}H128V112Q128 126 114 126H72Q58 126 58 112Z" fill="${mix('#F6B21B','#17100A',Math.min(1,w*1.15))}" stroke="none"/><path d="M58 40L46 28M58 40H128V112Q128 126 114 126H72Q58 126 58 112V40M128 56H146Q154 56 154 64V92Q154 100 146 100H128" fill="none"/><path d="M58 60H70M58 78H66M58 96H70M58 112H66" fill="none"/>`,
+udara:w=>{const c=mix('#FFFFFF','#6A5F50',w);let s=`<rect x="28" y="26" width="144" height="92" rx="8" fill="#F08A24"/><rect x="40" y="38" width="120" height="68" fill="${c}"/>`;for(let i=0;i<10;i++)s+=`<path d="M${46+i*12} 38V106" stroke-width="2.5"/>`;for(let i=0;i<Math.round(w*26);i++)s+=`<circle cx="${44+(i*47)%112}" cy="${43+(i*31)%58}" r="${2+i%3}" fill="#2B231B" stroke="none"/>`;return s},
+rem:w=>{const t=L(30,4,w);return`<rect x="91" y="12" width="18" height="116" rx="4" fill="#C6D3D3"/><path d="M91 32H109M91 50H109M91 90H109M91 108H109" stroke-width="2"/><rect x="${91-t}" y="38" width="${t}" height="64" fill="#7A4B2C"/><rect x="109" y="38" width="${t}" height="64" fill="#7A4B2C"/><rect x="${80-t}" y="34" width="11" height="72" fill="#4C6163"/><rect x="${109+t}" y="34" width="11" height="72" fill="#4C6163"/><rect x="24" y="52" width="${56-t}" height="36" fill="#fff"/><rect x="${120+t}" y="52" width="${56-t}" height="36" fill="#fff"/>`},
+ban:w=>{let s=`<rect x="50" y="8" width="100" height="124" rx="34" fill="#22302F"/>`;const g=L(6,1,w),c='#A9BDBA',o=Math.max(0,1-w*1.05);for(const x of[74,91,109,126])s+=`<path d="M${x} 13V127" stroke="${c}" stroke-width="${g}" opacity="${.25+o*.75}"/>`;for(let i=0;i<7;i++)s+=`<path d="M53 ${24+i*15}L71 ${18+i*15}M147 ${24+i*15}L129 ${18+i*15}M94 ${22+i*15}L106 ${26+i*15}" stroke="${c}" stroke-width="${g*.75}" opacity="${o}"/>`;if(w>.85)s+='<path d="M62 34Q58 70 62 104" stroke="#fff" stroke-width="4" opacity=".5" fill="none"/>';return s},
+busi:w=>{const c=mix('#D9DEDE','#1E1712',w);return`<g transform="rotate(-90 100 70) translate(0 0)"><rect x="94" y="-14" width="12" height="16" fill="#C6D3D3"/><path d="M86 2H114L117 46H83Z" fill="#fff"/><path d="M85 14H115M84 25H116M84 36H116" stroke-width="2.5"/><path d="M76 46H124V66H76Z" fill="#9FB1B1"/><path d="M82 66H118V104H82Z" fill="#C6D3D3"/><path d="M82 74H118M82 82H118M82 90H118M82 98H118" stroke-width="2.5"/><rect x="95" y="104" width="10" height="${L(13,7,w)}" fill="${c}"/><path d="M116 104V${L(127,130,w)}H94" fill="none" stroke="${mix('#5F7373','#1E1712',w)}" stroke-width="6"/></g><path d="M${L(155,150,w)} 66L160 76L154 74L159 84" stroke="#FFD23E" stroke-width="5" fill="none" opacity="${1-w}"/><path d="M168 50L180 40M172 70H188M168 90L180 100" stroke="#F0A500" stroke-width="5" opacity="${Math.max(0,1-w*1.3)}"/>`},
+air:w=>{const y=L(48,110,w);return`<path d="M44 34H156V118Q156 126 148 126H52Q44 126 44 118Z" fill="#fff"/><path d="M44 ${y}H156V118Q156 126 148 126H52Q44 126 44 118Z" fill="${mix('#35C46A','#9A5A24',w)}" stroke="none"/><path d="M44 34H156V118Q156 126 148 126H52Q44 126 44 118ZM84 34V16H116V34" fill="none"/><rect x="78" y="8" width="44" height="13" rx="4" fill="${I}"/><path d="M140 52H156M140 100H156" stroke-width="4"/><text x="134" y="57" font-size="13" font-weight="800" text-anchor="end" stroke="none" fill="${I}">MAKS</text><text x="134" y="105" font-size="13" font-weight="800" text-anchor="end" stroke="none" fill="${I}">MIN</text>`},
+aki:w=>{const n=Math.max(1,Math.ceil((1-w)*5));let s=`<path d="M52 22H74V36H52ZM126 22H148V36H126Z" fill="#9FB1B1"/><rect x="30" y="36" width="140" height="90" rx="8" fill="#22302F"/>`;for(let i=0;i<5;i++)s+=`<rect x="${42+i*24}" y="70" width="19" height="42" rx="3" fill="${i<n?(n<=1?'#FFD23E':'#4FD17E'):'#3E5251'}" stroke="none"/>`;return s+'<path d="M54 52H70M62 44V60M130 52H146" stroke="#fff" stroke-width="4"/>'},
+tali:w=>{let s=`<path d="M62 26A44 44 0 0 0 62 114L148 ${L(98,103,w)}A28 28 0 0 0 148 42Z" fill="none" stroke="#22302F" stroke-width="15"/>`;const n=Math.round(w*9);for(let i=0;i<n;i++){const x=70+i*8.5;s+=`<path d="M${x} ${20+i*1.6}L${x+4} ${35+i*1.6}M${x+3} ${121-i*1.5}L${x-1} ${105-i*1.5}" stroke="#E6F1EF" stroke-width="3"/>`}return s+'<circle cx="62" cy="70" r="33" fill="#C6D3D3"/><circle cx="62" cy="70" r="9" fill="#fff"/><circle cx="148" cy="70" r="18" fill="#C6D3D3"/><circle cx="148" cy="70" r="6" fill="#fff"/>'}};
+/* [gambar, nama, umur km, harga mobil kecil, menit] */
+const P=[['oli','Oli mesin',10000,385000,30],['udara','Saringan udara',20000,120000,10],['rem','Kampas rem',40000,450000,60],['ban','Empat ban',50000,2400000,60],['busi','Busi',40000,240000,30],['air','Air radiator',40000,220000,45],['aki','Aki',50000,890000,20],['tali','Tali kipas',80000,330000,45]];
+let kd=1,km=0,shown=0,pick=null,sig='';
+const state=p=>{const r=km%p[2],left=p[2]-r;if(left<=1500||(km>=p[2]&&r<=1500))return{w:1,due:true,left:left<=1500?left:0};return{w:r/p[2],due:false,left}},price=p=>Math.round(p[3]*K[kd][1]/5000)*5000;
+$('#kd').innerHTML=K.map((k,i)=>`<button type="button" data-i="${i}">${k[0]}</button>`).join('');
+$('#odo').innerHTML=[5,4,3,2,1,0].map(i=>`<div class="dr" data-p="${i}"><div>${[0,1,2,3,4,5,6,7,8,9,0].map(n=>`<b>${n}</b>`).join('')}</div></div>`).join('')+'<span>km</span>';
+$('#gr').innerHTML=P.map((p,i)=>`<button type="button" class="pc" data-i="${i}"><svg viewBox="0 0 200 140" fill="none" stroke="${I}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"></svg><u></u><strong>${p[1]}</strong><small></small></button>`).join('');
+$('#road').insertAdjacentHTML('afterbegin',[...Array(11)].map((_,i)=>`<i class="pt" style="left:calc(var(--x) + (100% - 2*var(--x))*${i/10});font-style:normal">${i*20}</i>`).join(''));
+const pcs=[...document.querySelectorAll('.pc')],drums=[...document.querySelectorAll('.dr')];
+function dials(v){drums.forEach(d=>{const p=+d.dataset.p,m=10**p,n=Math.floor(v/m)%10,r=p?Math.max(0,(v%m)-(m-1)):v%1;d.firstChild.style.transform=`translateY(${-(n+r)/11*100}%)`});
+ const x=v/200000,c=$('#car'),R=$('#road'),pad=parseFloat(getComputedStyle($('.hd')).paddingLeft),cw=c.clientWidth;c.style.transform=`translateX(${pad+(R.clientWidth-2*pad)*x-cw/2}px)`;const a=v*.05%360;$('#w1').setAttribute('transform',`rotate(${a} 50 70)`);$('#w2').setAttribute('transform',`rotate(${a} 168 70)`)}
+function parts(v){const k=km;km=v;P.forEach((p,i)=>{const s=state(p);pcs[i].firstChild.innerHTML=A[p[0]](s.w);pcs[i].classList.toggle('due',s.due)});km=k}
+function bill(){const st=P.map(state);const s=st.map((x,i)=>x.due?i:'').join();if(s!==sig||!pick){sig=s;pick=new Set(st.flatMap((x,i)=>x.due?[i]:[]))}const n=st.filter(x=>x.due).length;
+ $('#due').textContent=n?(n===1?'Satu':['','','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan'][n])+(n===1?' bagian minta diganti':' bagian minta diganti'):'Belum ada yang perlu diganti';
+ P.forEach((p,i)=>{const x=st[i];pcs[i].setAttribute('aria-pressed',pick.has(i));pcs[i].lastChild.innerHTML=(x.due?(x.left?`Sisa ${nf(x.left)} km, ganti sekarang`:'Sudah waktunya'):`Sisa ${nf(x.left)} km`)+'<br>'+rp(price(p))});
+ const L=[...pick].sort((a,b)=>a-b),t=L.reduce((a,i)=>a+price(P[i]),0),m=L.reduce((a,i)=>a+P[i][4],0),h=Math.max(.5,Math.round(m/30)/2);$('#tot').textContent=L.length?rp(t):'Rp0';$('#lst').textContent=L.length?`${L.map((i,k)=>k?P[i][1].toLowerCase():P[i][1]).join(', ')}. Sudah termasuk pasang, selesai sekitar ${nf(h)} jam.`:'Centang bagian yang mau dikerjakan.';
+ $('#kd').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===kd));const g=$('#go');g.setAttribute('aria-disabled',!L.length);if(L.length)g.href=wa(`Halo Budi Mobil, ${K[kd][0]==='Mobil kecil'?'mobil saya':K[kd][0]+' saya'} sudah ${nf(km)} km. Mau ${L.map(i=>P[i][1].toLowerCase()).join(', ')}. Perkiraannya ${rp(t)}. Bisa ${$('#day').value}?`);else g.removeAttribute('href')}
+let raf=0;function go(v,dur){km=Math.max(0,Math.min(200000,Math.round(v/100)*100));const I0=$('#km');I0.value=km;I0.setAttribute('aria-valuetext',nf(km)+' kilometer');bill();cancelAnimationFrame(raf);const a=shown,b=km,t0=performance.now();if(calm||!dur){shown=b;dials(b);parts(b);return}
+ (function f(t){const x=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-x,3);shown=a+(b-a)*e;dials(shown);parts(shown);if(x<1)raf=requestAnimationFrame(f);else{shown=b;dials(b)}})(t0)}
+$('#km').oninput=e=>go(+e.target.value,260);
+/* tiap roda angka bisa diputar sendiri */
+drums.forEach(d=>{let y=null,b=0,mv=0;d.onpointerdown=e=>{y=e.clientY;b=km;mv=0;d.setPointerCapture(e.pointerId)};d.onpointermove=e=>{if(y===null)return;const s=Math.round((y-e.clientY)/34);if(s!==mv){mv=s;go(b+s*Math.max(100,10**+d.dataset.p),220)}};d.onpointerup=e=>{if(y!==null&&!mv&&Math.abs(e.clientY-y)<6){const r=d.getBoundingClientRect();go(km+(e.clientY<r.top+r.height/2?1:-1)*Math.max(100,10**+d.dataset.p),320)}y=null};d.onpointercancel=()=>y=null});
+$('#kd').onclick=e=>{const b=e.target.closest('button');if(b){kd=+b.dataset.i;bill()}};
+$('#gr').onclick=e=>{const b=e.target.closest('.pc');if(!b)return;const i=+b.dataset.i;pick.has(i)?pick.delete(i):pick.add(i);bill()};
+const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];let o='';for(let t=new Date(),n=0;n<8;){t.setDate(t.getDate()+1);if(OPEN[t.getDay()]){o+=`<option>${HR[t.getDay()]}, ${t.getDate()} ${BL[t.getMonth()]}</option>`;n++}}$('#day').innerHTML=o;$('#day').onchange=bill;
+function open(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=+p.hour+p.minute/60,o=OPEN[d];if(o&&h>=o[0]&&h<o[1])return`Sekarang buka sampai jam ${o[1]}`;if(o&&h<o[0])return'Buka nanti jam 8';return OPEN[(d+1)%7]?'Buka lagi besok jam 8':'Buka lagi Senin jam 8'}
+$('#opn').textContent=open();$('#wa2').href=wa('Halo Budi Mobil, saya mau tanya soal mobil saya.');$('#year').textContent=new Date().getFullYear();
+dials(0);parts(0);go(48700,2600);addEventListener('resize',()=>dials(shown));document.fonts&&document.fonts.ready.then(()=>dials(shown));
+})();
+</script>
+</body>
+</html>

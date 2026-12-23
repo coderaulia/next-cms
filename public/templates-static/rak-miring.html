@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rak Miring: toko buku kecil di Malang</title>
+<meta name="description" content="Toko buku kecil di Malang. Semua tentang kami ada di rak ini. Ambil satu, buka, baca.">
+<meta name="theme-color" content="#F0C63F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Vollkorn:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500&family=Courier+Prime:wght@700&family=Abril+Fatface&family=Alfa+Slab+One&family=Pinyon+Script&family=Bungee&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), alamat, jam buka (const JAM), judul buku contoh, jadwal klub baca, dan email. -->
+<style>
+:root{--ink:#241A12;--wall:#F0C63F;--paper:#FBFAF4;--red:#C5281C;--tilt:-3.4deg}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 19px/1.5 Vollkorn,Georgia,serif;color:var(--ink);background:var(--wall);overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.room{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sign{display:grid;grid-template-columns:auto minmax(0,27em);justify-content:space-between;align-items:end;gap:16px 48px;padding:clamp(20px,3.4vh,40px) clamp(20px,4.4vw,72px) 0}
+h1{font:400 clamp(72px,12vw,196px)/.74 Rakkas,Georgia,serif;letter-spacing:-.025em;padding-top:.12em}
+.sign p{padding-bottom:6px;text-wrap:pretty}
+/* rak */
+.shelf{margin:auto 0 0;padding-bottom:clamp(84px,12.5vh,130px);transform:rotate(var(--tilt));transform-origin:50% 100%;position:relative;width:104%;left:-2%}
+.books{display:flex;align-items:flex-end;padding:0 8% 0 5.5%;height:min(56vh,43vw);position:relative;z-index:1}
+.plank{height:26px;background:var(--red);box-shadow:inset 0 5px 0 #DE4A3C,0 26px 26px -10px rgba(74,48,0,.42);position:relative}
+.plank::before,.plank::after{content:"";position:absolute;top:26px;width:18px;height:34px;background:#8E1A11;clip-path:polygon(0 0,100% 0,100% 100%,60% 100%)}
+.plank::before{left:31%}.plank::after{right:14%}
+.bk{flex:var(--w) 1 0;height:calc(var(--h)*1%);min-width:0;border:0;padding:0;background:var(--c);color:var(--t);position:relative;border-radius:3px 3px 0 0;transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
+.bk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.16) 17%,transparent 40%,transparent 72%,rgba(0,0,0,.3));pointer-events:none;z-index:2}
+.bk:hover,.bk:focus-visible{transform:translateY(-26px)}
+.bk.lean{transform:rotate(-7deg);transform-origin:0 100%;margin-left:5.6%}
+.bk.lean:hover,.bk.lean:focus-visible{transform:rotate(-7deg) translateY(-26px)}
+.bk b{writing-mode:vertical-rl;font-weight:400;white-space:nowrap;line-height:1;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font-family:var(--f);letter-spacing:var(--ls,0)}
+.bk i{font-style:normal;font-size:clamp(13px,1.05vw,17px);line-height:1.15;padding:0 4px;text-align:center;position:relative}
+.bk i:first-child{padding-top:16px}.bk i:last-child{padding-bottom:16px}
+.band{background-image:linear-gradient(var(--t),var(--t)),linear-gradient(var(--t),var(--t));background-size:100% 5px;background-repeat:no-repeat;background-position:0 13%,0 87%}
+.lab{background-image:linear-gradient(var(--l),var(--l));background-size:100% 62%;background-repeat:no-repeat;background-position:0 46%}
+.stripe{background-image:repeating-linear-gradient(0deg,var(--l) 0 9px,transparent 9px 18px);background-size:100% 15%;background-repeat:no-repeat;background-position:0 100%}
+.stripe i:last-child{visibility:hidden}
+.cat{flex:0 0 13.5%;min-width:0;max-width:13.5%;aspect-ratio:4/3;margin:0 0 -5px 3.5%;display:block;height:auto;overflow:visible}
+.cat .tail{transform-origin:176px 128px;animation:tail 3.6s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+/* buku terbuka */
+dialog{border:0;padding:0;background:none;color:var(--ink);max-width:none;max-height:none;width:min(1180px,94vw);margin:auto;overflow:visible}
+dialog::backdrop{background:rgba(54,30,4,.72)}
+.open{display:grid;grid-template-columns:1fr 1fr;height:min(640px,84vh);height:min(640px,84dvh);background:var(--c);padding:12px 14px 14px;border-radius:8px;box-shadow:0 40px 80px rgba(30,14,0,.5);perspective:2400px}
+.pg{background:var(--paper);padding:clamp(28px,3.6vw,56px);overflow:auto;position:relative;overscroll-behavior:contain}
+.pg.l{border-radius:4px 0 0 4px;background:linear-gradient(90deg,transparent 86%,rgba(60,40,10,.17)),var(--paper);transform-origin:100% 50%}
+.pg.r{border-radius:0 4px 4px 0;background:linear-gradient(270deg,transparent 88%,rgba(60,40,10,.13)),var(--paper)}
+dialog[open] .pg.l{animation:turn .6s cubic-bezier(.3,.1,.2,1) both}
+@keyframes turn{from{transform:rotateY(178deg)}to{transform:none}}
+.pg h2{font:400 clamp(40px,4.4vw,66px)/.98 var(--f);letter-spacing:var(--ls,0);color:var(--h);margin-bottom:.5em;text-wrap:balance}
+.pg p+p{text-indent:1.5em}.pg p.big+p{margin-top:.9em;text-indent:0}
+.pg p.big{font-size:clamp(22px,2vw,28px);line-height:1.36}
+.pg h3{font-weight:600;font-size:21px;margin:1.4em 0 .3em}.pg h3:first-child{margin-top:0}
+.pg table{width:100%;border-collapse:collapse}
+.pg td{padding:9px 0;border-bottom:1px solid #D8D2C0;vertical-align:top}.pg td:last-child{text-align:right;white-space:nowrap;padding-left:16px}
+.pg tr.now td{font-weight:600;color:var(--h)}
+.pg ul{padding-left:1.1em}.pg li{margin-bottom:.4em}
+.hand{font:400 18px/1.5 "Gloria Hallelujah",cursive;color:#27418F}
+.act{display:inline-block;margin-top:24px;background:var(--h);color:#fff;text-decoration:none;padding:12px 22px 10px;font-weight:600;border:0;border-radius:3px}
+.act:hover{background:var(--ink)}
+.nav{position:absolute;left:0;right:0;bottom:-52px;display:flex;justify-content:space-between;color:#fff}
+.nav button{white-space:nowrap;background:none;border:0;padding:8px 2px;color:#fff}.nav button:hover{text-decoration:underline;text-underline-offset:4px}
+.nav button:focus-visible{outline-color:#fff}
+.pick{list-style:none;padding:0!important}
+.pick li{padding:12px 0;border-bottom:1px solid #D8D2C0;margin:0}
+.tick{background:none;border:0;padding:0;text-align:left;width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 16px;line-height:1.35}
+.tick b{font-weight:600}.tick .hand{grid-column:1/-1;font-size:16px}
+.tick em{font-style:normal;text-decoration:underline;text-underline-offset:4px;color:var(--h)}
+.tick[aria-pressed=true] em{text-decoration:none;font-weight:600}
+.wraps{display:grid;gap:14px}
+.wrap{border:0;text-align:left;background:#C99F68;padding:18px 20px;position:relative;line-height:1.35;border-radius:2px;background-image:linear-gradient(#F4EBD8,#F4EBD8);background-size:4px 100%;background-repeat:no-repeat;background-position:86% 0;padding-right:22%}
+.wrap[aria-pressed=true]{background-color:#241A12;color:#fff}
+footer{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 28px;padding:14px clamp(20px,4.4vw,72px);font-size:16px}
+@media(max-width:820px){
+.sign{grid-template-columns:minmax(0,1fr);gap:max(24px,5vw)}h1{font-size:clamp(76px,25vw,150px)}
+.shelf{padding-bottom:118px;margin-top:34px}
+.books{flex-direction:column-reverse;align-items:flex-start;height:auto;padding:0 9% 0 8%}
+.bk,.bk.lean{flex:none;width:calc(var(--m)*1%);height:calc(var(--w)*3.3px + 20px);margin:0 0 0 calc(var(--o)*1%);flex-direction:row;padding:0 12px;border-radius:2px;transform:none;gap:10px}
+.bk::before{background:linear-gradient(rgba(255,255,255,.18),transparent 30%,transparent 65%,rgba(0,0,0,.3))}
+.bk:hover,.bk:focus-visible,.bk.lean:hover,.bk.lean:focus-visible{transform:translateX(12px)}
+.bk b{writing-mode:horizontal-tb}.bk i{padding:0!important;font-size:14px}.bk i:first-child{display:none}
+.band{background-size:4px 100%;background-position:14px 0,calc(100% - 14px) 0}.bk.band{padding:0 28px}.stripe i:last-child{display:none}.bk.stripe{padding-right:17%}.lab{background-size:66% 100%;background-position:34% 0}.stripe{background-image:repeating-linear-gradient(90deg,var(--l) 0 9px,transparent 9px 18px);background-size:14% 100%;background-position:100% 0}
+.cat{width:132px;max-width:none;flex:none;margin:0 0 -3px 34%}
+dialog{width:100vw;height:100vh;height:100dvh;margin:0}
+.open{display:block;height:100%;overflow:auto;border-radius:0;padding:10px 10px 76px;overscroll-behavior:contain}
+.pg{overflow:visible;padding:30px 22px}.pg.l{border-radius:3px 3px 0 0;background:var(--paper)}.pg.r{border-radius:0 0 3px 3px;background:var(--paper);padding-top:4px}
+dialog[open] .pg.l{animation:none}
+.nav{position:fixed;bottom:0;background:var(--ink);padding:9px 20px calc(9px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="room">
+  <header class="sign"><h1>Rak Miring</h1><p>Toko buku kecil di Malang. Raknya memang miring sejak hari pertama, dan setiap kali mau dibetulkan selalu ada buku baru yang harus ditaruh dulu. Ambil satu. Semua yang perlu diketahui ada di situ.</p></header>
+  <nav class="shelf" aria-label="Isi toko"><div class="books" id="books"></div><div class="plank"></div></nav>
+  <footer><span id="open"></span><span>halo@rakmiring.example</span><span>Template oleh Vanaila Digital</span></footer>
+</main>
+<dialog id="dlg" aria-labelledby="bt"><div class="open" id="spread"><div class="pg l" id="pl"></div><div class="pg r" id="pr"></div></div><div class="nav"><button type="button" id="prev">Sebelumnya</button><button type="button" id="shut">Kembalikan ke rak</button><button type="button" id="next">Berikutnya</button></div></dialog>
+
+<script>
+(function(){
+const WA='6281200000000',$=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),now=new Date();
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+/* jam buka per hari, Minggu = 0. null = tutup */
+const JAM=[[9,17],null,[10,20],[10,20],[10,20],[10,21],[9,21]];
+const j=h=>String(h).padStart(2,'0')+'.00',hm=now.getHours()+now.getMinutes()/60,td=JAM[now.getDay()],isOpen=td&&hm>=td[0]&&hm<td[1];
+const nextOpen=()=>{if(td&&hm<td[0])return'Buka nanti pukul '+j(td[0]);for(let i=1;i<8;i++){const d=(now.getDay()+i)%7;if(JAM[d])return`Sudah tutup, buka lagi ${i===1?'besok':HARI[d]} pukul ${j(JAM[d][0])}`}};
+const status=isOpen?`Sekarang buka, sampai pukul ${j(td[1])}`:nextOpen();
+$('#open').textContent=status;
+/* judul dan pengarang di bawah ini contoh, bukan buku sungguhan */
+const REK=[['Peta Kota yang Tidak Jadi','R. Sudarmo','89.000','Saya baca di kereta, kelewatan dua stasiun.'],['Resep Ibu, Tanpa Takaran','Nur Laksmi','120.000','“Secukupnya” muncul 214 kali. Saya hitung.'],['Laut di Lantai Tiga','Gita Mahendra','76.000','Tipis. Habisnya semalam, mikirnya seminggu.'],['Sejarah Singkat Tidur Siang','B. Prawira','98.000','Penulisnya serius sekali. Itu yang lucu.']];
+const BUTA=['Ada pulau, ada surat yang salah kirim, tidak ada yang mati.','Bikin lapar. Jangan dibaca setelah pukul sembilan malam.','Tokoh utamanya menyebalkan sampai halaman 90. Bertahanlah.'];
+let hold=new Set(),blind=0;
+const sat=(()=>{const d=new Date(now.getFullYear(),now.getMonth(),1);for(let m=0;m<2;m++){const f=new Date(now.getFullYear(),now.getMonth()+m,1),x=new Date(f.getFullYear(),f.getMonth(),1+((6-f.getDay()+7)%7)+14);if(x>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))return x}return d})();
+const satT=`Sabtu, ${sat.getDate()} ${BLN[sat.getMonth()]}`;
+const B=[
+{id:'pengantar',t:'Kata Pengantar',a:'Pemilik toko',f:'"Abril Fatface",serif',c:'#17324D',tx:'#F3D9A0',h:'#17324D',w:11,H:92,s:'band',m:88,o:2,k:'I',
+ l:()=>`<p class="big">Toko ini dimulai dari empat dus buku yang tidak muat lagi di kamar kos.</p><p>Tetangga boleh pinjam. Lalu tetangganya tetangga. Lalu ada yang memaksa bayar, dan saya kira itu yang disebut orang membuka usaha.</p><p>Sekarang ada sekitar tiga ribu judul di dua ruangan. Yang di depan baru, yang di belakang pernah dimiliki orang lain dan masih mau diajak kenalan.</p>`,
+ r:()=>`<p>Kami tidak punya daftar terlaris. Kalau mau tahu mana yang bagus, tanya saja, tapi siapkan waktu.</p><p>Kalau buku yang dicari tidak ada, kami pesankan. Kalau tidak bisa dipesan, kami bilang terus terang, biasanya sambil menawarkan yang lain.</p><p>Boleh baca di tempat. Boleh sampai habis. Kami hanya minta punggung bukunya jangan dilipat.</p><p class="hand" style="margin-top:28px;text-indent:0">Selamat menggeledah.</p>`},
+{id:'jam',t:'Jam & Alamat',a:'Edisi terbaru',f:'Oswald,sans-serif',c:'#F4EFE2',tx:'#C5281C',h:'#C5281C',w:7,H:74,s:'',m:74,o:9,k:'II',
+ l:()=>`<h2 id="bt">Jam &amp; Alamat</h2><table>${[1,2,3,4,5,6,0].map(d=>`<tr${d===now.getDay()?' class="now"':''}><td>${HARI[d]}</td><td>${JAM[d]?j(JAM[d][0])+' – '+j(JAM[d][1]):'tutup, beres-beres'}</td></tr>`).join('')}</table><p style="margin-top:18px">${status}.</p>`,
+ r:()=>`<h3>Jl. Kawi Atas No. 00, Malang</h3><p>Di antara tukang jahit dan warung soto. Pintunya hijau. Kalau sudah ketemu bengkel motor berarti kelewatan.</p><h3>Parkir</h3><p>Motor di depan, muat enam. Mobil di masjid seberang, dan mohon isi kotak amalnya.</p><h3>Kirim ke luar kota</h3><p>Bisa. Dibungkus dua lapis karena kami pernah kapok sekali.</p><a class="act" target="_blank" rel="noopener" href="${wa('Halo Rak Miring, saya mau tanya arah ke toko.')}">Tanya arah</a>`},
+{id:'minggu-ini',t:'Minggu Ini',a:'Empat judul',f:'"Alfa Slab One",serif',c:'#C5281C',tx:'#FFF',h:'#B32217',w:13,H:84,s:'lab',lb:'#8E1A11',m:92,o:4,k:'III',
+ l:()=>`<h2 id="bt">Minggu Ini</h2><p>Empat buku di meja depan. Kami taruh di situ karena habis dibaca dan tidak ada teman untuk diajak bicara.</p><p>Tandai yang mau disimpankan. Kami tahan tiga hari, setelah itu dia bebas lagi.</p><p style="margin-top:20px;text-indent:0"><small>Judul contoh untuk keperluan template.</small></p>`,
+ r:()=>`<ul class="pick">${REK.map((b,i)=>`<li><button type="button" class="tick" data-hold="${i}" aria-pressed="${hold.has(i)}"><b>${b[0]}</b><span>Rp${b[2]}</span><span>${b[1]}</span><em>${hold.has(i)?'Disimpan':'Simpankan'}</em><span class="hand">${b[3]}</span></button></li>`).join('')}</ul><a class="act" target="_blank" rel="noopener" href="${wa(hold.size?'Halo Rak Miring, tolong simpankan: '+[...hold].map(i=>REK[i][0]).join('; ')+'. Saya ambil dalam tiga hari.':'Halo Rak Miring, buku apa yang bagus minggu ini?')}">${hold.size?`Titip ${hold.size} buku`:'Tanya dulu saja'}</a>`},
+{id:'klub-baca',t:'Klub Baca',a:'Sabtu ketiga',f:'"Pinyon Script",cursive',c:'#1F5B43',tx:'#F6E3B5',h:'#1F5B43',w:9,H:98,s:'band',m:82,o:0,k:'IV',
+ l:()=>`<h2 id="bt">Klub Baca</h2><p class="big">Setiap Sabtu ketiga. Tidak selesai membaca bukan alasan untuk tidak datang.</p><p>Biasanya setengah jam pertama membahas buku, sisanya membahas hidup orang-orang di dalam buku itu, lalu hidup kami sendiri.</p>`,
+ r:()=>`<h3>Pertemuan berikutnya</h3><p>${satT}, pukul 16.00, di ruang belakang.</p><h3>Yang dibaca</h3><p>Laut di Lantai Tiga, karya Gita Mahendra. Tipis, jadi masih sempat.</p><h3>Biaya</h3><p>Tidak ada. Bawa gorengan kalau mau disayang.</p><h3>Tempat</h3><p>Kursinya dua belas. Yang ketiga belas duduk di tangga, dan menurut beberapa orang itu tempat terbaik.</p><a class="act" target="_blank" rel="noopener" href="${wa(`Halo Rak Miring, saya ikut klub baca ${satT} pukul 16.00.`)}">Ikut Sabtu itu</a>`},
+{id:'buku-buta',t:'BUKU BUTA',a:'Jangan diintip',f:'"Courier Prime",monospace',c:'#C99F68',tx:'#241A12',h:'#7A4B16',w:14,H:70,s:'',m:95,o:3,k:'V',
+ l:()=>`<h2 id="bt">Buku Buta</h2><p class="big">Bukunya dibungkus kertas cokelat. Yang boleh dibaca hanya satu kalimat.</p><p>Harganya selalu Rp65.000, apa pun isinya. Kalau ternyata sudah punya, tukar saja. Itu tandanya selera kita sama.</p>`,
+ r:()=>`<h3>Pilih satu bungkusan</h3><div class="wraps">${BUTA.map((b,i)=>`<button type="button" class="wrap" data-blind="${i}" aria-pressed="${i===blind}">${b}</button>`).join('')}</div><a class="act" target="_blank" rel="noopener" href="${wa(`Halo Rak Miring, saya mau Buku Buta yang tulisannya: "${BUTA[blind]}"`)}">Ambil yang ini, Rp65.000</a>`},
+{id:'bekas',t:'Bekas, Masih Bagus',a:'Tukar',f:'Vollkorn,serif',c:'#5A2A4A',tx:'#F5C9D6',h:'#5A2A4A',w:8,H:88,s:'band',m:86,o:7,k:'VI',
+ l:()=>`<h2 id="bt">Bekas, Masih Bagus</h2><p>Buku yang sudah selesai tugasnya di rumah Anda bisa pindah ke ruang belakang kami.</p><p>Fotokan punggung bukunya berjajar, tidak perlu satu-satu. Kami jawab hari itu juga, kecuali Senin.</p>`,
+ r:()=>`<h3>Yang kami terima</h3><ul><li>Novel, cerpen, puisi, sejarah, masak</li><li>Ada coretan boleh, asal coretannya menarik</li><li>Nama pemilik lama di halaman depan malah kami suka</li></ul><h3>Yang belum bisa</h3><ul><li>Buku pelajaran, majalah, dan fotokopian</li><li>Yang pernah kena banjir. Maaf, kami ikut sedih</li></ul><h3>Dibayar bagaimana</h3><p>Sepertiga harga jual dalam uang, atau setengahnya dalam buku.</p><a class="act" target="_blank" rel="noopener" href="${wa('Halo Rak Miring, saya punya buku bekas yang mau dijual. Ini foto punggung bukunya:')}">Kirim foto punggung buku</a>`},
+{id:'anak',t:'Duduk di Lantai',a:'Untuk anak',f:'Bungee,sans-serif',c:'#2F7FC1',tx:'#FFF',h:'#1F639D',w:12,H:62,s:'stripe',lb:'#F0C63F',m:78,o:14,k:'VII',
+ l:()=>`<h2 id="bt">Duduk di Lantai</h2><p class="big">Hari Minggu pukul sepuluh ada yang membacakan cerita, dengan suara beruang kalau ceritanya ada beruang.</p><p>Gratis. Untuk umur tiga sampai delapan tahun, tapi belum pernah ada yang kami usir karena ketuaan.</p>`,
+ r:()=>`<h3>Untuk yang mengantar</h3><p>Ada kopi. Ada kursi yang menghadap ke arah lain. Empat puluh menit, silakan dipakai sebaik-baiknya.</p><h3>Rak paling bawah</h3><p>Semua buku anak ada di bawah, setinggi mata mereka. Boleh dipegang, boleh dijatuhkan. Yang sobek kami tambal bersama-sama setiap akhir bulan.</p><a class="act" target="_blank" rel="noopener" href="${wa('Halo Rak Miring, Minggu ini ada sesi cerita anak? Saya mau daftarkan anak umur ')}">Daftarkan anak</a>`},
+{id:'kopi',t:'Kopi dan Kursi',a:'Menu',f:'Rakkas,serif',c:'#241A12',tx:'#F0C63F',h:'#241A12',w:7,H:80,s:'',m:70,o:10,k:'VIII',lean:1,
+ l:()=>`<h2 id="bt">Kopi dan Kursi</h2><p>Kursinya ada tujuh dan tidak ada yang sama. Yang dekat jendela milik Pak Darto sampai pukul sebelas, setelah itu bebas.</p><p>Tidak ada Wi-Fi. Bukan prinsip, memang belum dipasang saja.</p>`,
+ r:()=>`<table><tr><td>Kopi tubruk Dampit</td><td>Rp12.000</td></tr><tr><td>Kopi susu</td><td>Rp18.000</td></tr><tr><td>Teh melati, satu poci</td><td>Rp15.000</td></tr><tr><td>Cokelat panas</td><td>Rp20.000</td></tr><tr><td>Pisang goreng, tiga</td><td>Rp12.000</td></tr><tr><td>Air putih</td><td>gratis, selalu</td></tr></table><p style="margin-top:20px">Cangkir tidak boleh ditaruh di atas buku. Ini satu-satunya aturan yang benar-benar kami jaga.</p>`}
+];
+$('#books').innerHTML=B.map((b,i)=>`<button type="button" class="bk ${b.s}${b.lean?' lean':''}" data-i="${i}" aria-label="Buka buku: ${b.t}" style="--w:${b.w};--h:${b.H};--c:${b.c};--t:${b.tx};--l:${b.lb||'transparent'};--f:${b.f.replace(/"/g,"'")};--m:${b.m};--o:${b.o}"><i>${b.k}</i><b><span>${b.t}</span></b><i>${b.a}</i></button>`).join('')+`<svg class="cat" viewBox="0 0 200 150" aria-hidden="true"><path class="tail" d="M168 126C200 128 204 168 184 190 176 199 166 192 171 184 184 166 180 148 160 146Z" fill="#1B1512"/><path d="M22 146C10 112 34 78 74 72 118 60 176 84 180 146Z" fill="#241A12"/><path d="M20 62L16 22 40 40Q56 34 72 40L94 20 92 64Q92 96 56 98 20 96 20 62Z" fill="#241A12"/><path d="M34 66q7 6 14 0M64 66q7 6 14 0" fill="none" stroke="#F0C63F" stroke-width="3" stroke-linecap="round"/><path d="M52 76h8l-4 5z" fill="#E58C84"/><path d="M30 146q4-14 20-14t20 14z" fill="#F4EFE2"/></svg>`;
+/* judul dipaskan ke punggung buku */
+function fit(){const flat=innerWidth<=820;document.querySelectorAll('.bk').forEach(k=>{const b=k.querySelector('b'),s=b.firstChild;let z=flat?Math.min(34,k.clientHeight*.62):k.clientWidth*.66;s.style.fontSize=z+'px';for(let n=0;n<40&&(flat?s.offsetWidth>b.clientWidth-8:s.offsetHeight>(k.classList.contains('band')?k.clientHeight*.64:b.clientHeight-26));n++)s.style.fontSize=(z*=.95)+'px'})}
+const D=$('#dlg');let cur=0,from=null;
+function fill(){const b=B[cur],s=$('#spread').style;s.setProperty('--c',b.c==='#F4EFE2'?'#C5281C':b.c);s.setProperty('--h',b.h);s.setProperty('--f',b.f);$('#pl').innerHTML=(b.id==='pengantar'?`<h2 id="bt">${b.t}</h2>`:'')+b.l();$('#pr').innerHTML=b.r()}
+function open(i,flip){cur=(i+B.length)%B.length;fill();$('#pl').scrollTop=$('#pr').scrollTop=$('#spread').scrollTop=0;if(!D.open)D.showModal();else if(flip){const p=$('#pl');p.style.animation='none';void p.offsetWidth;p.style.animation=''}history.replaceState(null,'','#'+B[cur].id)}
+D.addEventListener('close',()=>{history.replaceState(null,'',location.pathname+location.search);const k=document.querySelector(`.bk[data-i="${cur}"]`);k&&k.focus({preventScroll:true})});
+D.addEventListener('click',e=>{const t=e.target;if(t===D)return D.close();const h=t.closest('[data-hold]'),w=t.closest('[data-blind]');
+ if(h){const i=+h.dataset.hold;hold.has(i)?hold.delete(i):hold.add(i);fill();$(`[data-hold="${i}"]`).focus({preventScroll:true})}
+ if(w){blind=+w.dataset.blind;fill();$(`[data-blind="${blind}"]`).focus({preventScroll:true})}});
+D.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1,1);if(e.key==='ArrowLeft')open(cur-1,1)});
+$('#books').onclick=e=>{const k=e.target.closest('.bk');if(k)open(+k.dataset.i)};
+$('#prev').onclick=()=>open(cur-1,1);$('#next').onclick=()=>open(cur+1,1);$('#shut').onclick=()=>D.close();
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+const at=B.findIndex(b=>'#'+b.id===location.hash);if(at>=0)open(at);
+})();
+</script>
+</body>
+</html>

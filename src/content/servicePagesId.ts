@@ -17,8 +17,9 @@ export type ServicePageText = {
   /** Keyed by plan id, like `answers` in service-pages.ts. */
   answers: Record<string, string>;
   relatedHeading: string;
-  /** Same order as `related` in service-pages.ts. */
-  related: Array<{ title: string; text: string; note: string; alt: string }>;
+  /** Keyed by the link of the card in service-pages.ts. */
+  related: Record<string, { title: string; text: string; note: string; alt: string }>;
+  relatedAll?: string;
   faqHeading: string;
   faq: Array<{ question: string; answer: string }>;
   /** Keyed by CMS section id. */
@@ -58,20 +59,20 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-3': 'Sesuatu yang lebih besar'
     },
     relatedHeading: 'Lihat yang sudah kami buat.',
-    related: [
-      {
+    related: {
+      '/portfolio/rumah-psikologi': {
         title: 'Rumah Psikologi',
         text: 'Website yang tenang untuk praktik psikologi, yang memandu pengunjung memulai konsultasi.',
         note: 'Lihat hasil kerja',
         alt: 'Website Rumah Psikologi'
       },
-      {
-        title: 'Lebih suka desain siap pakai?',
-        text: 'Lihat template website kami dan beri tahu mana yang paling terasa seperti Anda.',
-        note: 'Lihat template',
-        alt: 'Template website Lumen'
+      '/portfolio/greenretech': {
+        title: 'Greenretech',
+        text: 'Toko online pelet kayu, dibuat untuk menerima permintaan ekspor.',
+        note: 'Lihat hasil kerja',
+        alt: 'Website Greenretech'
       }
-    ],
+    },
     faqHeading: 'Sebelum Anda minta penawaran.',
     faq: [
       startingPrice,
@@ -141,11 +142,12 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-3': 'Kami juga menjual ke bisnis lain'
     },
     relatedHeading: 'Temukan tampilan yang Anda suka.',
-    related: [
-      templateCard('BDO.CLTH', 'Streetwear yang berani, dengan foto produk besar.'),
-      templateCard('Javanesa', 'Hangat dan alami, dibuat untuk produk kecantikan.'),
-      templateCard('Toko Meubel Rahayu', 'Ruangan yang tenang dan koleksi yang tertata untuk furnitur.')
-    ],
+    related: {
+      '/templates/satu-seragam': templateCard('Satu Seragam', 'Pembeli melihat nama mereka di baju sebelum memesan.'),
+      '/templates/bdo-clth': templateCard('BDO.CLTH', 'Streetwear yang berani, dengan foto produk besar.'),
+      '/templates/toko-meubel-rahayu': templateCard('Toko Meubel Rahayu', 'Ruangan yang tenang dan koleksi yang tertata untuk furnitur.')
+    },
+    relatedAll: 'Lihat semua desain',
     faqHeading: 'Yang sering ditanyakan pemilik toko.',
     faq: [
       {
@@ -221,26 +223,26 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-3': 'Software lama yang sulit ditinggalkan'
     },
     relatedHeading: 'Mungkin sudah pernah kami buat.',
-    related: [
-      {
+    related: {
+      '/hris': {
         title: 'Vanaila HRIS',
         text: 'Target, penilaian, dan surat HR di satu data karyawan.',
         note: `${from(productPrices.hrisLifetimeMillion)}, sekali bayar`,
         alt: 'Tampilan Vanaila HRIS'
       },
-      {
+      '/flowraze': {
         title: 'Flowraze',
         text: 'Semua calon pembeli di satu pipeline, jadi Anda tahu siapa yang harus dihubungi berikutnya.',
         note: 'Segera hadir',
         alt: 'Tampilan deal Flowraze'
       },
-      {
+      '/lms': {
         title: 'Vanaila LMS',
         text: 'Kursus, kuis, dan sertifikat di satu tempat.',
         note: `${from(productPrices.lmsLifetimeMillion)}, sekali bayar`,
         alt: 'Vanaila LMS yang berjalan di Briliamind'
       }
-    ],
+    },
     faqHeading: 'Yang pertama kali ditanyakan tim.',
     faq: [
       {
@@ -299,26 +301,26 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
     plansIntro: 'Luncurkan fitur dasarnya dulu, atau tambahkan fitur yang dipakai orang setiap hari.',
     answers: {},
     relatedHeading: 'Aplikasi tidak selalu jawabannya.',
-    related: [
-      {
+    related: {
+      '/website-development': {
         title: 'Website bisnis',
         text: 'Lebih cocok kalau orang perlu menemukan Anda lewat pencarian.',
         note: from(servicePricesMillion['service-website-development']),
         alt: 'Website Maza Adventure'
       },
-      {
+      '/secure-online-shops': {
         title: 'Toko online',
         text: 'Lebih cocok kalau pelanggan membeli sesekali.',
         note: from(servicePricesMillion['service-secure-online-shops']),
         alt: 'Toko online Greenretech'
       },
-      {
+      '/custom-business-tools': {
         title: 'Aplikasi internal',
         text: 'Lebih cocok kalau tim Anda bekerja di depan komputer.',
         note: from(servicePricesMillion['service-custom-business-tools']),
         alt: 'Catatan KPI di aplikasi HR'
       }
-    ],
+    },
     faqHeading: 'Pertanyaan bagus sebelum membuat aplikasi.',
     faq: [
       {
@@ -374,26 +376,26 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
     plansIntro: 'Satu pemilik atau satu perusahaan, langkah pertamanya sama: domain Anda sendiri.',
     answers: {},
     relatedHeading: 'Yang perlu dibenahi berikutnya.',
-    related: [
-      {
+    related: {
+      '/website-development': {
         title: 'Website yang serasi',
         text: 'Orang akan mengetik domain baru Anda di browser. Siapkan sesuatu untuk mereka lihat.',
         note: from(servicePricesMillion['service-website-development']),
         alt: 'Template website Maritim Corp'
       },
-      {
+      '/atelier': {
         title: 'Penawaran yang lebih rapi',
         text: 'Buat proposal, invoice, dan kuitansi di Vanaila Studio.',
         note: 'Gratis',
         alt: 'Alat dokumen Vanaila Studio'
       },
-      {
+      '/flowraze': {
         title: 'Daftar siapa yang perlu dibalas',
         text: 'Simpan semua calon pembeli di Flowraze, supaya tidak ada pesan yang terlupakan.',
         note: 'Segera hadir',
         alt: 'Daftar calon pembeli Flowraze'
       }
-    ],
+    },
     faqHeading: 'Wajar kalau khawatir. Mudah dijawab.',
     faq: [
       {
