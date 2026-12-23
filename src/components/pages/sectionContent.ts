@@ -31,6 +31,11 @@ export function sectionWithFallback(
   };
 }
 
+/** Editors mark a line break in a heading with "|". Where a heading runs on one line, the mark becomes a space. */
+export function plainHeading(value: string) {
+  return value.replace(/\s*\|\s*/g, ' ').trim();
+}
+
 export function splitAccent(value: string, fallbackAccent: string) {
   const [primaryRaw, accentRaw] = value.split('|');
   const primary = primaryRaw?.trim() || value.trim();

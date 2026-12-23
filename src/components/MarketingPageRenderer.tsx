@@ -6,6 +6,7 @@ import { Action, Closing, Corners, HeroCut, type Tone } from './brand';
 import { WhatsAppAction } from './pages/AskOnWhatsApp';
 import { hasRealCover } from './pages/listing';
 import { paragraphs } from './pages/sectionContent';
+import { plainHeading } from '@/components/pages/sectionContent';
 import './pages/marketing.css';
 
 type MarketingPageRendererProps = {
@@ -41,7 +42,7 @@ function PageHero({ section, next }: { section: PageSection; next: string }) {
     return (
       <section className="b-hero" data-tone="violet" style={style} id={section.id}>
         <div className="b-hero__top">
-          <h1 className="b-h1--mid">{section.heading}</h1>
+          <h1 className="b-h1--mid">{plainHeading(section.heading)}</h1>
         </div>
         <div className="b-stage">
           <div className="b-say">
@@ -57,7 +58,7 @@ function PageHero({ section, next }: { section: PageSection; next: string }) {
   return (
     <section className="b-hero b-hero--plain" data-tone="violet" style={style} id={section.id}>
       <div className="b-hero__top">
-        <h1 className="b-h1--mid">{section.heading}</h1>
+        <h1 className="b-h1--mid">{plainHeading(section.heading)}</h1>
         <SectionText section={section} />
         <div className="b-btns">
           <SectionAction section={section} />
@@ -81,7 +82,7 @@ export function MarketingPageRenderer({ page }: MarketingPageRendererProps) {
             {hasPicture(section) ? (
               <>
                 <div className="b-col">
-                  <h2 className="b-h2--big">{section.heading}</h2>
+                  <h2 className="b-h2--big">{plainHeading(section.heading)}</h2>
                   <SectionText section={section} />
                   <SectionAction section={section} />
                 </div>
@@ -89,7 +90,7 @@ export function MarketingPageRenderer({ page }: MarketingPageRendererProps) {
               </>
             ) : (
               <>
-                <h2 className="b-h2--big">{section.heading}</h2>
+                <h2 className="b-h2--big">{plainHeading(section.heading)}</h2>
                 <div className="b-col">
                   <SectionText section={section} />
                   <SectionAction section={section} />

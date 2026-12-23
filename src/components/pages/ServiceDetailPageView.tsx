@@ -10,6 +10,7 @@ import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/
 import { Link } from '@/i18n/navigation';
 
 import { isOwnProject, ownProjectPage } from './listing';
+import { plainHeading } from './sectionContent';
 import './service-detail.css';
 
 type ServiceDetailPageViewProps = {
@@ -155,11 +156,11 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
 
       {why.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.whyTone}>
-          <h2 className="b-h2--big sv-why__title">{section('why-intro')?.heading || 'What you get.'}</h2>
+          <h2 className="b-h2--big sv-why__title">{plainHeading(section('why-intro')?.heading || 'What you get.')}</h2>
           <div className="sv-why">
             {why.map((item) => (
               <div key={item.id}>
-                <h3 className="b-h3">{item.heading}</h3>
+                <h3 className="b-h3">{plainHeading(item.heading)}</h3>
                 <p>{item.body}</p>
               </div>
             ))}
@@ -205,11 +206,11 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
 
       {steps.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.stepsTone}>
-          <h2 className="b-h2">{section('lifecycle-intro')?.heading || 'How it goes.'}</h2>
+          <h2 className="b-h2">{plainHeading(section('lifecycle-intro')?.heading || 'How it goes.')}</h2>
           <ol className="b-steps">
             {steps.map((item) => (
               <li key={item.id}>
-                <h3 className="b-h4">{item.heading}</h3>
+                <h3 className="b-h4">{plainHeading(item.heading)}</h3>
                 <p>{item.body}</p>
               </li>
             ))}
@@ -267,7 +268,7 @@ function PlanCard({ plan, config, active, answer }: { plan: PageSection; config:
   const label = plan.theme.accent && !plan.theme.accent.startsWith('#') ? plan.theme.accent : 'Ask about this plan';
   return (
     <article className="b-card sv-plan" data-tone={active ? config.tone : 'white'}>
-      <h3 className="b-h3">{plan.heading}</h3>
+      <h3 className="b-h3">{plainHeading(plan.heading)}</h3>
       {plan.ctaLabel ? <p>{plan.ctaLabel}</p> : null}
       <span className="sv-cost">
         <small>{/\d/.test(price) ? 'From' : 'Priced for you'}</small>

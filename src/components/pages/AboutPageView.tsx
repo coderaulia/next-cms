@@ -8,7 +8,7 @@ import { productPrices } from '@/config/offers';
 import type { LandingPage } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
-import { paragraphs } from './sectionContent';
+import { paragraphs, plainHeading } from './sectionContent';
 
 import './about.css';
 
@@ -52,7 +52,7 @@ export function AboutPageView({ page }: AboutPageViewProps) {
     <main className="pg-about">
       <section className="b-hero b-hero--plain" data-tone="lilac">
         <div className="b-hero__top">
-          <h1 className="b-h1">{(hero?.heading || t('title')).replace('|', ' ')}</h1>
+          <h1 className="b-h1">{plainHeading(hero?.heading || t('title'))}</h1>
           <div className="ab-intro">
             <p className="b-lead">{hero?.body || t('intro')}</p>
             <div className="b-btns">
@@ -84,7 +84,7 @@ export function AboutPageView({ page }: AboutPageViewProps) {
       <section className="b-sec" data-tone="white">
         <div className="ab-why">
           <div className="b-col">
-            <h2 className="b-h2--big">{story?.heading || t('storyHeading')}</h2>
+            <h2 className="b-h2--big">{plainHeading(story?.heading || t('storyHeading'))}</h2>
             {paragraphs(story?.body || t('storyBody')).map((text) => (
               <p className="b-lead" key={text}>
                 {text}

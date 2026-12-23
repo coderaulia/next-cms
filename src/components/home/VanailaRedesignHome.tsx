@@ -13,6 +13,7 @@ import type {
   WhySplitBlock
 } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { plainHeading } from '@/components/pages/sectionContent';
 
 import './home.css';
 
@@ -94,7 +95,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
   const services = solutions?.items.length
     ? solutions.items.map((item) => ({ href: item.ctaHref, name: (!english && serviceNames[item.ctaHref]) || item.title }))
     : Object.keys(servicePrices).map((href) => ({ href, name: serviceNames[href] }));
-  const closingLines = ((english && cta?.heading) || t('closingTitle')).split(/(?<=[.!?])\s+/);
+  const closingLines = plainHeading((english && cta?.heading) || t('closingTitle')).split(/(?<=[.!?])\s+/);
 
   const caseBySlug = (slug: string) => projects.some((project) => project.seo.slug === slug);
 
@@ -215,7 +216,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
       <section className="b-sec" data-tone="plum" id="services">
         <div className="b-two">
           <div className="b-col">
-            <h2 className="b-h2--big">{(english && solutions?.heading) || t('servicesHeading')}</h2>
+            <h2 className="b-h2--big">{plainHeading((english && solutions?.heading) || t('servicesHeading'))}</h2>
             <p className="b-lead">{(english && solutions?.subheading) || t('servicesBody')}</p>
             <Action href={whatsApp(t('servicesMessage'))} track="Home services">
               {t('servicesCta')}
@@ -256,7 +257,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
       {english && why && why.bullets.length > 0 ? (
         <section className="b-sec b-stack" data-tone="lilac">
           <div className="b-head">
-            <h2 className="b-h2">{why.heading}</h2>
+            <h2 className="b-h2">{plainHeading(why.heading)}</h2>
             <p className="b-lead">{why.description}</p>
           </div>
           <div className="b-cards">

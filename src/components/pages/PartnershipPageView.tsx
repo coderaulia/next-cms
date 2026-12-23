@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
 import { productPrices, servicePricesMillion } from '@/config/offers';
 import type { LandingPage } from '@/features/cms/types';
+import { plainHeading } from './sectionContent';
 
 import './partnership.css';
 
@@ -134,7 +135,7 @@ export function PartnershipPageView({ page }: PartnershipPageViewProps) {
       <section className="b-hero b-hero--plain pa-top" data-tone="violet">
         <div className="b-hero__top pa-hero">
           <div className="b-col">
-            <h1 className="b-h1 b-h1--mid">{(hero?.heading || 'Know a business that needs software?').replace('|', ' ')}</h1>
+            <h1 className="b-h1 b-h1--mid">{plainHeading(hero?.heading || 'Know a business that needs software?')}</h1>
             <p className="b-lead">
               {hero?.body || `Introduce them to us. We quote it and build it, and you earn ${REFERRAL_SHARE}.`}
             </p>
@@ -178,12 +179,12 @@ export function PartnershipPageView({ page }: PartnershipPageViewProps) {
 
       <section className="b-sec b-sec--edge b-stack" id="ways" data-tone="paper">
         <div className="b-head">
-          <h2 className="b-h2">{section('program-intro')?.heading || 'Three ways to work with us.'}</h2>
+          <h2 className="b-h2">{plainHeading(section('program-intro')?.heading || 'Three ways to work with us.')}</h2>
         </div>
         <div className="b-cols pa-ways">
           {ways.map((way) => (
             <article key={way.id} data-tone={way.tone}>
-              <h3 className="b-h3">{section(way.id)?.heading || way.heading}</h3>
+              <h3 className="b-h3">{plainHeading(section(way.id)?.heading || way.heading)}</h3>
               <p>{section(way.id)?.body || way.body}</p>
               <dl>
                 <div>
@@ -215,7 +216,7 @@ export function PartnershipPageView({ page }: PartnershipPageViewProps) {
         <div className="b-two">
           {priceLists.map((list) => (
             <div key={list.heading}>
-              <h3 className="b-h4">{list.heading}</h3>
+              <h3 className="b-h4">{plainHeading(list.heading)}</h3>
               <div className="b-rows">
                 {list.rows.map(([name, price]) => (
                   <div className="b-row" key={name}>
@@ -240,7 +241,7 @@ export function PartnershipPageView({ page }: PartnershipPageViewProps) {
         <ol className="b-steps">
           {steps.map((step) => (
             <li key={step.heading}>
-              <h3 className="b-h4">{step.heading}</h3>
+              <h3 className="b-h4">{plainHeading(step.heading)}</h3>
               <p>{step.body}</p>
             </li>
           ))}
@@ -251,11 +252,11 @@ export function PartnershipPageView({ page }: PartnershipPageViewProps) {
         <div className="b-two">
           {promises.map((promise) => (
             <div className="b-col" key={promise.heading}>
-              <h2 className="b-h2">{promise.heading}</h2>
+              <h2 className="b-h2">{plainHeading(promise.heading)}</h2>
               <ul className="b-ticks">
                 {promise.items.map((item) => (
                   <li key={item.id}>
-                    <strong>{section(item.id)?.heading || item.heading}</strong>
+                    <strong>{plainHeading(section(item.id)?.heading || item.heading)}</strong>
                     <br />
                     {section(item.id)?.body || item.body}
                   </li>

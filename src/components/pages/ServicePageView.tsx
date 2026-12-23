@@ -8,6 +8,7 @@ import { productPrices, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
 import type { LandingPage } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { plainHeading } from './sectionContent';
 
 import './services.css';
 
@@ -49,7 +50,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
     <main className="pg-services">
       <section className="b-hero b-hero--plain" data-tone="plum">
         <div className="b-hero__top">
-          <h1 className="b-h1">{intro?.heading || t('title')}</h1>
+          <h1 className="b-h1">{plainHeading(intro?.heading || t('title'))}</h1>
           <p className="b-lead">{intro?.body || t('lead')}</p>
         </div>
         <Estimator />

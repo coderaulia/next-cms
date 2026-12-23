@@ -8,6 +8,7 @@ import { servicePricesMillion } from '@/config/offers';
 import type { LandingPage, SiteSettings } from '@/features/cms/types';
 import { trackClientAnalyticsEvent } from '@/lib/analyticsClient';
 import { csrfFetch } from '@/lib/clientCsrf';
+import { plainHeading } from './sectionContent';
 
 import './contact.css';
 
@@ -124,7 +125,7 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
     <main className="pg-contact">
       <section className="b-hero b-hero--plain" data-tone="lilac">
         <div className="b-hero__top">
-          <h1 className="b-h1 b-h1--mid">{(hero?.heading || t('title')).replace('|', ' ')}</h1>
+          <h1 className="b-h1 b-h1--mid">{plainHeading(hero?.heading || t('title'))}</h1>
           <div className="co-say" role="group" aria-label={t('sentenceLabel')}>
             <p>
               {sentenceParts.map((part, index) => {
@@ -163,7 +164,7 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
       <section className="b-sec" data-tone="violet" id="brief">
         <div className="co-brief">
           <div className="b-col">
-            <h2 className="b-h2--big">{brief?.heading || t('briefHeading')}</h2>
+            <h2 className="b-h2--big">{plainHeading(brief?.heading || t('briefHeading'))}</h2>
             <p className="b-lead">{brief?.body || t('briefBody')}</p>
             <ul className="b-ticks">
               {(t.raw('briefTips') as string[]).map((tip) => (
@@ -277,7 +278,7 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
         <ol className="b-steps" style={{ '--cols': 3 } as CSSProperties}>
           {steps.map((step) => (
             <li key={step.heading}>
-              <h3 className="b-h4">{step.heading}</h3>
+              <h3 className="b-h4">{plainHeading(step.heading)}</h3>
               <p>{step.body}</p>
             </li>
           ))}
