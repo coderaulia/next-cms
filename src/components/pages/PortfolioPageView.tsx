@@ -50,6 +50,11 @@ const needs: AnswerOption[] = [
     message: 'Hi Vanaila, I saw your client work. I want a quote for a custom business tool.'
   },
   {
+    label: 'AI help',
+    note: `AI for business starts at IDR ${servicePricesMillion['service-ai-for-business']} million. You get a fixed quote before we start.`,
+    message: 'Hi Vanaila, I saw your client work. I want a quote for AI for business.'
+  },
+  {
     label: 'Mobile app',
     note: `Mobile apps start at IDR ${servicePricesMillion['service-mobile-business-app']} million. ${fixedQuote}`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for a mobile app.'

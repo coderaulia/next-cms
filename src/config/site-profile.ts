@@ -30,16 +30,20 @@ export const siteProfile = {
       { href: '/website-development', label: 'Business websites' },
       { href: '/secure-online-shops', label: 'Online shops' },
       { href: '/custom-business-tools', label: 'Custom business tools' },
+      { href: '/ai-for-business', label: 'AI for business' },
       { href: '/mobile-business-app', label: 'Mobile apps' },
       { href: '/official-business-email', label: 'Business email' },
       { href: '/templates', label: 'Templates' }
-    ]
+    ],
+    // Shown in the footer and on the home page even when the CMS content predates them.
+    newServices: [{ href: '/ai-for-business', label: 'AI for business' }]
   },
   routing: {
     reservedSlugs: ['admin', 'api', 'blog', 'sitemap.xml', 'robots.txt', 'portfolio', 'privacy-policy', 'terms', 'data-collection', 'products', 'atelier', 'lms', 'templates', 'muzikplayer', 'vanailachat', 'vanaila-chat'] as const,
     serviceDetailPageIds: [
       'service-website-development',
       'service-custom-business-tools',
+      'service-ai-for-business',
       'service-secure-online-shops',
       'service-mobile-business-app',
       'service-official-business-email'
@@ -87,6 +91,12 @@ export function withProductsMenu<T extends MenuLink>(links: readonly T[]): MenuL
   const serviceIndex = links.findIndex((link) => /\/service/.test(link.href));
   const at = serviceIndex >= 0 ? serviceIndex : Math.min(3, links.length);
   return [...links.slice(0, at), group, ...links.slice(at)];
+}
+
+// Links the CMS already lists (enabled or not) are left untouched.
+export function withNewServices<T extends MenuLink>(links: readonly T[]): MenuLink[] {
+  const known = new Set(links.map((link) => link.href));
+  return [...links, ...siteProfile.navigation.newServices.filter((service) => !known.has(service.href))];
 }
 
 export function withProductLinks<T extends MenuLink>(links: readonly T[]): MenuLink[] {

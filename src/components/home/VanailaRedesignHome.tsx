@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Action, Closing, HeroCut, useWhatsApp, type Tone } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { productLinks, servicePricesMillion } from '@/config/offers';
+import { withNewServices } from '@/config/site-profile';
 import type {
   LandingPage,
   PortfolioProject,
@@ -57,6 +58,7 @@ const servicePrices: Record<string, number> = {
   '/website-development': servicePricesMillion['service-website-development'],
   '/secure-online-shops': servicePricesMillion['service-secure-online-shops'],
   '/custom-business-tools': servicePricesMillion['service-custom-business-tools'],
+  '/ai-for-business': servicePricesMillion['service-ai-for-business'],
   '/mobile-business-app': servicePricesMillion['service-mobile-business-app'],
   '/official-business-email': servicePricesMillion['service-official-business-email']
 };
@@ -94,7 +96,10 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
   const why = findBlock<WhySplitBlock>(page, 'why_split');
   const cta = findBlock<PrimaryCtaBlock>(page, 'primary_cta');
   const services = solutions?.items.length
-    ? solutions.items.map((item) => ({ href: item.ctaHref, name: (!english && serviceNames[item.ctaHref]) || item.title }))
+    ? withNewServices(solutions.items.map((item) => ({ href: item.ctaHref, label: item.title }))).map(({ href, label }) => ({
+        href,
+        name: (!english && serviceNames[href]) || label
+      }))
     : Object.keys(servicePrices).map((href) => ({ href, name: serviceNames[href] }));
   const closingLines = plainHeading((english && cta?.heading) || t('closingTitle')).split(/(?<=[.!?])\s+/);
 

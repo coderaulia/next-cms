@@ -1,10 +1,11 @@
 import type { Tone } from '@/components/brand';
 
-import { productPrices, servicePricesMillion } from './offers';
+import { aiFeatureMillion, priceInMillions, productPrices, servicePricesMillion } from './offers';
 import type { ServiceDetailPageId } from './site-profile';
 import type { SpotlightSlug } from './spotlight';
 
-// What the five service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
+// What the six service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
+// The Indonesian words are in src/content/servicePagesId.ts: change both together.
 
 export type ServiceRelatedItem = {
   title: string;
@@ -18,6 +19,23 @@ export type ServiceRelatedItem = {
   position: string;
 };
 
+/** AI that can be added to what the page sells. Each row: [feature, what AI does]. */
+export type ServiceHelper = {
+  heading: string;
+  lead: string;
+  price: string;
+  link: string;
+  /** A sample chatbot conversation, shown next to the heading. */
+  chat?: {
+    title: string;
+    lines: Array<{ from: 'buyer' | 'shop'; text: string }>;
+    note: string;
+    cta: string;
+    message: string;
+  };
+  groups: Array<{ title?: string; rows: Array<[string, string]> }>;
+};
+
 export type ServicePageConfig = {
   /** Used in WhatsApp messages: "… plan (online shop)". */
   noun: string;
@@ -27,12 +45,13 @@ export type ServicePageConfig = {
   stepsTone: Tone;
   heroImage?: { src: string; alt: string; position: string };
   /** Replaces the hero picture with something the visitor can try. */
-  tool?: 'app-check' | 'email-name';
+  tool?: 'app-check' | 'email-name' | 'ai-tasks';
   plansHeading: string;
   plansIntro: string;
   /** Each answer lights up one CMS plan; it is hidden when that plan does not exist. */
   answers: Array<{ label: string; plan: string }>;
   quote?: boolean;
+  helper?: ServiceHelper;
   relatedHeading: string;
   related: ServiceRelatedItem[];
   /** A link under the related cards. */
@@ -43,7 +62,7 @@ export type ServicePageConfig = {
   faq: Array<{ question: string; answer: string }>;
 };
 
-export const million = (amount: number) => `IDR\u00a0${amount}\u00a0million`;
+const million = priceInMillions.en;
 
 const startingPrice = {
   question: 'Is the starting price the final price?',
@@ -128,6 +147,44 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       { label: 'Payments and stock take too long', plan: 'plan-2' },
       { label: 'We sell to other businesses too', plan: 'plan-3' }
     ],
+    helper: {
+      heading: 'Your shop can answer, too.',
+      lead: 'Add a chatbot for your buyers, or AI help with your product pages. The shop works without either.',
+      price: `From ${million(aiFeatureMillion)} per AI feature, on any plan`,
+      link: 'Want AI for your team’s work? See AI for business',
+      chat: {
+        title: 'What a buyer could see',
+        lines: [
+          { from: 'buyer', text: 'Is the blue shirt still available in L?' },
+          { from: 'shop', text: 'Yes, there are 4 left in L. Would you like the link?' },
+          { from: 'buyer', text: 'What if it’s too small?' },
+          { from: 'shop', text: 'You can swap it within 7 days, with the label still on.' },
+          { from: 'buyer', text: 'Any discount for 10?' },
+          { from: 'shop', text: 'Our team decides that. I’ll pass this chat to them now.' }
+        ],
+        note: 'An example. Yours would use your own products, stock and rules.',
+        cta: 'Ask about a chatbot',
+        message: 'Hi Vanaila, I want a chatbot for my online shop. Buyers often ask: '
+      },
+      groups: [
+        {
+          title: 'For your customers',
+          rows: [
+            ['Chat replies', 'Answers questions about products, delivery and returns, day and night.'],
+            ['Order status', 'Looks up an order number and says where the order is.'],
+            ['Handover', 'Passes discounts and complaints to your team, with the chat summed up.']
+          ]
+        },
+        {
+          title: 'For your products',
+          rows: [
+            ['Descriptions', 'Writes a first draft from your photos and notes.'],
+            ['Search', 'Finds products when buyers describe them in their own words.'],
+            ['Reviews', 'Sums up what buyers like and what they complain about.']
+          ]
+        }
+      ]
+    },
     relatedHeading: 'Find a look you like.',
     related: [
       templateCard('Satu Seragam', 'Shoppers see their own name on the shirt before they order.', 'satu-seragam'),
@@ -144,6 +201,14 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       {
         question: 'I only have a few products. Is that enough?',
         answer: 'Yes. We build small shops too. Send us your product list and we will tell you what it needs.'
+      },
+      {
+        question: 'What if the chatbot gets it wrong?',
+        answer: 'It can happen. We build it to answer only from details you approve and to call your team when it isn’t sure. You can read the chats and step in.'
+      },
+      {
+        question: 'Does the chatbot cost extra each month?',
+        answer: 'Yes. The AI provider charges for what you use, straight to your own account. We set a monthly limit with you first.'
       },
       extras
     ]
@@ -162,6 +227,23 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       { label: 'Work spread across many files', plan: 'plan-2' },
       { label: 'Old software we can’t leave', plan: 'plan-3' }
     ],
+    helper: {
+      heading: 'Your tool, with a helping hand.',
+      lead: 'The tool works without AI. Add it to the features where it saves your team time.',
+      price: `From ${million(aiFeatureMillion)} per AI feature, on any plan`,
+      link: 'Only need the AI? See AI for business',
+      groups: [
+        {
+          rows: [
+            ['Dashboard', 'Explains what changed this week.'],
+            ['Forms', 'Fills in the fields from a photo or PDF.'],
+            ['Search', 'Finds records from a normal question.'],
+            ['Approvals', 'Sums up the request and points out what is missing.'],
+            ['Reports', 'Writes the first draft for you to edit.']
+          ]
+        }
+      ]
+    },
     relatedHeading: 'Maybe we already built it.',
     related: [
       {
@@ -206,6 +288,70 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         question: 'Can we keep the software we already use?',
         answer: 'Often, yes. Tell us which systems you use and we check what we can connect.'
       }
+    ]
+  },
+  'service-ai-for-business': {
+    noun: 'AI for business',
+    message: 'Hi Vanaila, this is the task I want AI to help with: ',
+    tone: 'magenta',
+    whyTone: 'plum',
+    stepsTone: 'mango',
+    tool: 'ai-tasks',
+    plansHeading: 'Start with one task.',
+    plansIntro: 'Add the next one when the first one works.',
+    answers: [],
+    relatedHeading: 'Maybe you need the tool first.',
+    related: [
+      {
+        title: 'Custom business tool',
+        text: 'Better when the work itself has no home yet. AI can join later.',
+        note: `From ${million(servicePricesMillion['service-custom-business-tools'])}`,
+        priced: true,
+        href: '/custom-business-tools',
+        image: '/portfolio/hris/kpi-records.jpeg',
+        alt: 'KPI records in an HR tool',
+        position: 'top left'
+      },
+      {
+        title: 'VanailaChat',
+        text: 'Better when you only want a private AI chat on your own Linux computer.',
+        note: 'Free',
+        priced: true,
+        href: '/vanailachat',
+        image: '/vanailachat/hero-mockup.png',
+        alt: 'VanailaChat workspace',
+        position: 'top left'
+      },
+      {
+        title: 'Vanaila HRIS',
+        text: 'Better when your HR records are still spread across spreadsheets.',
+        note: `From ${million(productPrices.hrisLifetimeMillion)}, lifetime`,
+        priced: true,
+        href: '/hris',
+        image: '/hris/hris-documents.jpeg',
+        alt: 'Vanaila HRIS documents screen',
+        position: 'top left'
+      }
+    ],
+    faqHeading: 'Fair questions about AI.',
+    faq: [
+      {
+        question: 'Can AI do the job without us?',
+        answer: 'It drafts, sorts and summarises. AI can be wrong, so someone on your team checks the result before it is used.'
+      },
+      {
+        question: 'Where does our data go?',
+        answer: 'To the AI provider you approve. We can limit it to providers that don’t keep your data, or run a model on your own server.'
+      },
+      {
+        question: 'What do we pay each month?',
+        answer: 'The AI provider charges for what you use, straight to your own account. We set a monthly limit with you before you start.'
+      },
+      {
+        question: 'Does it understand Indonesian?',
+        answer: 'We test it on your own examples first, including mixed Indonesian and English. You see the quality before your team relies on it.'
+      },
+      startingPrice
     ]
   },
   'service-mobile-business-app': {

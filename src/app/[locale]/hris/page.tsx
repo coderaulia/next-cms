@@ -1,17 +1,12 @@
-import type { Metadata } from 'next';
-
 import { ProductHrisPageView } from '@/components/pages/ProductHrisPageView';
+import { hrisCopy } from '@/content/hris';
+import { pageMetadata } from '@/i18n/pageMetadata';
 
-const title = 'Vanaila HRIS | KPI, Reviews and HR Letters in One Record';
-const description =
-  'Human Resource Information System for Indonesian teams: KPIs, skill assessments, probation and HR letters in one record. From IDR 5 million, lifetime.';
+type PageProps = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/hris' },
-  title,
-  description,
-  openGraph: { title, description, images: ['/hris/hris-documents.jpeg'] }
-};
+export function generateMetadata({ params }: PageProps) {
+  return pageMetadata(params, hrisCopy, '/hris', '/hris/hris-documents.jpeg');
+}
 
 export default function HrisPage() {
   return <ProductHrisPageView />;

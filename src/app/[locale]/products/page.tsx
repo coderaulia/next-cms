@@ -1,17 +1,12 @@
-import type { Metadata } from 'next';
-
 import { ProductsPageView } from '@/components/pages/ProductsPageView';
+import { productsCopy } from '@/content/products';
+import { pageMetadata } from '@/i18n/pageMetadata';
 
-const title = 'Business Software and Free Tools | Vanaila Products';
-const description =
-  'Compare Psikotest, Vanaila HRIS, Flowraze CRM and Vanaila LMS with prices, plus free tools: Vanaila Studio, VanailaChat and MuzikPlayer.';
+type PageProps = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/products' },
-  title,
-  description,
-  openGraph: { title, description, images: ['/flowraze/leads.png'] }
-};
+export function generateMetadata({ params }: PageProps) {
+  return pageMetadata(params, productsCopy, '/products', '/flowraze/leads.png');
+}
 
 export default function ProductsPage() {
   return <ProductsPageView />;

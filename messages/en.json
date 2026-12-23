@@ -184,6 +184,23 @@
         ]
       },
       {
+        "label": "AI help",
+        "need": "AI for a business task",
+        "plans": [
+          "One task",
+          "One department",
+          "Whole business"
+        ],
+        "features": [
+          "Draft replies or reports",
+          "Read invoices or forms",
+          "Up to 3 tasks",
+          "Answer from our documents",
+          "Connect to our systems",
+          "Run on our own server"
+        ]
+      },
+      {
         "label": "Mobile app",
         "need": "a mobile app",
         "plans": [
@@ -236,6 +253,12 @@
         "name": "Custom business tools",
         "text": "For teams that run on spreadsheets and memory.",
         "link": "See tool plans",
+        "alt": ""
+      },
+      {
+        "name": "AI for business",
+        "text": "For teams that write, sort and summarise the same things every day.",
+        "link": "See AI plans",
         "alt": ""
       },
       {
@@ -313,7 +336,7 @@
     "closingMessage": "Hi Vanaila, I am not sure what I need. Here is my problem: ",
     "closingNote": "A founder replies within 24 business hours.",
     "metaTitle": "Digital Services: Websites, Ecommerce, Mobile Apps | Vanaila",
-    "metaDescription": "Website development, online shops, custom software, mobile app services and business email. See the starting price of each and get a fixed quote."
+    "metaDescription": "Website development, online shops, custom software, AI for business, mobile apps and business email. See the starting price of each and get a fixed quote."
   },
   "contact": {
     "title": "Your first message, almost written.",
@@ -343,6 +366,7 @@
         "a sales pipeline",
         "a training platform",
         "a partner",
+        "AI for one of our tasks",
         "some advice first"
       ],
       "start": [
@@ -372,6 +396,7 @@
       "landing": "Landing page",
       "shop": "Online shop",
       "tool": "Custom business tool",
+      "ai": "AI for business",
       "mobile": "Mobile app",
       "email": "Business email",
       "partnership": "Partnership"
@@ -411,7 +436,7 @@
     "officeValue": "Bogor, Indonesia (GMT+7)",
     "faqHeading": "Before you write, you may want to know.",
     "costQuestion": "What does a project cost?",
-    "costAnswer": "Business websites start at IDR {website} million for a landing page, online shops at IDR {shop} million, custom business tools at IDR {tool} million and mobile apps at IDR {mobile} million. Your own price is fixed before we begin.",
+    "costAnswer": "Business websites start at IDR {website} million for a landing page, online shops at IDR {shop} million, custom business tools at IDR {tool} million, AI for business at IDR {ai} million and mobile apps at IDR {mobile} million. Your own price is fixed before we begin.",
     "faq": [
       {
         "ask": "What if I don't know what I need?",
@@ -541,12 +566,13 @@
         "price": "From IDR 1.5 million, fixed quote",
         "cta": "Start a custom build",
         "before": "Software shaped like your business.",
-        "after": "Websites, online shops, mobile apps and internal tools, with a fixed quote before we start.",
+        "after": "Websites, online shops, mobile apps, internal tools and AI, with a fixed quote before we start.",
         "ask": "What do you need first?",
         "options": [
           "A website",
           "An online shop",
-          "A custom tool"
+          "A custom tool",
+          "Help from AI"
         ],
         "message": "Hi Vanaila, I need something custom built."
       }
@@ -563,6 +589,7 @@
       "/website-development": "Business websites",
       "/secure-online-shops": "Online shops",
       "/custom-business-tools": "Custom business tools",
+      "/ai-for-business": "AI for business",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email setup"
     },
@@ -635,6 +662,7 @@
       "/website-development": "Business websites",
       "/secure-online-shops": "Online shops",
       "/custom-business-tools": "Custom business tools",
+      "/ai-for-business": "AI for business",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email"
     },

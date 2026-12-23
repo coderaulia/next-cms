@@ -1,4 +1,4 @@
-/* shared by all five service pages */
+/* shared by all six service pages */
 .b-site .pg-service .sv-hero .b-hero__top{display:grid}
 .pg-service .sv-plans{--cols:3}
 .b-site .pg-service .sv-plan{gap:16px}
@@ -37,3 +37,23 @@
 .pg-service .sv-close{max-width:24em}
 .b-site .pg-service .sv-ask .b-field .b-h3{font-weight:600}
 .pg-service .sv-inline{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.pg-service .sv-ai{display:flex;flex-direction:column;gap:8px}
+.b-site .pg-service .sv-ai h3{font-size:16px;font-weight:500;color:var(--muted)}
+.pg-service .sv-ai__raw{border:2px dashed var(--line);border-radius:18px;padding:14px 20px;min-height:81px}
+.b-site .pg-service .sv-ai ul{display:flex;flex-direction:column;gap:8px;min-height:190px;padding:18px 20px;font-size:18px;font-weight:500;line-height:1.35}
+.b-site .pg-service .sv-ai__raw+h3{margin-top:10px}
+.pg-service .sv-ai li{animation:sv-line .35s ease-out both}
+.pg-service .sv-ai li:nth-child(2){animation-delay:.12s}.pg-service .sv-ai li:nth-child(3){animation-delay:.24s}.pg-service .sv-ai li:nth-child(4){animation-delay:.36s}
+@keyframes sv-line{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.pg-service .sv-ai li{animation:none}}
+.pg-service .sv-helper>div{display:grid;grid-template-columns:minmax(7.5em,.55fr) 1fr;gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.pg-service .sv-helper>div:first-child{border-top:1px solid var(--line)}
+.pg-service .sv-helper dt{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.pg-service .sv-helper dd{font-size:19px;line-height:1.4}
+@media(max-width:740px){.pg-service .sv-helper>div{grid-template-columns:minmax(0,1fr);padding:16px 0}.pg-service .sv-helper dt{font-size:21px}.pg-service .sv-helper dd{font-size:17px}}
+.pg-service h3+.sv-helper{margin-top:20px}
+.pg-service .sv-chat{display:flex;flex-direction:column;gap:16px}
+.pg-service .sv-chat ul{display:flex;flex-direction:column;gap:10px}
+.pg-service .sv-chat li{max-width:82%;padding:12px 18px;border-radius:20px;font-size:17px;line-height:1.4}
+.pg-service .sv-chat li[data-from=buyer]{align-self:flex-start;background:var(--b-lilac);color:var(--b-ink);border-bottom-left-radius:6px}
+.pg-service .sv-chat li[data-from=shop]{align-self:flex-end;background:var(--b-ink);color:var(--b-paper);border-bottom-right-radius:6px}

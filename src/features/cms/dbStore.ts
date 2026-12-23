@@ -838,11 +838,17 @@ export async function getPages() {
   return next;
 }
 
+/** A page added to the code after the database was filled, as getPages() shows it. */
+function defaultPage(id: PageId): LandingPage | null {
+  const page = getDefaultContent().pages[id];
+  return page ? structuredClone(page) : null;
+}
+
 export async function getPageById(id: PageId): Promise<LandingPage | null> {
   return withLegacyScheduleFallback(async () => {
     await ensureDbBootstrap();
     const row = await getDb().select().from(pagesTable).where(eq(pagesTable.id, id)).limit(1);
-    return row[0] ? rowToPage(row[0]) : null;
+    return row[0] ? rowToPage(row[0]) : defaultPage(id);
   }, async () => {
     await ensureDbBootstrap();
     const result = await getDb().execute<LegacyPageRow>(sql`
@@ -851,7 +857,7 @@ export async function getPageById(id: PageId): Promise<LandingPage | null> {
       where id = ${id}
       limit 1
     `);
-    return result.rows[0] ? rowToLegacyPage(result.rows[0]) : null;
+    return result.rows[0] ? rowToLegacyPage(result.rows[0]) : defaultPage(id);
   });
 }
 

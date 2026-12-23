@@ -25,6 +25,7 @@ const cardLooks: Array<{ tone: Tone; href: string; price: number; image?: string
   { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: '/portfolio/maza.jpg', position: 'center 40%' },
   { tone: 'coral', href: '/secure-online-shops', price: servicePricesMillion['service-secure-online-shops'], image: '/portfolio/Greenretech.jpg', position: 'center 55%' },
   { tone: 'violet', href: '/custom-business-tools', price: servicePricesMillion['service-custom-business-tools'] },
+  { tone: 'magenta', href: '/ai-for-business', price: servicePricesMillion['service-ai-for-business'] },
   { tone: 'sky', href: '/mobile-business-app', price: servicePricesMillion['service-mobile-business-app'] },
   { tone: 'pink', href: '/official-business-email', price: servicePricesMillion['service-official-business-email'] }
 ];

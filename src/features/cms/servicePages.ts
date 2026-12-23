@@ -3,6 +3,7 @@ import type { PageId, ServiceDetailPageId } from './types';
 export const serviceDetailPageIds: ServiceDetailPageId[] = [
   'service-website-development',
   'service-custom-business-tools',
+  'service-ai-for-business',
   'service-secure-online-shops',
   'service-mobile-business-app',
   'service-official-business-email'
@@ -19,6 +20,10 @@ export const serviceDetailDefaults: Record<
   'service-custom-business-tools': {
     label: 'Custom Business Tools',
     fallbackHref: '/custom-business-tools'
+  },
+  'service-ai-for-business': {
+    label: 'AI for Business',
+    fallbackHref: '/ai-for-business'
   },
   'service-secure-online-shops': {
     label: 'Secure Online Shops',

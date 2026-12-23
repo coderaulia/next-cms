@@ -1,21 +1,12 @@
-import type { Metadata } from 'next';
-
 import { VanailaChatPageView } from '@/components/pages/VanailaChatPageView';
+import { vanailaChatCopy } from '@/content/vanailachat';
+import { pageMetadata } from '@/i18n/pageMetadata';
 
-const title = 'VanailaChat | Private AI workspace for Ollama and Linux';
-const description =
-  'Free, open-source AI chat for Linux. Run local models with Ollama or add cloud LLMs, keep projects apart and review AI coding changes before they land.';
+type PageProps = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/vanailachat' },
-  title,
-  description,
-  openGraph: {
-    title,
-    description,
-    images: ['/vanailachat/hero-mockup.png'],
-  },
-};
+export function generateMetadata({ params }: PageProps) {
+  return pageMetadata(params, vanailaChatCopy, '/vanailachat', '/vanailachat/hero-mockup.png');
+}
 
 export default function VanailaChatPage() {
   return <VanailaChatPageView />;

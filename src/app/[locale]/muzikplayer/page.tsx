@@ -1,21 +1,12 @@
-import type { Metadata } from 'next';
-
 import { MuzikPlayerPageView } from '@/components/pages/MuzikPlayerPageView';
+import { muzikPlayerCopy } from '@/content/muzikplayer';
+import { pageMetadata } from '@/i18n/pageMetadata';
 
-const title = 'MuzikPlayer | Free hi-fi music player for Linux';
-const description =
-  'Free, open-source Linux audio player for your local FLAC, MP3 and DSD files. Bit-perfect sound through PipeWire, synced lyrics, waveforms and fast search.';
+type PageProps = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/muzikplayer' },
-  title,
-  description,
-  openGraph: {
-    title,
-    description,
-    images: ['/muzikplayer/muzikplayer-hero.png'],
-  },
-};
+export function generateMetadata({ params }: PageProps) {
+  return pageMetadata(params, muzikPlayerCopy, '/muzikplayer', '/muzikplayer/muzikplayer-hero.png');
+}
 
 export default function MuzikPlayerPage() {
   return <MuzikPlayerPageView />;

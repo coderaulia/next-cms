@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
-import { siteProfile, withProductLinks } from '@/config/site-profile';
+import { siteProfile, withNewServices, withProductLinks } from '@/config/site-profile';
 import type { SiteSettings } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -30,7 +30,8 @@ export function SiteFooter({ siteName, settings }: SiteFooterProps) {
   const products = withProductLinks(settings.navigation.footerServiceLinks)
     .filter((link) => link.enabled !== false && isProduct(link))
     .sort((a, b) => order(a) - order(b));
-  const services = enabled(settings.navigation.footerServiceLinks, fallbackServices).filter((link) => !isProduct(link));
+  const serviceLinks = settings.navigation.footerServiceLinks;
+  const services = enabled(serviceLinks.length ? withNewServices(serviceLinks) : [], fallbackServices).filter((link) => !isProduct(link));
 
   const groups = [
     { title: t('products'), links: products },

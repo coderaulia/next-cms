@@ -5,6 +5,7 @@ import { Database, Info } from 'lucide-react';
 
 import { AdminShell } from '@/components/AdminShell';
 import { JsonImportExportCard } from '@/components/admin/JsonImportExportCard';
+import { SiteCopyCard } from '@/components/admin/SiteCopyCard';
 
 function DataPage() {
   const [notice, setNotice] = useState('');
@@ -40,6 +41,8 @@ function DataPage() {
           </div>
         ) : null}
       </section>
+
+      <SiteCopyCard />
 
       {/* Full-site Backup / Restore */}
       <JsonImportExportCard

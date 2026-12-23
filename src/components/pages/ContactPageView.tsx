@@ -27,6 +27,7 @@ const services = [
   { key: 'landing', category: 'High-Conversion Landing Page', need: 0 },
   { key: 'shop', category: 'Online Shop / E-Commerce', need: 1 },
   { key: 'tool', category: 'Custom Web App Development', need: 2 },
+  { key: 'ai', category: 'AI for Business', need: 10 },
   { key: 'mobile', category: 'Mobile App Development (React Native)', need: 3 },
   { key: 'email', category: 'Professional Business Email', need: 4 },
   { key: 'partnership', category: 'Partnership / Referral', need: 9 }
@@ -327,6 +328,7 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
                   website: format.number(servicePricesMillion['service-website-development']),
                   shop: format.number(servicePricesMillion['service-secure-online-shops']),
                   tool: format.number(servicePricesMillion['service-custom-business-tools']),
+                  ai: format.number(servicePricesMillion['service-ai-for-business']),
                   mobile: format.number(servicePricesMillion['service-mobile-business-app'])
                 })}
               </p>
