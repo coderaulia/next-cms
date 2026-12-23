@@ -184,6 +184,23 @@
         ]
       },
       {
+        "label": "Bantuan AI",
+        "need": "AI untuk pekerjaan bisnis",
+        "plans": [
+          "Satu tugas",
+          "Satu divisi",
+          "Seluruh bisnis"
+        ],
+        "features": [
+          "Menulis draf balasan atau laporan",
+          "Membaca faktur atau formulir",
+          "Sampai 3 tugas",
+          "Menjawab dari dokumen kami",
+          "Terhubung ke sistem kami",
+          "Berjalan di server kami"
+        ]
+      },
+      {
         "label": "Aplikasi mobile",
         "need": "aplikasi mobile",
         "plans": [
@@ -236,6 +253,12 @@
         "name": "Aplikasi bisnis khusus",
         "text": "Untuk tim yang bekerja dengan spreadsheet dan ingatan.",
         "link": "Lihat paket aplikasi",
+        "alt": ""
+      },
+      {
+        "name": "AI untuk bisnis",
+        "text": "Untuk tim yang menulis, memilah, dan merangkum hal yang sama setiap hari.",
+        "link": "Lihat paket AI",
         "alt": ""
       },
       {
@@ -313,7 +336,7 @@
     "closingMessage": "Halo Vanaila, saya belum yakin butuh apa. Ini masalah saya: ",
     "closingNote": "Founder kami membalas dalam 24 jam kerja.",
     "metaTitle": "Jasa Website, Toko Online & Aplikasi Bisnis | Vanaila",
-    "metaDescription": "Jasa pembuatan website, toko online, aplikasi bisnis, aplikasi mobile, dan email bisnis. Lihat harga awalnya dan dapatkan harga pasti sebelum mulai."
+    "metaDescription": "Jasa pembuatan website, toko online, aplikasi bisnis, AI, aplikasi mobile, dan email bisnis. Lihat harga awalnya dan dapatkan harga pasti sebelum mulai."
   },
   "contact": {
     "title": "Pesan pertama Anda, tinggal kirim.",
@@ -343,6 +366,7 @@
         "pipeline penjualan",
         "platform pelatihan",
         "mitra kerja sama",
+        "AI untuk salah satu tugas kami",
         "saran dulu"
       ],
       "start": [
@@ -372,6 +396,7 @@
       "landing": "Landing page",
       "shop": "Toko online",
       "tool": "Aplikasi internal",
+      "ai": "AI untuk bisnis",
       "mobile": "Aplikasi mobile",
       "email": "Email bisnis",
       "partnership": "Kemitraan"
@@ -411,7 +436,7 @@
     "officeValue": "Bogor, Indonesia (WIB)",
     "faqHeading": "Mungkin ini yang ingin Anda tahu dulu.",
     "costQuestion": "Berapa biaya sebuah proyek?",
-    "costAnswer": "Website bisnis mulai Rp{website} juta untuk landing page, toko online mulai Rp{shop} juta, aplikasi internal mulai Rp{tool} juta, dan aplikasi mobile mulai Rp{mobile} juta. Harga untuk Anda sudah pasti sebelum kami mulai.",
+    "costAnswer": "Website bisnis mulai Rp{website} juta untuk landing page, toko online mulai Rp{shop} juta, aplikasi internal mulai Rp{tool} juta, AI untuk bisnis mulai Rp{ai} juta, dan aplikasi mobile mulai Rp{mobile} juta. Harga untuk Anda sudah pasti sebelum kami mulai.",
     "faq": [
       {
         "ask": "Bagaimana kalau saya belum tahu butuh apa?",
@@ -541,12 +566,13 @@
         "price": "Mulai Rp1,5 juta, harga pasti",
         "cta": "Mulai proyek",
         "before": "Software yang mengikuti bisnis Anda.",
-        "after": "Website, toko online, aplikasi mobile, dan aplikasi internal, dengan harga pasti sebelum mulai.",
+        "after": "Website, toko online, aplikasi mobile, aplikasi internal, dan AI, dengan harga pasti sebelum mulai.",
         "ask": "Apa yang dibutuhkan dulu?",
         "options": [
           "Website",
           "Toko online",
-          "Aplikasi internal"
+          "Aplikasi internal",
+          "Bantuan AI"
         ],
         "message": "Halo Vanaila, saya butuh aplikasi khusus."
       }
@@ -563,6 +589,7 @@
       "/website-development": "Website bisnis",
       "/secure-online-shops": "Toko online",
       "/custom-business-tools": "Aplikasi internal",
+      "/ai-for-business": "AI untuk bisnis",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
     },
@@ -635,6 +662,7 @@
       "/website-development": "Website bisnis",
       "/secure-online-shops": "Toko online",
       "/custom-business-tools": "Aplikasi internal",
+      "/ai-for-business": "AI untuk bisnis",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
     },

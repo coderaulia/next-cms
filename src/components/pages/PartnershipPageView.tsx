@@ -79,6 +79,7 @@ const priceLists = [
       ['Business website', `from IDR ${servicePricesMillion['service-website-development']} million`],
       ['Online shop', `from IDR ${servicePricesMillion['service-secure-online-shops']} million`],
       ['Custom business tool', `from IDR ${servicePricesMillion['service-custom-business-tools']} million`],
+      ['AI for business', `from IDR ${servicePricesMillion['service-ai-for-business']} million`],
       ['Mobile app', `from IDR ${servicePricesMillion['service-mobile-business-app']} million`]
     ]
   },

@@ -48,6 +48,7 @@ export function localizeServicePage(
       plansHeading: text.plansHeading,
       plansIntro: text.plansIntro,
       answers: config.answers.map((answer) => ({ ...answer, label: text.answers[answer.plan] ?? answer.label })),
+      helper: config.helper && (text.helper ?? config.helper),
       relatedHeading: text.relatedHeading,
       related: config.related.map((item) => ({ ...item, ...text.related[item.href] })),
       relatedAll: config.relatedAll && { ...config.relatedAll, label: text.relatedAll ?? config.relatedAll.label },

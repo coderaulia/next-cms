@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
+import { AiBand } from '@/components/brand/AiBand';
 import { productLinks } from '@/config/offers';
 import { psikotestCopy } from '@/content/psikotest';
 import { useCopy } from '@/i18n/pageCopy';
@@ -218,6 +219,8 @@ export function PsikotestPageView() {
           </div>
         </div>
       </section>
+
+      <AiBand text={t.ai} />
 
       <Closing tone="violet" title={t.closing}>
         <Action href={productLinks.psikotest} track="Psikotest closing" className="b-btn b-btn--lg">

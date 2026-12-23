@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
+import { AiBand } from '@/components/brand/AiBand';
 import { productLinks } from '@/config/offers';
 import { lmsCopy } from '@/content/lms';
 import { useCopy } from '@/i18n/pageCopy';
@@ -187,6 +188,8 @@ export function LmsPageView() {
           </div>
         </div>
       </section>
+
+      <AiBand text={t.ai} />
 
       <Closing tone="sky" title={t.closing.title}>
         <Action href={productLinks.lms} track="LMS closing" className="b-btn b-btn--lg">

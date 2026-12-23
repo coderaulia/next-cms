@@ -44,6 +44,7 @@ describe('client starter bootstrap', () => {
       'service',
       'service-website-development',
       'service-custom-business-tools',
+      'service-ai-for-business',
       'service-secure-online-shops',
       'service-mobile-business-app',
       'service-official-business-email',

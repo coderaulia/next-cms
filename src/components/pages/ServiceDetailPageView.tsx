@@ -111,7 +111,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
                 ) : null}
               </div>
             </div>
-            {config.tool === 'app-check' ? <AppCheck plans={plans} onChoose={setChoice} /> : <EmailName />}
+            {config.tool === 'app-check' ? <AppCheck plans={plans} onChoose={setChoice} /> : config.tool === 'ai-tasks' ? <AiTasks /> : <EmailName />}
           </div>
           <Corners />
         </section>
@@ -179,6 +179,29 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
                 <p>{item.body}</p>
               </div>
             ))}
+          </div>
+        </section>
+      ) : null}
+
+      {config.helper ? (
+        <section className="b-sec" data-tone="sky" id="ai">
+          <div className="b-two">
+            <div className="b-col">
+              <h2 className="b-h2--big">{config.helper.heading}</h2>
+              <p className="b-lead">{config.helper.lead}</p>
+              <strong className="b-price">{config.helper.price}</strong>
+              <Link href="/ai-for-business" className="b-link">
+                {config.helper.link}
+              </Link>
+            </div>
+            <dl className="sv-helper">
+              {config.helper.rows.map(([feature, help]) => (
+                <div key={feature}>
+                  <dt>{feature}</dt>
+                  <dd>{help}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       ) : null}
@@ -393,6 +416,41 @@ function AppCheck({ plans, onChoose }: { plans: PageSection[]; onChoose: (choice
       </div>
       <Action href={whatsApp(t.message(labels(picked)))} track="App or website">
         {t.send}
+      </Action>
+    </div>
+  );
+}
+
+function AiTasks() {
+  const whatsApp = useWhatsApp();
+  const t = useCopy(serviceDetailCopy).ai;
+  const [active, setActive] = useState(0);
+  const current = t.tasks[active];
+  return (
+    <div className="b-card sv-ask" data-tone="white">
+      <h2 className="b-h3" id="ai-team">
+        {t.heading}
+      </h2>
+      <div role="group" aria-labelledby="ai-team" className="b-pills">
+        {t.tasks.map((item, index) => (
+          <button key={item.team} type="button" className="b-pill" aria-pressed={index === active} onClick={() => setActive(index)}>
+            {item.team}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" className="sv-ai">
+        <h3>{t.input}</h3>
+        <p className="sv-ai__raw">{current.raw}</p>
+        <h3>{t.output}</h3>
+        <ul key={active} className="b-well b-plain">
+          {current.draft.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </div>
+      <p className="b-note">{t.note}</p>
+      <Action href={whatsApp(t.message(current.task))} track={`AI task: ${serviceDetailCopy.en.ai.tasks[active].team}`}>
+        {t.ask}
       </Action>
     </div>
   );

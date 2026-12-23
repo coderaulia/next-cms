@@ -1,10 +1,10 @@
 import type { Tone } from '@/components/brand';
 
-import { priceInMillions, productPrices, servicePricesMillion } from './offers';
+import { aiFeatureMillion, priceInMillions, productPrices, servicePricesMillion } from './offers';
 import type { ServiceDetailPageId } from './site-profile';
 import type { SpotlightSlug } from './spotlight';
 
-// What the five service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
+// What the six service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
 // The Indonesian words are in src/content/servicePagesId.ts: change both together.
 
 export type ServiceRelatedItem = {
@@ -28,12 +28,14 @@ export type ServicePageConfig = {
   stepsTone: Tone;
   heroImage?: { src: string; alt: string; position: string };
   /** Replaces the hero picture with something the visitor can try. */
-  tool?: 'app-check' | 'email-name';
+  tool?: 'app-check' | 'email-name' | 'ai-tasks';
   plansHeading: string;
   plansIntro: string;
   /** Each answer lights up one CMS plan; it is hidden when that plan does not exist. */
   answers: Array<{ label: string; plan: string }>;
   quote?: boolean;
+  /** What AI adds to features the tool already has: [feature, what AI does]. */
+  helper?: { heading: string; lead: string; price: string; link: string; rows: Array<[string, string]> };
   relatedHeading: string;
   related: ServiceRelatedItem[];
   /** A link under the related cards. */
@@ -163,6 +165,19 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       { label: 'Work spread across many files', plan: 'plan-2' },
       { label: 'Old software we can’t leave', plan: 'plan-3' }
     ],
+    helper: {
+      heading: 'Your tool, with a helping hand.',
+      lead: 'The tool works without AI. Add it to the features where it saves your team time.',
+      price: `From ${million(aiFeatureMillion)} per AI feature, on any plan`,
+      link: 'Only need the AI? See AI for business',
+      rows: [
+        ['Dashboard', 'Explains what changed this week.'],
+        ['Forms', 'Fills in the fields from a photo or PDF.'],
+        ['Search', 'Finds records from a normal question.'],
+        ['Approvals', 'Sums up the request and points out what is missing.'],
+        ['Reports', 'Writes the first draft for you to edit.']
+      ]
+    },
     relatedHeading: 'Maybe we already built it.',
     related: [
       {
@@ -207,6 +222,70 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         question: 'Can we keep the software we already use?',
         answer: 'Often, yes. Tell us which systems you use and we check what we can connect.'
       }
+    ]
+  },
+  'service-ai-for-business': {
+    noun: 'AI for business',
+    message: 'Hi Vanaila, this is the task I want AI to help with: ',
+    tone: 'magenta',
+    whyTone: 'plum',
+    stepsTone: 'mango',
+    tool: 'ai-tasks',
+    plansHeading: 'Start with one task.',
+    plansIntro: 'Add the next one when the first one works.',
+    answers: [],
+    relatedHeading: 'Maybe you need the tool first.',
+    related: [
+      {
+        title: 'Custom business tool',
+        text: 'Better when the work itself has no home yet. AI can join later.',
+        note: `From ${million(servicePricesMillion['service-custom-business-tools'])}`,
+        priced: true,
+        href: '/custom-business-tools',
+        image: '/portfolio/hris/kpi-records.jpeg',
+        alt: 'KPI records in an HR tool',
+        position: 'top left'
+      },
+      {
+        title: 'VanailaChat',
+        text: 'Better when you only want a private AI chat on your own Linux computer.',
+        note: 'Free',
+        priced: true,
+        href: '/vanailachat',
+        image: '/vanailachat/hero-mockup.png',
+        alt: 'VanailaChat workspace',
+        position: 'top left'
+      },
+      {
+        title: 'Vanaila HRIS',
+        text: 'Better when your HR records are still spread across spreadsheets.',
+        note: `From ${million(productPrices.hrisLifetimeMillion)}, lifetime`,
+        priced: true,
+        href: '/hris',
+        image: '/hris/hris-documents.jpeg',
+        alt: 'Vanaila HRIS documents screen',
+        position: 'top left'
+      }
+    ],
+    faqHeading: 'Fair questions about AI.',
+    faq: [
+      {
+        question: 'Can AI do the job without us?',
+        answer: 'It drafts, sorts and summarises. AI can be wrong, so someone on your team checks the result before it is used.'
+      },
+      {
+        question: 'Where does our data go?',
+        answer: 'To the AI provider you approve. We can limit it to providers that don’t keep your data, or run a model on your own server.'
+      },
+      {
+        question: 'What do we pay each month?',
+        answer: 'The AI provider charges for what you use, straight to your own account. We set a monthly limit with you before you start.'
+      },
+      {
+        question: 'Does it understand Indonesian?',
+        answer: 'We test it on your own examples first, including mixed Indonesian and English. You see the quality before your team relies on it.'
+      },
+      startingPrice
     ]
   },
   'service-mobile-business-app': {

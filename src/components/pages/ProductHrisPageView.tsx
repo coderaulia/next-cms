@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
+import { AiBand } from '@/components/brand/AiBand';
 import { hrisCopy } from '@/content/hris';
 import { useCopy } from '@/i18n/pageCopy';
 
@@ -207,6 +208,8 @@ export function ProductHrisPageView() {
           </div>
         </div>
       </section>
+
+      <AiBand text={t.ai} />
 
       <Closing tone="violet" title={t.closing.title}>
         <p>{t.closing.text}</p>

@@ -26,6 +26,7 @@ const PAGE_IDS: PageId[] = [
   'partnership',
   'service-website-development',
   'service-custom-business-tools',
+  'service-ai-for-business',
   'service-secure-online-shops',
   'service-mobile-business-app',
   'service-official-business-email'
@@ -56,6 +57,7 @@ const contactSubmissionMaxLengths = {
 const VALID_SERVICE_CATEGORIES = new Set([
   'Website Development',
   'Custom Web App Development',
+  'AI for Business',
   'Mobile App Development (React Native)',
   'High-Conversion Landing Page',
   'Online Shop / E-Commerce',

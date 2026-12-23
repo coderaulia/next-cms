@@ -113,6 +113,11 @@ export const psikotestCopy = defineCopy({
         }
       ]
     },
+    ai: {
+      heading: 'Want AI for the interview notes too?',
+      text: 'We can build it next to Psikotest on request: it turns interview notes into a summary in your own format. It is not part of Psikotest, it never picks a candidate, and it does not replace a psychologist.',
+      link: 'See AI for business'
+    },
     closing: 'Your next hire is one link away.'
   },
   id: {
@@ -222,6 +227,11 @@ export const psikotestCopy = defineCopy({
             'Ya. Pustaka tesnya mencakup budaya kerja, keselamatan, dan kesejahteraan. Anda juga bisa mengadakan kuis tim langsung dengan kode ruangan dan papan peringkat.'
         }
       ]
+    },
+    ai: {
+      heading: 'Mau AI untuk catatan wawancara juga?',
+      text: 'Bisa kami buatkan di samping Psikotest sesuai permintaan: AI mengubah catatan wawancara menjadi ringkasan dengan format Anda. Fitur ini bukan bagian dari Psikotest, tidak memilih kandidat, dan tidak menggantikan psikolog.',
+      link: 'Lihat AI untuk bisnis'
     },
     closing: 'Karyawan baru Anda tinggal satu link lagi.'
   }

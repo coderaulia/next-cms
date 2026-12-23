@@ -146,6 +146,12 @@
           "enabled": true
         },
         {
+          "id": "footer-service-ai-for-business",
+          "label": "AI for business",
+          "href": "/ai-for-business",
+          "enabled": true
+        },
+        {
           "id": "footer-service-mobile",
           "label": "Mobile apps",
           "href": "/mobile-business-app",
@@ -358,8 +364,16 @@
               "ctaHref": "/custom-business-tools"
             },
             {
-              "id": "solution-04",
+              "id": "solution-06",
               "number": "04",
+              "title": "AI for business",
+              "text": "AI that drafts, sorts and summarises the work your team repeats.",
+              "ctaLabel": "See prices",
+              "ctaHref": "/ai-for-business"
+            },
+            {
+              "id": "solution-04",
+              "number": "05",
               "title": "Mobile apps",
               "text": "An app for your customers or your field team.",
               "ctaLabel": "See prices",
@@ -367,7 +381,7 @@
             },
             {
               "id": "solution-05",
-              "number": "05",
+              "number": "06",
               "title": "Business email setup",
               "text": "Email at your own domain, set up so it reaches the inbox.",
               "ctaLabel": "See prices",
@@ -1449,6 +1463,269 @@
           "heading": "Tell us the job nobody likes.",
           "body": "A founder replies within 24 business hours.",
           "ctaLabel": "Describe your process",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        }
+      ],
+      "updatedAt": "2026-12-23T07:10:29.000Z"
+    },
+    "service-ai-for-business": {
+      "id": "service-ai-for-business",
+      "title": "AI for Business",
+      "navLabel": "AI for Business",
+      "published": true,
+      "seo": {
+        "metaTitle": "AI for Business: One Task at a Time | Vanaila",
+        "metaDescription": "AI built around the tasks your team repeats: replies, reports, documents and notes. It prepares the draft, you approve it. From IDR 7.5 million.",
+        "slug": "ai-for-business",
+        "canonical": "",
+        "socialImage": "https://placehold.co/1200x630/png",
+        "noIndex": false,
+        "keywords": [
+          "ai for business",
+          "ai automation",
+          "ai assistant for teams",
+          "jasa ai bisnis"
+        ]
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "heading": "Which task should AI take first?",
+          "body": "We build AI around the work your team repeats every day. It prepares the work, your team approves it.",
+          "ctaLabel": "Tell us the task",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "plan-1",
+          "heading": "One task",
+          "body": "One AI task in your format\nYour team approves each result\nYour own AI account and monthly limit\nTested on your real examples",
+          "ctaLabel": "For one job your team does again and again.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "IDR 7.5 million",
+          "layout": "split",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-2",
+          "heading": "One department",
+          "body": "Everything in One task\nUp to 3 AI tasks\nAccess by role\nAnswers from your own documents, with the source",
+          "ctaLabel": "For a team with more than one job to hand over.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "IDR 15 million",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-3",
+          "heading": "Whole business",
+          "body": "Connected to the systems you use\nOption to run AI on your own server\nApproval steps for each team\nPriority support",
+          "ctaLabel": "For AI that works across teams and systems.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "Custom quote",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "why-intro",
+          "heading": "AI prepares. You decide.",
+          "body": "",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-1",
+          "heading": "It follows your way",
+          "body": "It uses your format, your words and your rules, so the draft already looks like yours.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-2",
+          "heading": "A person approves",
+          "body": "Nothing counts as final until someone on your team says yes.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-3",
+          "heading": "You control the bill",
+          "body": "The AI account is yours, with a monthly limit you set. You pay the AI provider directly.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-4",
+          "heading": "You choose where data goes",
+          "body": "Use a provider that doesn’t keep your data, or run AI on your own server.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-intro",
+          "heading": "From one task to daily use.",
+          "body": "",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-1",
+          "heading": "Pick",
+          "body": "We choose a task that repeats often and is easy to check.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-2",
+          "heading": "Collect",
+          "body": "You share real examples, good and bad.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-3",
+          "heading": "Build",
+          "body": "We build the AI around your format and rules.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-4",
+          "heading": "Compare",
+          "body": "Your team checks its drafts against their own work.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-5",
+          "heading": "Start",
+          "body": "We train your team and fix what comes up.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "cta",
+          "heading": "Pick one task.|We’ll start there.",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Tell us the task",
           "ctaHref": "/contact",
           "mediaImage": "",
           "mediaAlt": "",

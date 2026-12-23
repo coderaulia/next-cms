@@ -1,4 +1,4 @@
-import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
+import { aiFeatureMillion, priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
 import type { ServiceDetailPageId } from '@/config/site-profile';
 
 // The Indonesian service pages. The English ones come from the CMS (sections) and src/config/service-pages.ts (the rest).
@@ -16,6 +16,7 @@ export type ServicePageText = {
   plansIntro: string;
   /** Keyed by plan id, like `answers` in service-pages.ts. */
   answers: Record<string, string>;
+  helper?: { heading: string; lead: string; price: string; link: string; rows: Array<[string, string]> };
   relatedHeading: string;
   /** Keyed by the link of the card in service-pages.ts. */
   related: Record<string, { title: string; text: string; note: string; alt: string }>;
@@ -222,6 +223,19 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-2': 'Pekerjaan tersebar di banyak file',
       'plan-3': 'Software lama yang sulit ditinggalkan'
     },
+    helper: {
+      heading: 'Aplikasi Anda, dengan bantuan AI.',
+      lead: 'Aplikasinya tetap jalan tanpa AI. Tambahkan pada fitur yang menghemat waktu tim Anda.',
+      price: `Mulai ${priceInMillions.id(aiFeatureMillion)} per fitur AI, di semua paket`,
+      link: 'Hanya butuh AI-nya? Lihat AI untuk bisnis',
+      rows: [
+        ['Dashboard', 'Menjelaskan apa yang berubah minggu ini.'],
+        ['Formulir', 'Mengisi kolom dari foto atau PDF.'],
+        ['Pencarian', 'Menemukan data dari pertanyaan biasa.'],
+        ['Persetujuan', 'Merangkum pengajuan dan menunjukkan yang belum lengkap.'],
+        ['Laporan', 'Menulis draf pertama untuk Anda perbaiki.']
+      ]
+    },
     relatedHeading: 'Mungkin sudah pernah kami buat.',
     related: {
       '/hris': {
@@ -287,6 +301,92 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'lifecycle-4': { heading: 'Coba', body: 'Kami mengujinya dengan situasi yang benar-benar dihadapi tim Anda.' },
       'lifecycle-5': { heading: 'Pindah', body: 'Kami memindahkan data Anda dan melatih tim.' },
       cta: { heading: 'Ceritakan pekerjaan yang tidak disukai siapa pun.', body: reply, ctaLabel: 'Ceritakan proses Anda' }
+    }
+  },
+  'service-ai-for-business': {
+    title: 'AI untuk bisnis',
+    seo: {
+      title: 'Jasa AI untuk Bisnis: Otomatiskan Tugas Harian | Vanaila',
+      description: `AI untuk tugas yang diulang tim Anda: balasan, laporan, dokumen, dan catatan. AI menyiapkan draf, Anda menyetujui. Mulai ${priceInMillions.id(servicePricesMillion['service-ai-for-business'])}.`
+    },
+    noun: 'AI untuk bisnis',
+    message: 'Halo Vanaila, ini tugas yang mau saya serahkan ke AI: ',
+    plansHeading: 'Mulai dari satu tugas.',
+    plansIntro: 'Tambah berikutnya setelah yang pertama berjalan baik.',
+    answers: {},
+    relatedHeading: 'Mungkin Anda butuh aplikasinya dulu.',
+    related: {
+      '/custom-business-tools': {
+        title: 'Aplikasi internal',
+        text: 'Lebih cocok kalau pekerjaannya belum punya tempat. AI bisa menyusul.',
+        note: from(servicePricesMillion['service-custom-business-tools']),
+        alt: 'Catatan KPI di aplikasi HR'
+      },
+      '/vanailachat': {
+        title: 'VanailaChat',
+        text: 'Lebih cocok kalau Anda hanya mau chat AI privat di komputer Linux sendiri.',
+        note: 'Gratis',
+        alt: 'Ruang kerja VanailaChat'
+      },
+      '/hris': {
+        title: 'Vanaila HRIS',
+        text: 'Lebih cocok kalau data HR Anda masih tersebar di banyak spreadsheet.',
+        note: `${from(productPrices.hrisLifetimeMillion)}, sekali bayar`,
+        alt: 'Layar dokumen Vanaila HRIS'
+      }
+    },
+    faqHeading: 'Pertanyaan wajar soal AI.',
+    faq: [
+      {
+        question: 'Apakah AI bisa bekerja tanpa kami?',
+        answer: 'AI menyiapkan draf, memilah, dan merangkum. AI bisa salah, jadi tim Anda memeriksa hasilnya sebelum dipakai.'
+      },
+      {
+        question: 'Data kami dikirim ke mana?',
+        answer: 'Ke penyedia AI yang Anda setujui. Kami bisa membatasinya ke penyedia yang tidak menyimpan data, atau menjalankan model di server Anda sendiri.'
+      },
+      {
+        question: 'Berapa biaya bulanannya?',
+        answer: 'Penyedia AI menagih sesuai pemakaian, langsung ke akun Anda. Batas bulanannya kami atur bersama sebelum mulai.'
+      },
+      {
+        question: 'Apakah AI-nya paham bahasa Indonesia?',
+        answer: 'Kami mengujinya dulu dengan contoh dari Anda, termasuk campuran bahasa Indonesia dan Inggris. Anda melihat kualitasnya sebelum tim mengandalkannya.'
+      },
+      startingPrice
+    ],
+    sections: {
+      hero: {
+        heading: 'Tugas mana yang mau dibantu AI dulu?',
+        body: 'Kami membuat AI untuk pekerjaan yang diulang tim Anda setiap hari. AI menyiapkan, tim Anda menyetujui.'
+      },
+      'plan-1': {
+        heading: 'Satu tugas',
+        ctaLabel: 'Untuk satu pekerjaan yang terus diulang tim Anda.',
+        body: 'Satu tugas AI dengan format Anda\nTim Anda menyetujui setiap hasil\nAkun AI dan batas bulanan milik Anda\nDiuji dengan contoh asli Anda'
+      },
+      'plan-2': {
+        heading: 'Satu divisi',
+        ctaLabel: 'Untuk tim yang punya lebih dari satu pekerjaan berulang.',
+        body: 'Semua isi paket Satu tugas\nSampai 3 tugas AI\nAkses sesuai peran\nJawaban dari dokumen Anda, lengkap dengan sumbernya'
+      },
+      'plan-3': {
+        heading: 'Seluruh bisnis',
+        ctaLabel: 'Untuk AI yang bekerja lintas tim dan sistem.',
+        body: 'Terhubung ke sistem yang Anda pakai\nBisa berjalan di server Anda sendiri\nTahap persetujuan untuk setiap tim\nDukungan prioritas'
+      },
+      'why-intro': { heading: 'AI menyiapkan. Anda memutuskan.' },
+      'why-1': { heading: 'Mengikuti cara Anda', body: 'AI memakai format, istilah, dan aturan Anda, jadi drafnya sudah terasa seperti buatan tim sendiri.' },
+      'why-2': { heading: 'Disetujui orang', body: 'Tidak ada hasil yang dianggap selesai sebelum tim Anda menyetujuinya.' },
+      'why-3': { heading: 'Biaya tetap terkendali', body: 'Akun AI-nya milik Anda, dengan batas bulanan yang Anda tentukan. Anda membayar langsung ke penyedia AI.' },
+      'why-4': { heading: 'Anda menentukan tujuan data', body: 'Pakai penyedia yang tidak menyimpan data Anda, atau jalankan AI di server sendiri.' },
+      'lifecycle-intro': { heading: 'Dari satu tugas sampai dipakai setiap hari.' },
+      'lifecycle-1': { heading: 'Pilih', body: 'Kami memilih tugas yang sering diulang dan mudah diperiksa.' },
+      'lifecycle-2': { heading: 'Kumpulkan', body: 'Anda memberi contoh asli, yang bagus dan yang kurang.' },
+      'lifecycle-3': { heading: 'Bangun', body: 'Kami membangun AI-nya mengikuti format dan aturan Anda.' },
+      'lifecycle-4': { heading: 'Bandingkan', body: 'Tim Anda membandingkan drafnya dengan hasil kerja sendiri.' },
+      'lifecycle-5': { heading: 'Mulai', body: 'Kami melatih tim dan memperbaiki yang masih kurang.' },
+      cta: { heading: 'Pilih satu tugas.|Kita mulai dari sana.', body: reply, ctaLabel: 'Ceritakan tugasnya' }
     }
   },
   'service-mobile-business-app': {

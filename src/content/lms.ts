@@ -79,6 +79,11 @@ export const lmsCopy = defineCopy({
         answer: 'Tell us what you need. Extra features get a fixed quote before any work starts.'
       }
     ],
+    ai: {
+      heading: 'Want AI to help build courses?',
+      text: 'We can add it on request, for example to turn your SOP into a lesson outline and quiz questions. It is not part of the standard LMS, and you check every draft before learners see it.',
+      link: 'See AI for business'
+    },
     closing: {
       title: 'Go on, take a look inside.',
       ask: 'Ask a founder on WhatsApp',
@@ -158,6 +163,11 @@ export const lmsCopy = defineCopy({
         answer: 'Ceritakan kebutuhan Anda. Fitur tambahan mendapat harga pasti sebelum pekerjaan dimulai.'
       }
     ],
+    ai: {
+      heading: 'Mau AI membantu menyusun kursus?',
+      text: 'Bisa kami tambahkan sesuai permintaan, misalnya untuk mengubah SOP menjadi kerangka pelajaran dan soal kuis. Fitur ini bukan bagian dari LMS standar, dan Anda memeriksa drafnya sebelum dilihat peserta.',
+      link: 'Lihat AI untuk bisnis'
+    },
     closing: {
       title: 'Silakan, lihat-lihat dulu isinya.',
       ask: 'Tanya pendiri kami lewat WhatsApp',

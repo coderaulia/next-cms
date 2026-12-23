@@ -20,6 +20,11 @@ export const serviceEstimator = [
     features: [0, 0, 1, 1, 2, 2]
   },
   {
+    id: 'ai',
+    prices: [servicePricesMillion['service-ai-for-business'], 15, null],
+    features: [0, 0, 1, 1, 2, 2]
+  },
+  {
     id: 'mobile',
     prices: [servicePricesMillion['service-mobile-business-app'], 35, null],
     features: [0, 1, 1, 1, 2, 2]

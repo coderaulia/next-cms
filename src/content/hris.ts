@@ -107,6 +107,11 @@ export const hrisCopy = defineCopy({
         answer: 'Yes. We can build a custom module on the same employee record, with a fixed quote before work starts.'
       }
     ],
+    ai: {
+      heading: 'Want AI in your HR work?',
+      text: 'We can add it on request, for example to draft the summary of an assessment. It is not part of the standard HRIS. HR checks every draft, and you decide where the data goes.',
+      link: 'See AI for business'
+    },
     closing: {
       title: 'Show us your spreadsheet.',
       text: 'We’ll show you the same work in HRIS.',
@@ -212,6 +217,11 @@ export const hrisCopy = defineCopy({
         answer: 'Bisa. Kami dapat membuat modul khusus di atas data karyawan yang sama, dengan harga pasti sebelum pekerjaan dimulai.'
       }
     ],
+    ai: {
+      heading: 'Mau AI di pekerjaan HR Anda?',
+      text: 'Bisa kami tambahkan sesuai permintaan, misalnya untuk menulis draf ringkasan penilaian. Fitur ini bukan bagian dari HRIS standar. HR memeriksa setiap draf, dan Anda menentukan data dikirim ke mana.',
+      link: 'Lihat AI untuk bisnis'
+    },
     closing: {
       title: 'Tunjukkan spreadsheet Anda.',
       text: 'Kami tunjukkan pekerjaan yang sama di HRIS.',

@@ -1,7 +1,7 @@
 import { priceInMillions, servicePricesMillion } from '@/config/offers';
 import { defineCopy } from '@/i18n/pageCopy';
 
-const custom = servicePricesMillion['service-custom-business-tools'];
+const ai = servicePricesMillion['service-ai-for-business'];
 
 // systems follows the order of the install commands in VanailaChatPageView.
 export const vanailaChatCopy = defineCopy({
@@ -116,8 +116,9 @@ export const vanailaChatCopy = defineCopy({
     team: {
       heading: 'Want private AI for your whole team?',
       lead: "Tell us what your people ask all day and which files they need. We'll build the tool around that, with a fixed quote before work starts.",
-      price: `Custom tools from IDR ${custom} million`,
+      price: `AI for business from IDR ${ai} million`,
       cta: 'Ask about a team version',
+      more: 'See AI for business',
       message: 'Hi Vanaila, we want a private AI tool for our team. We would use it for: '
     },
     faq: [
@@ -248,8 +249,9 @@ export const vanailaChatCopy = defineCopy({
     team: {
       heading: 'Mau AI privat untuk seluruh tim?',
       lead: 'Ceritakan apa yang sering ditanyakan tim Anda dan file apa yang mereka butuhkan. Kami buatkan aplikasinya, dengan harga pasti sebelum pekerjaan dimulai.',
-      price: `Aplikasi khusus mulai ${priceInMillions.id(custom)}`,
+      price: `AI untuk bisnis mulai ${priceInMillions.id(ai)}`,
       cta: 'Tanya versi untuk tim',
+      more: 'Lihat AI untuk bisnis',
       message: 'Halo Vanaila, kami mau aplikasi AI privat untuk tim kami. Akan kami pakai untuk: '
     },
     faq: [

@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
 import { productLinks } from '@/config/offers';
 import { vanailaChatCopy } from '@/content/vanailachat';
+import { Link } from '@/i18n/navigation';
 import { useCopy } from '@/i18n/pageCopy';
 
 import { CopyCommand } from './CopyCommand';
@@ -183,6 +184,9 @@ export function VanailaChatPageView() {
             >
               {t.team.cta}
             </Action>
+            <Link href="/ai-for-business" className="b-link">
+              {t.team.more}
+            </Link>
           </div>
           <div className="b-faq">
             {t.faq.map((item, index) => (

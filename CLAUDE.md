@@ -129,7 +129,7 @@ Public pages use one brand kit. Read these before changing a public page:
 
 Home, about, service and contact are bilingual: their copy lives in `messages/en.json` and `messages/id.json`. On the English page CMS text wins where a field exists; on the Indonesian page the messages win. Other public pages are English only, except the two groups below.
 
-The product pages keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the five service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS.
+The product pages keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the six service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS.
 
 `npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
 

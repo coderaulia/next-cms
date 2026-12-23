@@ -71,6 +71,19 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
     ],
     closing: 'Your team could have this too.'
   },
+  'service-ai-for-business': {
+    cta: 'Get AI help like this',
+    link: 'How we build AI for business',
+    cost: `AI for business starts at ${price('service-ai-for-business')}. You get a fixed quote before we start.`,
+    question: 'Which task should AI take first?',
+    answers: [
+      ['Draft replies', 'AI that drafts our replies'],
+      ['Read documents', 'AI that reads our documents'],
+      ['Write reports', 'AI that drafts our reports'],
+      ['Something else', 'AI for a task in our business']
+    ],
+    closing: 'Your team could have this help too.'
+  },
   'service-mobile-business-app': {
     cta: 'Get an app like this',
     link: 'How we build mobile apps',

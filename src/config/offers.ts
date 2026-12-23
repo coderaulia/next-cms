@@ -6,9 +6,13 @@ export const servicePricesMillion: Record<ServiceDetailPageId, number> = {
   'service-website-development': 1.5,
   'service-secure-online-shops': 3.5,
   'service-custom-business-tools': 5.5,
+  'service-ai-for-business': 7.5,
   'service-mobile-business-app': 15,
   'service-official-business-email': 1.5
 };
+
+/** One AI feature inside a custom business tool. */
+export const aiFeatureMillion = 2.5;
 
 export const productPrices = {
   psikotestMonthlyThousand: 99,

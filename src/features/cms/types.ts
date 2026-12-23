@@ -7,6 +7,7 @@ export type PageId =
   | 'partnership'
   | 'service-website-development'
   | 'service-custom-business-tools'
+  | 'service-ai-for-business'
   | 'service-secure-online-shops'
   | 'service-mobile-business-app'
   | 'service-official-business-email';
@@ -14,6 +15,7 @@ export type PageId =
 export type ServiceDetailPageId =
   | 'service-website-development'
   | 'service-custom-business-tools'
+  | 'service-ai-for-business'
   | 'service-secure-online-shops'
   | 'service-mobile-business-app'
   | 'service-official-business-email';
