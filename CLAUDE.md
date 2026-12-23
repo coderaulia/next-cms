@@ -131,7 +131,7 @@ Home, about, service and contact are bilingual: their copy lives in `messages/en
 
 The product pages keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the six service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS.
 
-`npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
+A database keeps its own page texts, so new ones in `data/default-content.json` do not reach an existing site by themselves. The admin does that in Data & Backup → Update website texts (`src/features/cms/siteCopy.ts`): preview, backup, then write. From the command line, `npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
 
 ### Auth
 

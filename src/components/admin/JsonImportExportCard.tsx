@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { CmsCollectionExport, CmsImportCollection, CmsImportMode, CmsImportResult } from '@/features/cms/importExport';
 import { csrfFetch } from '@/lib/clientCsrf';
+import { downloadJson } from '@/lib/downloadJson';
 
 type JsonImportExportCardProps = {
   collection: CmsImportCollection;
@@ -15,16 +16,6 @@ type JsonImportExportCardProps = {
   importHint?: string;
   onImported?: (result: CmsImportResult) => void | Promise<void>;
 };
-
-function downloadJson(filename: string, payload: unknown) {
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
-}
 
 function buildFilename(collection: CmsImportCollection) {
   const datePart = new Date().toISOString().slice(0, 10);
