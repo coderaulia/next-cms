@@ -3,8 +3,9 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
-import { getAdminSession, getCachedAdminSession } from '@/features/cms/adminClientAuth';
+import { getAdminSession } from '@/features/cms/adminClientAuth';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
+import { useCachedAdminSession } from '@/features/cms/useCachedAdminSession';
 
 type AdminAuthGateProps = {
   children: (user: AdminSessionUser) => ReactNode;
@@ -18,30 +19,20 @@ function loginHref(pathname: string) {
 export function AdminAuthGate({ children }: AdminAuthGateProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const cachedUser = getCachedAdminSession();
-  const [user, setUser] = useState<AdminSessionUser | null>(cachedUser ?? null);
-  const [ready, setReady] = useState(cachedUser !== undefined);
+  const cachedUser = useCachedAdminSession();
+  // undefined until the session check has answered
+  const [checkedUser, setCheckedUser] = useState<AdminSessionUser | null | undefined>(undefined);
+  const user = (checkedUser === undefined ? cachedUser : checkedUser) ?? null;
+  const ready = checkedUser !== undefined || cachedUser !== undefined;
 
   useEffect(() => {
     let cancelled = false;
 
-    getAdminSession()
-      .then((sessionUser) => {
-        if (cancelled) return;
-
-        if (sessionUser) {
-          setUser(sessionUser);
-          return;
-        }
-
-        setUser(null);
-        router.replace(loginHref(pathname));
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setReady(true);
-        }
-      });
+    getAdminSession().then((sessionUser) => {
+      if (cancelled) return;
+      setCheckedUser(sessionUser);
+      if (!sessionUser) router.replace(loginHref(pathname));
+    });
 
     return () => {
       cancelled = true;

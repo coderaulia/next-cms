@@ -6,8 +6,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu } from 'lucide-react';
 
-import { getCachedAdminSession, getAdminSession } from '@/features/cms/adminClientAuth';
+import { getAdminSession } from '@/features/cms/adminClientAuth';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
+import { useCachedAdminSession } from '@/features/cms/useCachedAdminSession';
 
 import { AdminNav } from './AdminNav';
 import { NotificationBell } from './admin/NotificationBell';
@@ -28,27 +29,21 @@ function loginHref(pathname: string) {
 export function AdminShell({ title, description, actions, children }: AdminShellProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const cachedUser = getCachedAdminSession();
-  const [user, setUser] = useState<AdminSessionUser | null>(cachedUser ?? null);
-  const [ready, setReady] = useState(cachedUser !== undefined);
+  const cachedUser = useCachedAdminSession();
+  // undefined until the session check has answered
+  const [checkedUser, setCheckedUser] = useState<AdminSessionUser | null | undefined>(undefined);
+  const user = (checkedUser === undefined ? cachedUser : checkedUser) ?? null;
+  const ready = checkedUser !== undefined || cachedUser !== undefined;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
-    getAdminSession()
-      .then((sessionUser) => {
-        if (cancelled) return;
-        if (sessionUser) {
-          setUser(sessionUser);
-          return;
-        }
-        setUser(null);
-        router.replace(loginHref(pathname));
-      })
-      .finally(() => {
-        if (!cancelled) setReady(true);
-      });
+    getAdminSession().then((sessionUser) => {
+      if (cancelled) return;
+      setCheckedUser(sessionUser);
+      if (!sessionUser) router.replace(loginHref(pathname));
+    });
 
     return () => {
       cancelled = true;

@@ -302,7 +302,7 @@ export default function AdminManualPage() {
       description="Comprehensive operator documentation and guide for the CMS administration panel."
     >
       {() => (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(200px, 240px) 1fr', gap: 24, alignItems: 'start' }}>
+        <div className="admin-manual">
           {/* Sticky Navigation TOC */}
           <nav
             style={{
