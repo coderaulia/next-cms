@@ -23,3 +23,7 @@
 .pg-services .b-rows .b-row{flex-direction:column}.pg-services .b-rows .b-row>:last-child{text-align:left}}
 .pg-services .sx-result{display:flex;flex-direction:column;gap:20px;min-height:236px}
 .pg-services .sx-work .b-pic{object-position:center 72%}
+.pg-services .sx-grid>.b-card:last-child:nth-child(odd){grid-column:1/-1}
+.b-site .pg-services .sx-covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);width:100%;height:clamp(200px,23vw,340px);margin:14px 0 calc(-1*clamp(24px,2.6vw,38px));overflow:hidden}
+.b-site .pg-services .sx-covers img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;margin:0;border-radius:16px 16px 0 0;box-shadow:none}
+@media(max-width:740px){.b-site .pg-services .sx-covers{grid-template-columns:repeat(3,minmax(0,1fr))}.pg-services .sx-covers img:nth-child(n+4){display:none}}

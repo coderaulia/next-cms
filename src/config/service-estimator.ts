@@ -25,6 +25,11 @@ export const serviceEstimator = [
     features: [0, 0, 1, 1, 2, 2]
   },
   {
+    id: 'video',
+    prices: [servicePricesMillion['service-marketing-videos'], 0.7, 1.2],
+    features: [0, 0, 1, 1, 2, 2, null, null]
+  },
+  {
     id: 'mobile',
     prices: [servicePricesMillion['service-mobile-business-app'], 35, null],
     features: [0, 1, 1, 1, 2, 2]

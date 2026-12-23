@@ -1,11 +1,11 @@
 'use client';
 
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp, type Tone } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
-import { productLinks, servicePricesMillion } from '@/config/offers';
+import { priceInMillions, productLinks, servicePricesMillion } from '@/config/offers';
 import { withNewServices } from '@/config/site-profile';
 import type {
   LandingPage,
@@ -59,6 +59,7 @@ const servicePrices: Record<string, number> = {
   '/secure-online-shops': servicePricesMillion['service-secure-online-shops'],
   '/custom-business-tools': servicePricesMillion['service-custom-business-tools'],
   '/ai-for-business': servicePricesMillion['service-ai-for-business'],
+  '/marketing-videos': servicePricesMillion['service-marketing-videos'],
   '/mobile-business-app': servicePricesMillion['service-mobile-business-app'],
   '/official-business-email': servicePricesMillion['service-official-business-email']
 };
@@ -75,7 +76,6 @@ function findBlock<T extends { type: string }>(page: LandingPage, type: T['type'
 export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps) {
   const t = useTranslations('home');
   const locale = useLocale();
-  const format = useFormatter();
   const whatsApp = useWhatsApp();
   const [active, setActive] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
@@ -233,7 +233,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
               <Link key={service.href} className="b-row" href={service.href || '/service'}>
                 <span>{service.name}</span>
                 {servicePrices[service.href] ? (
-                  <span>{t('from', { price: format.number(servicePrices[service.href]) })}</span>
+                  <span>{t('from', { price: (english ? priceInMillions.en : priceInMillions.id)(servicePrices[service.href]) })}</span>
                 ) : null}
               </Link>
             ))}

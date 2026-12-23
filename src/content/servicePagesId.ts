@@ -441,6 +441,100 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       cta: { heading: 'Pilih satu tugas.|Kita mulai dari sana.', body: reply, ctaLabel: 'Ceritakan tugasnya' }
     }
   },
+  'service-marketing-videos': {
+    title: 'Video marketing',
+    seo: {
+      title: 'Jasa Video Marketing untuk Media Sosial | Vanaila',
+      description: `Video marketing pendek untuk media sosial brand Anda: peluncuran, promo, edukasi, dan cerita brand. Untuk Reels, TikTok, dan Shorts. Mulai ${priceInMillions.id(servicePricesMillion['service-marketing-videos'])}.`
+    },
+    noun: 'video marketing',
+    message: 'Halo Vanaila, saya mau video marketing untuk brand saya. Isinya tentang: ',
+    plansHeading: 'Satu video atau sebulan penuh?',
+    plansIntro: 'Makin banyak videonya, makin murah harga per videonya.',
+    answers: {},
+    relatedHeading: 'Beri penonton tempat untuk lanjut.',
+    related: {
+      '/website-development': {
+        title: 'Website bisnis',
+        text: 'Ceritakan lebih lengkap di halaman Anda sendiri.',
+        note: from(servicePricesMillion['service-website-development']),
+        alt: 'Website Maza Adventure'
+      },
+      '/secure-online-shops': {
+        title: 'Toko online',
+        text: 'Penonton bisa langsung membeli setelah menonton.',
+        note: from(servicePricesMillion['service-secure-online-shops']),
+        alt: 'Toko online Greenretech'
+      },
+      '/atelier': {
+        title: 'Vanaila Studio',
+        text: 'Desain sendiri postingan di antara video Anda.',
+        note: 'Gratis',
+        alt: 'Layar awal Vanaila Studio'
+      }
+    },
+    faqHeading: 'Sebelum mulai produksi.',
+    faq: [
+      {
+        question: 'Video apa saja yang bisa dibuat?',
+        answer: 'Peluncuran produk, promo, penjelasan produk, video edukasi, cerita brand, dan pengumuman perusahaan. Belum tahu mana yang cocok? Ceritakan tujuannya, nanti kami sarankan.'
+      },
+      {
+        question: 'Apakah saya perlu merekam video?',
+        answer: 'Tidak. Semuanya kami animasikan, jadi tidak perlu kamera atau pemeran. Kalau ada foto produk, itu membantu.'
+      },
+      {
+        question: 'Apakah ada suara narator?',
+        answer: 'Harganya mencakup musik dan teks di layar, seperti contoh di halaman ini. Suara narator, revisi tambahan, dan video sampai 60 detik kami hitung terpisah.'
+      },
+      {
+        question: 'Bisa bantu unggah videonya?',
+        answer: 'Anda yang mengunggah. Kami mengirim setiap video dalam bentuk siap unggah, lengkap dengan caption-nya.'
+      },
+      {
+        question: 'Siapa yang mengecek faktanya?',
+        answer: 'Anda memastikan fakta tentang bisnis Anda. Angka lainnya kami cek ke penelitian, panduan resmi, atau berita, dan sumbernya kami tulis di video. Kalau tidak ada sumber yang baik, klaimnya tidak kami pakai.'
+      },
+      {
+        question: 'Videonya milik siapa?',
+        answer: 'Milik Anda. Bebas diunggah di mana saja, sesering apa pun.'
+      }
+    ],
+    sections: {
+      hero: {
+        heading: 'Brand Anda,|layak ditonton.',
+        body: 'Kami membuat video marketing pendek untuk media sosial perusahaan Anda: peluncuran, promo, edukasi pelanggan, dan cerita brand.',
+        ctaLabel: 'Rencanakan video pertama'
+      },
+      'plan-1': {
+        heading: 'Satu video',
+        ctaLabel: 'Untuk satu peluncuran, promo, atau pesan.',
+        body: 'Sampai 30 detik\nNaskah dengan gaya bicara brand Anda\nAnimasi, musik, dan caption\n1 kali revisi'
+      },
+      'plan-2': {
+        heading: 'Seri 4 video',
+        ctaLabel: 'Untuk kampanye atau produk baru.',
+        body: 'Empat video dengan satu gaya\nBebas campur peluncuran, promo, dan edukasi\nNaskah, animasi, musik, dan caption\n1 kali revisi per video\nRp175 ribu per video'
+      },
+      'plan-3': {
+        heading: '8 video sebulan',
+        ctaLabel: 'Untuk tayang dua kali seminggu.',
+        body: 'Delapan video dengan satu gaya\nRencana topik bulanan\nNaskah, animasi, musik, dan caption\n1 kali revisi per video\nRp150 ribu per video'
+      },
+      'why-intro': { heading: 'Setiap video punya satu tugas.' },
+      'why-1': { heading: 'Satu video, satu pesan', body: 'Peluncuran, penawaran, atau jawaban. Setiap video menyampaikan satu hal dengan jelas.' },
+      'why-2': { heading: 'Faktanya bisa dicek', body: 'Kalau video memakai angka, kami cek dulu dan tampilkan sumbernya.' },
+      'why-3': { heading: 'Terlihat seperti Anda', body: 'Warna, logo, dan cara bicara Anda sendiri. Bukan template yang dipakai bersama.' },
+      'why-4': { heading: 'Pas untuk Reels, TikTok, dan Shorts', body: 'Vertikal, singkat, dan tetap jelas tanpa suara.' },
+      'lifecycle-intro': { heading: 'Dari ide sampai siap tayang.' },
+      'lifecycle-1': { heading: 'Brief', body: 'Ceritakan brand Anda dan tujuan videonya.' },
+      'lifecycle-2': { heading: 'Riset', body: 'Kami mempelajari produk, audiens, dan fakta yang diperlukan.' },
+      'lifecycle-3': { heading: 'Naskah', body: 'Anda menyetujui naskahnya sebelum kami animasikan.' },
+      'lifecycle-4': { heading: 'Animasi', body: 'Kami mendesainnya dengan warna Anda dan menambahkan musik.' },
+      'lifecycle-5': { heading: 'Tayang', body: 'Anda menerima video vertikal dan caption untuk Reels, TikTok, dan Shorts.' },
+      cta: { heading: 'Apa yang perlu orang tahu tentang brand Anda?|Itu video pertama Anda.', body: reply, ctaLabel: 'Rencanakan video pertama' }
+    }
+  },
   'service-mobile-business-app': {
     title: 'Aplikasi mobile',
     seo: {

@@ -80,6 +80,7 @@ const serviceDetailPages = [
   'service-website-development',
   'service-custom-business-tools',
   'service-ai-for-business',
+  'service-marketing-videos',
   'service-secure-online-shops',
   'service-mobile-business-app',
   'service-official-business-email'
@@ -91,7 +92,8 @@ const serviceLinks = [
   { href: '/mobile-business-app', label: 'Mobile Business App' },
   { href: '/official-business-email', label: 'Official Business Email' },
   { href: '/custom-business-tools', label: 'Custom Business Tools' },
-  { href: '/ai-for-business', label: 'AI for Business' }
+  { href: '/ai-for-business', label: 'AI for Business' },
+  { href: '/marketing-videos', label: 'Marketing Videos' }
 ] as const;
 
 const defaultColors: BootstrapPalette = {

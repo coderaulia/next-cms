@@ -8,11 +8,13 @@ import { servicePagesId } from './servicePagesId';
 // Buttons an editor added to the closing section, by their English label.
 const buttonsId: Record<string, string> = { 'Get a Free Technical Audit': 'Minta audit teknis gratis' };
 
-/** "IDR 3.5 million" or "IDR 3.5M" becomes "Rp3,5 juta". A price without a number gets the "custom quote" words of the page. */
+/** "IDR 3.5 million" or "IDR 3.5M" becomes "Rp3,5 juta", "IDR 200,000" becomes "Rp200 ribu"; "a month" is kept. A price without a number gets the "custom quote" words of the page. */
 export function priceToIndonesian(price: string) {
   if (!/\d/.test(price)) return '';
-  const amount = /^\s*(?:IDR|Rp)\s*(\d+(?:\.\d+)?)\s*(?:M|million)\s*$/i.exec(price)?.[1];
-  return amount ? priceInMillions.id(Number(amount)) : price;
+  const [, millions, thousands, monthly] =
+    /^\s*(?:IDR|Rp)\s*(?:(\d+(?:\.\d+)?)\s*(?:M|million)|(\d{1,3}),000)(\s+a\s+month)?\s*$/i.exec(price) ?? [];
+  if (!millions && !thousands) return price;
+  return `${priceInMillions.id(millions ? Number(millions) : Number(thousands) / 1000)}${monthly ? ' per bulan' : ''}`;
 }
 
 /** The service page in the visitor's language. Runs on the server, so the browser only receives the page it shows. */

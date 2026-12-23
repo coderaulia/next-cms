@@ -4,7 +4,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { type CSSProperties, type FormEvent, useRef, useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
-import { servicePricesMillion } from '@/config/offers';
+import { priceInMillions, servicePricesMillion } from '@/config/offers';
 import type { LandingPage, SiteSettings } from '@/features/cms/types';
 import { trackClientAnalyticsEvent } from '@/lib/analyticsClient';
 import { csrfFetch } from '@/lib/clientCsrf';
@@ -28,6 +28,7 @@ const services = [
   { key: 'shop', category: 'Online Shop / E-Commerce', need: 1 },
   { key: 'tool', category: 'Custom Web App Development', need: 2 },
   { key: 'ai', category: 'AI for Business', need: 10 },
+  { key: 'video', category: 'Marketing Videos', need: 11 },
   { key: 'mobile', category: 'Mobile App Development (React Native)', need: 3 },
   { key: 'email', category: 'Professional Business Email', need: 4 },
   { key: 'partnership', category: 'Partnership / Referral', need: 9 }
@@ -329,6 +330,7 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
                   shop: format.number(servicePricesMillion['service-secure-online-shops']),
                   tool: format.number(servicePricesMillion['service-custom-business-tools']),
                   ai: format.number(servicePricesMillion['service-ai-for-business']),
+                  video: (locale === 'id' ? priceInMillions.id : priceInMillions.en)(servicePricesMillion['service-marketing-videos']),
                   mobile: format.number(servicePricesMillion['service-mobile-business-app'])
                 })}
               </p>

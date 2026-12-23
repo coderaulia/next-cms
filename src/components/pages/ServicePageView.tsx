@@ -1,15 +1,16 @@
 'use client';
 
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
-import { productPrices, servicePricesMillion } from '@/config/offers';
+import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
 import type { LandingPage } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 import { plainHeading } from './sectionContent';
+import { VideoCovers } from './VideoSamples';
 
 import './services.css';
 
@@ -21,20 +22,21 @@ type EstimatorCopy = { label: string; need: string; plans: string[]; features: s
 type CardCopy = { name: string; text: string; link: string; alt: string };
 
 // Same order as service.cards in messages/*.json.
-const cardLooks: Array<{ tone: Tone; href: string; price: number; image?: string; position?: string }> = [
+const cardLooks: Array<{ tone: Tone; href: string; price: number; image?: string; position?: string; covers?: boolean }> = [
   { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: '/portfolio/maza.jpg', position: 'center 40%' },
   { tone: 'coral', href: '/secure-online-shops', price: servicePricesMillion['service-secure-online-shops'], image: '/portfolio/Greenretech.jpg', position: 'center 55%' },
   { tone: 'violet', href: '/custom-business-tools', price: servicePricesMillion['service-custom-business-tools'] },
   { tone: 'magenta', href: '/ai-for-business', price: servicePricesMillion['service-ai-for-business'] },
   { tone: 'sky', href: '/mobile-business-app', price: servicePricesMillion['service-mobile-business-app'] },
-  { tone: 'pink', href: '/official-business-email', price: servicePricesMillion['service-official-business-email'] }
+  { tone: 'pink', href: '/official-business-email', price: servicePricesMillion['service-official-business-email'] },
+  { tone: 'plum', href: '/marketing-videos', price: servicePricesMillion['service-marketing-videos'], covers: true }
 ];
 
 export function ServicePageView({ page }: ServicePageViewProps) {
   const t = useTranslations('service');
   const locale = useLocale();
   const english = locale === 'en';
-  const format = useFormatter();
+  const price = english ? priceInMillions.en : priceInMillions.id;
   const whatsApp = useWhatsApp();
   const cards = t.raw('cards') as CardCopy[];
   const steps = t.raw('steps') as Array<{ title: string; text: string }>;
@@ -69,9 +71,10 @@ export function ServicePageView({ page }: ServicePageViewProps) {
               <Link key={look.href} className="b-card" data-tone={look.tone} href={look.href}>
                 <h3 className="b-h2">{card.name}</h3>
                 <p>{card.text}</p>
-                <strong className="b-price">{t('fromPrice', { price: format.number(look.price) })}</strong>
+                <strong className="b-price">{t('fromPrice', { price: price(look.price) })}</strong>
                 <span className="b-link">{card.link}</span>
                 {look.image ? <img src={look.image} alt={card.alt} style={{ objectPosition: look.position }} loading="lazy" decoding="async" /> : null}
+                {look.covers ? <VideoCovers /> : null}
               </Link>
             );
           })}
@@ -157,7 +160,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
 /** Shows the smallest plan that already includes every picked feature. It never prices a single feature. */
 function Estimator() {
   const t = useTranslations('service');
-  const format = useFormatter();
+  const inMillions = useLocale() === 'en' ? priceInMillions.en : priceInMillions.id;
   const whatsApp = useWhatsApp();
   const copy = t.raw('estimator') as EstimatorCopy[];
   const [active, setActive] = useState(0);
@@ -170,8 +173,8 @@ function Estimator() {
   const extras = picked.filter((index) => features[index] === null);
   const plan = Math.max(0, ...included.map((index) => features[index] ?? 0));
   const amount = prices[plan];
-  const price = amount === null ? t('customQuote') : t('priceValue', { price: format.number(amount) });
-  const summary = { service: service.need, plan: service.plans[plan], price: amount === null ? price : t('fromPrice', { price: format.number(amount) }) };
+  const price = amount === null ? t('customQuote') : inMillions(amount);
+  const summary = { service: service.need, plan: service.plans[plan], price: amount === null ? price : t('fromPrice', { price: inMillions(amount) }) };
   const message = picked.length ? t('messageWith', { ...summary, features: names(picked) }) : t('message', summary);
 
   return (

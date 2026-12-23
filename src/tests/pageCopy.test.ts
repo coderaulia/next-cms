@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { priceInMillions, servicePricesMillion } from '@/config/offers';
+import { serviceEstimator } from '@/config/service-estimator';
 import { servicePages } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
 import { flowrazeCopy } from '@/content/flowraze';
@@ -67,9 +69,18 @@ describe('Indonesian service pages', () => {
     expect(localizeServicePage(page, 'en').page).toBe(page);
   });
 
+  it('shows the same video prices on the page and in the estimator', () => {
+    const plans = cmsPage('service-marketing-videos').sections.filter((section) => section.id.startsWith('plan-'));
+    const prices = serviceEstimator.find((item) => item.id === 'video')!.prices;
+    expect(plans.map((plan) => plan.mediaAlt.replace(' a month', '').replace(/ /g, '\u00a0'))).toEqual(prices.map(priceInMillions.en));
+    expect(prices[0]).toBe(servicePricesMillion['service-marketing-videos']);
+  });
+
   it('rewrites prices only when it understands them', () => {
     expect(priceToIndonesian('IDR 3.5 million')).toBe('Rp3,5\u00a0juta');
     expect(priceToIndonesian('IDR 15.0M')).toBe('Rp15\u00a0juta');
+    expect(priceToIndonesian('IDR 200,000')).toBe('Rp200\u00a0ribu');
+    expect(priceToIndonesian('IDR 1.2 million a month')).toBe('Rp1,2\u00a0juta per bulan');
     expect(priceToIndonesian('Custom Pricing')).toBe('');
     expect(priceToIndonesian('IDR 500k a month')).toBe('IDR 500k a month');
   });

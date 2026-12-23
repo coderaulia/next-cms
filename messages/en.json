@@ -115,8 +115,7 @@
     "pickOne": "Pick one",
     "whatDo": "What should it do?",
     "from": "From",
-    "priceValue": "IDR {price} million",
-    "fromPrice": "From IDR {price} million",
+    "fromPrice": "From {price}",
     "customQuote": "Custom quote",
     "pricedForYou": "Priced for you",
     "inPlan": "In this plan",
@@ -201,6 +200,25 @@
         ]
       },
       {
+        "label": "Videos",
+        "need": "marketing videos",
+        "plans": [
+          "One video",
+          "Series of 4",
+          "8 every month"
+        ],
+        "features": [
+          "Promote one thing",
+          "Music and caption",
+          "A full campaign",
+          "One look for all",
+          "Post twice a week",
+          "Monthly topic plan",
+          "Voice-over",
+          "Up to 60 seconds"
+        ]
+      },
+      {
         "label": "Mobile app",
         "need": "a mobile app",
         "plans": [
@@ -272,6 +290,12 @@
         "text": "For owners still writing from a free address.",
         "link": "See email plans",
         "alt": ""
+      },
+      {
+        "name": "Marketing videos",
+        "text": "For brands that need something to post every week.",
+        "link": "See video plans",
+        "alt": ""
       }
     ],
     "stepsHeading": "No surprises on the way.",
@@ -336,7 +360,7 @@
     "closingMessage": "Hi Vanaila, I am not sure what I need. Here is my problem: ",
     "closingNote": "A founder replies within 24 business hours.",
     "metaTitle": "Digital Services: Websites, Ecommerce, Mobile Apps | Vanaila",
-    "metaDescription": "Website development, online shops, custom software, AI for business, mobile apps and business email. See the starting price of each and get a fixed quote."
+    "metaDescription": "Website development, online shops, custom software, AI for business, marketing videos, mobile apps and business email. See the starting price of each and get a fixed quote."
   },
   "contact": {
     "title": "Your first message, almost written.",
@@ -367,6 +391,7 @@
         "a training platform",
         "a partner",
         "AI for one of our tasks",
+        "marketing videos",
         "some advice first"
       ],
       "start": [
@@ -397,6 +422,7 @@
       "shop": "Online shop",
       "tool": "Custom business tool",
       "ai": "AI for business",
+      "video": "Marketing videos",
       "mobile": "Mobile app",
       "email": "Business email",
       "partnership": "Partnership"
@@ -436,7 +462,7 @@
     "officeValue": "Bogor, Indonesia (GMT+7)",
     "faqHeading": "Before you write, you may want to know.",
     "costQuestion": "What does a project cost?",
-    "costAnswer": "Business websites start at IDR {website} million for a landing page, online shops at IDR {shop} million, custom business tools at IDR {tool} million, AI for business at IDR {ai} million and mobile apps at IDR {mobile} million. Your own price is fixed before we begin.",
+    "costAnswer": "Business websites start at IDR {website} million for a landing page, online shops at IDR {shop} million, custom business tools at IDR {tool} million, AI for business at IDR {ai} million, marketing videos at {video} and mobile apps at IDR {mobile} million. Your own price is fixed before we begin.",
     "faq": [
       {
         "ask": "What if I don't know what I need?",
@@ -584,12 +610,13 @@
     "servicesCta": "Start a custom build",
     "servicesMessage": "Hi Vanaila, I need something custom built.",
     "servicesNote": "Starting prices. Extra features are quoted before any work begins.",
-    "from": "from IDR {price} million",
+    "from": "from {price}",
     "serviceNames": {
       "/website-development": "Business websites",
       "/secure-online-shops": "Online shops",
       "/custom-business-tools": "Custom business tools",
       "/ai-for-business": "AI for business",
+      "/marketing-videos": "Marketing videos",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email setup"
     },
@@ -663,6 +690,7 @@
       "/secure-online-shops": "Online shops",
       "/custom-business-tools": "Custom business tools",
       "/ai-for-business": "AI for business",
+      "/marketing-videos": "Marketing videos",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email"
     },

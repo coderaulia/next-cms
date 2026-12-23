@@ -124,12 +124,13 @@ Public pages use one brand kit. Read these before changing a public page:
 - `src/components/brand/index.tsx` — `Action` (every call to action, with tracking), `HeroCut`, `Closing`, `useWhatsApp()` (builds WhatsApp links from the CMS contact settings; never hard-code the number)
 - `src/config/offers.ts` — starting prices and product links used across pages
 - `src/config/spotlight.ts` — the five featured templates and their copy (both languages), shown by `TemplateSpotlight` on home, service, website development and portfolio, and as one card on blog posts. Each needs a preview picture and a short clip in `public/templates-static/previews/<slug>.mp4`
+- `src/config/videos.ts` — the sample videos on `/marketing-videos` (files in `public/videos/`). Made-up brands must keep `demo: true`, which labels them
 - `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
 - `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links
 
 Home, about, service and contact are bilingual: their copy lives in `messages/en.json` and `messages/id.json`. On the English page CMS text wins where a field exists; on the Indonesian page the messages win. Other public pages are English only, except the two groups below.
 
-The product pages keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the six service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS.
+The product pages keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS.
 
 A database keeps its own page texts, so new ones in `data/default-content.json` do not reach an existing site by themselves. The admin does that in Data & Backup → Update website texts (`src/features/cms/siteCopy.ts`): preview, backup, then write. From the command line, `npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
 

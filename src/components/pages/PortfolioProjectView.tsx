@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
 import { Action, Closing, Corners, HeroCut } from '@/components/brand';
-import { servicePricesMillion } from '@/config/offers';
+import { priceInMillions, servicePricesMillion } from '@/config/offers';
 import type { PortfolioProject, ServiceDetailPageId } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -28,7 +28,7 @@ type ServiceCopy = {
   closing: string;
 };
 
-const price = (id: ServiceDetailPageId) => `IDR ${servicePricesMillion[id]} million`;
+const price = (id: ServiceDetailPageId) => priceInMillions.en(servicePricesMillion[id]);
 const fixedQuote = 'You get a fixed quote before we start, and the code is yours.';
 
 const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
@@ -83,6 +83,19 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
       ['Something else', 'AI for a task in our business']
     ],
     closing: 'Your team could have this help too.'
+  },
+  'service-marketing-videos': {
+    cta: 'Get videos like this',
+    link: 'How we make marketing videos',
+    cost: `Marketing videos start at ${price('service-marketing-videos')} each. You approve the script before we animate.`,
+    question: 'What should your first video do?',
+    answers: [
+      ['Launch something new', 'a launch video'],
+      ['Promote an offer', 'a promo video'],
+      ['Explain our product', 'a video that explains our product'],
+      ['Something else', 'a marketing video']
+    ],
+    closing: 'Your brand could have videos too.'
   },
   'service-mobile-business-app': {
     cta: 'Get an app like this',

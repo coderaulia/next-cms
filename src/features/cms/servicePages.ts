@@ -4,6 +4,7 @@ export const serviceDetailPageIds: ServiceDetailPageId[] = [
   'service-website-development',
   'service-custom-business-tools',
   'service-ai-for-business',
+  'service-marketing-videos',
   'service-secure-online-shops',
   'service-mobile-business-app',
   'service-official-business-email'
@@ -24,6 +25,10 @@ export const serviceDetailDefaults: Record<
   'service-ai-for-business': {
     label: 'AI for Business',
     fallbackHref: '/ai-for-business'
+  },
+  'service-marketing-videos': {
+    label: 'Marketing Videos',
+    fallbackHref: '/marketing-videos'
   },
   'service-secure-online-shops': {
     label: 'Secure Online Shops',

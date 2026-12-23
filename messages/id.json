@@ -115,8 +115,7 @@
     "pickOne": "Pilih salah satu",
     "whatDo": "Harus bisa apa saja?",
     "from": "Mulai",
-    "priceValue": "Rp{price} juta",
-    "fromPrice": "Mulai Rp{price} juta",
+    "fromPrice": "Mulai {price}",
     "customQuote": "Sesuai kebutuhan",
     "pricedForYou": "Harga khusus",
     "inPlan": "Termasuk di paket ini",
@@ -201,6 +200,25 @@
         ]
       },
       {
+        "label": "Video",
+        "need": "video marketing",
+        "plans": [
+          "Satu video",
+          "Seri 4 video",
+          "8 video sebulan"
+        ],
+        "features": [
+          "Mempromosikan satu hal",
+          "Musik dan caption",
+          "Satu kampanye penuh",
+          "Satu gaya yang sama",
+          "Tayang dua kali seminggu",
+          "Rencana topik bulanan",
+          "Suara narator",
+          "Sampai 60 detik"
+        ]
+      },
+      {
         "label": "Aplikasi mobile",
         "need": "aplikasi mobile",
         "plans": [
@@ -272,6 +290,12 @@
         "text": "Untuk pemilik usaha yang masih memakai alamat email gratis.",
         "link": "Lihat paket email",
         "alt": ""
+      },
+      {
+        "name": "Video marketing",
+        "text": "Untuk brand yang butuh konten setiap minggu.",
+        "link": "Lihat paket video",
+        "alt": ""
       }
     ],
     "stepsHeading": "Jelas dari awal sampai akhir.",
@@ -336,7 +360,7 @@
     "closingMessage": "Halo Vanaila, saya belum yakin butuh apa. Ini masalah saya: ",
     "closingNote": "Founder kami membalas dalam 24 jam kerja.",
     "metaTitle": "Jasa Website, Toko Online & Aplikasi Bisnis | Vanaila",
-    "metaDescription": "Jasa pembuatan website, toko online, aplikasi bisnis, AI, aplikasi mobile, dan email bisnis. Lihat harga awalnya dan dapatkan harga pasti sebelum mulai."
+    "metaDescription": "Jasa pembuatan website, toko online, aplikasi bisnis, AI, video marketing, aplikasi mobile, dan email bisnis. Lihat harga awalnya dan dapatkan harga pasti sebelum mulai."
   },
   "contact": {
     "title": "Pesan pertama Anda, tinggal kirim.",
@@ -367,6 +391,7 @@
         "platform pelatihan",
         "mitra kerja sama",
         "AI untuk salah satu tugas kami",
+        "video marketing",
         "saran dulu"
       ],
       "start": [
@@ -397,6 +422,7 @@
       "shop": "Toko online",
       "tool": "Aplikasi internal",
       "ai": "AI untuk bisnis",
+      "video": "Video marketing",
       "mobile": "Aplikasi mobile",
       "email": "Email bisnis",
       "partnership": "Kemitraan"
@@ -436,7 +462,7 @@
     "officeValue": "Bogor, Indonesia (WIB)",
     "faqHeading": "Mungkin ini yang ingin Anda tahu dulu.",
     "costQuestion": "Berapa biaya sebuah proyek?",
-    "costAnswer": "Website bisnis mulai Rp{website} juta untuk landing page, toko online mulai Rp{shop} juta, aplikasi internal mulai Rp{tool} juta, AI untuk bisnis mulai Rp{ai} juta, dan aplikasi mobile mulai Rp{mobile} juta. Harga untuk Anda sudah pasti sebelum kami mulai.",
+    "costAnswer": "Website bisnis mulai Rp{website} juta untuk landing page, toko online mulai Rp{shop} juta, aplikasi internal mulai Rp{tool} juta, AI untuk bisnis mulai Rp{ai} juta, video marketing mulai {video}, dan aplikasi mobile mulai Rp{mobile} juta. Harga untuk Anda sudah pasti sebelum kami mulai.",
     "faq": [
       {
         "ask": "Bagaimana kalau saya belum tahu butuh apa?",
@@ -584,12 +610,13 @@
     "servicesCta": "Mulai proyek",
     "servicesMessage": "Halo Vanaila, saya butuh aplikasi khusus.",
     "servicesNote": "Harga awal. Fitur tambahan dihitung sebelum pekerjaan dimulai.",
-    "from": "mulai Rp{price} juta",
+    "from": "mulai {price}",
     "serviceNames": {
       "/website-development": "Website bisnis",
       "/secure-online-shops": "Toko online",
       "/custom-business-tools": "Aplikasi internal",
       "/ai-for-business": "AI untuk bisnis",
+      "/marketing-videos": "Video marketing",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
     },
@@ -663,6 +690,7 @@
       "/secure-online-shops": "Toko online",
       "/custom-business-tools": "Aplikasi internal",
       "/ai-for-business": "AI untuk bisnis",
+      "/marketing-videos": "Video marketing",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
     },

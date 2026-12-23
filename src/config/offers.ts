@@ -7,6 +7,7 @@ export const servicePricesMillion: Record<ServiceDetailPageId, number> = {
   'service-secure-online-shops': 3.5,
   'service-custom-business-tools': 5.5,
   'service-ai-for-business': 7.5,
+  'service-marketing-videos': 0.2,
   'service-mobile-business-app': 15,
   'service-official-business-email': 1.5
 };
@@ -29,8 +30,10 @@ export const productLinks = {
   muzikplayer: 'https://github.com/coderaulia/muzik'
 } as const;
 
-/** A price in millions of rupiah, written the way each language does. */
+const thousands = (amount: number) => Math.round(amount * 1000);
+
+/** A price in millions of rupiah, written the way each language does. Below one million it is written in thousands. */
 export const priceInMillions = {
-  en: (amount: number) => `IDR\u00a0${amount}\u00a0million`,
-  id: (amount: number) => `Rp${String(amount).replace('.', ',')}\u00a0juta`
+  en: (amount: number) => (amount < 1 ? `IDR\u00a0${thousands(amount)},000` : `IDR\u00a0${amount}\u00a0million`),
+  id: (amount: number) => (amount < 1 ? `Rp${thousands(amount)}\u00a0ribu` : `Rp${String(amount).replace('.', ',')}\u00a0juta`)
 };

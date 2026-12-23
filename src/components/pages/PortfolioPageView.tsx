@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 
 import { Action, Closing, Corners, HeroCut } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
-import { servicePricesMillion } from '@/config/offers';
+import { priceInMillions, servicePricesMillion } from '@/config/offers';
 import type { PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -53,6 +53,11 @@ const needs: AnswerOption[] = [
     label: 'AI help',
     note: `AI for business starts at IDR ${servicePricesMillion['service-ai-for-business']} million. You get a fixed quote before we start.`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for AI for business.'
+  },
+  {
+    label: 'Videos',
+    note: `Marketing videos start at ${priceInMillions.en(servicePricesMillion['service-marketing-videos'])}, up to 30 seconds. You approve the script first.`,
+    message: 'Hi Vanaila, I saw your client work. I want marketing videos.'
   },
   {
     label: 'Mobile app',

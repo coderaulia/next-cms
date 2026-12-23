@@ -27,6 +27,7 @@ const PAGE_IDS: PageId[] = [
   'service-website-development',
   'service-custom-business-tools',
   'service-ai-for-business',
+  'service-marketing-videos',
   'service-secure-online-shops',
   'service-mobile-business-app',
   'service-official-business-email'
@@ -58,6 +59,7 @@ const VALID_SERVICE_CATEGORIES = new Set([
   'Website Development',
   'Custom Web App Development',
   'AI for Business',
+  'Marketing Videos',
   'Mobile App Development (React Native)',
   'High-Conversion Landing Page',
   'Online Shop / E-Commerce',

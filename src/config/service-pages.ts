@@ -4,7 +4,7 @@ import { aiFeatureMillion, priceInMillions, productPrices, servicePricesMillion 
 import type { ServiceDetailPageId } from './site-profile';
 import type { SpotlightSlug } from './spotlight';
 
-// What the six service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
+// What the service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
 // The Indonesian words are in src/content/servicePagesId.ts: change both together.
 
 export type ServiceRelatedItem = {
@@ -45,7 +45,7 @@ export type ServicePageConfig = {
   stepsTone: Tone;
   heroImage?: { src: string; alt: string; position: string };
   /** Replaces the hero picture with something the visitor can try. */
-  tool?: 'app-check' | 'email-name' | 'ai-tasks';
+  tool?: 'app-check' | 'email-name' | 'ai-tasks' | 'videos';
   plansHeading: string;
   plansIntro: string;
   /** Each answer lights up one CMS plan; it is hidden when that plan does not exist. */
@@ -352,6 +352,74 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         answer: 'We test it on your own examples first, including mixed Indonesian and English. You see the quality before your team relies on it.'
       },
       startingPrice
+    ]
+  },
+  'service-marketing-videos': {
+    noun: 'marketing videos',
+    message: 'Hi Vanaila, I want a marketing video for my brand. It should be about: ',
+    tone: 'plum',
+    whyTone: 'coral',
+    stepsTone: 'sky',
+    tool: 'videos',
+    plansHeading: 'One video or a whole month?',
+    plansIntro: 'The more videos you make, the less each one costs.',
+    answers: [],
+    relatedHeading: 'Give viewers somewhere to go.',
+    related: [
+      {
+        title: 'Business website',
+        text: 'Tell them more on a page of your own.',
+        note: `From ${million(servicePricesMillion['service-website-development'])}`,
+        priced: true,
+        href: '/website-development',
+        image: '/portfolio/maza.jpg',
+        alt: 'Maza Adventure website',
+        position: 'center'
+      },
+      {
+        title: 'Online shop',
+        text: 'Let them buy right after they watch.',
+        note: `From ${million(servicePricesMillion['service-secure-online-shops'])}`,
+        priced: true,
+        href: '/secure-online-shops',
+        image: '/portfolio/Greenretech.jpg',
+        alt: 'Greenretech online shop',
+        position: 'center 62%'
+      },
+      {
+        title: 'Vanaila Studio',
+        text: 'Design the posts between your videos yourself.',
+        note: 'Free',
+        priced: true,
+        href: '/atelier',
+        image: '/atelier/atelier-home.png',
+        alt: 'Vanaila Studio start screen',
+        position: 'top left'
+      }
+    ],
+    faqHeading: 'Before we start.',
+    faq: [
+      {
+        question: 'What kinds of videos can you make?',
+        answer: 'Product launches, promos, product explainers, educational videos, brand stories and company announcements. Not sure which one fits? Tell us your goal and we’ll suggest one.'
+      },
+      {
+        question: 'Do I need to film anything?',
+        answer: 'No. We animate everything, so there is no camera and no actor. Photos of your product help if you have them.'
+      },
+      {
+        question: 'Is there a voice-over?',
+        answer: 'The price covers music and on-screen text, like the examples on this page. We quote a voice-over, extra revisions and videos of up to 60 seconds separately.'
+      },
+      {
+        question: 'Can you post for us?',
+        answer: 'You post them. We send each video ready to upload, with its caption.'
+      },
+      {
+        question: 'Who checks the facts?',
+        answer: 'You confirm the facts about your business. We check any other numbers against studies, official guidance or news reports, and name the source in the video. If we can’t find a good one, we leave the claim out.'
+      },
+      { question: 'Who owns the videos?', answer: 'You do. Post them where you like, as often as you like.' }
     ]
   },
   'service-mobile-business-app': {

@@ -31,12 +31,16 @@ export const siteProfile = {
       { href: '/secure-online-shops', label: 'Online shops' },
       { href: '/custom-business-tools', label: 'Custom business tools' },
       { href: '/ai-for-business', label: 'AI for business' },
+      { href: '/marketing-videos', label: 'Marketing videos' },
       { href: '/mobile-business-app', label: 'Mobile apps' },
       { href: '/official-business-email', label: 'Business email' },
       { href: '/templates', label: 'Templates' }
     ],
     // Shown in the footer and on the home page even when the CMS content predates them.
-    newServices: [{ href: '/ai-for-business', label: 'AI for business' }]
+    newServices: [
+      { href: '/ai-for-business', label: 'AI for business' },
+      { href: '/marketing-videos', label: 'Marketing videos' }
+    ]
   },
   routing: {
     reservedSlugs: ['admin', 'api', 'blog', 'sitemap.xml', 'robots.txt', 'portfolio', 'privacy-policy', 'terms', 'data-collection', 'products', 'atelier', 'lms', 'templates', 'muzikplayer', 'vanailachat', 'vanaila-chat'] as const,
@@ -44,6 +48,7 @@ export const siteProfile = {
       'service-website-development',
       'service-custom-business-tools',
       'service-ai-for-business',
+      'service-marketing-videos',
       'service-secure-online-shops',
       'service-mobile-business-app',
       'service-official-business-email'

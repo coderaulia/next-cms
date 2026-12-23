@@ -152,6 +152,12 @@
           "enabled": true
         },
         {
+          "id": "footer-service-marketing-videos",
+          "label": "Marketing videos",
+          "href": "/marketing-videos",
+          "enabled": true
+        },
+        {
           "id": "footer-service-mobile",
           "label": "Mobile apps",
           "href": "/mobile-business-app",
@@ -372,8 +378,16 @@
               "ctaHref": "/ai-for-business"
             },
             {
-              "id": "solution-04",
+              "id": "solution-videos",
               "number": "05",
+              "title": "Marketing videos",
+              "text": "Short videos that promote your brand on social media.",
+              "ctaLabel": "See prices",
+              "ctaHref": "/marketing-videos"
+            },
+            {
+              "id": "solution-04",
+              "number": "06",
               "title": "Mobile apps",
               "text": "An app for your customers or your field team.",
               "ctaLabel": "See prices",
@@ -381,7 +395,7 @@
             },
             {
               "id": "solution-05",
-              "number": "06",
+              "number": "07",
               "title": "Business email setup",
               "text": "Email at your own domain, set up so it reaches the inbox.",
               "ctaLabel": "See prices",
@@ -1725,6 +1739,269 @@
           "heading": "Pick one task.|We’ll start there.",
           "body": "A founder replies within 24 business hours.",
           "ctaLabel": "Tell us the task",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        }
+      ],
+      "updatedAt": "2026-12-23T07:10:29.000Z"
+    },
+    "service-marketing-videos": {
+      "id": "service-marketing-videos",
+      "title": "Marketing Videos",
+      "navLabel": "Marketing Videos",
+      "published": true,
+      "seo": {
+        "metaTitle": "Marketing Videos for Social Media | Vanaila",
+        "metaDescription": "Short marketing videos for your brand’s social media: launches, promos, education and brand stories. For Reels, TikTok and Shorts. From IDR 200,000.",
+        "slug": "marketing-videos",
+        "canonical": "",
+        "socialImage": "https://placehold.co/1200x630/png",
+        "noIndex": false,
+        "keywords": [
+          "marketing videos",
+          "social media videos",
+          "promo videos",
+          "jasa video marketing"
+        ]
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "heading": "Your brand,|worth watching.",
+          "body": "We make short marketing videos for your company’s social media: launches, promos, customer education and brand stories.",
+          "ctaLabel": "Plan your first video",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "plan-1",
+          "heading": "One video",
+          "body": "Up to 30 seconds\nScript in your brand’s voice\nAnimation, music and caption\n1 revision",
+          "ctaLabel": "For one launch, promo or message.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "IDR 200,000",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-2",
+          "heading": "Series of 4",
+          "body": "Four videos in one style\nAny mix of launch, promo and education\nScript, animation, music and captions\n1 revision per video\nIDR 175,000 per video",
+          "ctaLabel": "For a campaign or a new product.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "IDR 700,000",
+          "layout": "split",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "plan-3",
+          "heading": "8 every month",
+          "body": "Eight videos in one style\nMonthly topic plan\nScript, animation, music and captions\n1 revision per video\nIDR 150,000 per video",
+          "ctaLabel": "For posting twice a week.",
+          "ctaHref": "/contact",
+          "mediaImage": "",
+          "mediaAlt": "IDR 1.2 million a month",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "Ask about this plan"
+          }
+        },
+        {
+          "id": "why-intro",
+          "heading": "Every video has one job.",
+          "body": "",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-1",
+          "heading": "One message each",
+          "body": "A launch, an offer or an answer. Each video says one thing clearly.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-2",
+          "heading": "Facts people can check",
+          "body": "When a video uses a number, we look it up and show the source.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-3",
+          "heading": "It looks like you",
+          "body": "Your colours, your logo and your words. No shared template.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "why-4",
+          "heading": "Made for Reels, TikTok and Shorts",
+          "body": "Vertical, short, and clear with the sound off.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-intro",
+          "heading": "From idea to post.",
+          "body": "",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-1",
+          "heading": "Brief",
+          "body": "Tell us about your brand and what the video should do.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-2",
+          "heading": "Research",
+          "body": "We study your product, your audience and any facts we need.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-3",
+          "heading": "Script",
+          "body": "You approve the script before we animate.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-4",
+          "heading": "Animate",
+          "body": "We design it in your colours and add the music.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "lifecycle-5",
+          "heading": "Post",
+          "body": "You get a vertical video and a caption for Reels, TikTok and Shorts.",
+          "ctaLabel": "",
+          "ctaHref": "",
+          "mediaImage": "",
+          "mediaAlt": "",
+          "layout": "stacked",
+          "theme": {
+            "background": "#f9fafb",
+            "text": "#111827",
+            "accent": "#0f766e"
+          }
+        },
+        {
+          "id": "cta",
+          "heading": "What should people know about your brand?|Let’s make that your first video.",
+          "body": "A founder replies within 24 business hours.",
+          "ctaLabel": "Plan your first video",
           "ctaHref": "/contact",
           "mediaImage": "",
           "mediaAlt": "",

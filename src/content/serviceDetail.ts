@@ -1,7 +1,7 @@
 import { priceInMillions } from '@/config/offers';
 import { defineCopy } from '@/i18n/pageCopy';
 
-// The words of ServiceDetailPageView itself, shared by the six service pages.
+// The words of ServiceDetailPageView itself, shared by the service pages.
 export const serviceDetailCopy = defineCopy({
   en: {
     million: priceInMillions.en,

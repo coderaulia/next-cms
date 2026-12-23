@@ -8,6 +8,7 @@ import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { ServiceHelper, ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
+import { demoVideos } from '@/config/videos';
 import { serviceDetailCopy } from '@/content/serviceDetail';
 import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
@@ -15,6 +16,7 @@ import { useCopy } from '@/i18n/pageCopy';
 
 import { isOwnProject, ownProjectPage } from './listing';
 import { plainHeading } from './sectionContent';
+import { OwnVideos, VideoCards } from './VideoSamples';
 import './service-detail.css';
 
 type ServiceDetailPageViewProps = {
@@ -63,7 +65,8 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
     ? { src: hero.mediaImage, alt: hero.mediaAlt, position: config.heroImage?.src === hero.mediaImage ? config.heroImage.position : 'top' }
     : config.heroImage;
   // The hero's cut-outs take the colour of the section below it.
-  const heroStyle = (plans.length > 0 ? undefined : { '--next': 'var(--b-paper)' }) as CSSProperties | undefined;
+  const heroNext = config.tool === 'videos' ? 'white' : plans.length > 0 ? null : 'paper';
+  const heroStyle = (heroNext ? { '--next': heroNext === 'white' ? '#fff' : 'var(--b-paper)' } : undefined) as CSSProperties | undefined;
   const mainButton = (
     <Action href={mainHref} track={`Service hero: ${trackNames.page}`}>
       {mainLabel}
@@ -111,7 +114,10 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
                 ) : null}
               </div>
             </div>
-            {config.tool === 'app-check' ? <AppCheck plans={plans} onChoose={setChoice} /> : config.tool === 'ai-tasks' ? <AiTasks /> : <EmailName />}
+            {config.tool === 'app-check' ? <AppCheck plans={plans} onChoose={setChoice} /> : null}
+            {config.tool === 'ai-tasks' ? <AiTasks /> : null}
+            {config.tool === 'email-name' ? <EmailName /> : null}
+            {config.tool === 'videos' ? <VideoCards slugs={demoVideos} /> : null}
           </div>
           <Corners />
         </section>
@@ -132,6 +138,8 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
           <HeroCut />
         </section>
       )}
+
+      {config.tool === 'videos' ? <OwnVideos /> : null}
 
       {plans.length > 0 ? (
         <section className="b-sec b-stack" data-tone="lilac" id="plans">
@@ -293,6 +301,8 @@ function PlanCard({ plan, config, active, answer, trackName }: PlanCardProps) {
   const whatsApp = useWhatsApp();
   const t = useCopy(serviceDetailCopy);
   const price = plan.mediaAlt || t.plan.custom;
+  // "IDR 1.2 million a month": the period goes under the amount.
+  const [, amount, period] = /^(.*?)(?:\s+(a month|per bulan))?$/.exec(price) ?? [price, price];
   const message = t.plan.message(plan.heading, config.noun, answer);
   const label = plan.theme.accent && !plan.theme.accent.startsWith('#') ? plan.theme.accent : t.plan.ask;
   return (
@@ -301,7 +311,8 @@ function PlanCard({ plan, config, active, answer, trackName }: PlanCardProps) {
       {plan.ctaLabel ? <p>{plan.ctaLabel}</p> : null}
       <span className="sv-cost">
         <small>{/\d/.test(price) ? t.from : t.plan.priced}</small>
-        {price}
+        {amount}
+        {period ? <small>{period}</small> : null}
       </span>
       <ul className="b-ticks">
         {lines(plan.body).map((line) => (

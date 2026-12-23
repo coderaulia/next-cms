@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
-import { productPrices, servicePricesMillion } from '@/config/offers';
+import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
 import type { LandingPage } from '@/features/cms/types';
 import { plainHeading } from './sectionContent';
 
@@ -80,6 +80,7 @@ const priceLists = [
       ['Online shop', `from IDR ${servicePricesMillion['service-secure-online-shops']} million`],
       ['Custom business tool', `from IDR ${servicePricesMillion['service-custom-business-tools']} million`],
       ['AI for business', `from IDR ${servicePricesMillion['service-ai-for-business']} million`],
+      ['Marketing video', `from ${priceInMillions.en(servicePricesMillion['service-marketing-videos'])}`],
       ['Mobile app', `from IDR ${servicePricesMillion['service-mobile-business-app']} million`]
     ]
   },
