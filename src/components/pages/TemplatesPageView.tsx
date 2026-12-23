@@ -36,6 +36,9 @@ const CATEGORY_ACCENT: Record<string, string> = {
   wellness: '#8A63D2',
   hospitality: '#C9A45C',
   'interior design': '#B5654A',
+  'pet care': '#0B6B4F',
+  'home services': '#D9A800',
+  education: '#C41E4C',
 };
 
 function categoryAccent(category: string) {

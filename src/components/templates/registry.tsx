@@ -79,6 +79,36 @@ const staticTemplate = (src: string, title: string) =>
 // Newest templates first: the /templates page lists entries in this order.
 export const templateRegistry: TemplateEntry[] = [
   {
+    slug: 'rawat-bulu',
+    previewImage: '/templates-static/previews/rawat-bulu.jpg',
+    name: 'Rawat Bulu',
+    category: 'Pet Care',
+    description:
+      "Vet clinic organised by the pet's age. Illustrated life-stage hero, care calendar built from the birth month, price list per age, opening hours and emergency signs.",
+    tags: ['vet', 'pets', 'green', 'calendar'],
+    component: staticTemplate('/templates-static/rawat-bulu.html', 'Rawat Bulu'),
+  },
+  {
+    slug: 'beres-rumah',
+    previewImage: '/templates-static/previews/beres-rumah.jpg',
+    name: 'Beres Rumah',
+    category: 'Home Services',
+    description:
+      'Home repair service where the price list is the page. Tap jobs to build a receipt with a live total, pick a visit slot, 30-day guarantee and WhatsApp order.',
+    tags: ['repair', 'home', 'price-list', 'yellow'],
+    component: staticTemplate('/templates-static/beres-rumah.html', 'Beres Rumah'),
+  },
+  {
+    slug: 'paham-dulu',
+    previewImage: '/templates-static/previews/paham-dulu.jpg',
+    name: 'Paham Dulu',
+    category: 'Education',
+    description:
+      'Small-class tutoring centre. Opens with a real maths problem and explains every answer, plus parent report, program fees and a bookable class timetable.',
+    tags: ['tutoring', 'school', 'timetable', 'crimson'],
+    component: staticTemplate('/templates-static/paham-dulu.html', 'Paham Dulu'),
+  },
+  {
     slug: 'lumen-studio',
     previewImage: '/templates-static/previews/lumen-studio.jpg',
     name: 'Lumen',
