@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lintas Rent: sewa mobil di Semarang</title>
+<meta name="description" content="Sewa mobil di Semarang, lepas kunci atau dengan sopir. Isi tanggal, lihat total harga setiap mobil, lalu pesan lewat WhatsApp.">
+<meta name="theme-color" content="#0A48A8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), armada dan tarif (const CAR), tarif antar kota (const KOTA), alamat, dan email. -->
+<style>
+:root{--x:clamp(18px,5vw,84px);--b:#0A48A8;--ink:#10203A;--line:#CBD5E3;--y:#FFD02E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 Overpass,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(38px,4.8vw,72px)}h2{font-size:clamp(31px,3.3vw,50px)}
+h3{font-weight:700;font-size:23px;letter-spacing:-.015em;line-height:1.2}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+header{background:var(--b);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;padding:18px var(--x)}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.04em;text-decoration:none;margin-right:auto;line-height:1}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:600;padding:6px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.tel{font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:8px;padding:9px 15px 6px}
+.hero{background:var(--b);color:#fff;padding:clamp(24px,3.4vw,52px) var(--x) 92px}
+.hero h1{max-width:13em}
+.hero p{margin-top:16px;font-size:20px;max-width:32em}
+/* formulir */
+.find{position:sticky;top:0;z-index:5;margin:-56px var(--x) 0;background:var(--y);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr 1.35fr .8fr;gap:14px 18px;align-items:end}
+.find label,.find fieldset{display:grid;gap:4px;font-weight:700;border:0;margin:0;padding:0;min-width:0;font-size:17px}
+.find legend{padding:0;margin-bottom:4px}
+.find input,.find select{width:100%;min-width:0;height:48px;background:#fff;border:0;border-radius:7px;padding:3px 12px 0;font-weight:400}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:7px;height:48px;padding:4px}
+.seg button{border:0;background:none;border-radius:5px;padding:3px 0 0;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* armada */
+section{padding:clamp(56px,6.4vw,100px) var(--x)}
+.fleet{padding-top:44px}
+.fleet .res{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 32px;margin-bottom:10px}
+.car{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px clamp(20px,3vw,48px);align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.car svg{width:100%;height:auto;display:block}
+.car h3{font-size:27px}
+.car ul{list-style:none;padding:0;margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 18px}
+.cost strong{display:block;font-weight:800;font-size:29px;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:8px;padding:16px 22px 12px;line-height:1.2;text-align:center}
+.btn:hover{background:#07347B}
+.car.no{opacity:.62}.car.no svg{filter:grayscale(1)}
+.car.no .btn{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* rambu antar kota */
+.road{background:#E9EFF7}
+.road .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:36px clamp(32px,5vw,84px);align-items:center}
+.road p{margin-top:16px;max-width:30em}
+.rambu{background:var(--b);color:#fff;border-radius:18px;padding:10px;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--b)}
+.rambu table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rambu td,.rambu th{padding:15px 14px 10px;text-align:right;font-weight:600;border-top:1px solid #4C7CC6;white-space:nowrap}
+.rambu tr:first-child th{border-top:0;font-size:17px}
+.rambu td:first-child,.rambu th:first-child{text-align:left}
+.rambu td:first-child{font-weight:800;font-size:clamp(22px,2.2vw,31px);letter-spacing:-.02em;line-height:1.1}
+/* syarat */
+.cmp{width:100%;border-collapse:collapse;margin-top:32px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:16px 24px 13px 0;border-top:1px solid var(--line)}
+.cmp thead td{border:0}.cmp thead th{border-top:0;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.cmp tbody th{font-weight:700;width:24%}
+.if{background:var(--ink);color:#fff}
+.if .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,3.4vw,56px);margin-top:40px}
+.if h3{margin-bottom:8px;color:var(--y)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px clamp(32px,5vw,84px);align-items:center}
+.loc svg{width:100%;height:auto;display:block;border-radius:12px}
+.loc ul{list-style:none;padding:0;margin:22px 0 26px}.loc li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:12px 0 9px}.loc li b{white-space:nowrap}
+footer{background:var(--b);color:#fff;padding:26px var(--x) 22px;display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:17px}
+@media(max-width:1000px){.find{grid-template-columns:1fr 1fr}.car{grid-template-columns:minmax(150px,230px) minmax(0,1fr)}.car .btn{grid-column:2;justify-self:start}.cost{grid-column:2}.car svg{grid-row:1/4}.car h3{font-size:24px}.road .g,.loc,.if .g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+nav{order:3;width:100%;justify-content:space-between;gap:10px}
+.find{position:relative;margin-inline:12px;padding:16px}.find fieldset{grid-column:1/-1;grid-row:2}.find label:last-child{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}
+.find input{padding-inline:8px;font-size:16px}
+.car{grid-template-columns:minmax(0,1fr);gap:10px}.car svg{grid-row:auto;max-width:270px}.car .btn,.cost{grid-column:1}.car .btn{justify-self:stretch}
+.rambu td,.rambu th{padding:13px 7px 9px;font-size:16px}.rambu td:first-child{font-size:20px}.rambu{padding:4px}.rambu td:nth-child(2),.rambu th:nth-child(2){display:none}
+.cmp thead{display:none}.cmp tr{display:block;border-top:1px solid var(--line);padding:14px 0}.cmp th,.cmp td{display:block;border:0;padding:2px 0;width:auto!important}.cmp td::before{content:attr(data-l) ": ";font-weight:700}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="atas"><a class="logo" href="#atas">Lintas Rent</a><nav aria-label="Menu utama"><a href="#armada">Armada</a><a href="#kota">Antar kota</a><a href="#syarat">Syarat</a><a href="#lokasi">Lokasi</a></nav><a class="tel" id="call" target="_blank" rel="noopener">0812-0000-0000</a></header>
+<div class="hero"><h1>Sewa mobil di Semarang, totalnya langsung kelihatan</h1><p>Isi tanggalnya. Harga semua mobil di bawah ikut berubah, dan mobil yang muat ditaruh paling atas.</p></div>
+<form class="find" id="find" onsubmit="return false"><label>Ambil<input type="date" id="a" required></label><label>Kembali<input type="date" id="b" required></label><fieldset><legend>Cara sewa</legend><div class="seg"><button type="button" data-s="0">Lepas kunci</button><button type="button" data-s="1">Dengan sopir</button></div></fieldset><label>Penumpang<select id="n"></select></label></form>
+<main>
+<section class="fleet" id="armada"><div class="res"><h2 id="rt" aria-live="polite"></h2><span id="rs"></span></div><div id="list"></div></section>
+<section class="road" id="kota"><div class="g"><div><h2>Sekali jalan ke luar kota</h2><p>Tarif sudah termasuk sopir, BBM, dan tol. Berangkat jam berapa saja, dijemput di alamat Anda.</p><p>Tujuan lain dihitung dari jarak. Tulis saja alamatnya, kami balas dengan satu angka.</p><p><a class="btn" id="oth" target="_blank" rel="noopener">Tanya tujuan lain</a></p></div><div class="rambu"><table><thead><tr><th scope="col">Dari Semarang</th><th scope="col">Jarak</th><th scope="col">Avanza</th><th scope="col">HiAce</th></tr></thead><tbody id="kt"></tbody></table></div></div></section>
+<section id="syarat"><h2>Bedanya lepas kunci dan dengan sopir</h2><table class="cmp"><thead><tr><td></td><th scope="col">Lepas kunci</th><th scope="col">Dengan sopir</th></tr></thead><tbody>
+<tr><th scope="row">Dokumen</th><td data-l="Lepas kunci">KTP, SIM A yang masih berlaku, dan satu kartu identitas lain</td><td data-l="Dengan sopir">Cukup nama dan nomor WhatsApp</td></tr>
+<tr><th scope="row">Jaminan</th><td data-l="Lepas kunci">Rp1.000.000 atau sepeda motor dengan STNK. Kembali hari itu juga</td><td data-l="Dengan sopir">Tidak ada</td></tr>
+<tr><th scope="row">Pemakaian</th><td data-l="Lepas kunci">24 jam per hari sewa</td><td data-l="Dengan sopir">12 jam per hari. Lebihnya Rp50.000 per jam</td></tr>
+<tr><th scope="row">BBM dan tol</th><td data-l="Lepas kunci">Ditanggung penyewa. Kembalikan dengan isi yang sama</td><td data-l="Dengan sopir">Ditanggung penyewa, kecuali tarif antar kota</td></tr>
+<tr><th scope="row">Wilayah</th><td data-l="Lepas kunci">Jawa Tengah dan DIY</td><td data-l="Dengan sopir">Seluruh Jawa dan Bali</td></tr></tbody></table></section>
+<section class="if"><h2>Kalau terjadi sesuatu di jalan</h2><div class="g"><div><h3>Mogok</h3><p>Telepon kami. Mobil pengganti dikirim, dan hari itu tidak dihitung sewa.</p></div><div><h3>Ban bocor</h3><p>Ban cadangan dan dongkrak selalu ada. Tambal ditanggung penyewa, ban aus ditanggung kami.</p></div><div><h3>Lecet atau penyok</h3><p>Semua mobil diasuransikan. Yang dibayar penyewa hanya biaya klaim, Rp300.000 per kejadian.</p></div><div><h3>Terlambat kembali</h3><p>Sampai satu jam tidak apa-apa. Setelah itu sepuluh persen dari sewa harian per jam.</p></div><div><h3>Batal</h3><p>Gratis sampai sehari sebelumnya. Di hari yang sama, uang muka tidak kembali.</p></div><div><h3>Tilang elektronik</h3><p>Surat tilang yang datang kemudian kami teruskan ke penyewa, lengkap dengan fotonya.</p></div></div></section>
+<section class="loc" id="lokasi"><div><h2>Ambil di sini atau kami antar</h2><ul><li>Garasi, Jl. Siliwangi No. 00<b>gratis</b></li><li>Bandara Ahmad Yani<b>Rp50.000</b></li><li>Stasiun Tawang dan Poncol<b>Rp50.000</b></li><li>Hotel atau rumah di dalam kota<b>Rp75.000</b></li></ul><p>Buka setiap hari, 06.00 sampai 22.00. Di luar jam itu bisa, asal dikabari sebelumnya.</p></div>
+<svg viewBox="0 0 640 420" role="img" aria-label="Denah: garasi berada di Jalan Siliwangi, di antara bandara dan stasiun"><rect width="640" height="420" fill="#DDE9DD"/><path d="M0 0H640V74Q520 96 400 70T170 92 0 70Z" fill="#A9D0EA"/><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-10 250Q160 268 320 230T650 214" stroke-width="26"/><path d="M120 -10V430M470 90V430M320 110V430" stroke-width="13"/><path d="M-10 350H650M120 150H470" stroke-width="13"/></g><path d="M-10 250Q160 268 320 230T650 214" stroke="#FFD02E" stroke-width="4" fill="none"/><path d="M30 118H92V178H30Z" fill="#B9C8DC"/><path d="M500 128H590V160H500Z" fill="#B9C8DC"/><g font-family="Overpass,Arial" font-size="19" font-weight="700" fill="#10203A"><text x="26" y="200">Bandara</text><text x="488" y="182">Stasiun Tawang</text><text x="372" y="262" font-weight="600">Jl. Siliwangi</text><text x="216" y="50" fill="#2B628A">Laut Jawa</text></g><path d="M238 250c-30-34-40-50-40-68a40 40 0 0 1 80 0c0 18-10 34-40 68z" fill="#0A48A8"/><circle cx="238" cy="182" r="15" fill="#FFD02E"/></svg></section>
+</main>
+<footer><span>© <span id="year"></span> Lintas Rent, Semarang</span><span>halo@lintasrent.example</span><span>Template oleh Vanaila Digital</span></footer>
+<script>
+(function(){
+const WA='6281200000000',$=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),rp=n=>'Rp'+n.toLocaleString('id-ID');
+/* gambar samping: badan, kaca, roda [x depan, x belakang, y, r] */
+const SH={
+ hatch:['M58 122Q50 120 50 106L52 86Q55 74 66 70L92 41Q99 33 112 32L186 31Q201 31 213 40L246 66 300 74Q322 78 326 94L328 114Q328 122 318 122Z','M84 68L104 45Q108 40 115 40H150V68ZM158 40H186Q196 40 204 46L231 68H158Z',[276,104,126,23],[154]],
+ mpv:['M40 122Q34 120 34 108L36 74Q37 64 44 58L58 36Q63 28 76 27L206 26Q222 26 236 36L276 64 326 72Q348 76 352 94L354 114Q354 122 344 122Z','M54 64L68 41Q71 36 78 36H104V64ZM112 36H162V64H112ZM170 36H206Q218 36 228 43L257 64H170Z',[296,94,126,24],[108,166]],
+ long:['M30 122Q24 120 24 106L27 72Q28 62 36 56L54 32Q60 24 74 23L200 22Q218 22 232 32L268 60 334 68Q360 72 364 92L366 114Q366 122 356 122Z','M46 62L64 37Q68 32 76 32H98V62ZM106 32H158V62H106ZM166 32H200Q212 32 222 39L251 62H166Z',[306,90,126,25],[102,162]],
+ suv:['M30 112Q26 110 26 98L28 64Q30 54 38 50L54 26Q60 18 74 17L194 16Q212 16 226 26L262 54 334 60Q360 64 364 82L366 104Q366 112 356 112Z','M46 56L64 31Q68 26 76 26H98V56ZM106 26H156V56H106ZM164 26H194Q206 26 216 33L245 56H164Z',[304,90,121,30],[102,160]],
+ van:['M28 122Q22 120 22 108V34Q22 13 44 12L272 11Q293 11 305 24L346 70Q366 78 370 92L372 114Q372 122 360 122Z','M36 30H104V62H36ZM112 30H180V62H112ZM188 30H248V62H188ZM256 30H272Q286 30 294 38L320 66H256Z',[308,86,126,25],[184,252]],
+ pick:['M222 122V36Q222 24 236 24H288Q301 24 309 34L337 70Q353 74 355 90L357 112Q357 122 347 122ZM18 78H214V106H18ZM30 106H222V120H30Z','M240 36H286Q294 36 300 42L320 68H240Z',[300,82,126,24],[]]};
+const CAR=[
+ {n:'Honda Brio',s:'hatch',c:'#F28C28',k:4,b:2,t:'Matic',p:[300000,450000]},
+ {n:'Toyota Avanza',s:'mpv',c:'#C9CFD6',k:6,b:3,t:'Manual atau matic',p:[350000,500000]},
+ {n:'Innova Reborn',s:'long',c:'#5B6472',k:7,b:4,t:'Matic, diesel',p:[600000,750000]},
+ {n:'Toyota Fortuner',s:'suv',c:'#1C2430',k:7,b:4,t:'Matic, diesel',p:[1100000,1250000]},
+ {n:'HiAce Commuter',s:'van',c:'#F4F6F8',k:14,b:10,t:'Manual, diesel',p:[0,1300000]},
+ {n:'Pikap L300',s:'pick',c:'#2F9E6B',k:2,b:0,t:'Manual, angkut 1 ton',p:[300000,450000]}];
+const KOTA=[['Solo','105 km',750000,1500000],['Yogyakarta','130 km',850000,1700000],['Pekalongan','100 km',700000,1450000],['Surabaya','350 km',1700000,3200000],['Jakarta','445 km',2100000,3900000]];
+function art(c){const[b,w,[f,r,y,R],d]=SH[c.s],pick=c.s==='pick';return`<svg viewBox="8 0 376 158" aria-hidden="true"><ellipse cx="196" cy="150" rx="176" ry="6" fill="#10203A" opacity=".14"/><path d="${b}" fill="${c.c}" stroke="#10203A" stroke-opacity=".28" stroke-width="1.500"/><path d="${pick?'M222 100H356V112Q356 122 347 122H222ZM18 98H214V106H18Z':`M26 100H366V112Q364 ${c.s==='suv'?112:122} 354 ${c.s==='suv'?112:122}H36Q26 ${c.s==='suv'?112:122} 26 110Z`}" fill="#10203A" opacity=".16" clip-path="url(#k-${c.s})"/><clipPath id="k-${c.s}"><path d="${b}"/></clipPath><path d="${w}" fill="#22344F"/><path d="${w}" fill="#fff" opacity=".16" transform="translate(0 -6)" clip-path="url(#w-${c.s})"/><clipPath id="w-${c.s}"><path d="${w}"/></clipPath>${d.map(x=>`<path d="M${x} 70V112M${x+12} 80h14" stroke="#10203A" stroke-opacity=".42" stroke-width="2" fill="none"/>`).join('')}<g clip-path="url(#k-${c.s})"><path d="M${c.s==='hatch'?308:pick?340:c.s==='van'?352:338} ${c.s==='suv'?68:82}h34v13h-26z" fill="#FFF3C2"/>${pick?'':`<path d="M${c.s==='hatch'?46:20} ${c.s==='suv'?64:80}h16v18h-16z" fill="#D7263D"/>`}<circle cx="${f}" cy="${y}" r="${R+6}" fill="#0B1424"/><circle cx="${r}" cy="${y}" r="${R+6}" fill="#0B1424"/></g>${[f,r].map(x=>`<circle cx="${x}" cy="${y}" r="${R}" fill="#1A2230"/><circle cx="${x}" cy="${y}" r="${R*.62}" fill="#C8D0DA"/><circle cx="${x}" cy="${y}" r="${R*.42}" fill="none" stroke="#5B6675" stroke-width="${R*.26}" stroke-dasharray="${R*.32} ${R*.207}"/><circle cx="${x}" cy="${y}" r="${R*.14}" fill="#1A2230"/>`).join('')}</svg>`.replace('1.500','1.5')}
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),add=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)},tgl=s=>new Date(s+'T00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+const now=iso(new Date()),S={a:add(now,1),b:add(now,3),s:0,n:4};
+$('#n').innerHTML=Array.from({length:14},(_,i)=>`<option value="${i+1}">${i+1} orang</option>`).join('');$('#n').value=4;$('#a').min=now;
+$('#a').onchange=e=>{if(!e.target.value)return draw();S.a=e.target.value<now?now:e.target.value;if(S.b<=S.a)S.b=add(S.a,1);draw()};
+$('#b').onchange=e=>{if(e.target.value)S.b=e.target.value<=S.a?add(S.a,1):e.target.value;draw()};
+$('#n').onchange=e=>{S.n=+e.target.value;draw()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.s=+b.dataset.s;draw()});
+function draw(){$('#a').value=S.a;$('#b').value=S.b;$('#b').min=add(S.a,1);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.s));
+ const h=Math.round((new Date(S.b)-new Date(S.a))/864e5),cara=S.s?'dengan sopir':'lepas kunci',why=c=>!c.p[S.s]?'Hanya disewakan dengan sopir':c.k<S.n?`Hanya muat ${c.k} orang`:'';
+ const L=[...CAR].sort((x,y)=>!!why(x)-!!why(y)||x.p[S.s]-y.p[S.s]),ok=L.filter(c=>!why(c)).length;
+ $('#rt').textContent=ok?`${ok} mobil untuk ${S.n} orang`:`Belum ada yang muat ${S.n} orang ${cara}`;$('#rs').textContent=`${tgl(S.a)} sampai ${tgl(S.b)}, ${h} hari, ${cara}`;
+ $('#list').innerHTML=L.map(c=>{const w=why(c),p=c.p[S.s];return`<article class="car${w?' no':''}">${art(c)}<div><h3>${c.n}</h3><ul><li>${c.k} penumpang</li>${c.b?`<li>${c.b} koper</li>`:''}<li>${c.t}</li></ul></div><div class="cost">${p?`<strong>${rp(p*h)}</strong>${rp(p)} per hari${w?'<br>'+w:''}`:w}</div><a class="btn" target="_blank" rel="noopener" aria-label="${w?'Tanya':'Pesan'} ${c.n}" href="${wa(w?`Halo Lintas Rent, saya tanya ${c.n} untuk ${S.n} orang, ${tgl(S.a)} sampai ${tgl(S.b)}.`:`Halo Lintas Rent, saya mau sewa ${c.n} ${cara}, ${tgl(S.a)} sampai ${tgl(S.b)} (${h} hari), ${S.n} orang. Totalnya ${rp(p*h)}, ya?`)}">${w?'Tanya mobil ini':'Pesan mobil ini'}</a></article>`}).join('')}
+$('#kt').innerHTML=KOTA.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${rp(k[2]/1000)} rb</td><td>${rp(k[3]/1000)} rb</td></tr>`).join('');
+$('#oth').href=wa('Halo Lintas Rent, berapa tarif antar dari Semarang ke ');$('#call').href=wa('Halo Lintas Rent, saya mau tanya sewa mobil.');$('#year').textContent=new Date().getFullYear();draw();
+})();
+</script>
+</body>
+</html>
