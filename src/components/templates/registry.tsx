@@ -10,7 +10,8 @@ export const templateGroups = [
   'Travel and hotels',
   'Automotive',
   'Homes and property',
-  'Schools and courses'
+  'Schools and courses',
+  'AI and apps'
 ] as const;
 
 export type TemplateMetadata = {
@@ -115,6 +116,28 @@ export const templateRegistry: TemplateEntry[] = [
     description: 'Pick the dates and see the full price for every car at once.',
     tags: ['car rental', 'transportation', 'booking', 'blue'],
     component: staticTemplate('/templates-static/lintas-rent.html', 'Lintas Rent'),
+  },
+  {
+    slug: 'intinya',
+    previewImage: '/templates-static/previews/intinya.jpg',
+    name: 'Intinya',
+    category: 'AI tool',
+    trade: 'Voice note summary app',
+    group: 'AI and apps',
+    description: 'Squeeze a seven-minute voice note until only the to-dos are left.',
+    tags: ['ai', 'app', 'typography', 'interactive'],
+    component: staticTemplate('/templates-static/intinya.html', 'Intinya'),
+  },
+  {
+    slug: 'latar',
+    previewImage: '/templates-static/previews/latar.jpg',
+    name: 'Latar',
+    category: 'AI tool',
+    trade: 'Product photo tool',
+    group: 'AI and apps',
+    description: 'Write a sentence, type your brand, and watch the product photo appear.',
+    tags: ['ai', 'photo', '3d', 'interactive'],
+    component: staticTemplate('/templates-static/latar.html', 'Latar'),
   },
   {
     slug: 'satu-seragam',

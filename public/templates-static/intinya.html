@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intinya: voice note panjang jadi tiga baris</title>
+<meta name="description" content="Teruskan voice note yang panjang, terima intinya. Bisa bahasa campur-campur.">
+<meta name="theme-color" content="#FF5638">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500..900&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), contoh voice note (const VN), paket harga (const PLAN), hitungan kata, aturan penyimpanan rekaman, dan email. -->
+<style>
+:root{--x:clamp(16px,3.4vw,56px);--bg:#FF5638;--ink:#140A08}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:600 23px/1.18 "Darker Grotesque",Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.82;text-wrap:balance}
+h2{font-size:clamp(54px,8vw,140px)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero{background:var(--bg);height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;padding:14px var(--x) 8px}
+.logo{font-weight:900;font-size:34px;letter-spacing:-.05em;text-decoration:none;line-height:1}
+.top nav{display:flex;gap:24px}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hd{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 30px;padding:4px var(--x) 10px}
+.hd h1{font-size:clamp(34px,3.5vw,58px)}
+.who{display:flex;gap:6px}
+.who button{border:0;border-radius:99px;background:rgba(20,10,8,.12);padding:5px 17px 9px;min-height:44px}
+.who button[aria-pressed=true]{background:var(--ink);color:#fff}
+#wall{flex:1;position:relative;pointer-events:none;margin:4px var(--x) 0;min-height:0}
+#wall span{position:absolute;left:0;top:0;font-weight:800;font-size:100px;line-height:80px;letter-spacing:-.035em;white-space:pre;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+.sq{position:relative;height:clamp(84px,13vh,124px);margin:18px var(--x) 0;z-index:2}
+.sq canvas{position:absolute;inset:0;width:100%;height:100%}
+.sq input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.sq input::-webkit-slider-thumb{-webkit-appearance:none;width:104px;height:124px}
+.sq input::-moz-range-thumb{width:104px;height:124px;border:0}
+.grip{position:absolute;top:0;bottom:0;left:0;width:104px;border-radius:26px;background:var(--ink);color:#fff;display:grid;place-content:center;justify-items:center;gap:0;font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:.9;pointer-events:none}
+.grip svg{width:34px;height:16px;margin-top:6px}
+.sq input:focus-visible~.grip{outline:3px solid #fff;outline-offset:-7px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 30px;padding:12px var(--x) 20px;z-index:2;position:relative}
+.ft p{min-width:14em}.ft b{font-weight:800}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:11px 26px 16px;font-weight:700;line-height:1.1}
+.btn:hover{background:#fff;color:var(--ink)}
+section{padding:clamp(64px,8vw,130px) var(--x)}
+/* kata yang dibuang */
+.bin h2+p{margin-top:20px;max-width:26em}
+.bin ul{list-style:none;margin:clamp(30px,4vw,60px) 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.02em clamp(20px,3vw,52px)}
+.bin li{font-weight:800;letter-spacing:-.05em;line-height:.86;font-size:calc(min(3.7vw,clamp(15px,1.5vw,25px))*var(--s))}
+.bin li small{font-size:20px;letter-spacing:0;font-weight:600;margin-left:6px;white-space:nowrap}
+/* campur-campur */
+.mix{background:#FFC43D}
+.mix dl{margin:clamp(34px,4.4vw,70px) 0 0;display:grid;gap:clamp(26px,3vw,46px)}
+.mix dl div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px clamp(24px,4vw,70px);align-items:end}
+.mix dt{font-weight:500;font-size:clamp(31px,3.5vw,60px);line-height:.9;letter-spacing:-.035em}
+.mix dd{margin:0;font-weight:900;font-size:clamp(31px,3.5vw,60px);line-height:.9;letter-spacing:-.045em}
+/* harga */
+.pay{background:var(--ink);color:#fff}
+.pay a:focus-visible,.pay input:focus-visible{outline-color:#fff}
+.pay .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:34px clamp(32px,6vw,110px);align-items:end}
+.pay label{display:block;margin-top:34px}
+.pay output{font-weight:900;font-size:clamp(66px,8vw,140px);letter-spacing:-.055em;line-height:.8;display:block;margin:10px 0 0}
+.pay input{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;margin:14px 0 0;cursor:pointer}
+.pay input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:#fff}
+.pay input::-moz-range-track{height:10px;border-radius:9px;background:#fff}
+.pay input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:40px;border-radius:14px;background:#FF5638;margin-top:-15px;border:0}
+.pay input::-moz-range-thumb{width:52px;height:40px;border-radius:14px;background:#FF5638;border:0}
+.pay .o b{display:block;font-weight:900;font-size:clamp(46px,5vw,86px);line-height:.84;letter-spacing:-.05em;margin-bottom:12px}
+.pay .o p{max-width:24em;min-height:3.6em}.pay .btn{background:#FF5638;color:var(--ink);margin-top:20px}.pay .btn:hover{background:#fff}
+/* nomor */
+.num{background:#BDE6F2}
+.num a.no{display:block;font-weight:900;font-size:clamp(52px,14.2vw,300px);line-height:.78;letter-spacing:-.065em;text-decoration:none;margin:clamp(18px,2.4vw,40px) 0 clamp(26px,3vw,50px) -.03em;white-space:nowrap}
+.num a.no:hover{color:#E23A1C}
+.num p{max-width:30em}
+footer{padding:16px var(--x) 24px;display:flex;flex-wrap:wrap;gap:2px 30px;justify-content:space-between;background:#BDE6F2;font-size:20px}
+@media(max-width:800px){.top nav a:nth-child(n+2){display:none}.pay .g,.mix dl div{grid-template-columns:minmax(0,1fr)}.hero{min-height:620px}.hd h1{font-size:36px}.who{width:100%}.who button{flex:1;padding-inline:8px}.ft p{min-width:0;width:100%}.sq{height:86px}.ft .btn{width:100%;text-align:center}body{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero" id="atas">
+<header class="top"><a class="logo" href="#atas">intinya</a><nav aria-label="Menu utama"><a href="#harga">Harga</a><a href="#dibuang">Yang dibuang</a><a href="#campur">Bahasa</a><a href="#nomor">Mulai</a></nav></header>
+<div class="hd"><h1 id="h1"></h1><div class="who" id="who" role="group" aria-label="Voice note dari siapa"></div></div>
+<div id="wall" aria-hidden="true"></div>
+<div class="sq"><canvas id="wv" aria-hidden="true"></canvas><input type="range" id="r" min="0" max="1000" value="1000" aria-label="Peras voice note"><div class="grip" id="gp" aria-hidden="true"><span id="du"></span><svg viewBox="0 0 34 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L3 8 9 14M25 2L31 8 25 14"/></svg></div></div>
+<div class="ft"><p><b>Intinya memeras voice note panjang jadi beberapa baris.</b><br><span id="st"></span></p><p class="sr" id="live" aria-live="polite"></p><a class="btn" id="go" target="_blank" rel="noopener"></a></div>
+</div>
+<main>
+<section class="bin" id="dibuang"><h2>Yang kami buang minggu ini</h2><p>Contoh dari satu kantor kecil. Makin besar katanya, makin sering diucapkan.</p><ul id="bl"></ul></section>
+<section class="mix" id="campur"><h2>Ngomongnya campur juga boleh</h2><dl><div><dt>“Sesuk ojo lali nggawa berkase yo.”</dt><dd>Besok bawa berkas.</dd></div><div><dt>“Punten, enjing abdi teu tiasa dongkap.”</dt><dd>Besok tidak bisa datang.</dd></div><div><dt>“Bisuak jan lupo baok surek tu.”</dt><dd>Besok bawa surat itu.</dd></div><div><dt>“Guys, which is deadline-nya literally besok ya.”</dt><dd>Selesai besok.</dd></div></dl></section>
+<section class="pay" id="harga"><div class="g"><div><h2>Seberapa parah grupmu?</h2><label for="mn">Voice note yang masuk setiap hari</label><output id="mo" for="mn"></output><input type="range" id="mn" min="1" max="120" value="15"></div><div class="o"><div aria-live="polite"><b id="pn"></b><p id="pt"></p></div><a class="btn" id="pg" target="_blank" rel="noopener">Pakai paket ini</a></div></div></section>
+<section class="num" id="nomor"><p>Simpan nomor ini. Teruskan voice note-nya. Selesai.</p><a class="no" id="no" target="_blank" rel="noopener"></a><p>Rekaman dihapus setelah 24 jam. Yang ngirim tidak diberi tahu, jadi hubungan kalian aman.</p></section>
+</main>
+<footer><span>© <span id="year"></span> Intinya</span><span>halo@intinya.example</span><span>Nama, angka, dan harga adalah contoh. Template oleh Vanaila Digital</span></footer>
+<script>
+(function(){
+const WA='6281200000000',$=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* Voice note contoh. Angka di depan = kapan potongan itu dibuang: 1 gumaman, 2 cerita, 3 penjelasan, 0 inti yang tinggal. "/" = tugas baru */
+const VN=[{who:'Dari bos',title:'Voice note bos, 7 menit',sec:462,end:8,text:`1 Halo halo,|2 ini aku lagi di jalan ya, jadi maaf kalau berisik.|1 Ehm.|3 Jadi gini.|2 Tadi pagi aku ketemu Bu Ratna di parkiran, orangnya baik banget,|1 eh,|2 terus ngobrol soal anaknya yang baru masuk kuliah, kedokteran lho.|1 Pokoknya gitu deh.|3 Nah, dia nanya kok tagihannya belum masuk. Jadi tolong ya.|0/ Kirim invoice Bu Ratna|1 anu,|0 hari ini.|3 Jangan besok.|2 Terus soal rapat, aduh, Senin itu aku ternyata harus ke Bandung, mertua ulang tahun, nggak bisa nolak.|3 Jadi begini aja.|0/ Rapat|1 ehm,|0 pindah ke Rabu jam dua.|3 Eh jam dua apa jam tiga ya. Iya, jam dua.|2 Satu lagi, ini penting. Semua penting sih, hahaha.|3 Ini buat acara tanggal dua puluh.|2 Kemarin kan kita hitung tiga puluh orang ya, ternyata keluarga Pak Hendra ikut semua, sama supirnya juga.|1 Ya kan.|0/ Pesan 40 kursi.|3 Jangan tiga puluh.|2 Udah gitu aja. Eh bentar, tadi apa lagi ya. Lupa aku. Nanti kalau inget aku kirim VN lagi.|1 Oke, makasih ya, dah, dah.`},
+{who:'Dari klien',title:'Voice note klien, 5 menit',sec:318,end:6,text:`1 Pagi kak,|2 maaf ya baru sempat bales, dari kemarin anak aku demam.|1 Hehe.|3 Soal desainnya,|2 overall aku suka banget lho, suami aku juga suka, malah kata dia ini lebih bagus dari yang punya sepupunya.|1 Tapi ya, gimana ya.|3 Ada sedikit banget masukan.|0/ Logo dibesarkan.|3 Sedikit aja, tapi yang kelihatan dari jauh.|2 Kayak yang di jalan tol itu lho kak, yang gede, yang iklan rokok dulu.|1 Pokoknya gitu.|3 Terus warnanya.|2 Aku tuh sebenernya suka merah, tapi kata ibu mertua merah itu bikin orang laper, padahal kita jualan sepatu.|1 Lucu ya.|0/ Merahnya|1 eh,|0 ganti biru.|3 Biru yang kayak langit, tapi jangan kayak langit banget.|2 Oh iya, sama fontnya, aku nggak ngerti font sih, tapi kayaknya kurang senyum. Ngerti kan maksudnya?|1 Hehehe.|3 Kalau bisa cepet ya kak, soalnya mau dicetak.|0/ Kirim besok jam sembilan.|2 Santai aja kok kak, nggak buru-buru.|1 Makasih kak, sehat selalu.`},
+{who:'Dari mama',title:'Voice note mama, 9 menit',sec:561,end:7,text:`1 Halo, nak.|2 Ini Mama. Kamu sudah makan belum? Jangan mi instan terus.|1 Ya.|2 Tadi Mama ke pasar, ketemu Bu Yati, katanya anaknya sudah punya rumah di Bekasi, dua lantai. Mama sih diam saja.|1 Ya sudah.|3 Begini, Papa ulang tahun hari Minggu.|2 Katanya tidak usah dirayakan, tapi Mama tahu dia nunggu.|0/ Pulang hari Minggu.|3 Sabtu malam lebih bagus.|2 Naik kereta saja, jangan bawa mobil, sekarang hujan terus, kemarin di berita ada pohon tumbang, Mama sampai tidak bisa tidur.|1 Aduh.|3 Terus termos Mama.|2 Yang hijau, yang dulu kamu pinjam waktu kemah, itu termos hadiah kawinan lho, umurnya lebih tua dari kamu.|0/ Bawa termos hijau.|3 Sama tutupnya.|2 Kotak makan yang ungu juga belum kembali, tapi tidak apa-apa, Mama ikhlas.|1 Hmm.|3 Terakhir ya.|2 Bude kamu tanya terus kok kamu tidak pernah menelepon. Mama jadi tidak enak.|0/ Telepon Bude|1 ya,|0 malam ini.|2 Sudah ya, pulsa Mama nanti habis. Eh ini pakai internet ya? Ya sudah.|1 Dah, nak.`}];
+const ROOM=[0,[.8,.95],[.42,.78],[.1,.36]];/* rentang panjang saat tiap jenis potongan dibuang */
+const mc=document.createElement('canvas').getContext('2d'),wall=$('#wall');let vn=0,W=0,H=0,v=1,words=[],space=20,fs=0;
+function load(i){vn=i;wall.innerHTML='';words=[];const parts=VN[i].text.split('|').map(p=>({k:+p[0],nl:p[1]==='/',w:p.replace(/^\d\/? /,'').split(' ')}));const count=[0,0,0,0],seen=[0,0,0,0];parts.forEach(p=>count[p.k]++);
+ parts.forEach(p=>{const n=seen[p.k]++,R=ROOM[p.k];/* potongan dibuang tidak berurutan supaya lubangnya menyebar */const o=p.k?((n*5+2)%count[p.k])/count[p.k]:0;p.w.forEach((t,j)=>{const el=document.createElement('span');el.textContent=t;wall.append(el);words.push({t,el,th:p.k?R[1]-(R[1]-R[0])*o-j*.0035:-1,nl:p.nl&&!j,x:0,y:0,s:0,o:0,a:0,vx:0,vy:0,va:0,on:null})})});
+ $('#h1').textContent=VN[i].title;$('#who').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));measure()}
+function measure(){mc.font='800 100px "Darker Grotesque",Arial';const k=-3.5;words.forEach(w=>w.w=mc.measureText(w.t).width+k*w.t.length);space=mc.measureText(' ').width+k;const b=wall.getBoundingClientRect();W=b.width;H=b.height;place(true)}
+/* di akhir: tiap tugas satu baris kalau masih besar, kalau tidak barisnya dibuat sama panjang */
+function tidy(L,f){const T=[];L.forEach(w=>{if(w.nl||!T.length)T.push([]);T[T.length-1].push(w)});const len=t=>t.reduce((a,w)=>a+w.w+space,-space),one=Math.min(W/Math.max(...T.map(len))*100,(H-4)/T.length/.8);if(one>=f*.62)f=one;const s=f/100,cnt=(t,m)=>{let x=0,n=1;t.forEach(w=>{if(x&&x+w.w*s>m+.5){x=0;n++}x+=(w.w+space)*s});return n};T.forEach(t=>{const n=cnt(t,W);let a=Math.max(...t.map(w=>w.w))*s,b=W;if(n>1)for(let i=0;i<14;i++){const m=(a+b)/2;cnt(t,m)<=n?b=m:a=m}t.forEach(w=>w.m=n>1?b+.6:W)});return f}
+function lines(L,f){const s=f/100;let x=0,n=1,brk=v<.1;for(const w of L){if((x&&x+w.w*s>(brk&&w.m||W)+.5)||(brk&&w.nl&&w!==L[0])){x=0;n++}w.tx=x;w.ln=n-1;x+=(w.w+space)*s}return n}
+function place(jump){const L=words.filter(w=>v>=w.th);words.forEach(w=>w.m=0);let a=10,b=420;const mw=Math.max(...L.map(w=>w.w));b=Math.min(b,W/mw*100);for(let i=0;i<16;i++){const m=(a+b)/2;lines(L,m)*m*.8<=H-4?a=m:b=m}fs=a;if(v<.1){fs=tidy(L,fs)}const n=lines(L,fs),lh=Math.min(fs*(v<.1?1.3:.98),(H-4)/n);
+ words.forEach(w=>{const on=v>=w.th;if(on){w.ty=w.ln*lh;w.ts=fs/100;if(w.on===null||jump){w.x=w.tx;w.y=w.ty;w.s=w.ts;w.o=1;w.a=0}else if(!w.on){w.x=w.tx;w.y=w.ty;w.s=w.ts*.4;w.o=0;w.a=0}}else if(w.on!==false){if(w.on===null||calm||jump)w.o=0;else{w.vy=-120-Math.random()*260;w.vx=(Math.random()-.5)*260;w.va=(Math.random()-.5)*5}}w.on=on});draw()}
+function draw(){for(const w of words){const st=w.el.style;if(w.o<.02){if(st.visibility!=='hidden')st.visibility='hidden';continue}st.visibility='';st.opacity=w.o>.99?'':w.o;st.transform=`translate(${w.x.toFixed(1)}px,${w.y.toFixed(1)}px) rotate(${w.a.toFixed(3)}rad) scale(${w.s.toFixed(4)})`}}
+let going=false,lt=0;const run=()=>{if(!going){going=true;lt=performance.now();requestAnimationFrame(step)}};
+function step(t){const dt=Math.min(.034,Math.max(.001,(t-lt)/1000));lt=t;const k=1-Math.exp(-dt*12);let mv=false;for(const w of words){if(w.on){const dx=w.tx-w.x,dy=w.ty-w.y,ds=w.ts-w.s;w.x+=dx*k;w.y+=dy*k;w.s+=ds*k;w.o+=(1-w.o)*k;if(Math.abs(dx)+Math.abs(dy)>.3||Math.abs(ds)>.0015||w.o<.98)mv=true;else{w.x=w.tx;w.y=w.ty;w.s=w.ts;w.o=1}}else if(w.o>0){w.vy+=2600*dt;w.x+=w.vx*dt;w.y+=w.vy*dt;w.a+=w.va*dt;if(w.y>H+240)w.o=0;else mv=true}}
+ draw();if(auto){mv=true;const p=cl((t-auto.t0)/auto.d,0,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;if(p>0)set(auto.a+(auto.b-auto.a)*e);if(p===1)auto=null}if(mv)requestAnimationFrame(step);else going=false}
+/* gelombang suara: panjangnya mengikuti pegangan */
+const amp=[...Array(400)].map((_,i)=>{const s=Math.sin(i*.31)*.5+Math.sin(i*.083+1)*.7+Math.sin(i*1.7)*.35;return .14+Math.abs(s)*.52*(i%23<2?.2:1)});
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),C=[[185,230,243],[255,196,61],[255,86,56]];
+function bar(){const c=$('#wv'),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);g.fillStyle='#140A08';const x=v*(w-104);for(let i=0;i*8<x-12;i++){const a=amp[Math.floor(i*8/w*380)]*h*(.55+.45*v+.4*(1-v));g.beginPath();g.roundRect(i*8,h/2-Math.min(a,h)/2,4.5,Math.min(a,h),2.3);g.fill()}$('#gp').style.transform=`translateX(${x}px)`}
+const stage=()=>v>.94?'Semuanya, termasuk yang tidak perlu.':v>.79?'Eh, anu, dan ehm mulai rontok.':v>.4?'Ceritanya kami lewati.':v>.095?'Sedikit lagi. Tarik terus ke kiri.':'Itu saja sebenarnya.';
+let lastS='';function set(x){v=x;const s=VN[vn],q=Math.round(s.end+(s.sec-s.end)*v);$('#du').textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');const r=$('#r');r.value=Math.round(v*1000);r.setAttribute('aria-valuetext',$('#du').textContent+' menit');
+ const c=v>.42?mix(C[1],C[2],(v-.42)/.58):mix(C[0],C[1],v/.42);$('.hero').style.setProperty('--bg',`rgb(${c})`);place();bar();const t=stage();if(t!==lastS){lastS=t;$('#st').textContent=t;if(v<=.095)$('#live').textContent='Intinya: '+core()}const g=$('#go');if(v<=.095){g.textContent='Kirim intinya ke grup';g.href='https://wa.me/?text='+encodeURIComponent('Intinya:\n'+core('\n'))}else{g.textContent='Teruskan voice note kamu';g.href=wa('Halo Intinya, saya mau coba. Ini voice note saya:')}}
+const core=(j=' ')=>{let o='';words.filter(w=>w.th<0).forEach(w=>o+=(o?(w.nl?j:' '):'')+w.t);return o};
+let auto=null;const play=(a,b,d,wait)=>{if(calm){set(b);place(true);return}auto={a,b,d,t0:performance.now()+wait};run()};
+$('#r').oninput=e=>{auto=null;set(+e.target.value/1000);run()};
+$('#who').innerHTML=VN.map((x,i)=>`<button type="button" data-i="${i}">${x.who}</button>`).join('');
+$('#who').onclick=e=>{const b=e.target.closest('button');if(!b)return;auto=null;load(+b.dataset.i);lastS='';set(1);place(true);play(1,.3,2600,700)};
+load(0);set(1);const start=()=>{measure();set(1);place(true);play(1,.3,2800,1100)};(document.fonts?document.fonts.load('800 100px "Darker Grotesque"').catch(()=>0).then(()=>document.fonts.ready):Promise.resolve()).then(start);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{measure();bar()},80)});
+
+$('#bl').innerHTML=[['eh',214],['anu',96],['pokoknya',71],['gitu deh',58],['ya kan',44],['sebenarnya sih',37],['jadi gini',33],['hehe',26],['bentar',19],['tadi apa ya',12]].map(([w,n])=>`<li style="--s:${(Math.sqrt(n)*.72).toFixed(2)}">${w}<small>${n} kali</small></li>`).join('');
+const PLAN=[[60,'Gratis','Cukup sampai 60 menit sebulan. Tidak perlu kartu.'],[900,'Rp29.000 sebulan','Sampai 900 menit. Cocok untuk satu bos dan dua grup keluarga.'],[2400,'Rp79.000 sebulan','Sampai 2.400 menit, bisa dipakai lima orang.'],[1e9,'Kita bicara dulu','Di atas 2.400 menit sebulan, kami buatkan harga khusus. Dan kami ikut prihatin.']];
+function pay(){const m=+$('#mn').value,t=m*30,p=PLAN.find(x=>t<=x[0]),h=t/60;$('#mo').textContent=m+' menit';$('#mn').setAttribute('aria-valuetext',m+' menit sehari');$('#pn').textContent=p[1];$('#pt').textContent=`${p[2]} Kalau didengarkan semua, itu ${h<1?t+' menit':h.toLocaleString('id-ID',{maximumFractionDigits:1})+' jam'} sebulan.`;$('#pg').href=wa(`Halo Intinya, voice note saya sekitar ${m} menit sehari. Saya mau paket: ${p[1]}.`)}
+$('#mn').oninput=pay;pay();
+$('#no').textContent='0'+WA.slice(2,5)+' '+WA.slice(5,9)+' '+WA.slice(9);$('#no').href=wa('Halo Intinya, saya mau coba.');$('#year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
