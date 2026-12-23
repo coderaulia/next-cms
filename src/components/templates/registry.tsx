@@ -365,8 +365,8 @@ export const templateRegistry: TemplateEntry[] = [
     category: 'Law Firm',
     trade: 'Law firm',
     group: 'Companies and law',
-    description: 'Visitors put their evidence on a scale and see how strong their case is.',
-    tags: ['law', 'evidence', '3d', 'interactive'],
+    description: 'Falling dominoes show how a legal problem grows and what stopping it costs.',
+    tags: ['law', 'dominoes', '3d', 'interactive'],
     component: KantorHukum,
   },
   {

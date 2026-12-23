@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prasetya & Wirawan: advokat bisnis di Jakarta</title>
-<meta name="description" content="Taruh bukti yang Anda punya, lihat seberapa kuat posisi Anda, lalu bicarakan dengan advokat kami.">
+<meta name="description" content="Lihat sudah sampai mana masalah hukum Anda, dan apa yang bisa dihentikan hari ini.">
 <meta name="theme-color" content="#A9CDB8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
-<!-- Ganti sebelum dipakai klien: nomor WA (const WA), nama dan bidang advokat, biaya (const FEE dan tabel), alamat, dan email. Bobot bukti hanya ilustrasi, bukan nasihat hukum. -->
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), nama dan bidang advokat, biaya (const FEE dan tabel), alamat, dan email. Tahap, biaya, dan lamanya hanya contoh, bukan nasihat hukum. -->
 <style>
 :root{--x:clamp(18px,3.6vw,60px);--bg:#A9CDB8;--ink:#0D1512;--co:#FF6B4A;--br:#E3B23C;--d:"Funnel Display",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -20,27 +20,24 @@ h1{font-size:clamp(46px,7.35vw,150px)}
 h2{font-size:clamp(42px,6.2vw,116px)}
 a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--co);outline-offset:3px}
-/* neraca */
+/* deretan domino */
 .hero{position:relative;background:var(--bg);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--x)}
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px var(--x)}
 .logo{font:700 22px/1 var(--d);letter-spacing:-.035em;text-decoration:none}
 .top nav{display:flex;gap:26px;align-items:center}.top nav a{text-decoration:none;font-weight:500}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.hero h1{position:relative;z-index:2;padding:4px var(--x) 0;pointer-events:none}
-.zone{flex:1 1 auto;min-height:clamp(330px,44vh,560px);position:relative}
-#c{position:absolute;left:0;width:100%;display:block}
-.lab{position:absolute;z-index:1;left:0;top:0;width:0;height:0;pointer-events:none;font:700 10px/1 var(--d);letter-spacing:-.04em;will-change:transform}
-.lab span{position:absolute;white-space:nowrap;transform:translateY(-50%)}
-.ctl{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px clamp(28px,4vw,70px);padding:0 var(--x) clamp(20px,3vh,34px);align-items:end}
-.case{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:14px}
-.case button{background:none;border:0;padding:5px 0;font-weight:500;border-bottom:3px solid transparent}
-.case button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
-.ev{display:flex;flex-wrap:wrap;gap:7px}
-.ev button{border:0;background:#fff;border-radius:12px;padding:12px 16px 12px 13px;font-weight:600;display:flex;gap:9px;align-items:center;transition:transform .15s}
-.ev button:hover{transform:translateY(-3px)}
-.ev i{width:16px;height:16px;border-radius:5px;background:var(--k);flex:none;box-shadow:inset 0 0 0 1.5px rgba(13,21,18,.25)}
-.ev button[aria-pressed=true]{background:var(--ink);color:#fff}.ev button[aria-pressed=true] i{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
-.vd h2{font-size:clamp(29px,2.6vw,48px);line-height:1;letter-spacing:-.035em}
-.vd p{margin:9px 0 14px;max-width:34em;min-height:3em}
+.zone{flex:1 1 auto;min-height:clamp(226px,35vh,620px);position:relative}
+#c{position:absolute;left:0;top:0;width:100%;display:block;cursor:pointer}
+.lab{position:absolute;z-index:1;left:0;top:0;pointer-events:none;font:700 10px/1 var(--d);letter-spacing:-.03em;white-space:nowrap;transform-origin:0 0;will-change:transform}
+.st{position:relative;z-index:2;height:74px;margin-top:12px}
+.st button{position:absolute;top:0;height:100%;background:none;border:0;padding:12px 8px 0 0;text-align:left;font-weight:500;line-height:1.18;display:block}
+.st button:before{content:"";position:absolute;left:0;right:8px;top:0;height:5px;border-radius:5px;background:var(--ink);opacity:.22}
+.st button.dn:before{opacity:1}.st button[aria-pressed=true]:before{background:var(--co);opacity:1}
+.st button[aria-pressed=true]{font-weight:700}.st button:hover{text-decoration:underline;text-underline-offset:4px}
+.say{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:22px clamp(28px,4vw,70px);align-items:end;padding:clamp(12px,2vh,26px) var(--x) clamp(24px,4vh,44px)}
+.hero h1{font-size:clamp(46px,min(5.7vw,12.4vh),124px);line-height:.92;letter-spacing:-.055em}
+.vd p{max-width:30em}.vd b{font-weight:700}
+.vd .big{font:600 clamp(30px,2.7vw,50px)/1 var(--d);letter-spacing:-.04em;margin:0 0 8px;max-width:none}
+.vd .btn{margin-top:16px}.vd .ask{font-weight:600;margin-bottom:14px}
 .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:15px 22px;font-weight:600;text-decoration:none}
 .btn:hover{background:var(--co);color:var(--ink)}
 /* gugat atau tidak */
@@ -94,10 +91,11 @@ form .btn{padding:19px;font-size:19px}
 .end{background:var(--ink);color:#fff;padding:24px var(--x);display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;font-size:16px}
 @media(max-width:860px){
 .top nav a:nth-child(n+2){display:none}
-.zone{flex:none;height:62vw;min-height:230px;max-height:420px}
-.ctl,.worth,.go,.prac .g{grid-template-columns:minmax(0,1fr)}
-.hero h1{font-size:clamp(44px,12.6vw,96px)}
-.ev button{padding:11px 13px 11px 11px}.vd p{min-height:4.5em}
+.hero{min-height:0}.zone{flex:none;height:58vw;min-height:210px;max-height:420px}
+.st{height:44px;margin-top:8px}.st button{padding:0}.st button span{display:none}.st button:before{height:14px;border-radius:4px;right:4px}
+.say{display:contents}.hero h1{order:1;position:relative;z-index:2;padding:8px var(--x) 0}.zone{order:2}.st{order:3}.vd{order:4;position:relative;z-index:2;padding:14px var(--x) 34px}
+.say,.worth,.go,.prac .g{grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:clamp(42px,12.4vw,96px)}.vd p:last-child{min-height:4.5em}
 .sq{justify-self:start}.ppl article,.ppl article:nth-of-type(n){width:auto;margin-left:0}.ppl h3{font-size:clamp(40px,11.4vw,88px)}
 .prac .r>button{font-size:clamp(36px,10.4vw,80px);padding-block:.14em .2em}
 }
@@ -108,11 +106,9 @@ form .btn{padding:19px;font-size:19px}
 <body>
 <div class="hero" id="atas">
 <header class="top"><a class="logo" href="#atas">Prasetya & Wirawan</a><nav aria-label="Menu utama"><a href="#janji">Buat janji</a><a href="#hitung">Hitung dulu</a><a href="#bidang">Bidang</a><a href="#orang">Advokat</a></nav></header>
-<h1>Seberapa kuat posisi Anda?</h1>
-<div class="zone" id="zone"></div><canvas id="c" aria-hidden="true"></canvas>
-<div class="lab" id="lab" aria-hidden="true"><span>Anda</span><span>Lawan</span></div>
-<div class="ctl"><div><div class="case" id="cs" role="group" aria-label="Jenis perkara"></div><div class="ev" id="ev" role="group" aria-label="Bukti yang Anda punya"></div></div>
-<div class="vd"><div aria-live="polite"><h2 id="vh"></h2><p id="vp"></p></div><a class="btn" id="vw" target="_blank" rel="noopener">Tunjukkan ke advokat</a></div></div>
+<div class="zone" id="zone"></div><canvas id="c" aria-hidden="true"></canvas><div class="lab" id="lab" aria-hidden="true">Prasetya & Wirawan</div>
+<div class="st" id="st" role="group" aria-label="Sudah sampai mana masalah Anda?"></div>
+<div class="say"><h1>Masalah hukum jarang jatuh sendirian</h1><div class="vd"><p class="ask">Sudah sampai mana masalah Anda? Ketuk baloknya.</p><div id="vd" aria-live="polite"></div><a class="btn" id="vw" target="_blank" rel="noopener">Hentikan di sini</a></div></div>
 </div>
 <main>
 <section class="worth" id="hitung"><div><h2>Menang pun bisa rugi</h2><div class="in"><label for="val">Nilai yang diperebutkan <output id="vo" for="val"></output></label><input id="val" type="range" min="0" max="100" value="47"><div aria-live="polite"><p class="adv" id="ah"></p><p id="ap"></p></div></div></div>
@@ -122,90 +118,70 @@ form .btn{padding:19px;font-size:19px}
 <section class="go" id="janji"><div><h2>Empat puluh lima menit, tanpa biaya</h2><p>Bawa bukti yang ada, sekecil apa pun. Di akhir pertemuan Anda tahu kekuatannya, pilihannya, dan biayanya secara tertulis.</p><p>Jl. Jenderal Sudirman Kav. 00, Jakarta, atau lewat panggilan video.</p></div>
 <form id="f"><label>Nama<input name="n" autocomplete="name" required></label><label>Perusahaan<input name="p" autocomplete="organization"></label><label class="w">Nama pihak lawan<input name="l"><small>Kami cek dulu supaya tidak pernah mewakili keduanya.</small></label><fieldset><legend>Waktu</legend><div class="slot" id="dy"></div><div class="slot" id="tm"></div></fieldset><button class="btn" type="submit">Minta waktu ini lewat WhatsApp</button></form></section>
 </main>
-<div class="end"><span>© <span id="year"></span> Prasetya & Wirawan</span><span>halo@prasetyawirawan.example</span><span>Nama, bobot, dan biaya adalah contoh, bukan nasihat hukum. Template oleh Vanaila Digital</span></div>
+<div class="end"><span>© <span id="year"></span> Prasetya & Wirawan</span><span>halo@prasetyawirawan.example</span><span>Nama, tahap, dan biaya adalah contoh, bukan nasihat hukum. Template oleh Vanaila Digital</span></div>
 <script>
 (function(){
 const WA='6281200000000',$=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* bukti: [kunci, nama, warna, bobot, keterangan] */
-const E=[['akta','Akta notaris','#1D4B3A',7,'Akta otentik adalah bukti tertulis paling kuat. Lawan yang harus membuktikan kalau isinya tidak benar.'],
-['surat','Surat bertanda tangan','#FFFFFF',5,'Kuat, selama lawan tidak menyangkal tanda tangannya. Simpan lembar aslinya, bukan hanya foto.'],
-['uang','Bukti transfer','#E3B23C',3,'Membuktikan uangnya berpindah. Belum membuktikan untuk apa, jadi perlu ditemani bukti lain.'],
-['chat','Chat dan email','#7FA8E8',2,'Diakui sebagai bukti elektronik, asalkan utuh. Jangan hapus percakapan, jangan ganti ponsel dulu.'],
-['s1','Seorang saksi','#FF6B4A',2,'Saksi menguatkan bukti lain yang sudah ada di sisi Anda.'],
-['s2','Saksi kedua','#FF6B4A',2,'Dua orang yang ceritanya cocok jauh lebih sulit dibantah daripada satu.'],
-['aku','Lawan pernah mengaku','#0D1512',3,'Pengakuan di depan hakim mengikat. Di luar sidang, nilainya tergantung penilaian hakim.']];
-const C=[['Utang tidak dibayar',10,{},'utang yang tidak dibayar'],['Kontrak dilanggar',9,{uang:['Bukti pembayaran',2]},'kontrak yang dilanggar'],['Sengketa tanah',13,{akta:['Sertifikat tanah',9],surat:['Surat jual beli',4],uang:['Bukti bayar PBB',1]},'sengketa tanah'],['Dipecat sepihak',8,{akta:['Surat pemecatan',5],surat:['Perjanjian kerja',5],uang:['Slip gaji',4]},'pemecatan sepihak']];
-let cs=0,last=null;const on=new Set(),nm=e=>(C[cs][2][e[0]]||[e[1]])[0],wt=e=>(C[cs][2][e[0]]||[0,e[3]])[1];
-const G=9.81*2.4,it=E.map(()=>({y:9,v:0,s:0}));/* s: 0 tidak ada, 1 jatuh atau diam, 2 naik */
-let ang=0,av=0,tgt=0,opp=.8,oppT=.8;
-function score(){let m=0;E.forEach(e=>{if(on.has(e[0]))m+=wt(e)});const only=[...on].every(k=>k==='s1');if(on.has('s1')&&only)m=.6;return m-C[cs][1]}
-function toggle(k){const i=E.findIndex(e=>e[0]===k);if(on.has(k)){on.delete(k);it[i].s=calm?0:2;it[i].v=2;last=null}else{on.add(k);Object.assign(it[i],{s:1,y:calm?0:4.2,v:0,hit:calm});last=k}show();run()}
-function show(){const d=score(),n=on.size;tgt=Math.max(-.21,Math.min(.21,d*.026));oppT=.5+C[cs][1]*.021;
- $('#cs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cs));$('#ev').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',on.has(E[i][0]));b.lastChild.textContent=nm(E[i])});
- const v=!n?['Lawan menang tanpa perlu bicara','Yang menggugat harus membuktikan. Mulai dari yang tertulis, sekecil apa pun.']:d<-4.5?['Masih berat di lawan','Cari satu bukti tertulis lagi sebelum melangkah.']:d<-.5?['Hampir, tapi belum','Sedikit lagi. Biasanya yang kurang ada di laci atau di email lama.']:d<1.5?['Seimbang, dan itu belum cukup','Kalau sama kuat, gugatan ditolak. Yang menggugat harus lebih berat.']:d<7?['Anda lebih berat','Cukup untuk mengirim somasi. Banyak perkara selesai di tahap itu.']:['Posisi Anda kuat','Dengan bukti seperti ini, lawan biasanya lebih memilih berunding.'];
- $('#vh').textContent=v[0];const e=last&&E.find(x=>x[0]===last);$('#vp').textContent=on.size===1&&on.has('s1')?'Satu saksi saja, tanpa bukti lain, tidak cukup menurut hukum acara perdata.':e&&!(cs>=2&&C[cs][2][e[0]])?e[4]:v[1];
- $('#vw').href=wa(`Selamat siang, saya ingin membicarakan ${C[cs][3]}. Bukti yang saya punya: ${E.filter(x=>on.has(x[0])).map(x=>nm(x)[0].toLowerCase()+nm(x).slice(1)).join(', ')||'belum ada'}.`)}
-$('#cs').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');$('#ev').innerHTML=E.map(e=>`<button type="button" data-k="${e[0]}" style="--k:${e[2]}"><i></i><span></span></button>`).join('');
-$('#cs').onclick=e=>{const b=e.target.closest('button');if(b){cs=+b.dataset.i;last=null;show();run()}};$('#ev').onclick=e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.k)};
+/* tahap masalah: [nama, yang kami kerjakan, ongkos, lama] */
+const Q=[['Kontrak tak dibaca','Kami periksa pasalnya dan rundingkan ulang yang merugikan.','Rp2,5 juta','dua hari kerja'],
+['Barang terlambat','Kami kirim teguran tertulis, selagi hubungannya masih baik.','Rp3 juta','tiga hari kerja'],
+['Tagihan macet','Kami kirim somasi, lalu ikat cicilannya dalam perjanjian.','Rp3,5 juta','sekitar dua minggu'],
+['Somasi datang','Kami jawab sebelum batas waktunya, lalu duduk berunding.','Rp8 juta','sekitar sebulan'],
+['Digugat','Kami dampingi mediasi sampai putusan tingkat pertama.','Rp65 juta','sampai lima bulan'],
+['Kalah sidang','Kami ajukan banding. Batasnya 14 hari, jadi jangan menunggu.','Rp90 juta','sampai delapan bulan'],
+['Aset disita','Kami ajukan perlawanan, atau rundingkan pelunasannya.','Rp120 juta','sulit dipastikan']];
+/* ukuran dalam satuan dunia; tinggi domino menyesuaikan ruang */
+const N=7,SP=1.75,TH=.42,GAP=.5,BW=.74,DZ=1.7,X0=-.72,X1=12.04,CZ=18;let hh=3.5,W,H,u,ox,fy;
+const lean=f=>f+Math.asin(Math.max(-1,Math.min(1,(SP*Math.cos(f)-TH)/hh))),t0=()=>lean(0),tf=()=>Math.asin(GAP/hh);
+/* satu derajat kebebasan: domino terdepan (j) dengan sudut f. Yang di belakangnya selalu bersandar ke depannya */
+let k=2,j=0,f=0,w=0,by=9,bv=0,bi=2,mode='drop',wait=0,jolt=0;
+const angles=()=>{const a=new Float32Array(N);a[j]=f;for(let i=j-1;i>=0;i--)a[i]=lean(a[i+1]);return a};
+$('#st').innerHTML=Q.map((q,i)=>`<button type="button" data-i="${i}" aria-label="${q[0]}"><span>${q[0]}</span></button>`).join('');
+function show(){$('#st').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===k);b.classList.toggle('dn',i<k)});const q=Q[k];$('#vd').innerHTML=`<p class="big">${q[2]}</p><p><b>${q[0]}.</b> ${q[1]} Lamanya ${q[3]}.</p>`;$('#vw').href=wa(`Selamat siang, masalah saya sudah sampai tahap "${q[0].toLowerCase()}". Bisa dibantu?`)}
+function choose(i){if(i===k)return;k=i;show();if(calm)return final();mode='lift';run()}
+function final(){j=k;bi=k;f=tf();w=by=bv=jolt=0;mode='';paint(true)}
+$('#st').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
 
-/* ---------- neraca 3D: ray marching, kamera tanpa kemiringan supaya tulisan di balok bisa menempel tepat ---------- */
-const cv=$('#c'),gl=cv.getContext('webgl',{antialias:false,alpha:false}),PV=1.72,ZF=.8;let U={},W,H,u,cx,fy,topY;
-const FS=`precision highp float;uniform vec2 R;uniform vec3 V;uniform float A,O;uniform vec2 I[7];
+/* ---------- gambar 3D: ray marching. Kamera digeser ke kiri tanpa diputar, jadi kolom di bawahnya selalu lurus ---------- */
+const cv=$('#c'),gl=cv.getContext('webgl',{antialias:false,alpha:false}),U={},g2=v=>v.toFixed(3);
+const FS=`precision highp float;uniform vec2 R;uniform vec3 V;uniform float Hh,D[7],AA;uniform vec3 B;
 const vec3 BG=vec3(.663,.804,.722);
 float bx(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
-float cy(vec3 p,float r,float h,float e){vec2 d=vec2(length(p.xz)-r,abs(p.y)-h)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
-float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float pawn(vec3 p){float r=mix(.25,.085,smoothstep(0.,.52,p.y));float b=max((length(p.xz)-r)*.86,max(-p.y,p.y-.56));b=min(b,cy(p-vec3(0,.05,0),.27,.05,.03));return sm(b,length(p-vec3(0,.7,0))-.185,.06);}
-vec2 mn(vec2 a,vec2 b){return a.x<b.x?a:b;}
-vec2 map(vec3 p){vec2 d=vec2(1e3,0.);
- vec3 f=p;f.x=abs(f.x);float tri=max(dot(f.xy-vec2(0.,${PV.toFixed(2)}),normalize(vec2(${PV.toFixed(2)},.86))),abs(p.z)-.62);d=vec2(max(tri,-p.y)-.0,1.);
- float c=cos(A),s=sin(A);vec3 q=p-vec3(0,${PV.toFixed(2)},0);q.xy=vec2(c*q.x+s*q.y,-s*q.x+c*q.y);
- d=mn(d,vec2(bx(q-vec3(0,.36,0),vec3(4.,.34,.8),.045),2.));q.y-=.7;
- d=mn(d,vec2(bx(q-vec3(2.75,O,0),vec3(O,O,min(O,.72)),.05),3.));
- vec3 k;
- if(I[0].y>.5){k=q-vec3(-3.42,.44+I[0].x,-.28);d=mn(d,vec2(bx(k,vec3(.44),.045),4.));}
- if(I[1].y>.5){k=q-vec3(-2.52,.62+I[1].x,-.34);k.xz=mat2(.96,-.28,.28,.96)*k.xz;d=mn(d,vec2(bx(k,vec3(.4,.62,.085),.03),5.));}
- if(I[2].y>.5){k=q-vec3(-1.62,I[2].x,-.3);float e=min(cy(k-vec3(0,.09,0),.34,.085,.03),min(cy(k-vec3(.05,.27,.02),.34,.085,.03),cy(k-vec3(-.03,.45,0),.34,.085,.03)));d=mn(d,vec2(e,6.));}
- if(I[3].y>.5){k=q-vec3(-.78,.42+I[3].x,-.3);float e=bx(k,vec3(.37,.26,.13),.12);vec3 t=k-vec3(-.18,-.3,0);t.xy=mat2(.82,.57,-.57,.82)*t.xy;e=sm(e,bx(t,vec3(.1,.13,.1),.04),.05);d=mn(d,vec2(e,7.));}
- if(I[4].y>.5)d=mn(d,vec2(pawn(q-vec3(-2.95,I[4].x,.48)),8.));
- if(I[5].y>.5)d=mn(d,vec2(pawn(q-vec3(-2.1,I[5].x,.48)),8.));
- if(I[6].y>.5)d=mn(d,vec2(pawn(q-vec3(-1.22,I[6].x,.48)),3.));
- return d;}
-vec2 box(vec3 o,vec3 i){vec3 a=(vec3(-4.7,0.,-1.1)-o)*i,b=(vec3(4.7,7.2,1.1)-o)*i,m=min(a,b),x=max(a,b);return vec2(max(max(m.x,m.y),m.z),min(min(x.x,x.y),x.z));}
-float sh(vec3 o,vec3 l){vec2 b=box(o,1./l);if(b.y<max(b.x,0.))return 1.;float t=max(b.x,.03),r=1.;for(int i=0;i<34;i++){float h=map(o+l*t).x;r=min(r,9.*h/t);t+=clamp(h,.03,.4);if(r<.01||t>b.y)break;}r=clamp(r,0.,1.);return r*r*(3.-2.*r);}
+vec2 map(vec3 p){float d=1e3;for(int i=0;i<7;i++){float x=p.x-float(i)*${g2(SP)}-${g2(TH/2)},s=sin(D[i]),c=cos(D[i]);
+  d=min(d,bx(vec3(x*c-p.y*s+${g2(TH/2)},x*s+p.y*c-Hh*.5,p.z+${g2(DZ/2)}),vec3(${g2(TH/2)},Hh*.5,${g2(DZ/2)}),.035));}
+ float x=p.x-B.x,y=p.y-B.y,s=sin(B.z),c=cos(B.z);float e=bx(vec3(x*c-y*s+${g2(BW/2)},x*s+y*c-Hh*.53,p.z+${g2(DZ/2)}),vec3(${g2(BW/2)},Hh*.53,${g2(DZ/2)}),.03);
+ return e<d?vec2(e,2.):vec2(d,1.);}
+vec2 box(vec3 o,vec3 i){vec3 a=(vec3(-.5,0.,${g2(-DZ-.05)})-o)*i,b=(vec3(15.5,14.,.05)-o)*i,m=min(a,b),x=max(a,b);return vec2(max(max(m.x,m.y),m.z),min(min(x.x,x.y),x.z));}
+float sh(vec3 o,vec3 l){vec2 b=box(o,1./l);if(b.y<max(b.x,0.))return 1.;float t=max(b.x,.02),r=1.;for(int i=0;i<64;i++){float h=map(o+l*t).x;r=min(r,18.*h/t);t+=clamp(h*.7,.02,.3);if(r<.01||t>b.y)break;}r=clamp(r,0.,1.);return r*r*(3.-2.*r);}
 vec3 nr(vec3 p){vec2 e=vec2(.0012,-.0012);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
-vec3 shade(vec2 fc){vec3 ro=vec3(0.,4.3,${ZF.toFixed(2)}+15.),w=vec3((fc.x-V.x)/V.z,(V.y-fc.y)/V.z,${ZF.toFixed(2)}),rd=normalize(w-ro),l=normalize(vec3(-.42,.9,.66));
- vec2 b=box(ro,1./rd);float t=max(b.x,0.);vec2 m=vec2(1.);bool hit=false;if(b.y>t){for(int i=0;i<80;i++){m=map(ro+rd*t);if(m.x<.0015*1.){hit=true;break;}t+=m.x*.92;if(t>b.y)break;}}
- if(!hit){if(rd.y>=0.)return BG;float g=-ro.y/rd.y;vec3 p=ro+rd*g;float s=sh(p+vec3(0,.002,0),l),a=1.;if(abs(p.x)<5.&&abs(p.z)<2.2)a=clamp(.35+map(p+vec3(0,.02,0)).x*1.1,0.,1.);return BG*mix(vec3(.6,.68,.66),vec3(1.),s)*mix(.82,1.,a);}
- vec3 p=ro+rd*t,n=nr(p),c=vec3(1.);float g=.25;
- if(m.y<1.5)c=BG*.93;else if(m.y<2.5){c=vec3(.97,.98,.96);g=.18;}else if(m.y<3.5){c=vec3(.05,.075,.066);g=.5;}
- else if(m.y<4.5){c=vec3(.085,.27,.2);g=.75;}
- else if(m.y<5.5){c=vec3(.98);g=.2;}
- else if(m.y<6.5){c=vec3(.88,.66,.18);g=.9;}else if(m.y<7.5)c=vec3(.47,.64,.92);else c=vec3(1.,.4,.27);
- float df=max(dot(n,l),0.)*sh(p+n*.012,l),ao=clamp(map(p+n*.14).x/.14,0.,1.)*.45+.55*clamp(map(p+n*.4).x/.4,0.,1.);
- vec3 am=mix(BG*.74,vec3(.82,.87,.87),n.y*.5+.5);vec3 r=reflect(rd,n);float fr=pow(1.-max(dot(n,-rd),0.),4.);
- vec3 o=c*(am*mix(.5,1.,ao)*.78+vec3(1.,.97,.92)*df*.6);
- o+=g*(smoothstep(.72,.98,dot(r,l))*.42*step(.01,df)+fr*.35*vec3(.85,.95,.9)*ao);
- float win=smoothstep(.55,.6,r.x+.95)*smoothstep(.0,.12,r.y-.55);o+=g*g*win*.12*ao;return min(o,vec3(1.));}
-uniform float AA;
-void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec3 c;if(AA>.5){c=(shade(f+vec2(.25,-.12))+shade(f+vec2(-.25,.12))+shade(f+vec2(.12,.25))+shade(f+vec2(-.12,-.25)))*.25;}else c=shade(f);gl_FragColor=vec4(c,1.);}`;
-if(gl){const pr=gl.createProgram();[[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]].forEach(([t,s])=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(pr,x)});gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);['R','V','A','O','I','AA'].forEach(k=>U[k]=gl.getUniformLocation(pr,k))}
+vec3 shade(vec2 q){vec3 ro=vec3(-5.6,6.4,${g2(CZ)}),w=vec3((q.x-V.x)/V.z,(V.y-q.y)/V.z,0.),rd=normalize(w-ro),l=normalize(vec3(-.62,1.05,.62));
+ vec2 b=box(ro,1./rd);float t=max(b.x,0.);vec2 m=vec2(1.);bool hit=false;if(b.y>t)for(int i=0;i<90;i++){m=map(ro+rd*t);if(m.x<.0015){hit=true;break;}t+=m.x*.95;if(t>b.y)break;}
+ if(!hit){if(rd.y>=0.)return BG;vec3 p=ro-rd*ro.y/rd.y;float s=sh(p+vec3(0,.002,0),l),a=clamp(.3+map(p+vec3(0,.02,0)).x*1.6,0.,1.);return BG*mix(vec3(.56,.66,.63),vec3(1.),s)*mix(.84,1.,a);}
+ vec3 p=ro+rd*t,n=nr(p),r=reflect(rd,n);float s=sh(p+n*.012,l),df=max(dot(n,l),0.)*s,fr=pow(1.-max(dot(n,-rd),0.),5.),ao=clamp(map(p+n*.3).x/.3,0.,1.);
+ if(m.y>1.5){vec3 c=vec3(1.,.42,.29);return min(c*(mix(.6,.86,n.y*.5+.5)*mix(.75,1.,ao)+df*.42)+fr*.2+vec3(.02),vec3(1.));}
+ vec3 c=vec3(.045,.075,.065);float sky=smoothstep(-.25,.9,r.y);vec3 en=mix(BG*.5,vec3(.93,.98,.95),sky);
+ return c*(.7+df*1.5)+en*(.07+.55*fr)*mix(.45,1.,ao)+vec3(.9,1.,.95)*df*.085+smoothstep(.93,.995,dot(r,l))*s*.5;}
+void main(){vec2 q=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec3 c;if(AA>.5)c=(shade(q+vec2(.25,-.12))+shade(q+vec2(-.25,.12))+shade(q+vec2(.12,.25))+shade(q+vec2(-.12,-.25)))*.25;else c=shade(q);gl_FragColor=vec4(c,1.);}`;
+if(gl){const pr=gl.createProgram();[[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]].forEach(([t,s])=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(pr,x)});gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);['R','V','Hh','D','B','AA'].forEach(n=>U[n]=gl.getUniformLocation(pr,n))}
 let q=Math.min(devicePixelRatio||1,1.25);
-function size(){const z=$('#zone'),h=$('.hero'),hb=h.getBoundingClientRect(),b=z.getBoundingClientRect(),y=b.top-hb.top;W=hb.width;u=Math.min(W/8.9,b.height/4.9,170);cx=W/2;fy=y+b.height-u*.12;topY=Math.max(0,y-u*.7);H=Math.min(hb.height,fy+u*1.7)-topY;cv.style.top=topY+'px';cv.style.height=H+'px';paint(true)}
-function paint(final){const s=final?Math.min(devicePixelRatio||1,W>900?1.5:2):q,w=Math.round(W*s),h=Math.round(H*s);if(gl){if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform2f(U.R,w,h);gl.uniform3f(U.V,cx*s,(fy-topY)*s,u*s);gl.uniform1f(U.A,ang);gl.uniform1f(U.O,opp);gl.uniform1f(U.AA,final?1:0);gl.uniform2fv(U.I,new Float32Array(it.flatMap(i=>[i.y,i.s?1:0])));gl.drawArrays(gl.TRIANGLES,0,3)}
- const L=$('#lab');L.style.transform=`translate(${cx}px,${fy-PV*u}px) rotate(${-ang}rad)`;L.style.fontSize=u*.6+'px';const[a,b]=L.children;a.style.left=-3.78*u+'px';b.style.right=-3.78*u+'px';a.style.top=b.style.top=-.38*u+'px'}
-let going=false,lt=0,slow=0,rest=0,crawl=0;function run(){rest=0;if(!going){going=true;lt=performance.now();requestAnimationFrame(step)}}
-function step(t){const dt=Math.min(.034,(t-lt)/1000||.016);if(t-lt>30&&++slow>5&&q>.5){q*=.75;slow=0}crawl=t-lt>90&&q<.75?crawl+1:0;lt=t;let mv=false;
- /* perangkat lambat: langsung ke posisi akhir */
- if(crawl>7){it.forEach(i=>{if(i.s===1){i.y=i.v=0;i.hit=true}else i.s=0});ang=tgt;av=0;opp=oppT;going=false;paint(true);return}
-
- it.forEach((i,k)=>{if(i.s===1&&(i.y>0||i.v)){i.v-=G*dt;i.y+=i.v*dt;if(i.y<=0){i.y=0;if(!i.hit){i.hit=true;av+=.10*wt(E[k])}i.v=i.v<-1.6?-i.v*.27:0}mv=true}else if(i.s===2){i.v+=30*dt;i.y+=i.v*dt;if(i.y>5){i.s=0}mv=true}});
- /* beban yang masih di udara belum menekan balok */
- let air=0;it.forEach((i,k)=>{if(i.s===1&&!i.hit)air+=wt(E[k])});const g=Math.max(-.21,Math.min(.21,tgt-air*.026));
- av+=((g-ang)*26-av*2.6)*dt;ang+=av*dt;if(ang>.24||ang<-.24){ang=Math.sign(ang)*.24;av*=-.3}opp+=(oppT-opp)*Math.min(1,dt*7);if(calm){ang=tgt;av=0;opp=oppT;mv=false}
- if(Math.abs(av)>.0012||Math.abs(g-ang)>.0008||Math.abs(oppT-opp)>.002)mv=true;rest=mv?0:rest+1;if(rest>2){going=false;paint(true);return}paint(false);requestAnimationFrame(step)}
-show();opp=oppT;ang=tgt;size();document.fonts&&document.fonts.ready.then(size);let rw;new ResizeObserver(()=>{clearTimeout(rw);rw=setTimeout(size,60)}).observe($('.hero'));
-['surat','uang','chat','s1'].forEach((k,i)=>calm?toggle(k):setTimeout(()=>{if(!on.has(k))toggle(k)},350+i*330));
+const blockX=()=>bi*SP+TH/2+GAP+BW;
+function size(){const hb=$('.hero').getBoundingClientRect(),z=$('#zone').getBoundingClientRect(),pad=parseFloat(getComputedStyle($('.top')).paddingLeft),old=f/t0();W=hb.width;u=(W-2*pad)/(X1-X0);ox=pad-X0*u;fy=z.bottom-hb.top;hh=Math.max(1.9,Math.min(5.6,(z.height-6)/u/1.06-.1));if(mode)f=old*t0();else{j=k;f=tf()}H=Math.min(hb.height,fy+u*1.1);cv.style.height=H+'px';
+ $('#st').querySelectorAll('button').forEach((b,i)=>{b.style.left=ox+(i*SP-TH/2)*u+'px';b.style.width=SP*u+'px'});paint(true)}
+function paint(fin){const s=fin?Math.min(devicePixelRatio||1,W>900?1.5:2):q,cw=Math.round(W*s),ch=Math.round(H*s),B=[blockX(),by,jolt];if(gl){if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}gl.viewport(0,0,cw,ch);gl.uniform2f(U.R,cw,ch);gl.uniform3f(U.V,ox*s,fy*s,u*s);gl.uniform1f(U.Hh,hh);gl.uniform1fv(U.D,angles());gl.uniform3f(U.B,B[0],B[1],B[2]);gl.uniform1f(U.AA,fin?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}
+ /* nama kantor menempel di sisi depan balok */
+ const L=$('#lab'),fs=Math.min(BW*.6*u,hh*1.06*u/10.5),c=Math.cos(jolt),n=Math.sin(jolt),lx=-BW/2,ly=.2;L.style.fontSize=fs+'px';L.style.transform=`translate(${ox+(B[0]+lx*c+ly*n)*u}px,${fy-(by-lx*n+ly*c)*u}px) rotate(${jolt-Math.PI/2}rad) translateY(-50%)`}
+let going=false,lt=0,slow=0,crawl=0;function run(){if(!going){going=true;lt=performance.now();requestAnimationFrame(step)}}
+function step(t){const dt=Math.min(.034,(t-lt)/1000||.016);if(t-lt>30&&++slow>5&&q>.5){q*=.75;slow=0}crawl=t-lt>90&&q<.75?crawl+1:0;lt=t;
+ if(crawl>9){going=false;crawl=0;return final()}/* perangkat lambat: langsung ke hasil akhir */
+ jolt*=Math.exp(-dt*9);
+ if(mode==='lift'){bv+=70*dt;by+=bv*dt;if(by>hh*1.5+3){bv=0;const back=k<j||(k===j&&f>tf());mode=back?'back':'drop';if(!back)bi=k}}
+ else if(mode==='back'){/* domino berdiri lagi, dari yang paling depan */w=-Math.min(9,Math.abs(w)+16*dt);f+=w*dt;while(f<0&&j>k){j--;f+=t0()}if(j===k&&f<=tf()){f=tf();w=0;bi=k;mode='drop'}}
+ if(mode==='drop'){bv-=34*dt;by+=bv*dt;if(by<=0){by=0;if(bv<-4){bv=-bv*.16}else{bv=0;mode='fall';wait=.12}}}
+ if(mode==='fall'){if(wait>0)wait-=dt;else{w+=(11*Math.sin(f)+2.2)*dt;f+=w*dt;while(j<k&&f>=t0()){f=(f-t0())*.4;j++;w*=.7}if(j===k&&f>=tf()){f=tf();if(w>.5){jolt=Math.min(.035,w*.02);w=-w*.22}else{w=0;mode='end'}}else if(j===k&&f<0){f=0;w=0}}}
+ if(mode==='end'&&Math.abs(jolt)<.0006){jolt=0;mode='';going=false;paint(true);return}
+ paint(false);requestAnimationFrame(step)}
+cv.onclick=e=>{const b=cv.getBoundingClientRect();choose(Math.max(0,Math.min(N-1,Math.round(((e.clientX-b.left-ox)/u-.1)/SP))))};
+show();size();if(calm)final();else run();document.fonts&&document.fonts.ready.then(size);let rw;new ResizeObserver(()=>{clearTimeout(rw);rw=setTimeout(size,60)}).observe($('.hero'));
 
 /* ---------- layak digugat? ---------- */
 const FEE={som:3500000,sed:11500000,med:12000000,sid:48000000,pct:.02},jt=n=>n>=1e9?'Rp'+(n/1e9).toLocaleString('id-ID',{maximumFractionDigits:1})+' miliar':'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' juta';
