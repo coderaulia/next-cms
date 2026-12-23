@@ -5,10 +5,11 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Action, Closing, Corners, HeroCut, useWhatsApp } from '@/components/brand';
 import { servicePricesMillion } from '@/config/offers';
 import { million, servicePages, type ServicePageConfig } from '@/config/service-pages';
-import { isServiceDetailPageId, siteProfile } from '@/config/site-profile';
+import { isServiceDetailPageId } from '@/config/site-profile';
 import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
+import { isOwnProject, ownProjectPage } from './listing';
 import './service-detail.css';
 
 type ServiceDetailPageViewProps = {
@@ -77,7 +78,7 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
   const projects = portfolioProjects
     .filter((project) => project.relatedServicePageIds?.some((id) => id === page.id) || project.projectUrl === serviceHref)
     // Vanaila's own products are not client work, and nothing is shown twice.
-    .filter((project) => !siteProfile.navigation.productLinks.some((product) => product.href === project.projectUrl))
+    .filter((project) => !isOwnProject(project) || ownProjectPage(project)?.startsWith('/templates'))
     .filter((project) => !config.related.some((item) => item.href.endsWith(`/${project.seo.slug}`)))
     .sort((a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder)
     .slice(0, 4);

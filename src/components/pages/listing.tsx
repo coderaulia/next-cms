@@ -16,25 +16,46 @@ export function hasRealCover(url: string) {
   return url.trim().length > 0 && !url.endsWith('-cover.svg') && !url.includes('placehold.co');
 }
 
-/** Projects that link to one of our product or template pages are our own work; all others are client work. */
-export function isOwnProject(project: PortfolioProject) {
-  return /^\/(psikotest|hris|flowraze|lms|atelier|vanailachat|muzikplayer|templates)(\/|$)/.test(project.projectUrl);
+const ownPages = /^\/(psikotest|hris|flowraze|lms|atelier|vanailachat|muzikplayer|templates)(\/|$)/;
+const ownTitles: [RegExp, string][] = [
+  [/^(vanaila )?psikotest\b/i, '/psikotest'],
+  [/^vanaila hris\b/i, '/hris'],
+  [/^flowraze\b/i, '/flowraze'],
+  [/^vanaila lms\b/i, '/lms'],
+  [/^vanaila studio\b/i, '/atelier'],
+  [/^vanaila ?chat\b/i, '/vanailachat'],
+  [/^muzik ?player\b/i, '/muzikplayer']
+];
+
+/**
+ * The page of our own product or template that a project is about, or null for client work.
+ * Falls back to the title, because a project may link elsewhere (a repository, the app itself) or nowhere.
+ */
+export function ownProjectPage(project: PortfolioProject) {
+  if (ownPages.test(project.projectUrl)) return project.projectUrl;
+  return ownTitles.find(([title]) => title.test(project.title.trim()))?.[1] ?? null;
 }
 
-export function ownProjectInfo(project: PortfolioProject): { tone: Tone; meta: string; cta: string } {
-  const cta = `See ${project.title.replace(/^Vanaila /, '')}`;
-  if (project.projectUrl.startsWith('/templates/')) {
+export function isOwnProject(project: PortfolioProject) {
+  return ownProjectPage(project) !== null;
+}
+
+export function ownProjectInfo(project: PortfolioProject): { tone: Tone; meta: string; cta: string; href: string } {
+  const href = ownProjectPage(project) ?? project.projectUrl;
+  const cta = `See ${project.title.replace(/^Vanaila /, '').replace(/ - .*$/, '')}`;
+  if (href.startsWith('/templates/')) {
     return {
       tone: 'pink',
       meta: project.relatedServicePageIds.includes('service-secure-online-shops') ? 'Our online shop template' : 'Our website template',
-      cta: 'Open the live template'
+      cta: 'Open the live template',
+      href
     };
   }
-  if (project.projectUrl.startsWith('/psikotest')) {
-    return { tone: 'violet', meta: `Our product, from IDR ${productPrices.psikotestMonthlyThousand}k a month`, cta };
+  if (href.startsWith('/psikotest')) {
+    return { tone: 'violet', meta: `Our product, from IDR ${productPrices.psikotestMonthlyThousand}k a month`, cta, href };
   }
-  if (project.projectUrl.startsWith('/vanailachat')) return { tone: 'ink', meta: 'Our product, free to download', cta };
-  return { tone: 'plum', meta: 'Our own product', cta };
+  if (href.startsWith('/vanailachat')) return { tone: 'ink', meta: 'Our product, free to download', cta, href };
+  return { tone: 'plum', meta: 'Our own product', cta, href };
 }
 
 export function readingMinutes(content: string) {

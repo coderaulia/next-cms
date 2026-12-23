@@ -129,7 +129,7 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
   const mainAction = (place: string, large = false) => {
     const className = large ? 'b-btn b-btn--lg' : 'b-btn';
     return own ? (
-      <Action href={project.projectUrl} track={`Project ${place}: ${project.title}`} className={className}>
+      <Action href={own.href} track={`Project ${place}: ${project.title}`} className={className}>
         {own.cta}
       </Action>
     ) : (

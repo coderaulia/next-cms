@@ -25,6 +25,9 @@
 .pg-hris .who > div:last-child { border: 0; }
 .pg-hris .who dt { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
 .pg-hris .price .b-ticks { font-size: 20px; }
+.pg-hris .soon__title { margin-top: 12px; }
+.b-site .pg-hris .soon { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pg-hris .soon li { padding: 10px 18px; border: 2px dashed currentColor; border-radius: 99px; font-size: 18px; font-weight: 500; }
 .pg-hris .ask { gap: 16px; }
 .pg-hris .ask > p { font-weight: 500; font-size: 19px; }
 .pg-hris .ask .b-well { min-height: 88px; }

@@ -2798,7 +2798,7 @@
       "summary": "Privacy-first AI workstation and native Linux desktop client empowering developers to chat, research, write code, and run swappable coding harnesses locally with Ollama and cloud LLMs.",
       "challenge": "Developers, engineers, and privacy-conscious organizations increasingly need modern AI coding assistance and conversational workspaces without leaking intellectual property, incurring runaway monthly cloud fees, or being trapped in proprietary walled gardens.",
       "solution": "Architected a dual-target AI workstation using Tauri 2.0, Rust, and React 19 featuring swappable Pi and DeepSeek coding harnesses with real-time diff review and command feeds, persistent vector embeddings (nomic-embed-text) in local SQLite WAL storage, universal provider routing (Ollama, OpenRouter, 9Router, OpenAI), and native Linux packaging (.deb, .rpm, .AppImage, AUR).",
-      "outcome": "Shipped a high-performance, 100% open-source desktop and web client for the Indonesian and global developer community with 240+ automated Vitest tests, zero corporate telemetry, instant multi-workspace switching, and one-click safety branching.",
+      "outcome": "Shipped a high-performance, 100% open-source desktop and web client for the Indonesian and global developer community with instant multi-workspace switching and one-click safety branching.",
       "clientName": "Vanaila Open Source / Indonesian AI Community",
       "serviceType": "Desktop & AI Workstation",
       "industry": "Artificial Intelligence & Developer Tooling",
@@ -2847,10 +2847,10 @@
       "id": "portfolio-hr-performance",
       "title": "HR Performance",
       "summary": "Custom HR performance suite for KPI management, analytics dashboards, employee performance tracking, and training need analysis.",
-      "challenge": "The organization needed a centralized internal system to manage KPI measurement, reporting visibility, and competency tracking across teams.",
+      "challenge": "The agency needed a centralized internal system to manage KPI measurement, reporting visibility, and competency tracking across teams.",
       "solution": "We developed a custom web application with performance dashboards, KPI management modules, records, and role-based operational views for HR workflows.",
-      "outcome": "HR teams received a dedicated internal platform to monitor performance and training priorities with clearer reporting and operational consistency.",
-      "clientName": "HR Performance",
+      "outcome": "Its HR team received a dedicated internal platform to monitor performance and training priorities with clearer reporting and operational consistency.",
+      "clientName": "An agency",
       "serviceType": "Custom Web App",
       "industry": "Human Resources",
       "projectUrl": "/custom-business-tools",
@@ -2887,22 +2887,22 @@
       }
     },
     {
-      "id": "portfolio-biliamind",
-      "title": "Biliamind",
+      "id": "portfolio-briliamind",
+      "title": "Briliamind",
       "summary": "Learning management website designed to publish mentor-led courses, course listings, and educational landing pages in a clean commercial format.",
       "challenge": "The brand needed a structured web presence that could present courses clearly, support conversion-oriented messaging, and make the learning offer easier to browse.",
       "solution": "We built a polished LMS-style website layout with content hierarchy for courses, mentors, and learning benefits, keeping the interface approachable for first-time visitors.",
-      "outcome": "Biliamind gained a clearer online storefront for digital learning offers and a stronger foundation for content-driven growth.",
-      "clientName": "Biliamind",
+      "outcome": "Briliamind gained a clearer online storefront for digital learning offers and a stronger foundation for content-driven growth.",
+      "clientName": "Briliamind",
       "serviceType": "Website Development",
       "industry": "Education",
       "projectUrl": "/website-development",
       "relatedServicePageIds": [
         "service-website-development"
       ],
-      "coverImage": "/portfolio/biliamind-cover.svg",
+      "coverImage": "/portfolio/briliamind-cover.svg",
       "gallery": [
-        "/portfolio/biliamind-cover.svg"
+        "/portfolio/briliamind-cover.svg"
       ],
       "tags": [
         "LMS",
@@ -2915,11 +2915,11 @@
       "publishedAt": "2026-05-16T05:25:39.095Z",
       "updatedAt": "2026-05-16T05:25:39.095Z",
       "seo": {
-        "metaTitle": "Biliamind Case Study | LMS Website Development",
-        "metaDescription": "LMS website case study for Biliamind, focused on course presentation, educational content structure, and lead generation.",
-        "slug": "biliamind",
+        "metaTitle": "Briliamind Case Study | LMS Website Development",
+        "metaDescription": "LMS website case study for Briliamind, focused on course presentation, educational content structure, and lead generation.",
+        "slug": "briliamind",
         "canonical": "",
-        "socialImage": "/portfolio/biliamind-cover.svg",
+        "socialImage": "/portfolio/briliamind-cover.svg",
         "noIndex": false,
         "keywords": [
           "lms website",

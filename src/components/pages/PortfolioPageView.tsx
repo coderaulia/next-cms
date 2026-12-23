@@ -188,7 +188,7 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
         <section className="b-sec b-sec--edge b-stack" data-tone="paper" id="own">
           <div className="b-head">
             <h2 className="b-h2">Built by us, for you to use.</h2>
-            <p className="b-lead wk-lead">Our own products and templates, made without a client brief. Open one and try it today.</p>
+            <p className="b-lead wk-lead">Our own products and templates. Open one and try it today.</p>
           </div>
           <div className="b-cols wk-own" style={{ '--cols': Math.min(own.length, 3) } as CSSProperties}>
             {own.map((project) => {
@@ -201,7 +201,7 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
                   <p className="wk-meta">{info.meta}</p>
                   {hasRealCover(project.coverImage) ? <img src={project.coverImage} alt="" loading="lazy" decoding="async" /> : null}
                   <p className="wk-sum">{project.summary}</p>
-                  <Action href={project.projectUrl} track={`Client work own product: ${project.title}`} className="b-btn b-btn--sm">
+                  <Action href={info.href} track={`Client work own product: ${project.title}`} className="b-btn b-btn--sm">
                     {info.cta}
                   </Action>
                 </article>

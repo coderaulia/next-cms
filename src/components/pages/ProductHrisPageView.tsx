@@ -48,6 +48,9 @@ const included = [
   'Employee directory'
 ];
 
+// In development. Move an item to `included` when it ships.
+const comingSoon = ['Payroll', 'Attendance', 'Leave requests'];
+
 const teamSizes = ['1 to 10', '11 to 50', 'More than 50'];
 
 const focuses = [
@@ -61,6 +64,10 @@ const questions = [
   {
     question: 'Do we have to start with every module?',
     answer: 'No. Start with one, such as KPIs, and switch on the rest later. They all use the same employee record.'
+  },
+  {
+    question: 'Does it handle payroll, attendance and leave?',
+    answer: 'Not yet. We are building all three now and they are coming soon. Tell us which one you need first.'
   },
   {
     question: 'Can we use our own letter templates?',
@@ -252,6 +259,12 @@ export function ProductHrisPageView() {
             <p className="b-lead">On premise, so it runs on your own server and your employee data stays with you.</p>
             <ul className="b-ticks">
               {included.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <h3 className="b-h4 soon__title" id="hris-soon">Coming soon</h3>
+            <ul className="soon" aria-labelledby="hris-soon">
+              {comingSoon.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

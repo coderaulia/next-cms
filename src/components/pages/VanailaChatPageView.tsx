@@ -285,8 +285,8 @@ export function VanailaChatPageView() {
               </p>
             </details>
             <details>
-              <summary>Do you track what I do?</summary>
-              <p>No. There is no tracking in the app, and your chat history is saved on your computer.</p>
+              <summary>Where are my chats saved?</summary>
+              <p>On your own computer. If you add a cloud model, the messages you send it also go to that provider.</p>
             </details>
             <details>
               <summary>Can I check the code?</summary>
