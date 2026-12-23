@@ -1239,9 +1239,13 @@ main {
 .admin-sidebar {
   background: #0b1120;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  position: sticky;
+  /* Fixed, not sticky: body is a scroll container of its own, so sticky never holds here. */
+  position: fixed;
   top: 0;
+  left: 0;
+  width: 264px;
   height: 100vh;
+  height: 100dvh;
   padding: 20px 14px;
   display: flex;
   flex-direction: column;
@@ -1250,7 +1254,9 @@ main {
 
 .admin-sidebar-scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: 4px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
@@ -1389,6 +1395,7 @@ main {
 }
 
 .admin-main {
+  grid-column: 2;
   padding: 0 32px 48px;
   max-width: 1440px;
   width: 100%;
@@ -2347,6 +2354,7 @@ button {
     bottom: 0;
     width: 270px;
     height: 100vh;
+    height: 100dvh;
     z-index: 50;
     transform: translateX(-100%);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2384,6 +2392,7 @@ button {
   }
 
   .admin-main {
+    grid-column: 1;
     padding: 0 20px 32px;
   }
 
