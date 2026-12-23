@@ -1,4 +1,5 @@
 import { aiFeatureMillion, priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
+import type { ServiceHelper } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
 
 // The Indonesian service pages. The English ones come from the CMS (sections) and src/config/service-pages.ts (the rest).
@@ -16,7 +17,7 @@ export type ServicePageText = {
   plansIntro: string;
   /** Keyed by plan id, like `answers` in service-pages.ts. */
   answers: Record<string, string>;
-  helper?: { heading: string; lead: string; price: string; link: string; rows: Array<[string, string]> };
+  helper?: ServiceHelper;
   relatedHeading: string;
   /** Keyed by the link of the card in service-pages.ts. */
   related: Record<string, { title: string; text: string; note: string; alt: string }>;
@@ -142,6 +143,44 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-2': 'Pembayaran dan stok menyita waktu',
       'plan-3': 'Kami juga menjual ke bisnis lain'
     },
+    helper: {
+      heading: 'Toko Anda bisa ikut membalas.',
+      lead: 'Tambahkan chatbot untuk pembeli, atau bantuan AI untuk halaman produk. Tokonya tetap jalan tanpa keduanya.',
+      price: `Mulai ${priceInMillions.id(aiFeatureMillion)} per fitur AI, di semua paket`,
+      link: 'Mau AI untuk pekerjaan tim? Lihat AI untuk bisnis',
+      chat: {
+        title: 'Yang bisa dilihat pembeli',
+        lines: [
+          { from: 'buyer', text: 'Kak, kemeja biru ukuran L masih ada?' },
+          { from: 'shop', text: 'Masih, Kak. Ukuran L tersisa 4. Mau saya kirim link-nya?' },
+          { from: 'buyer', text: 'Kalau kekecilan gimana?' },
+          { from: 'shop', text: 'Bisa ditukar dalam 7 hari, asal labelnya masih terpasang.' },
+          { from: 'buyer', text: 'Beli 10 ada diskon?' },
+          { from: 'shop', text: 'Itu ditentukan tim kami, Kak. Chat ini saya teruskan sekarang, ya.' }
+        ],
+        note: 'Ini contoh. Punya Anda memakai produk, stok, dan aturan toko sendiri.',
+        cta: 'Tanya soal chatbot',
+        message: 'Halo Vanaila, saya mau chatbot untuk toko online saya. Pembeli sering bertanya: '
+      },
+      groups: [
+        {
+          title: 'Untuk pelanggan Anda',
+          rows: [
+            ['Balasan chat', 'Menjawab soal produk, pengiriman, dan penukaran, siang dan malam.'],
+            ['Status pesanan', 'Mengecek nomor pesanan dan memberi tahu posisinya.'],
+            ['Alih ke tim', 'Meneruskan diskon dan keluhan ke tim Anda, lengkap dengan ringkasan chat.']
+          ]
+        },
+        {
+          title: 'Untuk produk Anda',
+          rows: [
+            ['Deskripsi', 'Menulis draf pertama dari foto dan catatan Anda.'],
+            ['Pencarian', 'Menemukan produk dari kata-kata pembeli sendiri.'],
+            ['Ulasan', 'Merangkum yang disukai dan dikeluhkan pembeli.']
+          ]
+        }
+      ]
+    },
     relatedHeading: 'Temukan tampilan yang Anda suka.',
     related: {
       '/templates/satu-seragam': templateCard('Satu Seragam', 'Pembeli melihat nama mereka di baju sebelum memesan.'),
@@ -159,6 +198,15 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       {
         question: 'Produk saya baru sedikit. Apakah cukup?',
         answer: 'Cukup. Kami juga membuat toko kecil. Kirim daftar produk Anda, dan kami beri tahu apa yang dibutuhkan.'
+      },
+      {
+        question: 'Bagaimana kalau chatbot salah jawab?',
+        answer:
+          'Itu bisa terjadi. Kami membuatnya hanya menjawab dari informasi yang Anda setujui dan memanggil tim Anda saat tidak yakin. Anda bisa membaca chat-nya dan mengambil alih.'
+      },
+      {
+        question: 'Apakah chatbot ada biaya bulanan?',
+        answer: 'Ada. Penyedia AI menagih sesuai pemakaian, langsung ke akun Anda. Batas bulanannya kami atur bersama di awal.'
       },
       extras
     ],
@@ -228,12 +276,16 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       lead: 'Aplikasinya tetap jalan tanpa AI. Tambahkan pada fitur yang menghemat waktu tim Anda.',
       price: `Mulai ${priceInMillions.id(aiFeatureMillion)} per fitur AI, di semua paket`,
       link: 'Hanya butuh AI-nya? Lihat AI untuk bisnis',
-      rows: [
-        ['Dashboard', 'Menjelaskan apa yang berubah minggu ini.'],
-        ['Formulir', 'Mengisi kolom dari foto atau PDF.'],
-        ['Pencarian', 'Menemukan data dari pertanyaan biasa.'],
-        ['Persetujuan', 'Merangkum pengajuan dan menunjukkan yang belum lengkap.'],
-        ['Laporan', 'Menulis draf pertama untuk Anda perbaiki.']
+      groups: [
+        {
+          rows: [
+            ['Dashboard', 'Menjelaskan apa yang berubah minggu ini.'],
+            ['Formulir', 'Mengisi kolom dari foto atau PDF.'],
+            ['Pencarian', 'Menemukan data dari pertanyaan biasa.'],
+            ['Persetujuan', 'Merangkum pengajuan dan menunjukkan yang belum lengkap.'],
+            ['Laporan', 'Menulis draf pertama untuk Anda perbaiki.']
+          ]
+        }
       ]
     },
     relatedHeading: 'Mungkin sudah pernah kami buat.',

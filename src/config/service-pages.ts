@@ -19,6 +19,23 @@ export type ServiceRelatedItem = {
   position: string;
 };
 
+/** AI that can be added to what the page sells. Each row: [feature, what AI does]. */
+export type ServiceHelper = {
+  heading: string;
+  lead: string;
+  price: string;
+  link: string;
+  /** A sample chatbot conversation, shown next to the heading. */
+  chat?: {
+    title: string;
+    lines: Array<{ from: 'buyer' | 'shop'; text: string }>;
+    note: string;
+    cta: string;
+    message: string;
+  };
+  groups: Array<{ title?: string; rows: Array<[string, string]> }>;
+};
+
 export type ServicePageConfig = {
   /** Used in WhatsApp messages: "… plan (online shop)". */
   noun: string;
@@ -34,8 +51,7 @@ export type ServicePageConfig = {
   /** Each answer lights up one CMS plan; it is hidden when that plan does not exist. */
   answers: Array<{ label: string; plan: string }>;
   quote?: boolean;
-  /** What AI adds to features the tool already has: [feature, what AI does]. */
-  helper?: { heading: string; lead: string; price: string; link: string; rows: Array<[string, string]> };
+  helper?: ServiceHelper;
   relatedHeading: string;
   related: ServiceRelatedItem[];
   /** A link under the related cards. */
@@ -131,6 +147,44 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       { label: 'Payments and stock take too long', plan: 'plan-2' },
       { label: 'We sell to other businesses too', plan: 'plan-3' }
     ],
+    helper: {
+      heading: 'Your shop can answer, too.',
+      lead: 'Add a chatbot for your buyers, or AI help with your product pages. The shop works without either.',
+      price: `From ${million(aiFeatureMillion)} per AI feature, on any plan`,
+      link: 'Want AI for your team’s work? See AI for business',
+      chat: {
+        title: 'What a buyer could see',
+        lines: [
+          { from: 'buyer', text: 'Is the blue shirt still available in L?' },
+          { from: 'shop', text: 'Yes, there are 4 left in L. Would you like the link?' },
+          { from: 'buyer', text: 'What if it’s too small?' },
+          { from: 'shop', text: 'You can swap it within 7 days, with the label still on.' },
+          { from: 'buyer', text: 'Any discount for 10?' },
+          { from: 'shop', text: 'Our team decides that. I’ll pass this chat to them now.' }
+        ],
+        note: 'An example. Yours would use your own products, stock and rules.',
+        cta: 'Ask about a chatbot',
+        message: 'Hi Vanaila, I want a chatbot for my online shop. Buyers often ask: '
+      },
+      groups: [
+        {
+          title: 'For your customers',
+          rows: [
+            ['Chat replies', 'Answers questions about products, delivery and returns, day and night.'],
+            ['Order status', 'Looks up an order number and says where the order is.'],
+            ['Handover', 'Passes discounts and complaints to your team, with the chat summed up.']
+          ]
+        },
+        {
+          title: 'For your products',
+          rows: [
+            ['Descriptions', 'Writes a first draft from your photos and notes.'],
+            ['Search', 'Finds products when buyers describe them in their own words.'],
+            ['Reviews', 'Sums up what buyers like and what they complain about.']
+          ]
+        }
+      ]
+    },
     relatedHeading: 'Find a look you like.',
     related: [
       templateCard('Satu Seragam', 'Shoppers see their own name on the shirt before they order.', 'satu-seragam'),
@@ -147,6 +201,14 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       {
         question: 'I only have a few products. Is that enough?',
         answer: 'Yes. We build small shops too. Send us your product list and we will tell you what it needs.'
+      },
+      {
+        question: 'What if the chatbot gets it wrong?',
+        answer: 'It can happen. We build it to answer only from details you approve and to call your team when it isn’t sure. You can read the chats and step in.'
+      },
+      {
+        question: 'Does the chatbot cost extra each month?',
+        answer: 'Yes. The AI provider charges for what you use, straight to your own account. We set a monthly limit with you first.'
       },
       extras
     ]
@@ -170,12 +232,16 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       lead: 'The tool works without AI. Add it to the features where it saves your team time.',
       price: `From ${million(aiFeatureMillion)} per AI feature, on any plan`,
       link: 'Only need the AI? See AI for business',
-      rows: [
-        ['Dashboard', 'Explains what changed this week.'],
-        ['Forms', 'Fills in the fields from a photo or PDF.'],
-        ['Search', 'Finds records from a normal question.'],
-        ['Approvals', 'Sums up the request and points out what is missing.'],
-        ['Reports', 'Writes the first draft for you to edit.']
+      groups: [
+        {
+          rows: [
+            ['Dashboard', 'Explains what changed this week.'],
+            ['Forms', 'Fills in the fields from a photo or PDF.'],
+            ['Search', 'Finds records from a normal question.'],
+            ['Approvals', 'Sums up the request and points out what is missing.'],
+            ['Reports', 'Writes the first draft for you to edit.']
+          ]
+        }
       ]
     },
     relatedHeading: 'Maybe we already built it.',

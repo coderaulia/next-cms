@@ -6,7 +6,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Action, Closing, Corners, HeroCut, useWhatsApp } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
-import type { ServicePageConfig } from '@/config/service-pages';
+import type { ServiceHelper, ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
 import { serviceDetailCopy } from '@/content/serviceDetail';
 import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/types';
@@ -183,28 +183,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
         </section>
       ) : null}
 
-      {config.helper ? (
-        <section className="b-sec" data-tone="sky" id="ai">
-          <div className="b-two">
-            <div className="b-col">
-              <h2 className="b-h2--big">{config.helper.heading}</h2>
-              <p className="b-lead">{config.helper.lead}</p>
-              <strong className="b-price">{config.helper.price}</strong>
-              <Link href="/ai-for-business" className="b-link">
-                {config.helper.link}
-              </Link>
-            </div>
-            <dl className="sv-helper">
-              {config.helper.rows.map(([feature, help]) => (
-                <div key={feature}>
-                  <dt>{feature}</dt>
-                  <dd>{help}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      ) : null}
+      {config.helper ? <Helper helper={config.helper} /> : null}
 
       <section className="b-sec b-stack" data-tone="paper">
         <h2 className="b-h2">{config.relatedHeading}</h2>
@@ -418,6 +397,59 @@ function AppCheck({ plans, onChoose }: { plans: PageSection[]; onChoose: (choice
         {t.send}
       </Action>
     </div>
+  );
+}
+
+function Helper({ helper }: { helper: ServiceHelper }) {
+  const whatsApp = useWhatsApp();
+  const { chat, groups } = helper;
+  const lists = groups.map((group, index) => (
+    <div key={group.title ?? index}>
+      {group.title ? <h3 className="b-h3">{group.title}</h3> : null}
+      <dl className="sv-helper">
+        {group.rows.map(([feature, help]) => (
+          <div key={feature}>
+            <dt>{feature}</dt>
+            <dd>{help}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  ));
+  return (
+    <section className="b-sec b-stack" data-tone="sky" id="ai">
+      <div className="b-two">
+        <div className="b-col">
+          <h2 className="b-h2--big">{helper.heading}</h2>
+          <p className="b-lead">{helper.lead}</p>
+          <strong className="b-price">{helper.price}</strong>
+          {chat ? (
+            <Action href={whatsApp(chat.message)} track="Shop chatbot">
+              {chat.cta}
+            </Action>
+          ) : null}
+          <Link href="/ai-for-business" className="b-link">
+            {helper.link}
+          </Link>
+        </div>
+        {chat ? (
+          <div className="b-card sv-chat" data-tone="white">
+            <h3 className="b-h4">{chat.title}</h3>
+            <ul className="b-plain">
+              {chat.lines.map((line) => (
+                <li key={line.text} data-from={line.from}>
+                  {line.text}
+                </li>
+              ))}
+            </ul>
+            <p className="b-note">{chat.note}</p>
+          </div>
+        ) : (
+          lists
+        )}
+      </div>
+      {chat ? <div className="b-two">{lists}</div> : null}
+    </section>
   );
 }
 

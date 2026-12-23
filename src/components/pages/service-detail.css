@@ -51,3 +51,9 @@
 .pg-service .sv-helper dt{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .pg-service .sv-helper dd{font-size:19px;line-height:1.4}
 @media(max-width:740px){.pg-service .sv-helper>div{grid-template-columns:minmax(0,1fr);padding:16px 0}.pg-service .sv-helper dt{font-size:21px}.pg-service .sv-helper dd{font-size:17px}}
+.pg-service h3+.sv-helper{margin-top:20px}
+.pg-service .sv-chat{display:flex;flex-direction:column;gap:16px}
+.pg-service .sv-chat ul{display:flex;flex-direction:column;gap:10px}
+.pg-service .sv-chat li{max-width:82%;padding:12px 18px;border-radius:20px;font-size:17px;line-height:1.4}
+.pg-service .sv-chat li[data-from=buyer]{align-self:flex-start;background:var(--b-lilac);color:var(--b-ink);border-bottom-left-radius:6px}
+.pg-service .sv-chat li[data-from=shop]{align-self:flex-end;background:var(--b-ink);color:var(--b-paper);border-bottom-right-radius:6px}
