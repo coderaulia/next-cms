@@ -4,6 +4,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
+import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { productPrices, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
 import type { LandingPage } from '@/features/cms/types';
@@ -30,7 +31,8 @@ const cardLooks: Array<{ tone: Tone; href: string; price: number; image?: string
 
 export function ServicePageView({ page }: ServicePageViewProps) {
   const t = useTranslations('service');
-  const english = useLocale() === 'en';
+  const locale = useLocale();
+  const english = locale === 'en';
   const format = useFormatter();
   const whatsApp = useWhatsApp();
   const cards = t.raw('cards') as CardCopy[];
@@ -74,6 +76,8 @@ export function ServicePageView({ page }: ServicePageViewProps) {
           })}
         </div>
       </section>
+
+      <TemplateSpotlight place="Services" first="budi-mobil" locale={locale} />
 
       <section className="b-sec b-stack" data-tone="white">
         <h2 className="b-h2">{t('stepsHeading')}</h2>

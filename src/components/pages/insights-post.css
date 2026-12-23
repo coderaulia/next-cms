@@ -11,3 +11,10 @@
   .b-site .pg-insights-post .in-body { grid-template-columns: minmax(0, 1fr); }
   .b-site .pg-insights-post .in-side { position: static; }
 }
+.b-site .pg-insights-post .in-design { padding: 14px 14px 16px; gap: 8px; }
+.b-site .pg-insights-post .in-design img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 14px; }
+.b-site .pg-insights-post .in-design > :not(:first-child) { margin-inline: 10px; }
+.b-site .pg-insights-post .in-design h2 { margin-top: 8px; }
+.b-site .pg-insights-post .in-design__go { display: flex; flex-wrap: wrap; gap: 0 22px; }
+/* Taller than a short screen, so it scrolls with the page there. */
+@media (max-height: 980px) { .b-site .pg-insights-post .in-side { position: static; } }

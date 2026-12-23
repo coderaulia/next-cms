@@ -122,6 +122,7 @@ Public pages use one brand kit. Read these before changing a public page:
 - `src/app/brand.css` — the kit: tones (`data-tone="violet|coral|mango|sky|pink|plum|ink|magenta|lilac|paper|white"`), type, shadows, buttons, pills, hero with cut-out, bands, cards, header and footer. All classes start with `b-` and work inside `.b-site`
 - `src/components/brand/index.tsx` — `Action` (every call to action, with tracking), `HeroCut`, `Closing`, `useWhatsApp()` (builds WhatsApp links from the CMS contact settings; never hard-code the number)
 - `src/config/offers.ts` — starting prices and product links used across pages
+- `src/config/spotlight.ts` — the five featured templates and their copy (both languages), shown by `TemplateSpotlight` on home, service, website development and portfolio, and as one card on blog posts. Each needs a preview picture and a short clip in `public/templates-static/previews/<slug>.mp4`
 - `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
 - `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links
 

@@ -1,0 +1,25 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { getTemplateMetadata } from '@/components/templates/registry';
+import { spotlightClip, spotlightDesigns, spotlightFor } from '@/config/spotlight';
+
+const inPublic = (path: string) => existsSync(join(process.cwd(), 'public', path));
+
+describe('template spotlight', () => {
+  it('features five different templates that exist, each with a picture and a clip', () => {
+    expect(new Set(spotlightDesigns.map((design) => design.slug)).size).toBe(5);
+    for (const design of spotlightDesigns) {
+      expect(getTemplateMetadata(design.slug)?.previewImage).toBe(design.image);
+      expect(inPublic(design.image)).toBe(true);
+      expect(inPublic(spotlightClip(design.slug))).toBe(true);
+    }
+  });
+
+  it('keeps showing the same design for the same post', () => {
+    expect(spotlightFor('post-1')).toBe(spotlightFor('post-1'));
+    expect(spotlightFor('')).toBe(spotlightDesigns[0]);
+  });
+});

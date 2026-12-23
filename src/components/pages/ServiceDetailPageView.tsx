@@ -3,6 +3,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { Action, Closing, Corners, HeroCut, useWhatsApp } from '@/components/brand';
+import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import { million, servicePages, type ServicePageConfig } from '@/config/service-pages';
 import { isServiceDetailPageId } from '@/config/site-profile';
@@ -189,6 +190,13 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
             </Link>
           ))}
         </div>
+        {config.relatedAll ? (
+          <div>
+            <Action href={config.relatedAll.href} track={`Service related: ${page.title}`} className="b-link">
+              {config.relatedAll.label}
+            </Action>
+          </div>
+        ) : null}
         {projects.length > 0 ? (
           <div className="sv-work">
             <h3 className="b-h4">More work like this</h3>
@@ -203,6 +211,8 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
           </div>
         ) : null}
       </section>
+
+      {config.spotlight ? <TemplateSpotlight place={`Service ${config.noun}`} first={config.spotlight} /> : null}
 
       {steps.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.stepsTone}>

@@ -2,6 +2,7 @@ import type { Tone } from '@/components/brand';
 
 import { productPrices, servicePricesMillion } from './offers';
 import type { ServiceDetailPageId } from './site-profile';
+import type { SpotlightSlug } from './spotlight';
 
 // What the five service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
 
@@ -34,6 +35,10 @@ export type ServicePageConfig = {
   quote?: boolean;
   relatedHeading: string;
   related: ServiceRelatedItem[];
+  /** A link under the related cards. */
+  relatedAll?: { label: string; href: string };
+  /** Shows the five featured templates, starting with this one. */
+  spotlight?: SpotlightSlug;
   faqHeading: string;
   faq: Array<{ question: string; answer: string }>;
 };
@@ -88,15 +93,16 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         position: 'center 72%'
       },
       {
-        title: 'Prefer a ready design?',
-        text: 'Browse our website templates and tell us which one feels like you.',
-        note: 'Browse templates',
-        href: '/templates',
-        image: '/templates-static/previews/lumen-studio.jpg',
-        alt: 'Lumen website template',
-        position: 'top'
+        title: 'Greenretech',
+        text: 'An online shop for wood pellets, made for export inquiries.',
+        note: 'See client work',
+        href: '/portfolio/greenretech',
+        image: '/portfolio/Greenretech.jpg',
+        alt: 'Greenretech website',
+        position: 'center 55%'
       }
     ],
+    spotlight: 'semalam',
     faqHeading: 'Before you ask for a quote.',
     faq: [
       startingPrice,
@@ -124,10 +130,11 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
     ],
     relatedHeading: 'Find a look you like.',
     related: [
+      templateCard('Satu Seragam', 'Shoppers see their own name on the shirt before they order.', 'satu-seragam'),
       templateCard('BDO.CLTH', 'Bold streetwear, big product photos.', 'bdo-clth'),
-      templateCard('Javanesa', 'Warm and natural, made for beauty products.', 'javanesa'),
       templateCard('Toko Meubel Rahayu', 'Calm rooms and clear collections for furniture.', 'toko-meubel-rahayu', 'toko-meubel-rahayu-card')
     ],
+    relatedAll: { label: 'See all designs', href: '/templates' },
     faqHeading: 'What shop owners ask us.',
     faq: [
       {
