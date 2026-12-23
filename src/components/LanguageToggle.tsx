@@ -2,20 +2,21 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 
-import { usePathname, useRouter } from '@/i18n/navigation';
+import { getPathname, usePathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 
-// Minimal EN / ID segmented control. Switches locale on the *current* path
-// (locale-agnostic pathname from next-intl), so /about <-> /id/about.
+// Minimal EN / ID segmented control for the *current* path, so /about <-> /id/about.
+// It loads the page anew: the language, header and footer live in the root layout, which a
+// client-side navigation never renders again. The forced prefix (/en/about) makes the proxy
+// remember the choice and redirect to the clean address.
 export function LanguageToggle() {
   const t = useTranslations('common');
   const locale = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
 
   const switchTo = (next: string) => {
     if (next === locale) return;
-    router.replace(pathname, { locale: next });
+    window.location.assign(getPathname({ href: pathname, locale: next, forcePrefix: true }) + window.location.search);
   };
 
   return (

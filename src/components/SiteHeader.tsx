@@ -23,6 +23,14 @@ type SiteHeaderProps = {
   settings: SiteSettings;
 };
 
+// Keeps an open panel inside the window, whichever menu it belongs to.
+function keepOnScreen(panel: HTMLDivElement | null) {
+  if (!panel) return;
+  panel.style.marginLeft = '';
+  const overflow = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 24);
+  if (overflow > 0) panel.style.marginLeft = `${-overflow}px`;
+}
+
 const DEFAULT_LOGO = '/brand/vanaila-logo.png';
 
 export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
@@ -34,16 +42,17 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
   const [collapsed, setCollapsed] = useState(false);
   // Menus remember the page they were opened on, so following a link closes them.
   const [menuOn, setMenuOn] = useState<string | null>(null);
-  const [productsOn, setProductsOn] = useState<string | null>(null);
+  // One value for all dropdowns, so opening one always closes the others.
+  const [dropdown, setDropdown] = useState<{ page: string; index: number } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  const productsRef = useRef<HTMLDivElement>(null);
   const menuOpen = menuOn === pathname;
-  const productsOpen = productsOn === pathname;
+  const openIndex = dropdown?.page === pathname ? dropdown.index : -1;
 
   const brandName = siteName.endsWith('.') ? siteName.slice(0, -1) : siteName;
   const brandLogo = settings.branding.headerLogo || settings.organizationLogo || DEFAULT_LOGO;
   const notes = t.raw('productNotes') as Record<string, string>;
+  const overview = t.raw('overview') as Record<string, string>;
   const translated = t.raw('links') as Record<string, string>;
   const { productLinks } = siteProfile.navigation;
 
@@ -57,12 +66,20 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
   }, [navItems, productLinks, settings.navigation.headerLinks]);
 
   const labelFor = (link: NavItem) => (locale === 'en' ? link.label : translated[link.href] || link.label);
+  // "/products" reads "All products" as a link, but its menu is just "Products".
+  const menuLabel = (link: NavItem) => labelFor(link.href === '/products' ? { ...link, href: '#products' } : link);
+  // The menu name is a button, so its own page is listed first unless the menu already has it.
+  const menuItems = (link: NavItem) => {
+    const children = (link.children ?? []).filter((child) => child.enabled !== false);
+    const isPage = link.href.startsWith('/') && !children.some((child) => child.href === link.href);
+    return isPage ? [{ href: link.href, label: link.label, overview: true }, ...children] : children;
+  };
 
   // "Book Consultation" to /contact is the CMS default; until someone sets their own button, offer WhatsApp.
   const { headerCtaHref, headerCtaLabel } = settings.navigation;
   const customCta = Boolean(headerCtaHref) && !(headerCtaHref === '/contact' && headerCtaLabel === 'Book Consultation');
   const cta = customCta
-    ? { href: headerCtaHref, label: headerCtaLabel }
+    ? { href: headerCtaHref, label: locale === 'en' ? headerCtaLabel : t('contactUs') }
     : { href: whatsApp(t('chatMessage')), label: t('chat') };
 
   useEffect(() => {
@@ -92,22 +109,27 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
   }, [links, locale]);
 
   useEffect(() => {
-    if (!menuOpen && !productsOpen) return;
+    if (!menuOpen && openIndex < 0) return;
     const close = () => {
       setMenuOn(null);
-      setProductsOn(null);
+      setDropdown(null);
     };
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && close();
-    const onDown = (event: MouseEvent) => {
-      if (productsOpen && !productsRef.current?.contains(event.target as Node)) setProductsOn(null);
+    // Closes the dropdown when a click or the keyboard focus goes anywhere outside the menus.
+    const onLeave = (event: Event) => {
+      if (!(event.target as Element).closest?.('.b-menu')) setDropdown(null);
     };
     document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onDown);
+    document.addEventListener('mousedown', onLeave);
+    document.addEventListener('focusin', onLeave);
+    window.addEventListener('resize', close);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('mousedown', onLeave);
+      document.removeEventListener('focusin', onLeave);
+      window.removeEventListener('resize', close);
     };
-  }, [menuOpen, productsOpen]);
+  }, [menuOpen, openIndex]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -116,15 +138,13 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
     };
   }, [menuOpen]);
 
-  const productItems = (children: NavItem[]) =>
-    children
-      .filter((child) => child.enabled !== false)
-      .map((child) => (
-        <Link key={child.href} href={child.href} className="b-menu__item">
-          <strong>{labelFor(child)}</strong>
-          {notes[child.href] ? <span>{notes[child.href]}</span> : null}
-        </Link>
-      ));
+  const itemLinks = (items: (NavItem & { overview?: boolean })[]) =>
+    items.map((item) => (
+      <Link key={item.href} href={item.href} className="b-menu__item" onClick={() => setDropdown(null)}>
+        <strong>{(item.overview && overview[item.href]) || labelFor(item)}</strong>
+        {notes[item.href] ? <span>{notes[item.href]}</span> : null}
+      </Link>
+    ));
 
   return (
     <>
@@ -137,20 +157,27 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
         </Link>
 
         <nav ref={navRef} className="b-nav" aria-label={t('main')}>
-          {links.map((link) =>
+          {links.map((link, index) =>
             link.children?.length ? (
-              <div key={link.label} ref={productsRef} className="b-menu">
+              <div key={link.label} className="b-menu">
                 <button
                   type="button"
-                  aria-expanded={productsOpen}
-                  onClick={() => setProductsOn(productsOpen ? null : pathname)}
+                  aria-expanded={openIndex === index}
+                  onClick={() => setDropdown(openIndex === index ? null : { page: pathname, index })}
                 >
-                  {labelFor(link)}
+                  {menuLabel(link)}
                   <svg width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true">
                     <path d="M1 1l4.5 4.5L10 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
-                {productsOpen ? <div className="b-menu__panel">{productItems(link.children)}</div> : null}
+                {openIndex === index ? (
+                  <div
+                    ref={keepOnScreen}
+                    className={`b-menu__panel${menuItems(link).length < 5 ? ' b-menu__panel--short' : ''}`}
+                  >
+                    {itemLinks(menuItems(link))}
+                  </div>
+                ) : null}
               </div>
             ) : (
               <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined}>
@@ -198,8 +225,9 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
           <nav aria-label={t('main')}>
             {links.map((link) =>
               link.children?.length ? (
-                <div key={link.label} className="b-sheet__products">
-                  {productItems(link.children)}
+                <div key={link.label} className="b-sheet__group">
+                  <p>{menuLabel(link)}</p>
+                  <div className="b-sheet__items">{itemLinks(menuItems(link))}</div>
                 </div>
               ) : (
                 <Link key={link.href} href={link.href} className="b-sheet__link">

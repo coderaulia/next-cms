@@ -610,6 +610,7 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "chat": "Chat on WhatsApp",
+    "contactUs": "Contact us",
     "chatMessage": "Hi Vanaila, I have a question.",
     "productNotes": {
       "/products": "Compare them side by side",
@@ -636,6 +637,10 @@
       "/custom-business-tools": "Custom business tools",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email"
+    },
+    "overview": {
+      "/service": "All services",
+      "/portfolio": "All projects"
     }
   }
 }

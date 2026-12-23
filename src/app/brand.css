@@ -201,13 +201,17 @@ a.b-row:hover { padding-left: 10px; }
 .b-menu > button svg { transition: transform .2s; }
 .b-menu > button[aria-expanded='true'] svg { transform: rotate(180deg); }
 .b-menu__panel { position: absolute; top: calc(100% + 14px); left: -24px; width: min(620px, 80vw); display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding: 16px; border-radius: 24px; background: #fff; color: var(--b-ink); box-shadow: var(--b-card-up); white-space: normal; }
+.b-menu__panel--short { width: 320px; grid-template-columns: 1fr; }
 .b-site .b-menu__item { display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 0 !important; padding: 11px 16px !important; border-radius: 14px; text-decoration: none; color: inherit; }
 .b-menu__item:hover { background: var(--b-lilac); }
 .b-menu__item strong { font-size: 18px; letter-spacing: -.015em; }
 .b-menu__item span { font-size: 15px; color: #54486e; font-weight: 400; }
 .b-site .b-burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .b-sheet { position: fixed; inset: 0; z-index: 99; overflow-y: auto; padding: calc(var(--b-head) + 12px) var(--b-x) 40px; background: #fff; color: var(--b-ink); }
-.b-sheet__products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px; margin: 0 -16px 12px; padding: 8px 0; }
+.b-sheet__group { border-top: 1px solid rgba(29, 19, 51, .16); padding: 15px 0 10px; }
+.b-site .b-sheet__group > p { font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
+.b-sheet__items { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 4px; margin: 4px -16px 0; }
+.b-sheet nav > :first-child { border-top: 0; }
 .b-site .b-sheet__link { display: block; padding: 15px 0; border-top: 1px solid rgba(29, 19, 51, .16); font-size: 26px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; color: inherit; }
 .b-sheet .b-lang { margin-top: 24px; }
 .b-header.is-collapsed .b-nav { position: absolute; visibility: hidden; pointer-events: none; }

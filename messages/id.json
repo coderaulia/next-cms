@@ -610,6 +610,7 @@
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
     "chat": "Chat WhatsApp",
+    "contactUs": "Hubungi kami",
     "chatMessage": "Halo Vanaila, saya mau bertanya.",
     "productNotes": {
       "/products": "Bandingkan semuanya",
@@ -636,6 +637,10 @@
       "/custom-business-tools": "Aplikasi internal",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
+    },
+    "overview": {
+      "/service": "Semua layanan",
+      "/portfolio": "Semua proyek"
     }
   }
 }
