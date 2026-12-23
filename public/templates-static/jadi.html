@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadi: sebut saja, jadi</title>
+<meta name="description" content="AI untuk urusan apa pun. Tulis yang kamu mau, lihat baloknya menyusun diri.">
+<meta name="theme-color" content="#FFC21A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@500;700&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), contoh permintaan dan jawabannya (section), harga, email. Susunan balok digambar langsung oleh browser; sambungkan kolom isian ke layanan AI yang sebenarnya. -->
+<style>
+:root{--x:clamp(18px,3.4vw,56px);--bg:#FFC21A;--wd:#FF6A1F;--ink:#1B1206}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);transition:background-color .9s}
+body{margin:0;font:500 20px/1.4 Gabarito,Arial,sans-serif;color:var(--ink);transition:color .5s}
+h1,h2,p{margin:0}h1,h2{font-family:"Bagel Fat One",Gabarito,sans-serif;font-weight:400;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#stage{position:fixed;inset:0;z-index:1;overflow:hidden}
+#wd{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-family:"Bagel Fat One",sans-serif;color:var(--wd);white-space:nowrap;line-height:.8;transition:color .9s,opacity .25s;user-select:none;-webkit-user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#c:active{cursor:grabbing}
+.top{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px var(--x);pointer-events:none}
+.top a{pointer-events:auto;text-decoration:none;font-weight:700;padding:8px 0}
+.top .logo{font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:36px;line-height:1}
+.top nav{display:flex;gap:26px}.top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+main{position:relative;z-index:2;pointer-events:none;transition:opacity .3s}
+main section{height:100vh;height:100svh;position:relative}
+.say{position:absolute;left:var(--x);bottom:128px;width:min(400px,31vw);background:#fff;color:#1B1206;border-radius:26px;padding:22px 24px 24px;box-shadow:0 10px 0 rgba(0,0,0,.16);opacity:0;transition:opacity .35s}
+section.on .say,#own.on{opacity:1}
+.say h1{font-size:clamp(40px,4.1vw,66px)}.say h2{font-size:clamp(28px,2.5vw,42px)}
+.say p{margin-top:12px}.say a{pointer-events:auto;font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+.r .say{left:auto;right:var(--x)}
+.own main{opacity:0}
+#own{position:fixed;z-index:3;pointer-events:none}#own.on{pointer-events:auto}
+.ask{position:fixed;z-index:5;left:50%;bottom:24px;transform:translateX(-50%);width:min(760px,calc(100vw - 2*var(--x)));display:flex;background:#fff;color:#1B1206;border-radius:26px;padding:8px;box-shadow:0 10px 0 rgba(0,0,0,.16)}
+.ask input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0 18px;height:64px;font-weight:700;font-size:clamp(20px,2vw,28px)}
+.ask input::placeholder{color:#6d6458;opacity:1}
+.ask:focus-within{outline:4px solid var(--ink)}
+.ask button{border:0;border-radius:19px;background:#1B1206;color:#fff;font-family:"Bagel Fat One",sans-serif;font-size:24px;padding:0 26px;min-height:64px}.ask button:hover{background:#E5322D}
+.cr{font-size:16px;margin-top:16px!important}
+@media(max-width:860px){.say,.r .say{left:var(--x);right:var(--x);width:auto;bottom:112px;max-width:560px;padding:16px 18px 18px;border-radius:22px}.say p{margin-top:8px;font-size:18px;line-height:1.35}#wd{top:33%}.top nav a:first-child{display:none}.ask{bottom:16px;border-radius:22px}.ask input{height:56px;padding:0 12px}.ask button{min-height:56px;font-size:20px;padding:0 18px;border-radius:15px}}
+@media(max-height:560px) and (min-width:600px){.say{bottom:110px}.say p{font-size:16px}.say h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="wd" aria-hidden="true">JADI</div><canvas id="c" role="img" aria-label="Balok warna-warni yang menyusun diri"></canvas></div>
+<header class="top"><a class="logo" href="#s0">jadi</a><nav aria-label="Menu utama"><a href="#s1">Contoh</a><a href="#s5">Harga</a><a href="#s6">Kontak</a></nav></header>
+<main id="m">
+<section id="s0"><div class="say"><h1>Sebut saja. Jadi.</h1><p>AI untuk urusan apa pun. Tulis maumu di bawah, lihat baloknya menyusun diri.</p></div></section>
+<section id="s1" class="r"><div class="say"><h2>“Undangan ulang tahun Raka, yang lucu.”</h2><p>Raka mau tiup tujuh lilin. Sabtu jam empat, di rumah. Kadonya boleh nyusul.</p></div></section>
+<section id="s2"><div class="say"><h2>“Liburan dua hari, uangku cuma sejuta.”</h2><p>Naik feri jam tujuh. Tidur di rumah warga. Makan ikan bakar. Sisa Rp180.000 buat kelapa muda.</p></div></section>
+<section id="s3" class="r"><div class="say"><h2>“Halaman jualan buat kue ibuku.”</h2><p>Dua belas kue, fotonya rapi, harganya jelas, pesannya lewat WhatsApp. Ibu tinggal manggang.</p></div></section>
+<section id="s4"><div class="say"><h2>“Surat resign yang tidak bikin bos sakit hati.”</h2><p>Pak Hadi, terima kasih untuk empat tahunnya. Hari terakhir saya 30 Juni. Meja sudah bersih, termasuk stok mi instannya.</p></div></section>
+<section id="s5" class="r"><div class="say"><h2>“Terus bayarnya berapa?”</h2><p>Dua puluh permintaan sebulan gratis. Kalau ketagihan, Rp49.000 sebulan, sepuasnya. <a data-wa="Halo Jadi, saya mau langganan Rp49.000 sebulan.">Langganan</a></p></div></section>
+<section id="s6"><div class="say"><h2>Giliranmu.</h2><p>Tulis apa saja di bawah. Namamu juga bisa. Atau <a data-wa="Halo Jadi, saya mau tanya.">ngobrol di WhatsApp</a>.</p><p class="cr">© <span id="year"></span> Jadi, halo@jadi.example. Nama dan harga adalah contoh. Template oleh Vanaila Digital</p></div></section>
+</main>
+<div class="say" id="own" aria-live="polite"><h2 id="ot"></h2><p><span id="on"></span> <a id="ow" target="_blank" rel="noopener">Minta yang sungguhan</a></p></div>
+<form class="ask" id="f"><input id="q" maxlength="40" aria-label="Mau dibuatkan apa?" placeholder="kucing, pizza, namamu" autocomplete="off" enterkeyhint="go"><button>Jadikan</button></form>
+<script>
+(function(){
+const WA='6281200000000',$=s=>document.querySelector(s),wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});$('#year').textContent=new Date().getFullYear();
+
+/* ---------- bahan balok ---------- */
+const K={r:0xE5281F,y:0xFFC400,b:0x1763E6,g:0x1FA649,G:0x0E7A37,w:0xFAF7F0,k:0x23201F,o:0xFF7A00,p:0xFF7FB2,P:0xFFC2DA,n:0x7A4322,N:0x55290F,s:0x7CCBFF,S:0x2F9BF0,t:0xF0C98A,c:0xFFEFC9,l:0xB8BEC8,v:0x7A3FF0};
+function M(){const m=new Map(),k=(x,y,z)=>(x+64)|((y+8)<<8)|((z+64)<<16),o={m,set(x,y,z,c){x=Math.round(x);y=Math.round(y);z=Math.round(z);if(c!=null)m.set(k(x,y,z),[x,y,z,typeof c==='function'?c(x,y,z):c])},has:(x,y,z)=>m.has(k(x,y,z)),
+ box(a,b,c,d,e,f,q){for(let x=a;x<=d;x++)for(let y=b;y<=e;y++)for(let z=c;z<=f;z++)o.set(x,y,z,q)},
+ cyl(cx,cz,r,a,b,q){for(let y=a;y<=b;y++){const R=typeof r==='function'?r(y):r;for(let x=Math.floor(cx-R);x<=cx+R+1;x++)for(let z=Math.floor(cz-R);z<=cz+R+1;z++)if((x-cx)**2+(z-cz)**2<=R*R)o.set(x,y,z,q)}},
+ ball(cx,cy,cz,r,q,sy=1){for(let x=Math.floor(cx-r);x<=cx+r+1;x++)for(let y=Math.floor(cy-r*sy);y<=cy+r*sy+1;y++)for(let z=Math.floor(cz-r);z<=cz+r+1;z++)if((x-cx)**2+((y-cy)/sy)**2+(z-cz)**2<=r*r&&y>=0)o.set(x,y,z,q)}};return o}
+let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+/* huruf 5x7, tiap angka satu kolom */
+const FT={A:'7e1111117e',B:'7f49494936',C:'3e41414122',D:'7f4141221c',E:'7f49494941',F:'7f09090901',G:'3e4149497a',H:'7f0808087f',I:'417f41',J:'2040413f01',K:'7f08142241',L:'7f40404040',M:'7f020c027f',N:'7f0408107f',O:'3e4141413e',P:'7f09090906',Q:'3e4151215e',R:'7f09192946',S:'4649494931',T:'01017f0101',U:'3f4040403f',V:'1f2040201f',W:'3f4038403f',X:'6314081463',Y:'0708700807',Z:'6151494543',0:'3e4141413e',1:'427f40',2:'4261514946',3:'2141454b31',4:'1814127f10',5:'2745454539',6:'3c4a494930',7:'0171090503',8:'3649494936',9:'064949291e','!':'5f','?':'0201510906','.':'40','-':'080808','&':'3649552250'};
+function letters(m,t,y0,z0,dz,col){const g=[...t].map(c=>c===' '?'0000':FT[c]).filter(Boolean);let w=g.reduce((a,s)=>a+s.length/2+1,-1),x=-Math.floor(w/2);g.forEach((s,i)=>{for(let j=0;j<s.length;j+=2){const b=parseInt(s.substr(j,2),16);for(let r=0;r<7;r++)if(b>>r&1)for(let z=0;z<dz;z++)m.set(x+j/2,y0+6-r,z0+z,col(i))}x+=s.length/2+1})}
+const POP=[K.r,K.y,K.b,K.g,K.o,K.p,K.w,K.v];
+function text(t,cols){t=t.toUpperCase().normalize('NFD').replace(/[^A-Z0-9!?.& -]/g,'').replace(/\s+/g,' ').trim();if(!t)return null;const L=[];t.split(' ').forEach(w=>{while(w.length>8){L.push(w.slice(0,7));w=w.slice(7)}const l=L[L.length-1];if(l&&(l+' '+w).length<=7)L[L.length-1]=l+' '+w;else L.push(w)});const m=M(),R=L.slice(0,4);let i=0;R.forEach((l,k)=>{letters(m,l,(R.length-1-k)*9+1,-2,4,j=>(cols||POP)[(i+j)%(cols||POP).length]);i+=l.length});let a=99,b=-99;m.m.forEach(v=>{a=Math.min(a,v[0]);b=Math.max(b,v[0])});m.box(a-1,0,-4,b+1,0,3,K.w);m.flat=1;return m}
+/* gambar emoji dibaca sebagai titik warna lalu ditebalkan */
+function pic(e){const n=26,q=9,c=document.createElement('canvas');c.width=c.height=n*q;const g=c.getContext('2d',{willReadFrequently:true});g.textAlign='center';g.textBaseline='middle';g.font=`${n*q*.8}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.fillText(e,n*q/2,n*q*.53);const d=g.getImageData(0,0,n*q,n*q).data,m=M();let low=99,cnt=0,hue=0;const P=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){let R=0,G=0,B=0,A=0;for(let j=0;j<q;j+=2)for(let i=0;i<q;i+=2){const o=((y*q+j)*n*q+x*q+i)*4,a=d[o+3];R+=d[o]*a;G+=d[o+1]*a;B+=d[o+2]*a;A+=a}if(A/25>120){const z=v=>Math.round(cl(((v/A)-128)*1.08+128,0,255)/17)*17;const r=z(R),gg=z(G),b=z(B);hue=Math.max(hue,Math.abs(r-b),Math.abs(r-gg));P.push([x-n/2,n-y,r<<16|gg<<8|b]);low=Math.min(low,n-y);cnt++}}if(cnt<60||(hue<20&&cnt<150))return null;P.forEach(([x,y,c])=>{for(let z=-2;z<3;z++)m.set(x,y-low,z,c)});m.flat=1;return m}
+
+const MD={
+roket(){const m=M(),R=y=>y<17?4.6:4.6*Math.sqrt(Math.max(0,1-((y-17)/11)**2));m.cyl(0,0,2.7,3,4,K.k);m.cyl(0,0,R,5,27,(x,y,z)=>{const d=x*x+(y-15)**2;if(z>2){if(d<4.6)return K.S;if(d<10.5)return K.y}return y>20?K.r:y===8||y===9?K.b:K.w});for(let y=2;y<=13;y++)for(let r=4;r<=4+(13-y)*.62;r++)if(y>1+(r-4)*.55)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){m.set(a*r,y,b*r,K.r)}m.cyl(0,0,y=>1.2+y*.45,0,2,(x,y,z)=>x*x+z*z<2?K.y:K.o);for(let i=0;i<15;i++){const a=i/15*TAU,r=5.5+rn()*4.5;m.ball(Math.cos(a)*r,.4+rn(),Math.sin(a)*r,1.5+rn()*1.5,rn()<.25?K.l:K.w)}return m},
+kue(){const m=M();m.cyl(0,0,12.3,0,0,K.s);const dr=(R,a,b,c1,c2)=>m.cyl(0,0,R,a,b,(x,y,z)=>{const t=Math.atan2(z,x);return y>b-1.6-1.4*Math.sin(t*9)-.8*Math.sin(t*4+1)?c2:(rn()<.05?POP[Math.floor(rn()*6)]:c1)});dr(10,1,7,K.p,K.w);dr(6.6,8,13,K.N,K.P);for(let i=0;i<12;i++){const a=i/12*TAU;m.ball(Math.cos(a)*8.6,8.4,Math.sin(a)*8.6,1.1,K.r)}for(let i=0;i<7;i++){const a=i/7*TAU+.2,x=Math.round(Math.cos(a)*4.4),z=Math.round(Math.sin(a)*4.4);for(let y=14;y<18;y++)m.set(x,y,z,y%2?K.w:POP[i%6]);m.set(x,18,z,K.y);m.set(x,19,z,K.o)}return m},
+pulau(){const m=M();m.cyl(0,0,14,0,0,(x,y,z)=>Math.sin(x*.9+z*.6)>.72?K.s:K.S);m.cyl(-1,-1,10,1,1,K.t);m.cyl(-1,-1,8,2,2,K.t);m.cyl(-3,-3,5,3,3,(x,y,z)=>(x+z)%3?K.g:K.G);const palm=(px,pz,h,lx,lz)=>{let tx,tz;for(let y=3;y<h;y++){const t=(y-3)/(h-3);tx=px+lx*t*t;tz=pz+lz*t*t;m.set(tx,y,tz,y%3?K.n:K.N);m.set(tx+1,y,tz,y%3?K.n:K.N)}for(let i=0;i<9;i++){const a=i/9*TAU;for(let t=0;t<8;t+=.5){const y=h+1.4*Math.sin(t*.55)-(t*t)*.075;for(const w of t>1&&t<6?[0,.9]:[0])m.set(tx+Math.cos(a)*t-Math.sin(a)*w,y,tz+Math.sin(a)*t+Math.cos(a)*w,i%2?K.g:K.G)}}m.ball(tx+1,h-1,tz+1,1.1,K.N);m.ball(tx-1,h-1,tz+1,1.1,K.N)};palm(-4,-4,19,5,1);palm(-6,-1,12,-4,2);for(let y=2;y<9;y++)m.set(5,y,4,K.w);for(let y=0;y<3;y++)m.cyl(5,4,4.6-y*1.6,8+y,8+y,(x,yy,z)=>Math.floor((Math.atan2(z-4,x-5)/TAU+.5)*8)%2?K.r:K.w);m.box(3,2,6,7,2,7,K.y);for(let x=-7;x<=-1;x++)for(let z=9;z<=11;z++){m.set(x,1,z,K.r);if(z!==10||x===-7||x===-1)m.set(x,2,z,K.w)}return m},
+toko(){const m=M();m.box(-12,0,-8,12,0,10,(x,y,z)=>z>5?((x+z)&1?K.l:K.w):K.g);m.box(-8,1,-6,8,11,4,K.c);m.box(-8,1,4,8,2,4,K.o);m.box(-1,4,4,6,8,4,K.s);m.box(-1,6,4,6,6,4,(x)=>x%3?K.s:K.w);m.box(-6,1,4,-3,7,4,K.b);m.set(-3,4,5,K.y);for(let x=-9;x<=9;x++)for(let z=5;z<9;z++)m.set(x,12-Math.floor((z-4)*.75),z,Math.floor((x+9)/2)%2?K.w:K.r);m.box(-9,12,-7,9,12,4,K.r);m.box(-10,13,2,10,22,3,K.b);m.box(-10,13,4,10,13,4,K.y);m.box(-10,22,4,10,22,4,K.y);letters(m,'KUE',14,4,1,()=>K.y);m.box(0,1,6,5,2,8,K.n);for(let x=0;x<6;x++)for(let z=6;z<9;z++)m.set(x,3,z,[K.o,K.p,K.y][(x>>1)%3]);for(const x of[-11,11]){m.box(x,1,7,x,3,7,K.n);m.ball(x,5.4,7,2.2,(a,b)=>b%2?K.g:K.G)}return m},
+surat(){const m=M();m.box(-13,0,-1,13,17,1,K.c);for(let x=-13;x<=13;x++)for(let y=0;y<=17;y++){const f=17-(13-Math.abs(x))*.72;if(y>=f)m.set(x,y,2,y-f<1.05?K.l:K.w);else if(y<=(13-Math.abs(x))*.62&&(13-Math.abs(x))*.62-y<1)m.set(x,y,1,K.t);if(y===0||y===17||Math.abs(x)===13)m.set(x,y,0,(x+y+40)%6<3?K.b:K.w)}for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++){const a=x/4.4,b=(y-.4)/4.4;if((a*a+b*b-1)**3-a*a*b*b*b<.0)for(let z=2;z<5;z++)m.set(x,y+8,z,K.r)}m.flat=1;return m},
+harga(){const m=text('RP0',[K.w,K.w,K.y]);return m},
+hati(){const m=M(),s=10;for(let x=-13;x<=13;x++)for(let y=-12;y<=13;y++)for(let z=-8;z<=8;z++){const a=x/s,b=y/s,c=z/s;if((a*a+2.25*c*c+b*b-1)**3-a*a*b**3-.1125*c*c*b**3<0)m.set(x,y+11,z,x>-8&&x<-3&&y>5&&y<9&&z>0?K.P:(rn()<.05?K.p:K.r))}return m}};
+const DICT='kucing,kocheng,meong🐱 anjing🐶 sapi🐮 ayam🐔 bebek🦆 ikan🐟 paus🐳 gajah🐘 singa🦁 harimau,macan🐯 monyet🐵 panda🐼 kelinci🐰 katak,kodok🐸 babi🐷 naga🐲 dinosaurus,dino🦖 kupu🦋 lebah🐝 burung🐦 penguin🐧 kura🐢 gurita🐙 kepiting🦀 ular🐍 kuda🐴 beruang🐻 pizza🍕 burger🍔 donat🍩 es,eskrim🍦 mie,mi,bakmi,ramen,bakso🍜 nasi🍚 sate🍢 kopi☕ teh🍵 telur🍳 roti🍞 pisang🍌 apel🍎 jeruk🍊 semangka🍉 stroberi🍓 nanas🍍 mangga🥭 alpukat🥑 cabai,cabe,sambal🌶️ jagung🌽 udang🦐 permen🍬 coklat,cokelat🍫 mobil🚗 motor🛵 sepeda🚲 bus🚌 kereta🚂 pesawat✈️ kapal⛵ truk🚚 traktor🚜 helikopter🚁 rumah🏠 kantor,gedung🏢 kampus,sekolah🏫 masjid🕌 gereja⛪ istana,kastil🏰 gunung,volkano🌋 pohon🌳 bunga,mawar🌹 kaktus🌵 matahari🌞 bulan🌙 bintang⭐ pelangi🌈 api🔥 awan☁️ salju⛄ hujan☔ bumi,dunia🌍 bola,futsal⚽ basket🏀 gitar🎸 piano🎹 musik,lagu🎵 drum🥁 game,main🎮 buku,novel📚 pensil,tulisan✏️ gambar,lukisan,desain🎨 kamera,foto📷 film🎬 hp,telepon,aplikasi📱 laptop,komputer,website💻 robot,ai🤖 lampu,ide💡 jam,jadwal⏰ kado,hadiah🎁 balon🎈 mahkota,raja👑 cincin,lamaran💍 sepatu👟 baju,kaos👕 topi🎩 tas👜 kacamata🕶️ payung☂️ kunci🔑 uang,duit,gaji,kaya💰 dokter,obat,sehat💊 hantu👻 alien👽 monster👾 badut🤡 bayi👶 nenek👵 senyum,bahagia,senang😀 cinta❤️ piala,juara🏆 roket 🚀'.split(' ');
+const EM={};DICT.forEach(s=>{const i=s.search(/\p{Extended_Pictographic}/u);if(i>0)s.slice(0,i).split(',').forEach(w=>EM[w]=s.slice(i))});
+const OWN={roket:'roket',kue:'kue',tart:'kue',ultah:'kue',undangan:'kue',ulang:'kue',liburan:'pulau',pulau:'pulau',pantai:'pulau',bali:'pulau',toko:'toko',warung:'toko',jualan:'toko',bisnis:'toko',usaha:'toko',surat:'surat',email:'surat',resign:'surat',lamaran:'surat',hati:'hati',cinta:'hati',sayang:'hati',pacar:'hati'};
+function find(t){const e=t.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic})*/u);if(e){const m=pic(e[0]);if(m)return[m,'']}for(const w of t.toLowerCase().split(/[^a-z]+/)){const b=[w,w.replace(/(ku|mu|nya)$/,'')];for(const x of b){if(OWN[x])return[MD[OWN[x]](),x];if(EM[x]){const m=pic(EM[x]);if(m)return[m,x]}}}return[text(t)||text('?'),'']}
+
+/* ---------- WebGL ---------- */
+const N=6400,GR=52,c=$('#c'),gl=c.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+const HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler3D;precision highp sampler2DShadow;
+`,MOVE=`in vec3 p;in vec3 n;in vec4 A;in vec4 B;in vec2 Q;uniform float T,D,KK;uniform vec3 KP;
+mat3 rt(vec3 a,float g){float c=cos(g),s=sin(g),t=1.-c;return mat3(t*a.x*a.x+c,t*a.x*a.y+s*a.z,t*a.x*a.z-s*a.y,t*a.x*a.y-s*a.z,t*a.y*a.y+c,t*a.y*a.z+s*a.x,t*a.x*a.z+s*a.y,t*a.y*a.z-s*a.x,t*a.z*a.z+c);}
+vec3 h3(float s){return fract(sin(vec3(s*12.9,s*78.2,s*37.7)+1.)*43758.5)*2.-1.;}
+vec3 mv(out mat3 R,out float e){e=clamp((T-Q.x)/D,0.,1.);float u=e*e*(3.-2.*e);vec3 r=h3(Q.y),a=A.xyz,b=B.xyz;vec3 p1=a+vec3(r.x*13.,9.+r.y*6.,r.z*13.),p2=b+vec3(r.z*2.5,16.+r.x*5.,r.y*2.5);float v=1.-u;vec3 q=v*v*v*a+3.*v*v*u*p1+3.*v*u*u*p2+u*u*u*b;float w=sin(3.14159*u)*4.*(r.x+1.4);
+ float sc=mix(A.w<0.?0.:1.,B.w<0.?0.:1.,smoothstep(.0,1.,u));vec3 dl=q-KP;float k=KK*exp(-dot(dl,dl)/170.);q+=(normalize(dl+.01)*11.+r*7.+vec3(0,5,0))*k;q.y=max(q.y,.0);w+=k*7.;R=rt(normalize(r+.01),w)*sc;return q;}
+`;
+const VS=HEAD+MOVE+`uniform mat4 V,L;out vec3 W,NN,l,lm;out vec4 S;out float st;flat out vec3 C;vec3 uc(float f){int i=int(abs(f));return pow(vec3(i>>16&255,i>>8&255,i&255)/255.,vec3(2.2));}
+void main(){mat3 R;float e;vec3 o=mv(R,e);W=o+R*p+vec3(0,.5,0);NN=R*n;l=p;lm=n;st=step(.5001,p.y);C=mix(uc(A.w<0.?B.w:A.w),uc(B.w<0.?A.w:B.w),smoothstep(.3,.7,e));S=L*vec4(W,1.);gl_Position=V*vec4(W,1.);}`;
+const LIGHT=`uniform sampler2DShadow SM;uniform sampler3D AO;uniform vec3 SD,EY,BG;uniform float AK,PX;
+float shd(vec4 s,float b){vec3 q=s.xyz/s.w*.5+.5;q.z-=b;float a=0.;for(int i=0;i<9;i++)a+=texture(SM,q+vec3(float(i%3-1),float(i/3-1),0)*vec3(PX*1.5,PX*1.5,0));return a/9.;}
+float occ(vec3 w){return texture(AO,(w+vec3(${GR/2}.,3.,${GR/2}.))/${GR}.).r;}
+`;
+const FS=HEAD+LIGHT+`in vec3 W,NN,l,lm;in vec4 S;in float st;flat in vec3 C;out vec4 o;
+void main(){vec3 n=normalize(NN);float ed=0.;if(st<.5){vec3 a=abs(l)*2.06;vec3 b=smoothstep(vec3(.84),vec3(1.),a)*(1.-abs(lm));ed=max(b.x,max(b.y,b.z));}
+ float d=max(dot(n,SD),0.),s=d>0.?shd(S,.0016+.002*(1.-d)):0.;float a=1.-AK*clamp(occ(W+n*1.5)*.95+occ(W+n*3.4)*.7-.10,0.,.86);
+ vec3 am=mix(BG*.55+.16,vec3(.86,.90,1.),n.y*.5+.5)*.62*a;vec3 v=normalize(EY-W),h=normalize(v+SD);float sp=pow(max(dot(n,h),0.),70.)*.55*s;float f=pow(1.-max(dot(n,v),0.),4.)*.22*a;
+ vec3 c=C*(am+vec3(1.,.95,.86)*1.32*d*s)+sp+f*(BG*.5+.5);c*=1.-ed*.20;c=c/(1.+max(c-.82,0.)*.55);o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
+const VF=HEAD+`in vec3 p;uniform mat4 V,L;out vec3 W;out vec4 S;void main(){W=p;S=L*vec4(p,1.);gl_Position=V*vec4(p,1.);}`;
+const FF=HEAD+LIGHT+`in vec3 W;in vec4 S;out vec4 o;void main(){float r=length(W.xz),s=1.-shd(S,.001);float a=clamp(occ(W+vec3(0,.9,0))*1.15,0.,1.)*AK;float k=(1.-(1.-s*.42)*(1.-a*.45))*smoothstep(62.,34.,r);o=vec4(vec3(.10,.03,.10)*k*.35,k);}`;
+const VD=HEAD+MOVE+`uniform mat4 L;void main(){mat3 R;float e;vec3 o=mv(R,e);gl_Position=L*vec4(o+R*p+vec3(0,.5,0),1.);}`,FD=HEAD+`void main(){}`;
+const AT=['p','n','A','B','Q'];let PB,PF,PD,vao,vaoF,bA,bB,bQ,cnt,smT,smF,aoT,SMS=2048;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}AT.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)-1;i>=0;i--){const q=gl.getActiveUniform(p,i).name;u[q]=gl.getUniformLocation(p,q)}return{p,u}}
+function geo(){const v=[],h=.485,q=(a,b,c,d,n)=>[a,b,c,a,c,d].forEach(x=>v.push(...x,...n));q([-h,-h,h],[h,-h,h],[h,h,h],[-h,h,h],[0,0,1]);q([h,-h,-h],[-h,-h,-h],[-h,h,-h],[h,h,-h],[0,0,-1]);q([h,-h,h],[h,-h,-h],[h,h,-h],[h,h,h],[1,0,0]);q([-h,-h,-h],[-h,-h,h],[-h,h,h],[-h,h,-h],[-1,0,0]);q([-h,h,h],[h,h,h],[h,h,-h],[-h,h,-h],[0,1,0]);q([-h,-h,-h],[h,-h,-h],[h,-h,h],[-h,-h,h],[0,-1,0]);const r=.3,t=.68,S=12;for(let i=0;i<S;i++){const a=i/S*TAU,b=(i+1)/S*TAU,A=[Math.cos(a)*r,Math.sin(a)*r],B=[Math.cos(b)*r,Math.sin(b)*r];const na=[A[0]/r,0,A[1]/r],nb=[B[0]/r,0,B[1]/r];[[A[0],h,A[1],na],[A[0],t,A[1],na],[B[0],t,B[1],nb],[A[0],h,A[1],na],[B[0],t,B[1],nb],[B[0],h,B[1],nb]].forEach(x=>v.push(x[0],x[1],x[2],...x[3]));v.push(0,t,0,0,1,0,B[0],t,B[1],0,1,0,A[0],t,A[1],0,1,0)}return new Float32Array(v)}
+const buf=(d,u)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u||gl.STATIC_DRAW);return b};
+function init(){PB=prog(VS,FS);PF=prog(VF,FF);PD=prog(VD,FD);SMS=innerWidth<700?1536:2048;vao=gl.createVertexArray();gl.bindVertexArray(vao);const g=geo();cnt=g.length/6;buf(g);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);const inst=(i,n,d)=>{const b=buf(d,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(i,1);return b};bA=inst(2,4,A);bB=inst(3,4,B);bQ=inst(4,2,Q);vaoF=gl.createVertexArray();gl.bindVertexArray(vaoF);const s=70;buf(new Float32Array([-s,0,-s,-s,0,s,s,0,s,-s,0,-s,s,0,s,s,0,-s]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+ smT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,smT);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SMS,SMS,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,...a));smF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,smF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,smT,0);gl.drawBuffers([gl.NONE]);
+ aoT=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,aoT);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_3D,...a));gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);if(occ)putAO();gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE)}
+let A=new Float32Array(N*4),B=new Float32Array(N*4),Q=new Float32Array(N*2),occ=null,t0=-9,D=1.15,SPAN=1.5,kt=-9,kp=[0,10,0],bb={w:10,h:28,d:10},cam={w:10,h:28,d:10},flat=0,flatS=0;
+for(let i=0;i<N;i++){B[i*4+3]=-1;Q[i*2+1]=Math.random()*9+.1;B[i*4+1]=40}
+const putAO=()=>{gl.bindTexture(gl.TEXTURE_3D,aoT);gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,GR,GR,GR,0,gl.RED,gl.UNSIGNED_BYTE,occ)};
+const now=()=>performance.now()/1000;
+/* posisi balok saat ini, dihitung sama seperti di shader, supaya pergantian di tengah jalan tetap mulus */
+function here(){const T=now()-t0,fr=x=>x-Math.floor(x);for(let i=0;i<N;i++){const e=cl((T-Q[i*2])/D,0,1),u=e*e*(3-2*e),v=1-u,s=Q[i*2+1],r=[12.9,78.2,37.7].map(k=>fr(Math.sin(s*k+1)*43758.5)*2-1),o=i*4,hid=B[o+3]<0;const q=[[13*r[0],2.5*r[2]],[9+r[1]*6,16+r[0]*5],[13*r[2],2.5*r[1]]];for(let k=0;k<3;k++){const a=A[o+k],b=B[o+k];A[o+k]=v*v*v*a+3*v*v*u*(a+q[k][0])+3*v*u*u*(b+q[k][1])+u*u*u*b}A[o+3]=e>.5?B[o+3]:A[o+3]}}
+let count=0;
+function build(m){here();const L=[];m.m.forEach(v=>{const[x,y,z]=v;if(!(m.has(x+1,y,z)&&m.has(x-1,y,z)&&m.has(x,y+1,z)&&(y===0||m.has(x,y-1,z))&&m.has(x,y,z+1)&&m.has(x,y,z-1)))L.push(v)});let a=[99,99],b=[-99,-99],top=0;L.forEach(([x,y,z])=>{a[0]=Math.min(a[0],x);b[0]=Math.max(b[0],x);a[1]=Math.min(a[1],z);b[1]=Math.max(b[1],z);top=Math.max(top,y+1)});const ox=(a[0]+b[0])/2,oz=(a[1]+b[1])/2;if(L.length>N)L.length=N;count=m.m.size;
+ bb={w:(b[0]-a[0]+1)/2,h:top,d:(b[1]-a[1]+1)/2};flat=m.flat?1:0;const id=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[id[i],id[j]]=[id[j],id[i]]}id.sort((p,q)=>(A[p*4+3]<0)-(A[q*4+3]<0));
+ const rad=Math.max(bb.w,bb.d);let loose=0;for(let k=0;k<N;k++){const i=id[k],o=i*4;if(k<L.length){const[x,y,z,col]=L[k];B[o]=x-ox;B[o+1]=y;B[o+2]=z-oz;B[o+3]=col;Q[i*2]=calm?0:y/Math.max(top,1)*SPAN*.8+Math.random()*SPAN*.2;if(A[o+3]<0){const g=Math.random()*TAU,r=14+Math.random()*26;A[o]=Math.cos(g)*r;A[o+1]=34+Math.random()*26;A[o+2]=Math.sin(g)*r;A[o+3]=-1}}else if(loose<34){const g=loose*2.39996,r=rad+4+(loose%7)*1.7+loose*.12;loose++;B[o]=Math.cos(g)*r;B[o+1]=0;B[o+2]=Math.sin(g)*r*.9;B[o+3]=POP[loose%6];Q[i*2]=calm?0:Math.random()*SPAN}else{B[o]=A[o]*1.6;B[o+1]=A[o+3]<0?A[o+1]:44;B[o+2]=A[o+2]*1.6;B[o+3]=-1;Q[i*2]=calm?0:Math.random()*SPAN*.7}}
+ const g=new Uint8Array(GR**3),ix=(x,y,z)=>x+GR*(y+GR*z);m.m.forEach(([x,y,z])=>{const i=Math.floor(x-ox+GR/2),j=y+3,k=Math.floor(z-oz+GR/2);if(i>0&&j>0&&k>0&&i<GR&&j<GR&&k<GR)g[ix(i,j,k)]=255});occ=g;for(const s of[1,GR,GR*GR,1,GR,GR*GR]){const h=new Uint8Array(occ.length);for(let i=s;i<occ.length-s;i++)h[i]=(occ[i-s]+occ[i]*2+occ[i+s])>>2;occ=h}
+ t0=calm?-9:now();if(gl&&!gl.isContextLost()){putAO();[[bA,A],[bB,B],[bQ,Q]].forEach(([b,d])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)})}}
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)o[i*4+j]=a[j]*b[i*4]+a[4+j]*b[i*4+1]+a[8+j]*b[i*4+2]+a[12+j]*b[i*4+3];return o},nz=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function look(e,t){const z=nz(e.map((v,i)=>v-t[i])),x=nz(cr([0,1,0],z)),y=cr(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt3(x,e),-dt3(y,e),-dt3(z,e),1])}
+const SUN=nz([-.55,1,.62]);let sxS=.13,bgc=[1,.6,.1],yaw=0,vy=0,pit=0,ray=null,small=false,lt=0,dead=false,res=1,slow=0;
+function size(){small=innerWidth<=860;const d=Math.min(devicePixelRatio||1,small?1.75:2)*res;c.width=Math.round(innerWidth*d);c.height=Math.round(c.clientHeight*d)}
+function frame(ms){if(dead)return;const t=now(),dt=Math.min(.05,t-lt);if(t-t0>4&&lt){if(t-lt>.045)slow++;else slow=Math.max(0,slow-1);if(slow>25&&res>.55){res*=.8;slow=0;size()}}lt=t;const k=calm?1:1-Math.exp(-dt*3);for(const q of['w','h','d'])cam[q]+=(bb[q]-cam[q])*k;flatS+=(flat-flatS)*k;sxS+=((own||cur%2===0?.13:-.13)-sxS)*k;if(!drag){yaw+=vy*dt;vy*=Math.exp(-dt*2.4);yaw*=Math.exp(-dt*.12)}
+ const as=c.width/c.height,F=.42,tn=Math.tan(F/2),hw=Math.hypot(cam.w,cam.d*(1-flatS*.4))+1.5,hh=cam.h/2+1.5,av=small?.58:.66,ds=Math.max(hh/(tn*av),hw/(tn*as*(small?.95:.62)))+cam.d*.7;const y0=(calm?-.42:-.42+Math.sin(t*.35)*.34)*(1-flatS*.35)+yaw,p0=.27+pit,ty=cam.h*.47,ey=[Math.sin(y0)*Math.cos(p0)*ds,ty+Math.sin(p0)*ds,Math.cos(y0)*Math.cos(p0)*ds],V0=look(ey,[0,ty,0]),n=ds*.2,f=ds+130,sh=small?.30:.10;
+ const sx=small?0:sxS,P=new Float32Array([1/(tn*as),0,0,0,0,1/tn,0,0,-sx,-sh,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]),V=mul(P,V0),E=44,lv=look([SUN[0]*70,SUN[1]*70+8,SUN[2]*70],[0,8,0]),L=mul(new Float32Array([1/E,0,0,0,0,1/E,0,0,0,0,-2/140,0,0,0,-1,1]),lv);ray={ey,V0,tn,as,sh,sx};
+ const T=t-t0,x=cl((t-kt)/1.7,0,1),KK=x<1&&kt>0?Math.sin(Math.PI*Math.pow(x,.42)):0,set=o=>{gl.useProgram(o.p);const u=o.u;u.T&&gl.uniform1f(u.T,T);u.D&&gl.uniform1f(u.D,D);u.KK&&gl.uniform1f(u.KK,KK);u.KP&&gl.uniform3fv(u.KP,kp);u.L&&gl.uniformMatrix4fv(u.L,false,L);u.V&&gl.uniformMatrix4fv(u.V,false,V);if(u.SM){gl.uniform1i(u.SM,0);gl.uniform1i(u.AO,1);gl.uniform1f(u.PX,1/SMS);gl.uniform1f(u.AK,cl((T-.9)/1.6,0,1)*(1-KK*.7))}u.SD&&gl.uniform3fv(u.SD,SUN);u.EY&&gl.uniform3fv(u.EY,ey);u.BG&&gl.uniform3fv(u.BG,bgc)};
+ gl.disable(gl.BLEND);gl.depthMask(true);gl.bindFramebuffer(gl.FRAMEBUFFER,smF);gl.viewport(0,0,SMS,SMS);gl.clear(gl.DEPTH_BUFFER_BIT);set(PD);gl.bindVertexArray(vao);gl.drawArraysInstanced(gl.TRIANGLES,0,cnt,N);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c.width,c.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,smT);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_3D,aoT);set(PF);gl.bindVertexArray(vaoF);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);set(PB);gl.bindVertexArray(vao);gl.drawArraysInstanced(gl.TRIANGLES,0,cnt,N);gl.activeTexture(gl.TEXTURE0);
+ requestAnimationFrame(frame)}
+/* ---------- memutar dan merobohkan ---------- */
+let drag=null;c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,yw:yaw,p:pit,m:0,t:now(),lx:e.clientX};vy=0;try{c.setPointerCapture(e.pointerId)}catch(x){}};c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.hypot(dx,e.clientY-drag.y));yaw=drag.yw+dx*.0075;if(e.pointerType==='mouse')pit=cl(drag.p+(e.clientY-drag.y)*.003,-.2,.75);vy=(e.clientX-drag.lx)*.35;drag.lx=e.clientX};
+c.onpointerup=e=>{if(drag&&drag.m<7&&ray&&!calm){const{ey,V0,tn,as,sh,sx}=ray,nx=e.clientX/innerWidth*2-1,ny=1-e.clientY/c.clientHeight*2,v=[(nx-sx)*tn*as,(ny-sh)*tn,-1],d=nz([0,1,2].map(i=>V0[i*4]*v[0]+V0[i*4+1]*v[1]+V0[i*4+2]*v[2])),o=[0,bb.h/2,0],s=dt3(o.map((q,i)=>q-ey[i]),d);kp=ey.map((q,i)=>q+d[i]*(s-Math.min(bb.d,8)*.5));kt=now()}drag=null};c.onpointercancel=()=>drag=null;
+
+/* ---------- langkah ---------- */
+const ST=[['roket','JADI','#FFC21A','#FF6A1F','#1B1206'],['kue','PESTA','#7FE3C8','#FFFFFF','#1B1206'],['pulau','LIBUR','#FF7B4F','#FFE067','#1B1206'],['toko','TOKO','#B9A0FF','#4A21C9','#1B1206'],['surat','PAMIT','#C9102F','#FF8FA6','#FFFFFF'],['harga','HARGA','#0A7A50','#C4F04A','#FFFFFF'],['hati','KAMU','#9ADBFF','#1450E0','#1B1206']];
+const SK=[['#FFC21A','#FF6A1F','#1B1206'],['#7FE3C8','#0A7A50','#1B1206'],['#B9A0FF','#4A21C9','#1B1206'],['#9ADBFF','#1450E0','#1B1206'],['#FF9CC4','#D3123F','#1B1206']];
+function paint(w,bg,wd,ink){const r=document.documentElement.style;r.setProperty('--bg',bg);r.setProperty('--wd',wd);r.setProperty('--ink',ink);bgc=[1,3,5].map(i=>Math.pow(parseInt(bg.substr(i,2),16)/255,2.2));const e=$('#wd');e.textContent=w;fit()}
+function fit(){const e=$('#wd');e.style.fontSize='100px';const w=e.offsetWidth;e.style.fontSize=Math.min(innerWidth*(innerWidth>860?.95:.94)/w*100,innerHeight*.86)+'px'}
+let cur=-1,own=false;function go(i){if(i===cur&&!own)return;cur=i;own=false;document.body.classList.remove('own');$('#own').classList.remove('on');document.querySelectorAll('main section').forEach((s,j)=>{s.classList.toggle('on',j===i);s.inert=j!==i});const s=ST[i];paint(...s.slice(1));c.setAttribute('aria-label','Balok menyusun: '+s[0]);build(MD[s[0]]())}
+let sw=0;addEventListener('scroll',()=>{const i=cl(Math.round(scrollY/$('#s0').offsetHeight),0,6);if(own&&Math.abs(scrollY-sw)<innerHeight*.3)return;go(i)},{passive:true});
+let hs=0;$('#f').onsubmit=e=>{e.preventDefault();const t=$('#q').value.trim();if(!t){$('#q').focus();return}const r=find(t);if(!r)return;own=true;sw=scrollY;document.body.classList.add('own');$('#own').classList.add('on');document.querySelectorAll('main section').forEach(s=>s.inert=true);const av=[0,0,0];r[0].m.forEach(v=>{av[0]+=v[3]>>16&255;av[1]+=v[3]>>8&255;av[2]+=v[3]&255});const far=s=>[1,3,5].reduce((q,j,k)=>q+(parseInt(s[0].substr(j,2),16)-av[k]/r[0].m.size)**2,0),pal=SK.slice().sort((a,b)=>far(b)-far(a))[hs++%2];paint((r[1]||t.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').trim()||'JADI').toUpperCase().slice(0,14),...pal);build(r[0]);c.setAttribute('aria-label','Balok menyusun: '+t);$('#ot').textContent='“'+t+'”';$('#on').textContent=`Jadi, dari ${count.toLocaleString('id-ID')} balok.`;$('#ow').href=wa('Halo Jadi, saya mau minta: '+t);if(innerWidth<=860)$('#q').blur()};
+/* contoh di kolom isian mengetik sendiri */
+const EX=['kucing','pizza untuk sepuluh orang','nama kamu','robot','gitar buat pemula','dinosaurus'];let ei=0,ej=0,ew=0;if(!calm)setInterval(()=>{const q=$('#q');if(q.value)return;if(ew>0){ew--;return}ej++;q.placeholder=EX[ei].slice(0,ej);if(ej>=EX[ei].length){ej=0;ei=(ei+1)%EX.length;ew=22}},90);
+if(gl){init();size();c.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true});c.addEventListener('webglcontextrestored',()=>{dead=false;init();requestAnimationFrame(frame)})}
+const start=()=>{go(cl(Math.round(scrollY/$('#s0').offsetHeight),0,6));fit();if(gl)requestAnimationFrame(frame)};
+(document.fonts?document.fonts.load('40px "Bagel Fat One"').catch(()=>0):Promise.resolve()).then(start);addEventListener('resize',()=>{fit();if(gl)size()});
+})();
+</script>
+</body>
+</html>
