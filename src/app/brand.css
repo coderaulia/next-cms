@@ -79,7 +79,7 @@
 
 /* ---- hero: the colour hangs as a tab around the picture, the next section rises beside it ---- */
 .b-hero { --next: var(--b-lilac); position: relative; background: var(--bg); color: var(--fg); padding: var(--b-head) var(--b-x) 0; transition: background-color .45s ease; }
-.b-hero__top { display: flex; flex-direction: column; gap: 28px; padding: 32px 0 34px; }
+.b-hero__top { display: flex; flex-direction: column; gap: 28px; padding: clamp(30px, 3.9vw, 76px) 0 34px; }
 .b-hero__top--mid { align-items: center; text-align: center; }
 .b-stage { --g: 48px; --n: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 0 var(--g); padding-top: 12px; }
 .b-say { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; padding: 8px 0 calc(var(--n) + 44px); font-size: 20px; line-height: 1.4; }
@@ -241,7 +241,7 @@ a.b-row:hover { padding-left: 10px; }
 }
 @media (max-width: 740px) {
   :root { --b-y: 56px; --b-head: 76px; }
-  .b-hero__top { padding: 16px 0 28px; }
+  .b-hero__top { padding-bottom: 28px; }
   .b-stage { --g: 24px; --n: 0px; grid-template-columns: minmax(0, 1fr); }
   .b-say { padding: 4px 0 32px; }
   .b-screen { height: 240px; border-width: 5px; border-radius: 18px; margin-bottom: 72px; }
