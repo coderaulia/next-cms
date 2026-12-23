@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beres Rumah: tukang panggilan di Bekasi</title>
+<meta name="description" content="Daftar tarif jasa listrik, AC, pipa, mesin cuci, dan atap. Pilih pekerjaan, lihat totalnya, lalu tentukan jam kunjungan.">
+<meta name="theme-color" content="#FFD60A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), area, email, tarif, jam kerja, dan ulasan. -->
+<style>
+:root{--ink:#15130F;--paper:#F3F4F6;--line:#15130F;--x:clamp(20px,4vw,60px);--y:clamp(68px,8vw,120px);--bg:#FFD60A;--fg:#15130F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.45 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,.big{font-stretch:68%;font-weight:800;letter-spacing:-.022em;line-height:.88;text-wrap:balance}
+h2{font-size:clamp(48px,7vw,104px)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.theme{background:var(--bg);color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:10px;background:var(--ink);color:#fff;padding:16px 24px;font-weight:650;font-size:18px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.pad{padding:var(--y) var(--x)}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:20px var(--x)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:75%;font-weight:800;font-size:28px;letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:38px;height:38px}
+.top nav{display:flex;gap:28px;font-weight:550;font-size:17px}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.top .btn{padding:12px 18px;font-size:16px;white-space:nowrap}
+/* hero */
+.main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px clamp(28px,4vw,64px);padding:20px var(--x) 0;align-items:center}
+h1{font-size:clamp(72px,13.4vw,214px);line-height:.86;padding:4px 0 clamp(26px,3vw,48px)}
+.intro{padding-bottom:clamp(30px,4vw,64px)}
+.intro p{font-size:21px;line-height:1.42;max-width:24em;margin-bottom:22px}
+.thing svg{width:100%;height:auto;display:block;overflow:visible}
+/* price list */
+.shop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch;background:#fff}
+.svc{padding:clamp(24px,2.4vw,36px) clamp(20px,3vw,44px) clamp(24px,2.4vw,36px) var(--x)}
+.svc header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.svc h2{font-size:clamp(48px,5.6vw,86px);line-height:.92}
+.svc header svg{width:clamp(110px,12vw,176px);height:auto;flex:none}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.job{display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:left;min-height:112px;padding:14px 16px;background:none;border:2px solid currentColor;border-radius:10px;line-height:1.2;font-size:17px;font-weight:550;transition:background-color .2s,color .2s}
+.job b{font-stretch:78%;font-weight:750;font-size:clamp(23px,1.9vw,28px);letter-spacing:-.015em;white-space:nowrap}
+.job[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tray{background:var(--paper);padding:clamp(20px,2.4vw,36px) var(--x) clamp(40px,4vw,60px) clamp(20px,2.4vw,36px)}
+.tray .bill{position:sticky;top:24px}
+/* receipt */
+.bill{position:relative;background:#fff;color:var(--ink);padding:26px clamp(20px,2.2vw,34px) 40px;filter:drop-shadow(0 16px 26px rgba(21,19,15,.18));--z:14px}
+.bill::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:var(--z);background:linear-gradient(135deg,#fff 50%,#0000 0) 0 0/calc(var(--z)*2) var(--z),linear-gradient(225deg,#fff 50%,#0000 0) 0 0/calc(var(--z)*2) var(--z)}
+.bill h3{font-stretch:80%;font-weight:750;font-size:clamp(24px,2.1vw,31px);line-height:1.05;letter-spacing:-.015em}
+.bill>p{margin-top:6px;font-size:17px;color:#55514A}
+.items{list-style:none;margin:16px 0 0;padding:0;border-top:2px dashed #B9B5AD}
+.items li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px 14px;padding:11px 0;border-bottom:1px solid #E1DED8;line-height:1.25;min-height:58px}
+.items b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:5.4em;text-align:right}
+.step{display:flex;align-items:center;font-weight:600}
+.step button{width:34px;height:34px;border:2px solid var(--ink);border-radius:8px;background:none;font-size:20px;line-height:1;padding:0}
+.step span{min-width:30px;text-align:center}
+.items .none{display:block;color:#55514A;padding:18px 0}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0 16px}
+.sum span{font-weight:600}
+.sum strong{font-stretch:72%;font-weight:800;font-size:clamp(42px,4vw,58px);line-height:.9;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bill .btn{width:100%}
+/* schedule */
+.when{background:var(--paper);display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:36px clamp(28px,4vw,64px);align-items:end}
+.when h2{margin-bottom:clamp(28px,3.4vw,48px)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.row+.row{margin-top:10px;grid-template-columns:repeat(4,1fr)}
+.pick{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:14px 8px;font-weight:600;line-height:1.15;transition:background-color .2s,color .2s}
+.pick b{display:block;font-stretch:72%;font-weight:800;font-size:38px;line-height:1;letter-spacing:-.02em}
+.pick[aria-pressed=true]{background:var(--ink);color:#fff}
+.pick:disabled{opacity:.35;cursor:not-allowed}
+.send{display:flex;flex-direction:column;gap:14px}
+.msg{white-space:pre-line;background:#D9FDD3;border-radius:16px 16px 4px 16px;padding:20px 22px;font-size:19px;min-height:126px}
+.bill .fine{font-size:15px;line-height:1.4;margin-top:14px}
+.float{display:none}
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:40px clamp(28px,4vw,64px)}
+.how ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:clamp(60px,7vw,104px) 1fr;padding:24px 0;border-top:2px solid var(--ink)}
+.how li:last-child{border-bottom:2px solid var(--ink)}
+.how li::before{content:counter(s);grid-row:span 2;font-stretch:68%;font-weight:800;font-size:clamp(58px,6vw,90px);line-height:.8;letter-spacing:-.03em}
+.how h3{font-stretch:85%;font-weight:700;font-size:clamp(25px,2.2vw,32px);line-height:1.08;letter-spacing:-.015em}
+.how p{margin-top:6px;font-size:19px;max-width:32em}
+/* guarantee + faq */
+.dark{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:48px clamp(28px,4vw,64px);align-items:start}
+.dark .thirty{font-size:clamp(130px,23vw,370px);line-height:.8;color:#FFD60A;padding:.06em 0 .12em}
+.dark p{font-size:21px;max-width:26em}
+.dark details{border-top:2px solid #4A463E;padding:20px 0}
+.dark details:last-of-type{border-bottom:2px solid #4A463E}
+.dark summary{cursor:pointer;font-stretch:88%;font-weight:650;font-size:23px;line-height:1.2;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.dark summary::-webkit-details-marker{display:none}
+.dark summary::after{content:"+";font-weight:500;font-size:30px;line-height:.8}
+.dark details[open] summary::after{content:"−"}
+.dark details p{margin-top:12px;font-size:18px;color:#D8D4CB}
+/* quote */
+.said{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px clamp(28px,4vw,64px);align-items:end}
+.said blockquote{font-stretch:80%;font-weight:700;font-size:clamp(34px,4.3vw,66px);line-height:1;letter-spacing:-.025em;text-wrap:balance}
+.said figcaption{margin-top:26px}.said figcaption b{display:block;font-weight:650;font-size:20px}
+.area h3{font-stretch:85%;font-weight:700;font-size:26px;margin-bottom:10px}
+.area p{font-size:19px}
+/* close */
+.end{padding:var(--y) var(--x) 30px}
+.end h2{font-size:clamp(56px,8.8vw,140px)}
+.end .go{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:clamp(28px,3.4vw,48px);font-size:19px}
+.end .btn{font-size:21px;padding:19px 30px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;border-top:2px solid currentColor;margin-top:clamp(52px,7vw,96px);padding-top:20px;font-size:17px}
+@media(max-width:900px){
+.top nav{gap:18px;font-size:16px}
+.main,.when,.how,.dark,.said,.shop{grid-template-columns:minmax(0,1fr)}
+h1{font-size:clamp(76px,21vw,180px);padding-bottom:22px}
+.thing{display:none}.svc{padding-right:var(--x)}
+.tray{padding-left:var(--x)}.tray .bill{position:relative;top:0}
+.float{display:flex;position:fixed;z-index:9;left:12px;right:12px;bottom:12px;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;font-weight:650;text-decoration:none;box-shadow:0 10px 30px rgba(21,19,15,.35)}
+.float[hidden]{display:none}
+}
+@media(max-width:600px){
+body{font-size:17px}
+.top{flex-wrap:wrap;padding-top:14px}.top nav{order:3;width:100%;justify-content:space-between}
+.logo{font-size:24px}.logo svg{width:32px;height:32px}.top .btn{padding:11px 14px;font-size:15px}
+.jobs{grid-template-columns:minmax(0,1fr);gap:8px}.job{flex-direction:row;align-items:center;min-height:58px;padding:10px 14px}
+.row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.row+.row{grid-template-columns:repeat(2,1fr);gap:8px}
+.pick{padding:11px 2px;font-size:15px}.pick b{font-size:30px}
+.how li{padding:20px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="theme" id="atas">
+  <header class="top">
+    <a class="logo" href="#atas"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 18L20 3l18 15v19H2z" fill="#15130F"/><path d="M12 24l6 6 11-12" fill="none" stroke="#fff" stroke-width="5"/></svg>Beres Rumah</a>
+    <nav aria-label="Menu utama"><a href="#tarif">Tarif</a><a href="#jadwal">Jadwal</a><a href="#garansi">Garansi</a><a href="#area">Area</a></nav>
+    <a class="btn" data-wa="Halo Beres Rumah, saya mau tanya.">Chat WhatsApp</a>
+  </header>
+  <div class="main">
+    <div><h1>Harga dulu,<br>baru tukang.</h1><div class="intro"><p>Tarif jasa kami tercantum lengkap di bawah. Pilih pekerjaannya, dan total biaya terhitung sebelum ada yang datang ke rumah Anda.</p><a class="btn" href="#tarif">Lihat daftar tarif</a></div></div>
+    <div class="thing" aria-hidden="true"><svg viewBox="0 0 400 520"><g transform="rotate(-7 200 300)"><path d="M136 70h128l86 88v300a24 24 0 0 1-24 24H74a24 24 0 0 1-24-24V158z" fill="#fff" stroke="#15130F" stroke-width="9" stroke-linejoin="round"/><circle cx="200" cy="128" r="21" fill="#FFD60A" stroke="#15130F" stroke-width="9"/><g font-family="Archivo,Arial" fill="#15130F"><text x="84" y="246" font-size="34" font-weight="600">Cuci AC</text><text x="80" y="350" font-size="106" font-weight="800" textLength="238" lengthAdjust="spacingAndGlyphs">85.000</text><text x="84" y="434" font-size="25" font-weight="500">per unit</text></g><path d="M84 386h232" stroke="#15130F" stroke-width="5"/></g><path d="M178 132C168 40 292 96 318-20" fill="none" stroke="#15130F" stroke-width="9" stroke-linecap="round"/></svg></div>
+  </div>
+</section>
+
+<section class="shop" id="tarif" aria-label="Daftar tarif">
+  <div id="svcs"></div>
+  <div class="tray"><div class="bill" id="nota">
+    <h3>Nota perkiraan</h3><p id="b-note"></p>
+    <ul class="items" id="items"></ul>
+    <div class="sum"><span>Total jasa</span><strong id="total" aria-live="polite"></strong></div>
+    <a class="btn" href="#jadwal">Tentukan jadwal</a>
+    <p class="fine">Belum termasuk suku cadang. Suku cadang ditagih sesuai nota toko, atau Anda beli sendiri.</p>
+  </div></div>
+</section>
+<a class="float" id="float" href="#nota" hidden></a>
+
+<section class="pad when" id="jadwal">
+  <div>
+    <h2>Jadwal kunjungan</h2>
+    <div class="row" id="dates" role="group" aria-label="Tanggal"></div>
+    <div class="row" id="slots" role="group" aria-label="Jam"></div>
+  </div>
+  <div class="send">
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <a class="btn" id="send" target="_blank" rel="noopener">Kirim pesanan lewat WhatsApp</a>
+  </div>
+</section>
+
+<section class="pad how" id="cara" style="background:#fff">
+  <h2>Urutan pekerjaan</h2>
+  <ol>
+    <li><h3>Konfirmasi</h3><p>Pesanan dibalas pada jam kerja, beserta nama tukang yang bertugas.</p></li>
+    <li><h3>Pemeriksaan</h3><p>Tukang memeriksa kondisi dan menulis harga akhir di nota. Bila Anda tidak setuju, yang dibayar hanya biaya kunjungan.</p></li>
+    <li><h3>Pengerjaan dan uji coba</h3><p>Hasil dicoba bersama Anda. Pembayaran dilakukan setelahnya: transfer, QRIS, atau tunai.</p></li>
+  </ol>
+</section>
+
+<section class="pad dark" id="garansi">
+  <div><div class="big thirty">30 hari</div><p>Garansi jasa sejak tanggal nota. Kerusakan yang sama diperbaiki ulang tanpa biaya jasa dan tanpa biaya kunjungan.</p></div>
+  <div>
+    <details open><summary>Biaya kunjungan</summary><p>Rp50.000 per kedatangan, untuk satu alamat, berapa pun jumlah pekerjaannya.</p></details>
+    <details><summary>Kunjungan di hari yang sama</summary><p>Tersedia selama jadwal masih kosong. Korsleting dan pipa pecah didahulukan.</p></details>
+    <details><summary>Kehadiran pemilik rumah</summary><p>Perlu satu orang dewasa di lokasi untuk menyetujui harga dan memeriksa hasil.</p></details>
+    <details><summary>Yang tidak dijamin</summary><p>Kerusakan akibat banjir, petir, atau pembongkaran oleh pihak lain setelah perbaikan.</p></details>
+  </div>
+</section>
+
+<section class="pad said" id="area">
+  <figure><blockquote>“Total di nota sama dengan total di WhatsApp.”</blockquote><figcaption><b>Hendra, Jatiasih</b>Contoh ulasan untuk keperluan template.</figcaption></figure>
+  <div class="area"><h3>Area layanan</h3><p>Bekasi Barat, Bekasi Selatan, Jatiasih, Pondok Gede, Jatisampurna, Cibubur, dan Tambun. Setiap hari, 08.00–17.00.</p></div>
+</section>
+
+<section class="theme end">
+  <h2>Pekerjaan lain dihitung dari foto.</h2>
+  <div class="go"><a class="btn" data-wa="Halo Beres Rumah, pekerjaan saya tidak ada di daftar tarif. Saya kirim fotonya.">Kirim foto</a><span>Perkiraan harga dibalas pada jam kerja, 08.00–17.00.</span></div>
+  <footer><span>© <span id="year"></span> Beres Rumah, Bekasi</span><span>halo@beresrumah.example</span><span>Template oleh Vanaila Digital</span></footer>
+</section>
+
+<script>
+(function(){
+const WA='6281200000000',ink='#15130F',$=s=>document.querySelector(s);
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t),rp=n=>'Rp'+n.toLocaleString('id-ID');
+const svg=i=>`<svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${i}</svg>`;
+const mcb=(x,on)=>`<rect x="${x}" y="92" width="56" height="136" rx="6" fill="#fff"/><rect x="${x+14}" y="122" width="28" height="76" rx="5" fill="#D5D7DB"/><rect x="${x+14}" y="${on?122:160}" width="28" height="38" rx="5" fill="${on?ink:'#FF5A36'}"/><rect x="${x+18}" y="104" width="20" height="6" rx="3" fill="${on?'#00B5A3':'#FF5A36'}"/>`;
+const art={
+ listrik:svg(`<path d="M176 0v52M344 0v52" stroke="${ink}" stroke-width="12"/><rect x="84" y="44" width="352" height="256" rx="18" fill="${ink}"/><rect x="104" y="66" width="312" height="188" rx="8" fill="#3A372F"/>${mcb(120,1)}${mcb(195,1)}${mcb(270,0)}${mcb(345,1)}<path d="M470 96l-26 46h24l-14 40 44-56h-24l18-30z" fill="#fff" stroke="${ink}" stroke-width="7" stroke-linejoin="round"/>`),
+ ac:svg(`<rect x="50" y="30" width="420" height="142" rx="24" fill="#fff"/><path d="M50 128h420v20a24 24 0 0 1-24 24H74a24 24 0 0 1-24-24z" fill="#D7E3FF"/><rect x="84" y="142" width="352" height="12" rx="6" fill="${ink}"/><rect x="368" y="62" width="68" height="36" rx="8" fill="${ink}"/><text x="402" y="88" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="25" fill="#FF8A6E">31°</text><g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M150 204q-22 22 0 44t0 44"/><path d="M260 204q-22 22 0 44t0 44"/><path d="M370 204q-22 22 0 44t0 44"/></g>`),
+ pipa:svg(`<rect x="0" y="66" width="214" height="60" fill="${ink}"/><rect x="190" y="50" width="42" height="92" rx="8" fill="#fff"/><path d="M232 66h92q86 0 86 86v36h-62v-28q0-34-34-34h-82z" fill="#fff"/><rect x="336" y="182" width="86" height="26" rx="8" fill="${ink}"/><rect x="262" y="26" width="24" height="44" fill="${ink}"/><rect x="214" y="8" width="120" height="26" rx="13" fill="#FF5A36"/><path d="M379 222c18 26 26 38 26 52a26 26 0 0 1-52 0c0-14 8-26 26-52z" fill="#fff"/><path d="M211 154c11 17 17 25 17 34a17 17 0 0 1-34 0c0-9 6-17 17-34z" fill="#fff"/><path d="M160 288h330" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>`),
+ cuci:svg(`<rect x="126" y="6" width="268" height="294" rx="20" fill="#fff"/><path d="M126 66h268" stroke="${ink}" stroke-width="6"/><rect x="148" y="26" width="74" height="22" rx="6" fill="#D9D6D0"/><circle cx="318" cy="37" r="13" fill="${ink}"/><circle cx="360" cy="37" r="13" fill="#FFD60A"/><circle cx="260" cy="182" r="96" fill="${ink}"/><circle cx="260" cy="182" r="73" fill="#BFE9F2"/><path d="M188 194q18-18 36 0t36 0 36 0 36 0a73 73 0 0 1-144 0z" fill="#1F6BFF"/><path d="M222 172l34-24 30 14 18 30-40 16-36-8z" fill="#FFD60A"/><path d="M104 300h312" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>`),
+ atap:svg(`<path d="M10 196L260 14l250 182v36H10z" fill="${ink}"/><g fill="#8D919A">${[[260,42,1],[212,84,2],[164,126,3],[116,168,4]].map(([x,y,n])=>Array.from({length:n},(_,i)=>`<path d="M${x+i*96-42} ${y}h84v14q0 22-42 22t-42-22z"/>`).join('')).join('')}</g><path d="M284 126h56v34h-56z" fill="${ink}"/><path d="M312 232c18 26 25 36 25 48a25 25 0 0 1-50 0c0-12 7-22 25-48z" fill="#fff"/><rect x="60" y="232" width="24" height="68" fill="${ink}"/><rect x="436" y="232" width="24" height="68" fill="${ink}"/>`)
+};
+const VISIT=50000;
+/* tarif: [nama, harga] */
+const Q=[
+ {id:'listrik',short:'Listrik',bg:'#FF6A48',jobs:[['Cari sumber korsleting',100000],['Ganti MCB',85000],['Tambah stopkontak',75000]]},
+ {id:'ac',short:'AC',bg:'#1F6BFF',light:1,jobs:[['Cuci AC, per unit',85000],['Tambah freon',175000],['Bongkar pasang unit',350000]]},
+ {id:'pipa',short:'Pipa',bg:'#12BFAE',jobs:[['Ganti keran',60000],['Perbaiki pipa bocor',150000],['Saluran mampet',200000]]},
+ {id:'cuci',short:'Mesin cuci',bg:'#C9B6FF',jobs:[['Servis umum',150000],['Ganti pompa buang',120000],['Kuras tabung',100000]]},
+ {id:'atap',short:'Atap',bg:'#DDE0E5',jobs:[['Tambal satu titik',175000],['Ganti 5 genting',125000],['Lapis antibocor 5 m²',400000]]}
+];
+const J=Q.flatMap(q=>q.jobs.map(j=>({name:j[0],price:j[1],q,n:0})));
+const S={date:null,slot:null};
+const now=new Date(),HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const dates=Array.from({length:5},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);return{i,d,top:i===0?'Hari ini':i===1?'Besok':HARI[d.getDay()],txt:(i===0?'hari ini, ':i===1?'besok, ':'')+d.getDate()+' '+BLN[d.getMonth()]}});
+const slots=[['08.00–10.00',8],['10.00–12.00',10],['13.00–15.00',13],['15.00–17.00',15]];
+const gone=(date,s)=>date&&date.i===0&&now.getHours()>=s[1];
+
+const total=()=>VISIT+J.reduce((a,j)=>a+j.n*j.price,0);
+function message(){
+ const on=J.filter(j=>j.n),t=[on.length?'Pesanan untuk Beres Rumah:\n'+on.map(j=>`- ${j.name}${j.n>1?' ×'+j.n:''}, ${rp(j.n*j.price)}`).join('\n')+`\n- Kunjungan, ${rp(VISIT)}\nTotal jasa: ${rp(total())}`:'Permintaan kunjungan pemeriksaan ke Beres Rumah, '+rp(VISIT)+'.',S.date||S.slot?'Jadwal: '+[S.date&&S.date.txt,S.slot&&'pukul '+S.slot[0]].filter(Boolean).join(', '):''].filter(Boolean).join('\n');
+ $('#msg').textContent=t;$('#send').href=wa(t);
+}
+function bill(){
+ const on=J.filter(j=>j.n);
+ $('#b-note').textContent=on.length?on.reduce((a,j)=>a+j.n,0)+' pekerjaan, satu kali kunjungan':'Pilih pekerjaan dari daftar tarif.';
+ $('#items').innerHTML=on.map(j=>`<li>${j.name}<div class="step"><button type="button" data-j="${J.indexOf(j)}" data-d="-1" aria-label="Kurangi ${j.name}">−</button><span>${j.n}</span><button type="button" data-j="${J.indexOf(j)}" data-d="1" aria-label="Tambah ${j.name}">+</button></div><b>${rp(j.n*j.price)}</b></li>`).join('')+`<li>Kunjungan<span></span><b>${rp(VISIT)}</b></li>`;
+ $('#total').textContent=rp(total());
+ document.querySelectorAll('.job').forEach((b,i)=>b.setAttribute('aria-pressed',J[i].n>0));
+ $('#float').hidden=!on.length;$('#float').innerHTML=`<span>Lihat nota</span><span>${rp(total())}</span>`;
+ message();
+}
+function group(el,list,html,isOn,pick,dis){
+ el.innerHTML='';list.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='pick';b.innerHTML=html(v);b.setAttribute('aria-pressed',isOn(v));if(dis&&dis(v))b.disabled=true;b.onclick=()=>{pick(v);el.children[i].focus({preventScroll:true})};el.appendChild(b)});
+}
+function schedule(){
+ group($('#dates'),dates,v=>`${v.top}<b>${v.d.getDate()}</b>`,v=>v===S.date,v=>{S.date=S.date===v?null:v;if(S.slot&&gone(S.date,S.slot))S.slot=null;schedule()},v=>slots.every(s=>gone(v,s)));
+ group($('#slots'),slots,v=>v[0],v=>v===S.slot,v=>{S.slot=S.slot===v?null:v;schedule()},v=>gone(S.date,v));
+ message();
+}
+$('#svcs').innerHTML=Q.map(q=>`<article class="svc" style="background:${q.bg};color:${q.light?'#fff':ink}"><header><h2>${q.short}</h2>${art[q.id]}</header><div class="jobs">${q.jobs.map(j=>`<button type="button" class="job">${j[0]}<b>${rp(j[1])}</b></button>`).join('')}</div></article>`).join('');
+document.querySelectorAll('.job').forEach((b,i)=>b.onclick=()=>{J[i].n=J[i].n?0:1;bill()});
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=J[+b.dataset.j];j.n=Math.max(0,Math.min(9,j.n+ +b.dataset.d));bill();const k=$(`#items [data-j="${b.dataset.j}"][data-d="${b.dataset.d}"]`);if(k)k.focus()});
+$('#year').textContent=now.getFullYear();
+bill();schedule();
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+})();
+</script>
+</body>
+</html>

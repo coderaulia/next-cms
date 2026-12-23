@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawat Bulu: klinik hewan keluarga di Depok</title>
+<meta name="description" content="Klinik hewan yang merawat kucing dan anjing dari usia dua bulan sampai masa tuanya. Buat kalender perawatan gratis dari bulan lahirnya.">
+<meta name="theme-color" content="#0B6B4F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), alamat, email, harga, jam buka, dan nama dokter. -->
+<style>
+:root{--ink:#10251C;--paper:#F5FAF6;--soft:#DDF1E4;--green:#0B6B4F;--deep:#0A3B2D;--x:clamp(22px,4.4vw,64px);--y:clamp(68px,8.4vw,124px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 19px/1.55 Gabarito,"Trebuchet MS",sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(38px,4.7vw,68px);line-height:1.02}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pill{display:inline-block;border:0;border-radius:99px;padding:16px 28px;font-weight:600;font-size:18px;text-decoration:none;text-align:center;background:var(--ink);color:#fff;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pad{padding:var(--y) var(--x)}
+.hero{background:var(--green);color:#fff;padding:0 var(--x);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:16px;padding:8px 18px 8px 8px;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.logo svg{width:38px;height:38px;display:block}
+.top nav{display:flex;gap:28px;font-size:17px;font-weight:500}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero .pill{background:var(--soft);color:var(--ink)}
+.top .pill{padding:12px 22px;font-size:16px;white-space:nowrap}
+.open{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end;padding:clamp(28px,3.6vw,56px) 0 clamp(26px,3vw,44px)}
+h1{font-size:clamp(50px,7.7vw,116px);line-height:.95;letter-spacing:-.045em}
+.open p{font-size:21px;line-height:1.45;margin-bottom:24px}
+.parade{display:grid;grid-template-columns:.62fr .84fr 1fr 1.06fr .98fr;gap:clamp(4px,1.4vw,22px);align-items:end}
+.parade svg{display:block;width:100%;height:auto}
+.ages{margin:0 calc(-1*var(--x));padding:15px var(--x);background:var(--ink);display:grid;grid-template-columns:.62fr .84fr 1fr 1.06fr .98fr;gap:clamp(4px,1.4vw,22px);text-align:center;font-weight:500}
+/* calendar */
+.plan{background:var(--soft);display:grid;grid-template-columns:1fr 1.1fr;gap:44px clamp(36px,6vw,96px);align-items:start}
+.plan .lead{font-size:21px;margin:22px 0 34px;max-width:26em}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;max-width:480px}
+.form label{display:grid;gap:7px;font-weight:500}
+.form .full{grid-column:1/-1}
+.form input,.form select{width:100%;height:56px;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:0 16px;font-size:19px}
+.cal{background:#fff;border-radius:28px;padding:clamp(22px,3vw,40px)}
+.cal h3{font-size:clamp(28px,2.8vw,40px);line-height:1.05;margin-bottom:14px;overflow-wrap:anywhere}
+.cal ol{list-style:none;margin:0 0 22px;padding:0}
+.cal li{display:grid;grid-template-columns:8.2em 1fr;gap:4px 18px;padding:13px 0;border-top:1.5px solid #D9E5DD;line-height:1.35}
+.cal li b{font-weight:600}
+.cal li.past{color:#5D7267}
+.cal li.next{background:#B9E34B;border-color:#B9E34B;border-radius:14px;margin:0 -14px;padding:15px 14px}
+.cal li.next+li{border-top-color:transparent}
+.cal small{display:block;font-size:16px;margin-top:14px;color:#4C6358}
+.cal .pill{width:100%;background:var(--deep)}
+/* life stages */
+.life>h2{padding:var(--y) var(--x) clamp(34px,4vw,56px);max-width:15em}
+.stages{display:grid;grid-template-columns:repeat(4,1fr)}
+.stage{padding:clamp(28px,2.6vw,40px) clamp(20px,2vw,32px) 0;display:flex;flex-direction:column;gap:14px}
+.stage h3{font-size:clamp(30px,2.8vw,42px);line-height:1}
+.stage p{flex:1;line-height:1.42}
+.stage dl{margin:10px 0 0}
+.stage dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1.5px solid var(--ink);font-size:17px;line-height:1.3}
+.stage dt,.stage dd{margin:0}.stage dd{font-weight:600;white-space:nowrap}
+.stage svg{display:block;width:100%;height:clamp(190px,17vw,270px);margin-top:26px}
+/* letter */
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:32px clamp(36px,6vw,96px)}
+.letter h2{font-size:clamp(32px,3.3vw,48px)}
+.letter div p{font:400 clamp(25px,2.25vw,33px)/1.38 Newsreader,Georgia,serif;letter-spacing:-.012em}
+.letter div p+p{margin-top:.8em}
+.letter .sign{font-style:italic}
+.letter small{font-size:16px;color:#4C6358;display:block;margin-top:10px}
+/* hours + urgent */
+.care{background:var(--deep);color:#F1FAF4;display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(36px,6vw,96px)}
+.care h2{font-size:clamp(34px,3.6vw,52px);margin-bottom:18px}
+.now{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;margin-bottom:14px}
+.now::before{content:"";width:13px;height:13px;border-radius:50%;background:#FF8A7A}
+.now.on::before{background:#B9E34B}
+.care ul{list-style:none;margin:0;padding:0}
+.days li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #2F6654}
+.days .today{color:#B9E34B;font-weight:600}
+.signs li{padding:16px 0;border-bottom:1px solid #2F6654}
+.signs b{font-weight:600;font-size:23px;letter-spacing:-.015em;display:block;line-height:1.25}
+.care .pill{background:#FFB21E;color:var(--ink);margin-top:28px}
+/* end */
+.end{background:#FF9EC4;padding:var(--y) var(--x) 34px}
+.end>div{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end}
+.end h2{font-size:clamp(42px,5.9vw,88px);line-height:.98}
+.end p{margin-bottom:22px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;border-top:2px solid var(--ink);margin-top:clamp(48px,6vw,84px);padding-top:20px;font-size:17px}
+@media(max-width:1000px){
+.stages{grid-template-columns:1fr 1fr}
+.plan,.care,.letter{grid-template-columns:minmax(0,1fr)}
+.open,.end>div{grid-template-columns:minmax(0,1fr)}.open p,.end p{max-width:30em}
+.top nav{gap:18px;font-size:16px}
+}
+@media(max-width:640px){
+body{font-size:18px}
+.top{flex-wrap:wrap;padding:14px 0}.top nav{order:3;width:100%;justify-content:space-between;gap:10px}
+.logo{font-size:18px;border-radius:13px;padding:6px 13px 6px 6px}.logo svg{width:32px;height:32px}.top .pill{padding:11px 16px;font-size:15px}
+.parade,.ages{grid-template-columns:.7fr .9fr 1fr}.parade>:nth-child(n+4),.ages>:nth-child(n+4){display:none}
+.stages{grid-template-columns:minmax(0,1fr)}
+.cal li{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="hero" id="atas">
+  <header class="top">
+    <a class="logo" href="#atas"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0B6B4F"/><g fill="#B9E34B"><ellipse cx="11" cy="18" rx="3.3" ry="4.4"/><ellipse cx="17" cy="12" rx="3.3" ry="4.6"/><ellipse cx="24" cy="12" rx="3.3" ry="4.6"/><ellipse cx="30" cy="18" rx="3.3" ry="4.4"/><path d="M20.5 19c4.5 0 9 5 9 8.7 0 3-2.6 4-4.6 3.6-1.6-.4-2.800-.7-4.400-.7s-2.800.3-4.400.7c-2 .4-4.6-.6-4.6-3.6 0-3.7 4.5-8.7 9-8.7z"/></g></svg>Rawat Bulu</a>
+    <nav aria-label="Menu utama"><a href="#kalender">Kalender</a><a href="#usia">Perawatan</a><a href="#jam">Jam buka</a><a href="#lokasi">Lokasi</a></nav>
+    <a class="pill" data-wa="Halo Rawat Bulu, saya mau tanya soal peliharaan saya.">Chat WhatsApp</a>
+  </header>
+  <div class="open">
+    <h1>Kami temani dari kecil sampai tua.</h1>
+    <div><p>Rawat Bulu adalah klinik keluarga untuk kucing dan anjing. Kami mengenal mereka sejak vaksin pertama, dan tetap di sini saat jalannya mulai pelan.</p><a class="pill" href="#kalender">Buat kalender perawatannya</a></div>
+  </div>
+  <div class="parade" id="parade" aria-hidden="true"></div>
+  <div class="ages" aria-hidden="true"><span>2 bulan</span><span>6 bulan</span><span>2 tahun</span><span>5 tahun</span><span>9 tahun</span></div>
+</section>
+
+<section class="pad plan" id="kalender">
+  <div>
+    <h2>Tulis bulan lahirnya, kami susun sisanya.</h2>
+    <p class="lead">Kapan vaksin, kapan steril, kapan mulai cek rutin. Kalau tanggal pastinya tidak tahu, perkiraan juga sudah cukup.</p>
+    <form class="form" id="form" onsubmit="return false">
+      <label class="full">Namanya<input id="nama" type="text" maxlength="24" value="Momo" autocomplete="off"></label>
+      <label class="full">Jenisnya<select id="jenis"><option>Kucing</option><option>Anjing</option></select></label>
+      <label>Bulan lahir<select id="bulan"></select></label>
+      <label>Tahun lahir<select id="tahun"></select></label>
+    </form>
+  </div>
+  <div class="cal"><h3 id="c-title"></h3><ol id="c-list" aria-live="polite"></ol><a class="pill" id="c-send" target="_blank" rel="noopener">Simpan ke WhatsApp</a><small>Ini jadwal umum. Dokter akan menyesuaikannya setelah pemeriksaan pertama.</small></div>
+</section>
+
+<section class="life" id="usia">
+  <h2>Setiap umur butuh perhatian yang berbeda.</h2>
+  <div class="stages" id="stages"></div>
+</section>
+
+<section class="pad letter">
+  <h2>Sepucuk surat dari ruang periksa</h2>
+  <div>
+    <p>Hewan tidak bisa bercerita di mana sakitnya. Karena itu kami selalu mulai dengan mendengarkan kamu: sejak kapan ia lebih banyak tidur, apa yang tidak lagi ia kejar, siapa yang ia cari saat takut.</p>
+    <p>Sesudah itu barulah kami memeriksa, pelan-pelan, di lantai kalau perlu. Kamu boleh ikut di sampingnya dari awal sampai selesai.</p>
+    <p class="sign">drh. Laras</p>
+    <small>Nama contoh untuk keperluan template.</small>
+  </div>
+</section>
+
+<section class="pad care" id="jam">
+  <div><h2>Pintu kami terbuka tujuh hari seminggu</h2><span class="now" id="now"></span><ul class="days" id="days"></ul></div>
+  <div><h2>Tanda yang tidak bisa menunggu</h2>
+    <ul class="signs"><li><b>Napasnya berat atau gusinya pucat</b>Bawa segera, dan jangan dipaksa minum.</li><li><b>Mencoba pipis berkali-kali tanpa hasil</b>Pada kucing jantan, saluran kencing yang tersumbat bisa berakibat fatal.</li><li><b>Menelan sesuatu yang beracun</b>Cokelat, bunga lili, racun tikus, obat manusia. Bawa juga kemasannya.</li></ul>
+    <a class="pill" data-wa="DARURAT. Halo Rawat Bulu, peliharaan saya butuh pertolongan sekarang.">Hubungi untuk keadaan darurat</a></div>
+</section>
+
+<section class="end" id="lokasi">
+  <div><h2>Mampirlah dulu, biar ia kenal bau kliniknya.</h2><div><p>Kunjungan perkenalan tidak dipungut biaya. Kami di Jl. Margonda Raya No. 00, Depok, dengan parkir di depan pintu.</p><a class="pill" data-wa="Halo Rawat Bulu, saya ingin mampir untuk kunjungan perkenalan.">Atur kunjungan perkenalan</a></div></div>
+  <footer><span>© <span id="year"></span> Rawat Bulu</span><span>halo@rawatbulu.example</span><span>Template oleh Vanaila Digital</span></footer>
+</section>
+
+<script>
+(function(){
+const WA='6281200000000',ink='#10251C',$=s=>document.querySelector(s);
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+
+/* ---- ilustrasi: kepala + badan, viewBox 520x460 ---- */
+const eye=(x,y,o)=>o==='shut'?`<path d="M${x-15} ${y}q15 13 30 0" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round"/>`:o==='sad'?`<ellipse cx="${x}" cy="${y+3}" rx="13" ry="15" fill="${ink}"/><circle cx="${x+4}" cy="${y-3}" r="4.5" fill="#fff"/>`:`<ellipse cx="${x}" cy="${y}" rx="14" ry="18" fill="${ink}"/><circle cx="${x+5}" cy="${y-7}" r="5.5" fill="#fff"/>`;
+const cat=(c,d,o)=>`<path d="M96 470C92 372 164 306 260 306s168 66 164 164z" fill="${c}"/><path d="M206 470c-6-62 14-108 54-108s60 46 54 108z" fill="#fff"/>
+<path d="M148 196L146 84L236 128Z M372 196L374 84L284 128Z" fill="${c}" stroke="${c}" stroke-width="22" stroke-linejoin="round"/><path d="M162 160L160 108L204 130Z M358 160L360 108L316 130Z" fill="#FFB3C7" stroke="#FFB3C7" stroke-width="8" stroke-linejoin="round"/>
+<path d="M126 226c0-72 58-112 134-112s134 40 134 112-58 110-134 110-134-38-134-110z" fill="${c}"/>
+<path d="M260 118v40M226 124l6 30M294 124l-6 30" stroke="${d}" stroke-width="13" stroke-linecap="round"/><path d="M132 232l34 4M134 262l32-4M388 232l-34 4M386 262l-32-4" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="238" cy="272" rx="32" ry="26" fill="#fff"/><ellipse cx="282" cy="272" rx="32" ry="26" fill="#fff"/>${eye(204,220,o)}${eye(316,220,o)}
+<path d="M246 248h28l-14 15z" fill="#F0668F" stroke="#F0668F" stroke-width="6" stroke-linejoin="round"/><path d="${o==='sad'?'M240 290q20-15 40 0':'M236 274q12 14 24 0q12 14 24 0'}" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`;
+const dog=(c,d,o)=>`<path d="M92 470C90 368 164 302 260 302s170 66 168 168z" fill="${c}"/><path d="M200 470c-4-66 18-112 60-112s64 46 60 112z" fill="#FFF6E6"/>
+<path d="M130 218c0-74 54-122 130-122s130 48 130 122c0 80-52 128-130 128s-130-48-130-128z" fill="${c}"/><path d="M318 108c44 16 72 56 72 110 0 22-4 42-12 58-34 0-62-26-66-68-3-36 0-70 6-100z" fill="${d}"/>
+<path d="M158 118c-48 0-76 44-78 98-2 44 14 84 36 84 26 0 40-52 50-104 6-34 10-58-8-78zM362 118c48 0 76 44 78 98 2 44-14 84-36 84-26 0-40-52-50-104-6-34-10-58 8-78z" fill="${d}"/>
+<ellipse cx="260" cy="272" rx="66" ry="54" fill="#FFF6E6"/>${eye(208,206,o)}${o==='shut'?eye(314,206,o):`<ellipse cx="314" cy="206" rx="22" ry="25" fill="#FFF6E6"/>${eye(314,206,o)}`}
+<path d="M236 246c0-14 48-14 48 0 0 12-14 24-24 24s-24-12-24-24z" fill="${ink}"/>${o==='sad'?'':'<path d="M242 296h36v18c0 24-36 24-36 0z" fill="#F0668F"/>'}<path d="${o==='sad'?'M236 306q24-16 48 0M260 270v20':'M260 270v16M228 290q16 14 32-2q16 16 32 2'}" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`;
+const collar=(c,t)=>`<path d="M160 326q100 52 200 0l8 26q-108 56-216 0z" fill="${c}"/><circle cx="260" cy="378" r="19" fill="${t}"/>`;
+const svg=(inner,vb)=>`<svg viewBox="${vb||'60 50 400 410'}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${inner}</svg>`;
+const bubble=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><path d="M${x-r*.5} ${y-r*.35}q${r*.2}-${r*.35} ${r*.55}-${r*.35}" fill="none" stroke="#7CC8FF" stroke-width="5" stroke-linecap="round"/>`;
+const art={
+ sick:cat('#F79A3E','#D9701A','sad')+collar('#0B6B4F','#FFD84D')+`<path d="M150 418h220l-22 50H172z" fill="#FF6B57"/><path d="M172 418c10-26 40-22 52-14 14-22 52-22 66 0 16-12 48-8 58 14z" fill="#8A4B2A"/><rect x="138" y="408" width="244" height="18" rx="9" fill="#fff"/>`,
+ vax:dog('#E9B872','#8A4B2A')+collar('#FF6B57','#fff')+`<g transform="rotate(-32 152 404)"><rect x="104" y="386" width="96" height="36" rx="18" fill="#FFF"/><rect x="136" y="386" width="32" height="36" fill="#FF9EC4"/></g>`,
+ bath:cat('#6E7F8C','#465560','shut')+[[176,116,30],[214,92,38],[262,84,44],[312,94,36],[348,118,28],[150,372,34],[196,398,42],[254,410,46],[314,402,42],[366,376,32],[118,408,32],[402,410,34],[96,170,15],[428,150,19],[410,104,10]].map(b=>bubble(...b)).join(''),
+ cone:`<path d="M44 92Q260 6 476 92L352 372H168Z" fill="#fff"/><path d="M44 92Q260 6 476 92" fill="none" stroke="#BFE3FF" stroke-width="10" stroke-linecap="round"/>`+dog('#F4F0E8','#33241C','sad')+`<path d="M44 92L168 372Q260 408 352 372L476 92L372 340Q260 380 148 340Z" fill="#D5ECFF" stroke="#D5ECFF" stroke-width="8" stroke-linejoin="round"/>`,
+ stay:cat('#33241C','#5A4133')+collar('#FFB21E','#fff')+`<path d="M220 392v-20q0-14 14-14h52q14 0 14 14v20" fill="none" stroke="${ink}" stroke-width="12"/><rect x="132" y="388" width="256" height="90" rx="18" fill="#0B6B4F"/><path d="M178 388v90M342 388v90" stroke="#B9E34B" stroke-width="14"/><circle cx="260" cy="430" r="19" fill="#FF9EC4"/>`
+};
+const old=dog('#B9B4A8','#77736A','shut').replace('</svg>','')+`<path d="M190 168q18-12 36 0M296 168q18-12 36 0" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>`+collar('#FF6B57','#fff');
+const P={kitten:svg(cat('#F4F0E8','#D9CFBF')+collar('#FF6B57','#FFD84D')),teen:svg(art.cone,'30 30 460 430'),bath:svg(art.bath),adult:svg(dog('#E9B872','#8A4B2A')+collar('#FFB21E','#fff'),'60 80 400 380'),old:svg(old,'60 80 400 380'),orange:svg(cat('#F79A3E','#D9701A')+collar('#0B6B4F','#FFD84D'))};
+$('#parade').innerHTML=P.kitten+P.teen+P.orange+P.adult+P.old;
+
+const T=[
+ ['#B9E34B','Bulan-bulan pertama','Tubuhnya masih belajar melawan penyakit. Vaksin diberikan bertahap, dan setiap kunjungan dibuat singkat supaya ia tidak trauma.','kitten',[['Vaksin rabies','Rp120.000'],['Vaksin kucing','Rp180.000'],['Vaksin anjing','Rp220.000'],['Obat cacing','Rp35.000']]],
+ ['#7CC8FF','Menjelang satu tahun','Usia yang baik untuk steril. Kami cek darahnya lebih dulu, menemaninya sampai sadar, dan mengontrol jahitannya.','teen',[['Kucing jantan','Rp450.000'],['Kucing betina','Rp650.000'],['Anjing kecil','Rp1.200.000'],['Anjing besar','Rp1.800.000']]],
+ ['#FFB21E','Tahun-tahun dewasa','Cukup datang setahun sekali untuk vaksin ulang dan cek gigi. Di antaranya, mandi dan sisir membuat kulitnya tetap sehat.','bath',[['Cek tahunan','Rp150.000'],['Mandi','Rp65.000'],['Mandi jamur','Rp95.000'],['Bersihkan karang gigi','Rp500.000']]],
+ ['#C9B6FF','Setelah tujuh tahun','Ia lebih sering tidur, dan itu wajar. Cek darah tiap enam bulan membantu kami menemukan masalah ginjal atau sendi lebih awal.','old',[['Cek senior','Rp200.000'],['Tes darah lengkap','Rp350.000'],['Rontgen','Rp300.000'],['Kunjungan ke rumah','Rp250.000']]]
+];
+$('#stages').innerHTML=T.map(t=>`<article class="stage" style="background:${t[0]}"><h3>${t[1]}</h3><p>${t[2]}</p><dl>${t[4].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>${P[t[3]]}</article>`).join('');
+
+/* kalender perawatan dari bulan lahir */
+const M=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],n=new Date();
+$('#bulan').innerHTML=M.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+$('#tahun').innerHTML=Array.from({length:21},(_,i)=>`<option>${n.getFullYear()-i}</option>`).join('');
+const start=new Date(n.getFullYear(),n.getMonth()-3,1);$('#bulan').value=start.getMonth();$('#tahun').value=start.getFullYear();
+function calendar(){
+ const dogs=$('#jenis').value==='Anjing',name=$('#nama').value.trim()||'si kecil',by=+$('#tahun').value,bm=+$('#bulan').value,at=m=>new Date(by,bm+m,1),cur=new Date(n.getFullYear(),n.getMonth(),1);
+ const age=(cur.getFullYear()-by)*12+cur.getMonth()-bm;
+ if(age<0){$('#c-title').textContent='Bulan lahirnya belum tiba';$('#c-list').innerHTML='<li>Periksa lagi bulan dan tahunnya, ya.</li>';$('#c-send').hidden=true;return}
+ $('#c-send').hidden=false;
+ let L=[[2,'Vaksin pertama dan obat cacing'],[3,'Vaksin ulangan'],[4,'Vaksin ulangan dan rabies'],[dogs?8:6,'Waktu yang baik untuk steril']];
+ const y=Math.max(1,Math.ceil(age/12));
+ L.push([y*12,`Vaksin tahunan dan cek gigi, umur ${y} tahun`]);
+ if(age<84)L.push([84,'Mulai cek senior tiap enam bulan']);else L.push([Math.floor(age/6)*6+6,'Cek senior dan tes darah berikutnya']);
+ if(age>=12)L=L.slice(age>=24?4:3);
+ L.sort((a,b)=>a[0]-b[0]);
+ let hit=false;const rows=L.map(([m,t])=>{const d=at(m),past=m<age,next=!past&&!hit;if(next)hit=true;return{when:M[d.getMonth()]+' '+d.getFullYear(),t,past,next}});
+ $('#c-title').textContent='Kalender '+name;
+ $('#c-list').innerHTML=rows.map(r=>`<li class="${r.next?'next':r.past?'past':''}"><b>${r.when}</b><span>${r.t}${r.past?', pastikan sudah':''}</span></li>`).join('');
+ $('#c-send').href=wa(`Halo Rawat Bulu, ini kalender ${name} (${$('#jenis').value.toLowerCase()}, lahir ${M[bm]} ${by}):\n`+rows.filter(r=>!r.past).map(r=>`- ${r.when}: ${r.t}`).join('\n')+'\nTolong ingatkan saya, ya.');
+}
+$('#form').addEventListener('input',calendar);calendar();
+
+/* jam buka: [hari, buka, tutup], indeks 0 = Minggu */
+const D=[['Minggu',10,16],['Senin',9,21],['Selasa',9,21],['Rabu',9,21],['Kamis',9,21],['Jumat',9,21],['Sabtu',9,18]],d=n.getDay(),h=n.getHours()+n.getMinutes()/60,f=x=>String(x).padStart(2,'0')+'.00';
+$('#days').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li${i===d?' class="today"':''}><span>${D[i][0]}</span><span>${f(D[i][1])}–${f(D[i][2])}</span></li>`).join('');
+const on=h>=D[d][1]&&h<D[d][2],nx=h<D[d][1]?D[d]:D[(d+1)%7];
+$('#now').textContent=on?`Sekarang buka, sampai pukul ${f(D[d][2])}`:`Sekarang tutup, buka lagi ${nx[0]} pukul ${f(nx[1])}`;$('#now').classList.toggle('on',on);
+$('#year').textContent=n.getFullYear();
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+})();
+</script>
+</body>
+</html>

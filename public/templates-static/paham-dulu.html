@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paham Dulu: bimbingan belajar kelas kecil di Bandung</title>
+<meta name="description" content="Bimbingan belajar matematika dan IPA untuk SMP dan SMA. Satu kelas berisi enam siswa, dengan laporan untuk orang tua setelah setiap sesi.">
+<meta name="theme-color" content="#C41E4C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), alamat, email, biaya, jadwal, dan nama pengajar. -->
+<style>
+:root{--ink:#26101A;--red:#C41E4C;--blush:#FFE4EA;--sky:#A9DCF5;--paper:#FCFBFD;--x:clamp(22px,4.6vw,68px);--y:clamp(72px,9vw,132px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 "Schibsted Grotesk",Verdana,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,60px);line-height:1.05}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-block;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:16px 24px;font-weight:600;font-size:17px;text-decoration:none;text-align:center}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.pad{padding:var(--y) var(--x)}
+.hand{font-family:Kalam,"Comic Sans MS",cursive}
+/* lesson = hero */
+.lesson{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:min(100vh,860px)}
+.ask{background:var(--red);color:#fff;padding:0 clamp(28px,4vw,64px) clamp(32px,4vw,56px) var(--x);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;min-height:92px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:22px;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
+.logo svg{width:38px;height:38px}
+.ask h1{font-size:clamp(42px,5.1vw,78px);line-height:1.02;letter-spacing:-.045em;margin:auto 0 clamp(26px,3vw,40px);padding-top:28px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:auto}
+.opt{background:none;border:2px solid #fff;border-radius:14px;padding:18px 10px;font-weight:600;font-size:clamp(19px,1.7vw,25px);letter-spacing:-.02em;white-space:nowrap;transition:background-color .2s,color .2s}
+.opt[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ask .under{margin-top:34px;font-size:17px;max-width:34em}
+.board{background:#fff;display:flex;flex-direction:column;padding:0 var(--x) clamp(32px,4vw,56px) clamp(28px,4vw,64px);background-image:linear-gradient(#DDF1FA 1px,transparent 1px),linear-gradient(90deg,#DDF1FA 1px,transparent 1px);background-size:32px 32px}
+.bar nav{display:flex;gap:22px;font-size:16px;font-weight:500;background:#fff;padding:6px 12px;border-radius:10px}
+.bar nav a{text-decoration:none;padding:6px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar .btn{padding:12px 18px;font-size:16px;white-space:nowrap}
+.work{margin:auto 0;padding:20px 0;font-size:clamp(24px,2.55vw,40px);line-height:1.5}
+.work .ln{display:block;animation:write .45s both}
+.work .ln:nth-child(2){animation-delay:.25s}.work .ln:nth-child(3){animation-delay:.5s}.work .ln:nth-child(4){animation-delay:.75s}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-20% -5% -20% -5%)}}
+.work mark{background:#FFE27A;color:inherit;padding:0 .2em;border-radius:4px}
+.work s{text-decoration-color:var(--red);text-decoration-thickness:3px}
+.teach{background:var(--ink);color:#fff;border-radius:18px;padding:22px 26px;font-size:18px}
+.teach b{display:block;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-bottom:4px}
+.bar .m{display:none;background:#fff;color:var(--ink)}
+/* belief */
+.idea{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(36px,7vw,112px);align-items:end}
+.idea p{font-size:20px}
+/* report */
+.report{background:var(--blush);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px clamp(36px,7vw,112px);align-items:center}
+.report p{font-size:20px;margin-top:20px}
+.sheet{background:#fff;border-radius:6px;padding:clamp(24px,3.4vw,48px);box-shadow:0 18px 44px rgba(38,16,26,.12);transform:rotate(1.2deg)}
+.sheet h3{font-size:25px}
+.sheet .meta{font-size:16px;margin:4px 0 18px;color:#6C5560}
+.sheet dl{margin:0}
+.sheet dl div{padding:14px 0;border-top:1.5px solid #E9D9DF;display:grid;grid-template-columns:9.2em 1fr;gap:4px 18px}
+.sheet dt{font-weight:600}.sheet dd{margin:0;font-size:21px;line-height:1.35}
+.sheet small{display:block;margin-top:14px;font-size:15px;color:#6C5560}
+/* room */
+.room{background:var(--sky);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px clamp(36px,7vw,112px);align-items:center}
+.room svg{width:100%;height:auto;display:block}
+.room p{font-size:20px;margin-top:20px}
+/* programs */
+table{width:100%;border-collapse:collapse}
+.prog h2{margin-bottom:clamp(28px,3.4vw,48px)}
+.prog th,.prog td{text-align:left;vertical-align:baseline;padding:22px 24px 22px 0;border-top:2px solid var(--ink);font-weight:400}
+.prog tr:last-child>*{border-bottom:2px solid var(--ink)}
+.prog th{font-weight:600;font-size:clamp(28px,2.9vw,42px);line-height:1.05;letter-spacing:-.035em;width:27%}
+.prog td:nth-child(3){white-space:nowrap}
+.prog td:last-child{font-weight:600;font-size:22px;white-space:nowrap;text-align:right;padding-right:0}
+.prog .fine{margin-top:18px;font-size:16px;max-width:48em}
+/* timetable */
+.week{background:var(--ink);color:#fff}
+.week .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(36px,7vw,112px);align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+.week .scroll{overflow-x:auto;margin:0 calc(-1*var(--x));padding:4px var(--x) 8px}
+.week table{table-layout:fixed;min-width:980px;border-spacing:8px;border-collapse:separate;margin:-8px}
+.week thead th{font-weight:500;text-align:left;padding:0 4px 6px;font-size:17px}
+.week tbody th{font-weight:500;text-align:left;font-size:17px;padding:0}
+.week col:first-child{width:92px}
+.slot{width:100%;min-height:92px;border:0;border-radius:12px;padding:13px 14px;text-align:left;background:var(--c);color:var(--ink);font-weight:600;font-size:18px;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.slot span{font-weight:400;font-size:15px}
+.slot:disabled{background:none;box-shadow:inset 0 0 0 1.5px #6A4F5B;color:#C9B4BD;cursor:default}
+.slot[aria-pressed=true]{outline:4px solid #fff;outline-offset:2px}
+.book{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 36px;margin-top:32px;font-size:20px}
+.book p{flex:1 1 20em}
+.book .btn{background:#fff;color:var(--ink);font-size:18px}
+/* close */
+.end{background:var(--red);color:#fff;padding:var(--y) var(--x) 32px}
+.end .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(36px,7vw,112px);align-items:end}
+.end h2{font-size:clamp(38px,5vw,76px);line-height:1.02;letter-spacing:-.045em}
+.end p{font-size:20px;margin-bottom:22px}
+.end .btn{background:#fff;color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;border-top:1.5px solid #fff;margin-top:clamp(52px,7vw,100px);padding-top:20px;font-size:16px}
+@media(max-width:960px){
+.lesson,.idea,.report,.room,.week .head,.end .in{grid-template-columns:minmax(0,1fr)}
+.lesson{min-height:0}
+.ask,.board{padding-left:var(--x);padding-right:var(--x)}
+.ask h1{margin-top:0}.board .bar{display:none}.bar .m{display:block}.board{padding-top:32px}.work{min-height:9.2em;margin:0 0 20px}
+.idea{align-items:start}
+}
+@media(max-width:640px){
+body{font-size:17px}
+.bar{min-height:0;padding:16px 0}
+.opts{gap:8px}.opt{padding:15px 4px;font-size:18px}
+.sheet{transform:none}.sheet dl div{grid-template-columns:1fr}
+.prog table,.prog tbody,.prog tr{display:block}.prog th,.prog td{display:block;width:auto;border:0;padding:0}
+.prog tr{border-top:2px solid var(--ink);padding:20px 0}.prog tr:last-child{border-bottom:2px solid var(--ink)}.prog tr:last-child>*{border:0}
+.prog td{margin-top:8px}.prog td:last-child{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="lesson" id="atas">
+  <div class="ask">
+    <div class="bar"><a class="logo" href="#atas"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M10 13h20M10 20h20M10 27h11" stroke="#A9DCF5" stroke-width="2.5"/><path d="M12 22l6 7 12-19" fill="none" stroke="#C41E4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Paham Dulu</a><a class="btn m" data-wa="Selamat siang, saya ingin bertanya tentang kelas di Paham Dulu.">Hubungi kami</a></div>
+    <h1>Setelah diskon 20%, sepatu ini menjadi Rp240.000. Berapa harga awalnya?</h1>
+    <div class="opts" id="opts" role="group" aria-label="Pilih jawaban"></div>
+    <p class="under">Soal kelas 7. Silakan dicoba. Jawaban yang keliru pun akan kami jelaskan, karena begitulah cara kami mengajar.</p>
+  </div>
+  <div class="board">
+    <div class="bar"><nav aria-label="Menu utama"><a href="#laporan">Laporan</a><a href="#program">Program</a><a href="#jadwal">Jadwal</a></nav><a class="btn" data-wa="Selamat siang, saya ingin bertanya tentang kelas di Paham Dulu.">Hubungi kami</a></div>
+    <div class="work hand" id="work" aria-live="polite"></div>
+    <div class="teach" id="teach" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="pad idea">
+  <h2>Nilai yang turun biasanya berawal dari satu langkah yang terlewat, sering kali <span style="white-space:nowrap">bertahun-tahun</span> sebelumnya.</h2>
+  <p>Siswa kelas 9 yang kesulitan aljabar bisa jadi belum mantap di pecahan. Karena itu pertemuan pertama kami gunakan untuk menelusuri mundur sampai menemukan titiknya, lalu mulai dari sana.</p>
+</section>
+
+<section class="pad report" id="laporan">
+  <div><h2>Orang tua menerima catatan setelah setiap sesi</h2><p>Bukan nilai atau peringkat. Isinya apa yang sudah dikuasai, apa yang masih membingungkan, dan apa yang bisa ditanyakan di rumah.</p></div>
+  <article class="sheet">
+    <h3>Catatan untuk orang tua Dimas</h3><p class="meta">Matematika kelas 7, pertemuan ke-4</p>
+    <dl>
+      <div><dt>Sudah dikuasai</dt><dd class="hand">Mengubah persen menjadi pecahan dan desimal.</dd></div>
+      <div><dt>Masih keliru</dt><dd class="hand">Menghitung 20% dari harga akhir, padahal seharusnya dari harga awal.</dd></div>
+      <div><dt>Tanyakan di rumah</dt><dd class="hand">“Kalau harga turun 50% lalu naik 50%, apakah kembali seperti semula?”</dd></div>
+    </dl>
+    <small>Contoh catatan untuk keperluan template.</small>
+  </article>
+</section>
+
+<section class="pad room">
+  <svg viewBox="0 0 640 420" role="img" aria-label="Denah kelas: satu meja besar, enam kursi siswa, dan satu kursi pengajar">
+    <rect x="120" y="120" width="400" height="180" rx="26" fill="#fff"/>
+    <g fill="#26101A"><circle cx="190" cy="66" r="36"/><circle cx="320" cy="66" r="36"/><circle cx="450" cy="66" r="36"/><circle cx="190" cy="354" r="36"/><circle cx="320" cy="354" r="36"/><circle cx="450" cy="354" r="36"/></g>
+    <circle cx="582" cy="210" r="42" fill="#C41E4C"/>
+    <g fill="#FFE27A"><rect x="160" y="140" width="60" height="44" rx="5"/><rect x="290" y="140" width="60" height="44" rx="5"/><rect x="420" y="140" width="60" height="44" rx="5"/><rect x="160" y="236" width="60" height="44" rx="5"/><rect x="290" y="236" width="60" height="44" rx="5"/><rect x="420" y="236" width="60" height="44" rx="5"/></g>
+    <g stroke="#26101A" stroke-width="3" stroke-linecap="round"><path d="M170 154h40M170 166h26M300 154h40M300 166h32M430 154h40M430 166h20M170 250h40M170 262h30M300 250h40M300 262h18M430 250h40M430 262h34"/></g>
+  </svg>
+  <div><h2>Enam siswa mengelilingi satu meja</h2><p>Dengan jumlah ini, pengajar dapat melihat cara setiap anak mengerjakan soal, bukan hanya hasil akhirnya. Jika kelas sudah penuh, kami membuka kelas baru.</p></div>
+</section>
+
+<section class="pad prog" id="program">
+  <h2>Program dan biaya</h2>
+  <table><tbody>
+    <tr><th scope="row">SMP</th><td>Matematika dan IPA, mengikuti buku yang dipakai di sekolah</td><td>2 × 90 menit seminggu</td><td>Rp640.000 / bulan</td></tr>
+    <tr><th scope="row">SMA</th><td>Matematika, Fisika, atau Kimia. Dipilih satu per kelas</td><td>2 × 90 menit seminggu</td><td>Rp760.000 / bulan</td></tr>
+    <tr><th scope="row">Persiapan UTBK</th><td>Penalaran matematika dan penalaran umum, dengan latihan ujian tiap dua minggu</td><td>3 × 90 menit seminggu</td><td>Rp1.100.000 / bulan</td></tr>
+  </tbody></table>
+  <p class="fine">Modul dan catatan orang tua sudah termasuk. Tidak ada uang pangkal. Siswa boleh berhenti di akhir bulan mana pun.</p>
+</section>
+
+<section class="pad week" id="jadwal">
+  <div class="head"><h2>Jadwal minggu ini</h2><p>Pilih kelas yang masih memiliki tempat. Pertemuan pertama tidak dikenai biaya.</p></div>
+  <div class="scroll"><table><colgroup><col></colgroup><thead><tr id="cols"></tr></thead><tbody id="grid"></tbody></table></div>
+  <div class="book"><p id="chosen" aria-live="polite"></p><a class="btn" id="send" target="_blank" rel="noopener">Daftar pertemuan pertama</a></div>
+</section>
+
+<section class="end">
+  <div class="in"><h2>Bawa satu soal yang belum terjawab. Kita kerjakan bersama.</h2><div><p>Kami berada di Jl. Dipatiukur No. 00, Bandung. Buka Senin sampai Sabtu, pukul 13.00–20.00.</p><a class="btn" data-wa="Selamat siang, anak saya punya soal yang belum terjawab. Saya kirim fotonya.">Kirim foto soalnya</a></div></div>
+  <footer><span>© <span id="year"></span> Paham Dulu</span><span>halo@pahamdulu.example</span><span>Template oleh Vanaila Digital</span></footer>
+</section>
+
+<script>
+(function(){
+const WA='6281200000000',$=s=>document.querySelector(s);
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+
+/* soal pembuka: setiap jawaban punya penjelasannya sendiri */
+const START={w:['harga awal → diskon 20% → <mark>240.000</mark>','harga awal = ?'],t:'Giliran Anda',d:'Pilih salah satu jawaban. Langkah pengerjaannya akan kami tulis di papan ini.'};
+const A=[
+ {v:'Rp260.000',w:['240.000 + <s>20.000</s> = 260.000','20% bukan 20 ribu,','20% artinya <mark>20 dari setiap 100</mark>'],t:'Persen terbaca sebagai rupiah',d:'Ini kekeliruan yang umum. Kami akan kembali sebentar ke arti persen sebelum melanjutkan ke diskon.'},
+ {v:'Rp288.000',w:['20% × <s>240.000</s> = 48.000','240.000 + 48.000 = 288.000','cek: 288.000 − 20% = <mark>230.400</mark>, bukan 240.000'],t:'Hitungannya rapi, titik awalnya yang keliru',d:'Diskon dihitung dari harga awal, bukan dari harga akhir. Yang perlu dilatih adalah membaca soalnya.'},
+ {v:'Rp300.000',w:['yang dibayar: 100% − 20% = 80%','80% × harga awal = 240.000','harga awal = 240.000 ÷ 0,8','harga awal = <mark>300.000</mark>'],t:'Tepat',d:'Sekarang coba jelaskan alasannya kepada orang lain. Di kelas, itulah tanda bahwa seorang siswa sudah paham.'}
+];
+function show(x){$('#work').innerHTML=x.w.map(l=>`<span class="ln">${l}</span>`).join('');$('#teach').innerHTML=`<b>${x.t}</b>${x.d}`}
+A.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=a.v;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('#opts').children].forEach(k=>k.setAttribute('aria-pressed',k===b));show(a)};$('#opts').appendChild(b)});
+show(START);
+
+/* jadwal: baris = jam, kolom = Senin..Sabtu, isi = [kelas, sisa kursi] */
+const H=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],C={SMP:'#FFE27A',SMA:'#A9DCF5',UTBK:'#FF9DB2'};
+const G=[['14.30',['SMP Matematika',2],['SMP IPA',0],['SMP Matematika',2],['SMP IPA',3],null,['UTBK',4]],['16.15',['SMA Fisika',1],['SMA Matematika',3],['SMA Fisika',1],['SMA Matematika',3],['UTBK',4],['SMA Kimia',5]],['18.15',['UTBK',4],['SMA Kimia',5],['UTBK',0],null,['SMP Matematika',0],null]];
+$('#cols').innerHTML='<th scope="col">Pukul</th>'+H.map(h=>`<th scope="col">${h}</th>`).join('');
+$('#grid').innerHTML=G.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c,i)=>c?`<td><button type="button" class="slot" style="--c:${C[c[0].split(' ')[0]]}" aria-pressed="false" data-t="${c[0]}, ${H[i]} pukul ${r[0]}"${c[1]?'':' disabled'}>${c[0]}<span>${c[1]?'sisa '+c[1]+' kursi':'penuh'}</span></button></td>`:'<td></td>').join('')}</tr>`).join('');
+function choose(t){$('#chosen').textContent=t?`Anda memilih ${t}.`:'Belum ada kelas yang dipilih.';$('#send').href=wa(t?`Selamat siang, saya ingin mendaftarkan anak saya untuk pertemuan pertama: ${t}.`:'Selamat siang, saya ingin mendaftarkan anak saya untuk pertemuan pertama. Kelas mana yang sesuai?')}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed',on&&s===b));choose(on?b.dataset.t:null)});
+choose(null);
+$('#year').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+})();
+</script>
+</body>
+</html>
