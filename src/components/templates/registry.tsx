@@ -365,8 +365,8 @@ export const templateRegistry: TemplateEntry[] = [
     category: 'Law Firm',
     trade: 'Law firm',
     group: 'Companies and law',
-    description: 'Practice areas, lawyer profiles, client reviews and a consultation form.',
-    tags: ['law', 'corporate', 'gold'],
+    description: 'Visitors put their evidence on a scale and see how strong their case is.',
+    tags: ['law', 'evidence', '3d', 'interactive'],
     component: KantorHukum,
   },
   {
@@ -453,8 +453,8 @@ export const templateRegistry: TemplateEntry[] = [
     category: 'Automotive',
     trade: 'Car workshop',
     group: 'Automotive',
-    description: 'Services, reasons to trust the workshop, reviews and appointments.',
-    tags: ['automotive', 'workshop', 'dark'],
+    description: 'Set the mileage and see which car parts are worn and what they cost.',
+    tags: ['automotive', 'workshop', 'mileage', 'calculator'],
     component: BudiMobil,
   },
   {
