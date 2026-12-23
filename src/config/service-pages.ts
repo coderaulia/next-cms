@@ -170,7 +170,7 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       {
         title: 'Flowraze',
         text: 'Every lead in one pipeline, so you know who to call next.',
-        note: 'Free to try',
+        note: 'Coming soon',
         priced: true,
         href: '/flowraze',
         image: '/flowraze/deals.png',
@@ -289,7 +289,7 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       {
         title: 'A list of who to answer',
         text: 'Keep every lead in Flowraze, so no message gets forgotten.',
-        note: 'Free to try',
+        note: 'Coming soon',
         priced: true,
         href: '/flowraze',
         image: '/flowraze/leads.png',

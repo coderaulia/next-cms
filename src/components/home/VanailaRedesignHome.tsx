@@ -41,7 +41,7 @@ type ProblemLook = { tone: Tone; image: string; bandImage: string; imagePosition
 const problemLooks: ProblemLook[] = [
   { tone: 'violet', image: '/psikotest/psikotest-saas.png', bandImage: '/psikotest/dashboard.png', imagePosition: 'top left', page: '/psikotest', href: productLinks.psikotest },
   { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', bandImage: '/hris/hris-kpi-management.jpeg', imagePosition: 'top left', page: '/hris' },
-  { tone: 'mango', image: '/flowraze/dashboard.png', bandImage: '/flowraze/deals.png', imagePosition: 'top left', page: '/flowraze', href: productLinks.flowraze },
+  { tone: 'mango', image: '/flowraze/dashboard.png', bandImage: '/flowraze/deals.png', imagePosition: 'top left', page: '/flowraze' },
   { tone: 'sky', image: '/lms/lms-live.jpg', bandImage: '/lms/lms-live.jpg', imagePosition: 'top center', page: '/lms', href: productLinks.lms },
   { tone: 'plum', image: '/portfolio/Greenretech.jpg', bandImage: '/portfolio/Greenretech.jpg', imagePosition: 'top center', page: '/service' }
 ];

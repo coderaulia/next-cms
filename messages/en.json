@@ -44,7 +44,7 @@
     "price": {
       "monthly": "From IDR {amount}k a month",
       "lifetime": "From IDR {amount} million, lifetime",
-      "trial": "Free to try",
+      "soon": "Coming soon",
       "free": "Free"
     },
     "storyHeading": "Good looks or good software? Take both.",
@@ -280,7 +280,7 @@
     },
     "monthly": "from IDR {price}k a month",
     "lifetime": "from IDR {price} million, lifetime",
-    "freeToTry": "free to try",
+    "comingSoon": "coming soon",
     "workHeading": "Built for real businesses.",
     "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
     "quoteName": "Hawin",
@@ -423,7 +423,7 @@
       },
       {
         "ask": "Can I try your products without talking to anyone?",
-        "answer": "Yes. You can sign up for Psikotest, start Flowraze free, and use Vanaila Studio, VanailaChat and MuzikPlayer at no cost."
+        "answer": "Yes. You can sign up for Psikotest and use Vanaila Studio, VanailaChat and MuzikPlayer at no cost."
       }
     ],
     "closingTitle": "One message|is enough to start.",
@@ -434,7 +434,7 @@
       "hris": "Hi, I want to know more about Vanaila HRIS for my team: the modules and the price.",
       "hris-custom": "Hi, I need an HRIS built around how my company works. These are the parts we need:",
       "psikotest": "Hi, I want to use Vanaila Psikotest for hiring and assessments at my company.",
-      "flowraze": "Hi, I want to manage our leads and deals in Flowraze. Can you help us get started?",
+      "flowraze": "Hi, I want to manage our leads and deals in Flowraze. Can you tell me when it opens?",
       "lms": "Hi, I want to use Vanaila LMS for our courses or staff training.",
       "vanailachat": "Hi, I want to use VanailaChat with my team. I have questions about setup and support.",
       "muzikplayer": "Hi, I found you through MuzikPlayer and I need a desktop app built. This is what it should do:",
@@ -506,8 +506,8 @@
         "label": "Leads get lost before we reply",
         "product": "Flowraze",
         "fix": "Every lead lands in one pipeline, so you always know who to call next.",
-        "price": "Free to try",
-        "cta": "Start Flowraze free",
+        "price": "Coming soon",
+        "cta": "Tell me when it opens",
         "before": "Every lead gets an answer.",
         "after": "See each deal by stage, know which campaign brought it in, and spot what is stuck.",
         "ask": "How many leads a month?",
@@ -516,7 +516,7 @@
           "50 to 500",
           "More than 500"
         ],
-        "message": "Hi Vanaila, we keep losing leads. I want to try Flowraze."
+        "message": "Hi Vanaila, we keep losing leads. Please tell me when Flowraze opens."
       },
       {
         "label": "Training my people is messy",
@@ -616,7 +616,7 @@
       "/products": "Compare them side by side",
       "/psikotest": "Hiring tests, from IDR 99k a month",
       "/hris": "HR records and reviews, from IDR 5 million",
-      "/flowraze": "Sales pipeline, free to try",
+      "/flowraze": "Sales pipeline, coming soon",
       "/lms": "Online training, from IDR 5 million",
       "/atelier": "Documents, PDFs and posts, free",
       "/vanailachat": "Private AI on your computer, free",

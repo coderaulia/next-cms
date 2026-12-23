@@ -42,7 +42,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
   const ready = [
     { key: 'psikotest', href: '/psikotest', price: t('monthly', { price: productPrices.psikotestMonthlyThousand }) },
     { key: 'hris', href: '/hris', price: t('lifetime', { price: productPrices.hrisLifetimeMillion }) },
-    { key: 'flowraze', href: '/flowraze', price: t('freeToTry') },
+    { key: 'flowraze', href: '/flowraze', price: t('comingSoon') },
     { key: 'lms', href: '/lms', price: t('lifetime', { price: productPrices.lmsLifetimeMillion }) }
   ] as const;
 

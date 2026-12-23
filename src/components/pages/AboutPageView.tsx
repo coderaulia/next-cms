@@ -17,10 +17,10 @@ type AboutPageViewProps = {
 };
 
 // Same order as about.products in messages/*.json.
-const productLooks: Array<{ tone: Tone; href: string; price: 'monthly' | 'lifetime' | 'trial' | 'free'; amount?: number }> = [
+const productLooks: Array<{ tone: Tone; href: string; price: 'monthly' | 'lifetime' | 'soon' | 'free'; amount?: number }> = [
   { tone: 'violet', href: '/psikotest', price: 'monthly', amount: productPrices.psikotestMonthlyThousand },
   { tone: 'coral', href: '/hris', price: 'lifetime', amount: productPrices.hrisLifetimeMillion },
-  { tone: 'mango', href: '/flowraze', price: 'trial' },
+  { tone: 'mango', href: '/flowraze', price: 'soon' },
   { tone: 'sky', href: '/lms', price: 'lifetime', amount: productPrices.lmsLifetimeMillion },
   { tone: 'pink', href: '/atelier', price: 'free' },
   { tone: 'ink', href: '/vanailachat', price: 'free' },

@@ -27,7 +27,7 @@ export const customPageRegistry: CustomPageEntry[] = [
     seo: {
       metaTitle: 'Flowraze | Simple CRM for Growing Sales Teams',
       metaDescription:
-        'Flowraze is a CRM for sales teams: lead management, a visual sales pipeline and WhatsApp follow-ups in one place. Free to try.',
+        'Flowraze is a CRM for sales teams: lead management, a visual sales pipeline and WhatsApp follow-ups in one place. Coming soon.',
       socialImage: '',
       noIndex: false,
       keywords: ['crm software', 'sales pipeline', 'lead management', 'flowraze'],

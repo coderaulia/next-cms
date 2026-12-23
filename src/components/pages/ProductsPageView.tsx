@@ -60,13 +60,13 @@ const businessProducts: BusinessProduct[] = [
     tone: 'mango',
     name: 'Flowraze',
     job: 'Follow up leads',
-    jobPrice: 'free to try',
+    jobPrice: 'coming soon',
     image: '/flowraze/leads.png',
     problem: 'Leads go cold in someone’s inbox.',
     fix: 'See every lead and deal in one pipeline, and open WhatsApp from the lead list.',
-    price: 'Free to try',
-    cta: 'Start Flowraze free',
-    href: productLinks.flowraze
+    price: 'Coming soon',
+    cta: 'Tell me when it opens',
+    message: 'Hi Vanaila, please tell me when Flowraze opens.'
   },
   {
     id: 'lms',
@@ -127,7 +127,7 @@ const columns = ['For', 'What you pay', 'Where it runs', 'How you start'];
 const comparison: Array<{ name: string; cells: string[]; tags: Filter[] }> = [
   { name: 'Psikotest', cells: ['Hiring', `Monthly, from ${psikotestPrice}`, 'Online', 'Create an account'], tags: ['online'] },
   { name: 'Vanaila HRIS', cells: ['Reviews and HR letters', `Lifetime, from ${hrisPrice}`, 'Your own server', 'Book a demo'], tags: ['own'] },
-  { name: 'Flowraze', cells: ['Leads and sales', 'Free to try', 'Online', 'Create an account'], tags: ['online', 'free'] },
+  { name: 'Flowraze', cells: ['Leads and sales', 'Coming soon', 'Online', 'Ask us to tell you when it opens'], tags: ['online'] },
   { name: 'Vanaila LMS', cells: ['Training', `Lifetime, from ${lmsPrice}`, 'Your own server', 'Look around the live version'], tags: ['own'] },
   { name: 'Vanaila Studio', cells: ['Documents and posts', 'Free', 'Your browser', 'Open it'], tags: ['online', 'free'] },
   { name: 'VanailaChat', cells: ['Private AI chat', 'Free', 'Your own computer', 'Download it'], tags: ['own', 'free'] },
@@ -145,7 +145,7 @@ export function ProductsPageView() {
         <div className="b-hero__top pick">
           <div className="b-col">
             <h1 className="b-h1 b-h1--mid">Software for the work you’re tired of.</h1>
-            <p className="b-lead">Four products to run your business, each with its price on this page. Three more are free.</p>
+            <p className="b-lead">Four products to run your business: three with their price on this page, and Flowraze coming soon. Three more are free.</p>
           </div>
           <nav className="jobs" aria-labelledby="products-jobs">
             <p className="b-h4" id="products-jobs">

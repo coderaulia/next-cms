@@ -44,7 +44,7 @@
     "price": {
       "monthly": "Mulai Rp{amount} ribu per bulan",
       "lifetime": "Mulai Rp{amount} juta, sekali bayar",
-      "trial": "Gratis dicoba",
+      "soon": "Segera hadir",
       "free": "Gratis"
     },
     "storyHeading": "Tampilan bagus atau software bagus? Ambil dua-duanya.",
@@ -280,7 +280,7 @@
     },
     "monthly": "mulai Rp{price} ribu per bulan",
     "lifetime": "mulai Rp{price} juta, sekali bayar",
-    "freeToTry": "gratis dicoba",
+    "comingSoon": "segera hadir",
     "workHeading": "Sudah dipakai bisnis sungguhan.",
     "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",
     "quoteName": "Hawin",
@@ -423,7 +423,7 @@
       },
       {
         "ask": "Bisakah mencoba produknya tanpa bicara dengan siapa pun?",
-        "answer": "Bisa. Anda dapat mendaftar Psikotest, memakai Flowraze gratis, serta menggunakan Vanaila Studio, VanailaChat, dan MuzikPlayer tanpa biaya."
+        "answer": "Bisa. Anda dapat mendaftar Psikotest serta menggunakan Vanaila Studio, VanailaChat, dan MuzikPlayer tanpa biaya."
       }
     ],
     "closingTitle": "Satu pesan|cukup untuk mulai.",
@@ -434,7 +434,7 @@
       "hris": "Halo, saya ingin tahu lebih banyak tentang Vanaila HRIS untuk tim saya: modul dan harganya.",
       "hris-custom": "Halo, saya butuh HRIS yang mengikuti cara kerja perusahaan saya. Bagian yang kami perlukan:",
       "psikotest": "Halo, saya ingin memakai Vanaila Psikotest untuk rekrutmen dan asesmen di perusahaan saya.",
-      "flowraze": "Halo, saya ingin mengelola calon pembeli dan deal di Flowraze. Bisa bantu kami memulai?",
+      "flowraze": "Halo, saya ingin mengelola calon pembeli dan deal di Flowraze. Bisa kabari saya saat sudah dibuka?",
       "lms": "Halo, saya ingin memakai Vanaila LMS untuk kursus atau pelatihan karyawan.",
       "vanailachat": "Halo, saya ingin memakai VanailaChat bersama tim. Saya punya pertanyaan soal instalasi dan dukungan.",
       "muzikplayer": "Halo, saya tahu Vanaila dari MuzikPlayer dan butuh aplikasi desktop. Fungsinya:",
@@ -506,8 +506,8 @@
         "label": "Calon pembeli hilang sebelum dibalas",
         "product": "Flowraze",
         "fix": "Semua calon pembeli masuk ke satu pipeline, jadi Anda tahu siapa yang harus dihubungi berikutnya.",
-        "price": "Gratis dicoba",
-        "cta": "Mulai Flowraze gratis",
+        "price": "Segera hadir",
+        "cta": "Kabari saya saat dibuka",
         "before": "Semua calon pembeli terjawab.",
         "after": "Lihat setiap deal per tahap, tahu dari kampanye mana asalnya, dan temukan yang macet.",
         "ask": "Berapa calon pembeli per bulan?",
@@ -516,7 +516,7 @@
           "50 sampai 500",
           "Lebih dari 500"
         ],
-        "message": "Halo Vanaila, calon pembeli kami sering hilang. Saya mau coba Flowraze."
+        "message": "Halo Vanaila, calon pembeli kami sering hilang. Tolong kabari saya saat Flowraze dibuka."
       },
       {
         "label": "Pelatihan tim berantakan",
@@ -616,7 +616,7 @@
       "/products": "Bandingkan semuanya",
       "/psikotest": "Tes rekrutmen, mulai Rp99 ribu per bulan",
       "/hris": "Data dan penilaian karyawan, mulai Rp5 juta",
-      "/flowraze": "Pipeline penjualan, gratis dicoba",
+      "/flowraze": "Pipeline penjualan, segera hadir",
       "/lms": "Pelatihan online, mulai Rp5 juta",
       "/atelier": "Dokumen, PDF, dan konten, gratis",
       "/vanailachat": "AI privat di komputer Anda, gratis",

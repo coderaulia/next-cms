@@ -16,9 +16,9 @@ export const productPrices = {
   lmsLifetimeMillion: 5
 } as const;
 
+// Flowraze is not open yet, so it has no link: its buttons ask on WhatsApp instead.
 export const productLinks = {
   psikotest: 'https://psikotest.vanaila.com/signup',
-  flowraze: 'https://flowraze.app',
   lms: 'https://briliamind.asia',
   studio: 'https://studio.vanaila.com/',
   vanailachat: 'https://github.com/coderaulia/vanailachat/releases/latest',

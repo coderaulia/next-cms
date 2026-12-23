@@ -83,12 +83,12 @@ const priceLists = [
     ]
   },
   {
-    heading: 'Ready to use',
+    heading: 'Our products',
     rows: [
       ['Psikotest', `from IDR ${productPrices.psikotestMonthlyThousand}k a month`],
       ['Vanaila HRIS', `from IDR ${productPrices.hrisLifetimeMillion} million`],
       ['Vanaila LMS', `from IDR ${productPrices.lmsLifetimeMillion} million`],
-      ['Flowraze', 'free to try']
+      ['Flowraze', 'coming soon']
     ]
   }
 ];

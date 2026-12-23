@@ -3,7 +3,7 @@
 import { useId, useState, type CSSProperties } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp } from '@/components/brand';
-import { productLinks, servicePricesMillion } from '@/config/offers';
+import { servicePricesMillion } from '@/config/offers';
 
 import './flowraze.css';
 
@@ -44,15 +44,19 @@ const inside = [
 ];
 
 const steps = [
-  { title: 'Open your account', text: 'Sign up at flowraze.app and invite your sales team.' },
+  { title: 'Open your account', text: 'Sign up and invite your sales team.' },
   { title: 'Bring your leads', text: 'Import the list you already have, or type in the first few.' },
   { title: 'Move the first deal', text: 'Name the stages the way you do, then drag deals across the board.' }
 ];
 
 const questions = [
   {
-    ask: 'What does it cost after I try it?',
-    answer: "Trying it is free. Tell us on WhatsApp how big your sales team is and we'll tell you what it costs from there."
+    ask: 'When does Flowraze open?',
+    answer: "Soon. Message us on WhatsApp and we'll tell you when you can sign up."
+  },
+  {
+    ask: 'What will it cost?',
+    answer: "Trying it will be free. Tell us on WhatsApp how big your sales team is and we'll tell you what it costs from there."
   },
   { ask: 'Can I use our own sales stages?', answer: 'Yes. You can set up your own pipelines and name every stage.' },
   { ask: 'Can I take my data with me?', answer: 'Yes. Leads and deals export to CSV and PDF.' },
@@ -106,6 +110,7 @@ function Slider({ label, value, shown, max, onChange }: SliderProps) {
 
 export function FlowrazePageView() {
   const whatsApp = useWhatsApp();
+  const tellMe = whatsApp('Hi Vanaila, please tell me when Flowraze opens.');
   const [leads, setLeads] = useState(8);
   const [buyers, setBuyers] = useState(2);
   const [saleMillion, setSaleMillion] = useState(5);
@@ -124,9 +129,9 @@ export function FlowrazePageView() {
           <div className="b-say">
             <div className="b-serif">Leads stop going cold.</div>
             <p>Flowraze keeps every lead, deal and follow-up in one place, so your sales team works from the same list.</p>
-            <strong className="b-price">Free to try</strong>
-            <Action href={productLinks.flowraze} track="Flowraze hero">
-              Start Flowraze free
+            <strong className="b-price">Coming soon, free to try</strong>
+            <Action href={tellMe} track="Flowraze hero">
+              Tell me when it opens
             </Action>
           </div>
           <img
@@ -158,8 +163,8 @@ export function FlowrazePageView() {
               <strong>{rupiah(sales * saleMillion)}</strong>
               <p>a month. {missedSales(sales)}</p>
             </div>
-            <Action href={productLinks.flowraze} track="Flowraze estimator">
-              Put them in Flowraze
+            <Action href={tellMe} track="Flowraze estimator">
+              Tell me when it opens
             </Action>
           </div>
         </div>
@@ -226,8 +231,8 @@ export function FlowrazePageView() {
             <li>you follow up on WhatsApp</li>
             <li>your forecast lives in someone&apos;s head</li>
           </ul>
-          <Action href={productLinks.flowraze} track="Flowraze fit">
-            Start Flowraze free
+          <Action href={tellMe} track="Flowraze fit">
+            Tell me when it opens
           </Action>
         </article>
         <article data-tone="sky">
@@ -253,8 +258,8 @@ export function FlowrazePageView() {
 
       <section className="b-sec b-stack" data-tone="lilac" id="start">
         <div className="top">
-          <h2 className="b-h2--big">Use it on a real deal today.</h2>
-          <strong className="b-price">Free to try, no card needed</strong>
+          <h2 className="b-h2--big">Starting will take three steps.</h2>
+          <strong className="b-price">Coming soon</strong>
         </div>
         <ol className="b-steps" style={{ '--cols': 3 } as CSSProperties}>
           {steps.map((step) => (
@@ -291,10 +296,10 @@ export function FlowrazePageView() {
       </section>
 
       <Closing tone="mango" title="Who should you call next?">
-        <Action href={productLinks.flowraze} track="Flowraze closing" className="b-btn b-btn--lg">
-          Start Flowraze free
+        <Action href={tellMe} track="Flowraze closing" className="b-btn b-btn--lg">
+          Tell me when it opens
         </Action>
-        <span>Free to try, no card needed.</span>
+        <span>Flowraze is coming soon.</span>
       </Closing>
     </main>
   );

@@ -9,7 +9,7 @@ import './notfound.css';
 const problems: Array<{ tone: Tone; href: string; problem: string; answer: string; price: string }> = [
   { tone: 'violet', href: '/psikotest', problem: 'Hiring takes too long', answer: 'See Psikotest', price: `From IDR ${productPrices.psikotestMonthlyThousand}k a month` },
   { tone: 'coral', href: '/hris', problem: 'I manage my team in spreadsheets', answer: 'See Vanaila HRIS', price: `From IDR ${productPrices.hrisLifetimeMillion} million, lifetime` },
-  { tone: 'mango', href: '/flowraze', problem: 'Leads get lost before we reply', answer: 'See Flowraze', price: 'Free to try' },
+  { tone: 'mango', href: '/flowraze', problem: 'Leads get lost before we reply', answer: 'See Flowraze', price: 'Coming soon' },
   { tone: 'sky', href: '/lms', problem: 'Training my people is messy', answer: 'See Vanaila LMS', price: `From IDR ${productPrices.lmsLifetimeMillion} million, lifetime` },
   { tone: 'plum', href: '/service', problem: 'No software fits how we work', answer: 'See custom builds', price: `From IDR ${servicePricesMillion['service-website-development']} million, fixed quote` }
 ];
