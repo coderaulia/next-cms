@@ -343,8 +343,8 @@ export const templateRegistry: TemplateEntry[] = [
     category: 'Corporate',
     trade: 'Consulting',
     group: 'Companies and law',
-    description: 'Services, the team, selected projects and a contact form.',
-    tags: ['consulting', 'corporate', 'navy'],
+    description: 'A sea chart where the ship finds a safe route to each service.',
+    tags: ['consulting', 'maritime', 'map', 'interactive'],
     component: MaritimCorp,
   },
   {
@@ -376,8 +376,8 @@ export const templateRegistry: TemplateEntry[] = [
     category: 'FMCG',
     trade: 'Beauty brand',
     group: 'Shops and brands',
-    description: 'Product categories, the brand story, where to buy and a contact form.',
-    tags: ['beauty', 'fmcg', 'colorful'],
+    description: 'Pop a soap bubble to meet each product, with carton prices for shops.',
+    tags: ['beauty', 'fmcg', 'interactive', 'burgundy'],
     component: Dcosta,
   },
   {
@@ -420,8 +420,8 @@ export const templateRegistry: TemplateEntry[] = [
     category: 'Transportation',
     trade: 'Bus travel',
     group: 'Travel and hotels',
-    description: 'Route search up front and two bus classes side by side with prices.',
-    tags: ['transportation', 'travel', 'blue'],
+    description: 'A live departure board, a seat map and a ticket that fills itself in.',
+    tags: ['transportation', 'bus', 'booking', 'red'],
     component: PoBusBahariAlam,
   },
   {

@@ -1,416 +1,167 @@
 <!DOCTYPE html>
-
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>PO Bus Bahari Alam - Executive Variant</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PO Bahari Alam: bus malam Jakarta, Semarang, Surabaya, Denpasar</title>
+<meta name="description" content="Lihat bus yang berangkat berikutnya, pilih kursinya sendiri, dan pesan lewat WhatsApp.">
+<meta name="theme-color" content="#BFE3F2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Sofia+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nomor WA (const WA), jadwal dan harga (const R), kursi terisi (fungsi taken, sekarang data contoh), alamat agen, dan email. -->
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .progress-line {
-            transition: height 0.1s linear;
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .bus-card-slide {
-            opacity: 0;
-            transform: translateX(-50px);
-            transition: all 0.6s ease-out;
-        }
-        .bus-card-slide.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .bus-card-slide:nth-child(2) {
-            transition-delay: 0.2s;
-        }
-    </style>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-background": "#1a1c1e",
-                        "surface-container-low": "#f3f3f6",
-                        "primary-fixed-dim": "#ffb597",
-                        "on-tertiary": "#ffffff",
-                        "secondary": "#116395",
-                        "background": "#f9f9fc",
-                        "surface-container-highest": "#e2e2e5",
-                        "on-tertiary-container": "#00302d",
-                        "primary-container": "#c94c00",
-                        "surface-bright": "#f9f9fc",
-                        "on-surface-variant": "#594138",
-                        "tertiary-container": "#34a099",
-                        "on-tertiary-fixed-variant": "#00504c",
-                        "surface": "#f9f9fc",
-                        "surface-tint": "#a43d00",
-                        "inverse-primary": "#ffb597",
-                        "secondary-fixed": "#cde5ff",
-                        "tertiary-fixed-dim": "#72d7cf",
-                        "surface-container-lowest": "#ffffff",
-                        "outline-variant": "#e1bfb2",
-                        "on-secondary-fixed": "#001d32",
-                        "on-primary": "#ffffff",
-                        "on-primary-container": "#fffbff",
-                        "tertiary-fixed": "#8ff4eb",
-                        "surface-variant": "#e2e2e5",
-                        "primary": "#a03b00",
-                        "on-surface": "#1a1c1e",
-                        "error-container": "#ffdad6",
-                        "error": "#ba1a1a",
-                        "tertiary": "#006a65",
-                        "inverse-surface": "#2f3133",
-                        "on-primary-fixed-variant": "#7d2d00",
-                        "on-error-container": "#93000a",
-                        "on-primary-fixed": "#360f00",
-                        "on-secondary": "#ffffff",
-                        "on-secondary-fixed-variant": "#004b74",
-                        "surface-container-high": "#e8e8ea",
-                        "on-tertiary-fixed": "#00201e",
-                        "outline": "#8d7166",
-                        "surface-container": "#eeeef0",
-                        "primary-fixed": "#ffdbcd",
-                        "on-secondary-container": "#005380",
-                        "secondary-container": "#87c7ff",
-                        "surface-dim": "#dadadc",
-                        "inverse-on-surface": "#f0f0f3",
-                        "on-error": "#ffffff",
-                        "secondary-fixed-dim": "#94ccff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "max-width": "1280px",
-                        "gutter": "24px",
-                        "margin-desktop": "64px",
-                        "base": "8px",
-                        "margin-mobile": "16px"
-                    },
-                    "fontFamily": {
-                        "headline-lg-mobile": ["Plus Jakarta Sans"],
-                        "display": ["Plus Jakarta Sans"],
-                        "label-sm": ["Work Sans"],
-                        "headline-md": ["Plus Jakarta Sans"],
-                        "label-md": ["Work Sans"],
-                        "body-md": ["Work Sans"],
-                        "headline-lg": ["Plus Jakarta Sans"],
-                        "body-lg": ["Work Sans"]
-                    },
-                    "fontSize": {
-                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
-                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
-                    }
-                },
-            },
-        }
-    </script>
+:root{--x:clamp(16px,4.6vw,76px);--ink:#17191C;--red:#D3221C;--sky:#BFE3F2;--c:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 19px/1.5 "Sofia Sans",Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--c);font-weight:800;line-height:.9;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(58px,8vw,128px)}h2{font-size:clamp(50px,6vw,96px)}
+a{color:inherit}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0B63CE;outline-offset:3px}
+.hero{background:var(--sky);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--x)}
+.logo{font:800 31px/1 var(--c);text-decoration:none;color:var(--red)}
+.top nav{display:flex;gap:26px;font-weight:500}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;padding:clamp(14px,2.4vw,34px) var(--x) 24px}
+.from{display:flex;gap:6px;flex-wrap:wrap}
+.from button{border:2px solid var(--ink);background:none;padding:9px 17px;font-weight:700;border-radius:4px}
+.from button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* papan */
+.board{--f:clamp(25px,2.75vw,44px);margin:0 var(--x);background:#141518;border-radius:8px;padding:clamp(10px,1.4vw,22px);color:#fff}
+.bh,.dep{display:grid;grid-template-columns:calc(var(--f)*3.4) minmax(0,1fr) 8.4em 7em 6.2em;gap:0 clamp(12px,2vw,34px);align-items:center;width:100%}
+.bh{padding:0 10px 10px;color:#C4C8CE}
+.dep{background:none;border:0;border-top:1px solid #34373D;padding:8px 10px;color:#fff;text-align:left}
+.dep:hover{background:#24262B}.dep[aria-current=true]{background:#33363D}
+.fl{display:flex;gap:2px;font:700 var(--f)/1 var(--c);text-transform:uppercase}
+.fl i{font-style:normal;width:.62em;height:1.22em;display:grid;place-items:center;background:linear-gradient(#2F3238 49%,#0C0D0F 49% 51.5%,#292C32 51.5%);border-radius:3px;flex:none}
+.fl i.t{animation:flip .09s linear infinite}
+@keyframes flip{50%{transform:scaleY(.72);filter:brightness(1.5)}}
+.dep b{font-weight:700;line-height:1.2}.dep small{display:block;font-size:16px;font-weight:400;color:#C4C8CE}
+/* bus */
+.road{position:relative;margin-top:-2px;padding:36px var(--x) 0;height:clamp(150px,20vw,330px)}
+.road:after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(16px,2vw,32px);background:#3A3E45}
+.bus{position:absolute;right:var(--x);bottom:clamp(6px,.8vw,13px);width:clamp(320px,56vw,940px);z-index:1;animation:come 2.2s cubic-bezier(.12,.75,.25,1) both}
+@keyframes come{from{transform:translateX(-120vw)}}
+.wh{animation:roll 2.2s cubic-bezier(.12,.75,.25,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes roll{from{transform:rotate(-1500deg)}}
+/* kursi */
+section{padding:clamp(64px,7.4vw,116px) var(--x)}
+.pick{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(34px,5vw,84px);align-items:start}
+.opt{display:flex;flex-wrap:wrap;gap:14px 22px;margin:22px 0 30px;align-items:center}
+.opt select{height:48px;border:2px solid var(--ink);border-radius:4px;background:#fff;padding:0 12px;max-width:100%}
+.cab{position:relative;border:3px solid var(--ink);border-radius:26px 62px 62px 26px;background:#EDF3F6;padding:clamp(12px,1.6vw,22px) clamp(72px,7.4vw,108px) clamp(12px,1.6vw,22px) clamp(12px,1.6vw,22px)}
+.cab .drv{position:absolute;right:clamp(14px,1.8vw,28px);bottom:clamp(14px,1.8vw,26px);width:clamp(36px,3.6vw,52px)}
+.cab .door{position:absolute;right:clamp(14px,2vw,30px);top:-3px;width:44px;height:7px;background:#EDF3F6}
+.seats{display:grid;grid-auto-flow:column;gap:clamp(4px,.55vw,8px)}
+.st{border:2px solid var(--ink);background:#fff;border-radius:6px 9px 9px 6px;min-width:0;height:clamp(34px,3.4vw,50px);padding:0;font-weight:700;font-size:clamp(13px,1.1vw,17px);position:relative}
+.st:hover:not(:disabled){background:var(--sky)}
+.st:disabled{background:#C3CBD1;border-color:#C3CBD1;color:#5D666D;cursor:not-allowed}
+.st[aria-pressed=true],.st[aria-pressed=true]:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#fff}
+.ais{display:flex;align-items:center;color:#59636B;font-size:16px;height:30px}
+.say{margin-top:26px;font:700 clamp(27px,2.5vw,39px)/1.08 var(--c);min-height:3.3em;max-width:24em}
+.say span{display:block;font:400 18px/1.5 "Sofia Sans",Arial,sans-serif;margin-bottom:5px}
+/* karcis */
+.tix{background:#FFDDE0;padding:24px 24px 26px;position:sticky;top:24px;--m:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 0 0/20px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 100%/20px 51% repeat-x;-webkit-mask:var(--m);mask:var(--m)}
+.tix h3{font:800 34px/1 var(--c);color:var(--red)}
+.tix .rt{font:800 clamp(42px,3.8vw,58px)/.9 var(--c);margin:20px 0 18px;overflow-wrap:anywhere}
+.tix dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:0;border-block:2px dashed var(--ink);padding:16px 0}
+.tix dt{font-size:16px;line-height:1.2}.tix dd{margin:0;font:700 25px/1.12 var(--c)}
+.tix label{display:block;margin-top:16px}.tix input{width:100%;height:46px;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:0 12px;margin-top:4px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px}.tot b{font:800 44px/1 var(--c)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:16px;font-weight:700}
+.btn:hover{background:var(--red)}.btn[aria-disabled=true]{background:#8D7D80;pointer-events:none}
+/* kondektur */
+.kon{background:var(--red);color:#fff}
+.kon .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(36px,6vw,110px);margin-top:46px}
+.kon h3{font:700 clamp(31px,2.7vw,43px)/1 var(--c)}
+.kon .g p{margin-top:8px;max-width:32em}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px clamp(36px,6vw,110px)}
+table{width:100%;border-collapse:collapse}th,td{padding:13px 12px 13px 0;border-bottom:1.5px solid var(--ink);text-align:left;font-weight:400}thead th{font:800 31px/1 var(--c)}tbody th{font-weight:700}
+.agn{background:var(--sky)}
+.agn .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,48px);margin-top:40px}
+.agn h3{font:800 34px/1 var(--c);margin-bottom:6px}
+footer{padding:22px var(--x);display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;font-size:16px}
+@media(max-width:1000px){.pick{grid-template-columns:minmax(0,1fr)}.tix{position:static}.bh,.dep{grid-template-columns:calc(var(--f)*3.4) minmax(0,1fr) 6em}.bh :nth-child(3),.bh :nth-child(4),.dep>:nth-child(3),.dep>:nth-child(4){display:none}.agn .g{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.top nav a:nth-child(n+2){display:none}
+.bh,.dep{grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;padding-inline:4px}.bh{display:none}.dep:first-of-type{border:0}
+.fl{font-size:23px;gap:1px}.fl i{width:.58em}.dep b{font-size:17px}
+.kon .g,.cls,.agn .g{grid-template-columns:minmax(0,1fr)}
+/* denah tegak di ponsel */
+.cab{border-radius:54px 54px 22px 22px;padding:78px 16px 16px;max-width:330px;margin:auto}.cab .drv{top:18px;bottom:auto;right:26px;width:42px;transform:rotate(-90deg)}.cab .door{left:-3px;right:auto;top:24px;width:7px;height:44px}
+.seats{grid-auto-flow:row;gap:7px}.st{height:44px;border-radius:9px 9px 6px 6px;font-size:16px}.ais{height:auto;justify-content:center;writing-mode:vertical-rl;width:34px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="bg-background text-on-background font-body-md">
-<!-- Scroll Progress Line -->
-<div class="fixed left-4 md:left-8 top-0 bottom-0 w-[2px] bg-outline-variant z-50 pointer-events-none">
-<div class="progress-line w-full bg-secondary origin-top scale-y-0 h-full" id="scrollProgress"></div>
+<body>
+<div class="hero" id="atas">
+<header class="top"><a class="logo" href="#atas">PO Bahari Alam</a><nav aria-label="Menu utama"><a href="#kursi">Pilih kursi</a><a href="#kondektur">Kata kondektur</a><a href="#kelas">Kelas</a><a href="#agen">Agen</a></nav></header>
+<div class="hd"><h1>Berangkat berikutnya</h1><div class="from" id="from" role="group" aria-label="Naik dari"></div></div>
+<div class="board"><div class="bh" aria-hidden="true"><span>Jam</span><span>Tujuan</span><span>Kelas</span><span>Sisa kursi</span><span>Harga</span></div><div id="rows"></div></div>
+<div class="road" aria-hidden="true"><svg class="bus" viewBox="0 0 940 262"><defs><clipPath id="bd"><path d="M22 26Q24 12 40 12H862Q890 12 900 34L926 120Q932 140 932 164V206Q932 222 916 222H34Q18 222 18 206Z"/></clipPath></defs>
+<g clip-path="url(#bd)"><path d="M0 0H940V230H0Z" fill="#fff"/><path d="M0 128Q240 128 430 170T940 176V230H0Z" fill="#D3221C"/><path d="M0 108Q260 104 450 150T940 158V170Q640 176 430 164T0 122Z" fill="#17191C"/><path d="M0 0H940V24H0Z" fill="#D3221C"/>
+<path d="M40 38H800V104H40Z" fill="#23303A"/><path d="M818 38H888L922 128H818Z" fill="#23303A"/><g fill="#F7D98B"><path d="M48 46H134V96H48ZM232 46H318V96H232ZM324 46H410V96H324ZM508 46H594V96H508Z"/></g><g fill="#3E5362"><path d="M140 46H226V96H140ZM416 46H502V96H416ZM600 46H686V96H600ZM692 46H778V96H692Z"/></g><path d="M828 48H846L868 126H828Z" fill="#5C7788"/></g>
+<path d="M806 34V214M818 34V214" stroke="#17191C" stroke-width="2" opacity=".5"/><path d="M906 178H930V194H912Z" fill="#FFE9A8"/><path d="M18 160H26V190H18Z" fill="#FF7B5A"/><path d="M890 40Q926 36 928 66V84H918V68Q916 50 892 50Z" fill="#17191C"/>
+<text x="44" y="204" font-family="Sofia Sans Extra Condensed" font-weight="800" font-size="47" fill="#fff" letter-spacing=".5">BAHARI ALAM</text>
+<g fill="#17191C"><path d="M330 222A50 50 0 0 1 430 222ZM440 222A50 50 0 0 1 540 222ZM700 222A50 50 0 0 1 800 222Z" transform="translate(-60 0)"/></g>
+<g id="w1"><g class="wh"><circle cx="320" cy="218" r="40" fill="#24262A"/><circle cx="320" cy="218" r="23" fill="#C9D1D6"/><path d="M320 197V239M299 218H341M305 203L335 233M335 203L305 233" stroke="#6C767D" stroke-width="4"/></g></g><g class="wh"><circle cx="430" cy="218" r="40" fill="#24262A"/><circle cx="430" cy="218" r="23" fill="#C9D1D6"/><path d="M430 197V239M409 218H451M415 203L445 233M445 203L415 233" stroke="#6C767D" stroke-width="4"/></g><g class="wh"><circle cx="690" cy="218" r="40" fill="#24262A"/><circle cx="690" cy="218" r="23" fill="#C9D1D6"/><path d="M690 197V239M669 218H711M675 203L705 233M705 203L675 233" stroke="#6C767D" stroke-width="4"/></g></svg></div>
 </div>
-<!-- TopNavBar -->
-<header class="bg-surface sticky top-0 z-40 border-b border-outline-variant shadow-sm">
-<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto">
-<div class="flex items-center gap-2">
-<span class="font-display text-headline-md font-bold text-primary">Sinar &amp; Bahari Travel</span>
-</div>
-<div class="hidden md:flex items-center space-x-8">
-<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Routes</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Tour Packages</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">About Us</a>
-</div>
-<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md shadow-sm active:scale-95 transition-all">
-                Check Booking
-            </button>
-</nav>
-</header>
 <main>
-<!-- Hero Section -->
-<section class="relative h-[870px] flex items-center overflow-hidden">
-<div class="absolute inset-0 z-0">
-<img alt="Executive Bus at Dawn" class="w-full h-full object-cover brightness-75" data-alt="A premium, sleek modern bus with a metallic navy blue finish parked at a glass-walled contemporary bus station at dawn. The sky is a gradient of soft gold and deep morning blue, reflecting off the bus's polished surfaces. The scene conveys a sense of high-end, reliable corporate travel with professional cinematic lighting and an atmosphere of serenity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR_UEF8zhv59VOfeyX872Le3lxjcwiHbDRNaVfB80LE69nILdAoIqrt3fZucwHBOsF5leI3WW5s35Ar8vJoQaeAPwZJDuMUD9mkIMQRZ9l5pNLSddzDbMVxGZDgzLQZRZpWf8h3f726l0en0LoDIAgoXNDe5zdIeZP732v4HUka67CZxkXmIBBrPLYPO-braaO0wuhlmqM9s8BzSw1nAOvScvxxJ5thwQHyw7tErJzU8Vyno__4TuV3R3-flftg8kpAYxNE_codBs"/>
-<div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent"></div>
-</div>
-<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto w-full">
-<div class="max-w-2xl reveal">
-<h1 class="font-display text-white text-5xl md:text-7xl mb-6 leading-tight">
-                        The Gold Standard of Intercity Travel.
-                    </h1>
-<p class="font-body-lg text-surface-variant mb-8 max-w-lg">
-                        Experience reliability through the lens of luxury. PO Bus Bahari Alam brings a maritime legacy of safety and serenity to every mile of your journey.
-                    </p>
-<div class="flex gap-4">
-<a class="bg-secondary text-white px-8 py-4 rounded-lg font-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all flex items-center gap-2" href="#booking">
-                            Explore Routes <span class="material-symbols-outlined">arrow_downward</span>
-</a>
-</div>
-</div>
-</div>
-</section>
-<!-- Booking Widget Section -->
-<section class="relative z-20 -mt-16 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto" id="booking">
-<div class="bg-surface-container-lowest p-8 rounded-xl shadow-lg border border-outline-variant reveal">
-<div class="flex gap-8 mb-8 border-b border-outline-variant">
-<button class="pb-4 border-b-2 border-secondary text-secondary font-bold font-label-md flex items-center gap-2">
-<span class="material-symbols-outlined">directions_bus</span> Bus Ticket
-                    </button>
-</div>
-<form class="grid grid-cols-1 md:grid-cols-4 gap-6">
-<div class="space-y-2">
-<label class="font-label-md text-on-surface-variant flex items-center gap-2">
-<span class="material-symbols-outlined text-base">location_on</span> Origin
-                        </label>
-<input class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-secondary outline-none transition-all" placeholder="Select City" type="text"/>
-</div>
-<div class="space-y-2">
-<label class="font-label-md text-on-surface-variant flex items-center gap-2">
-<span class="material-symbols-outlined text-base">near_me</span> Destination
-                        </label>
-<input class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-secondary outline-none transition-all" placeholder="Select City" type="text"/>
-</div>
-<div class="space-y-2">
-<label class="font-label-md text-on-surface-variant flex items-center gap-2">
-<span class="material-symbols-outlined text-base">calendar_today</span> Date
-                        </label>
-<input class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-secondary outline-none transition-all" type="date"/>
-</div>
-<div class="flex items-end">
-<button class="w-full bg-secondary text-white py-3.5 rounded-lg font-bold shadow-md hover:brightness-110 active:scale-95 transition-all">
-                            Search Routes
-                        </button>
-</div>
-</form>
-</div>
-</section>
-<!-- Bus Class Comparison -->
-<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
-<div class="text-center mb-16 reveal">
-<h2 class="font-display text-headline-lg text-on-background mb-4">Choose Your Voyage</h2>
-<p class="font-body-md text-on-surface-variant max-w-xl mx-auto">Two distinct levels of comfort, one unwavering commitment to punctuality and safety.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-<!-- Executive Card -->
-<div class="bus-card-slide bg-white rounded-xl overflow-hidden border border-outline-variant hover:shadow-xl transition-shadow group">
-<div class="h-64 overflow-hidden relative">
-<img alt="Executive Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Interior of a luxury executive bus showing plush teal and grey ergonomic reclining seats with ample legroom. The cabin is clean with soft blue LED ambient lighting along the ceiling. Large panoramic windows offer a glimpse of a sunrise landscape, maintaining a professional and serene maritime-inspired travel atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzTDPhEvM63GATXYZ3vJ3wQpcAlAv3t4zCvOGOkfeBcyly__AZFiEg6QHW_Dqklx9-HgLG1juW57gBG_3kkgTfK--RgSuq5oUvlknObKyMzppP9gDReu5M69ciTDZ7rgkGeCn8gZtHDdFTS95Fh-iVY7KxmVDni2Ed1UjrQQ3mEK5Q4gqp3Kl9CVMEJcOS6muzd1PM3GERxVpGZ4NDdv_WUc55cPdjx5v4LrXNwE6QrFVORC3uYz9yGclLYsAJkHYU52MtJQOSJO0"/>
-<div class="absolute top-4 left-4 bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold">EXECUTIVE</div>
-</div>
-<div class="p-8">
-<h3 class="font-display text-headline-md mb-4 text-on-background">Executive Fleet</h3>
-<div class="space-y-4 mb-8">
-<div class="flex items-center gap-3 text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary">airline_seat_recline_extra</span>
-<span>2+2 Seat Configuration (32 Seats)</span>
-</div>
-<div class="flex items-center gap-3 text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary">ac_unit</span>
-<span>Full Climate Control</span>
-</div>
-<div class="flex items-center gap-3 text-on-surface-variant">
-<span class="material-symbols-outlined text-secondary">restaurant</span>
-<span>Complimentary Snack Box</span>
-</div>
-</div>
-<p class="text-secondary font-bold text-headline-md">From Rp 180.000</p>
-</div>
-</div>
-<!-- Super Executive Card -->
-<div class="bus-card-slide bg-white rounded-xl overflow-hidden border-2 border-secondary shadow-lg hover:shadow-2xl transition-shadow group relative">
-<div class="absolute top-0 right-0 bg-secondary text-white px-6 py-2 rounded-bl-xl font-bold z-10">RECOMMENDED</div>
-<div class="h-64 overflow-hidden relative">
-<img alt="Super Executive Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Ultra-luxury super executive bus cabin featuring wide, individual leather seats in a 2+1 layout. Each seat has a personal entertainment screen and footrests. The interior is bathed in warm, soft teal light and high-quality wood accents, representing the pinnacle of intercity bus travel reliability and premium comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzVQbzkfpPBwwMCQxcUogV24OWxqGlplZ0aoeYvt8eOf2CNocvHWmGwKO-JzgqE2iTI8-YAM7vLzwyrdBc1JdUIsnRFSO1nFd92VNZT3BpeT7LGsbPKV90TcCh4u1ShkRMD9JNVRRK5DRp1tPQo2pd-2GN1fKTir-9_j3Nstu7VVLYw73lbzlvVHvBrWIhbR68FIj3LjxKiYDqUyA0oBelAG93hW4_W-T4zKc1lHg4Iukohoc43K5Jpeu4eNAJ48f-z4vsaV3XIEM"/>
-<div class="absolute top-4 left-4 bg-tertiary text-white px-4 py-1 rounded-full text-sm font-bold">SUPER EXECUTIVE</div>
-</div>
-<div class="p-8">
-<h3 class="font-display text-headline-md mb-4 text-on-background">Super Executive</h3>
-<div class="space-y-4 mb-8">
-<div class="flex items-center gap-3 text-on-surface-variant">
-<span class="material-symbols-outlined text-tertiary">airline_seat_flat</span>
-<span>2+1 Configuration (21 Seats)</span>
-</div>
-<div class="flex items-center gap-3 text-on-surface-variant">
-<span class="material-symbols-outlined text-tertiary">tv</span>
-<span>Personal AVOD Entertainment</span>
-</div>
-<div class="flex items-center gap-3 text-on-surface-variant">
-<span class="material-symbols-outlined text-tertiary">coffee</span>
-<span>Buffet Service &amp; Free Coffee</span>
-</div>
-</div>
-<p class="text-secondary font-bold text-headline-md">From Rp 350.000</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Live Tracking Teaser -->
-<section class="py-24 bg-surface-container-low overflow-hidden">
-<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto flex flex-col md:flex-row items-center gap-16">
-<div class="w-full md:w-1/2 reveal">
-<div class="inline-flex items-center gap-2 bg-tertiary-container/10 text-tertiary font-bold px-4 py-1 rounded-full mb-6 text-sm">
-<span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span> LIVE TRACKING
-                    </div>
-<h2 class="font-display text-headline-lg text-on-background mb-6">Real-Time Reliability in Your Hands</h2>
-<p class="font-body-md text-on-surface-variant mb-8">
-                        Never wonder about arrival times again. Our maritime-precision GPS system provides second-by-second tracking for every bus in our fleet. Share your live location with family for peace of mind.
-                    </p>
-<ul class="space-y-4 mb-10">
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary">check_circle</span>
-<span>Precise ETA based on traffic data</span>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary">check_circle</span>
-<span>Driver profile and bus photo verification</span>
-</li>
-<li class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary">check_circle</span>
-<span>One-tap safety SOS sharing</span>
-</li>
-</ul>
-<button class="border-2 border-secondary text-secondary px-8 py-3 rounded-lg font-bold hover:bg-secondary hover:text-white transition-all">
-                        Learn More
-                    </button>
-</div>
-<div class="w-full md:w-1/2 relative reveal">
-<div class="aspect-square bg-white rounded-3xl shadow-2xl p-6 border border-outline-variant overflow-hidden">
-<div class="w-full h-full bg-surface-container-highest rounded-2xl relative overflow-hidden">
-<div class="absolute inset-0 opacity-20">
-<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%">
-<path class="text-secondary" d="M0,20 Q50,0 100,20 V80 Q50,100 0,80 Z" fill="none" stroke="currentColor" stroke-width="0.5"></path>
-<path class="text-secondary/30" d="M10,0 V100 M30,0 V100 M50,0 V100 M70,0 V100 M90,0 V100" stroke="currentColor" stroke-width="0.2"></path>
-<path class="text-secondary/30" d="M0,10 H100 M0,30 H100 M0,50 H100 M0,70 H100 M0,90 H100" stroke="currentColor" stroke-width="0.2"></path>
-</svg>
-</div>
-<!-- Map Pin Animation -->
-<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-<div class="relative">
-<div class="absolute inset-0 bg-secondary rounded-full animate-ping opacity-25"></div>
-<span class="material-symbols-outlined text-4xl text-secondary relative z-10" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
-</div>
-<div class="mt-2 bg-white px-3 py-1 rounded shadow-md text-xs font-bold border border-outline-variant">
-                                    BH-204 | OTW Jakarta
-                                </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Trust Stats -->
-<section class="py-16 bg-secondary text-white text-center">
-<div class="px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-<div class="reveal">
-<div class="text-4xl font-bold mb-2">99.8%</div>
-<div class="text-sm opacity-80 uppercase tracking-wider">Punctuality Rate</div>
-</div>
-<div class="reveal">
-<div class="text-4xl font-bold mb-2">12k+</div>
-<div class="text-sm opacity-80 uppercase tracking-wider">Monthly Trips</div>
-</div>
-<div class="reveal">
-<div class="text-4xl font-bold mb-2">50+</div>
-<div class="text-sm opacity-80 uppercase tracking-wider">Executive Cities</div>
-</div>
-<div class="reveal">
-<div class="text-4xl font-bold mb-2">4.9/5</div>
-<div class="text-sm opacity-80 uppercase tracking-wider">User Satisfaction</div>
-</div>
-</div>
-</section>
+<section class="pick" id="kursi"><div><h2 id="kh"></h2><div class="opt"><label>Tanggal <select id="tg"></select></label><span id="inf"></span></div>
+<div class="cab"><i class="door"></i><div class="seats" id="seats" role="group" aria-label="Denah kursi"></div><svg class="drv" viewBox="0 0 50 50" aria-hidden="true" fill="none" stroke="#17191C" stroke-width="4"><circle cx="25" cy="25" r="20"/><circle cx="25" cy="25" r="5"/><path d="M25 5V20M9 37L21 28M41 37L29 28"/></svg></div>
+<div class="say" id="say" aria-live="polite"></div></div>
+<aside class="tix" aria-label="Karcis"><h3>PO Bahari Alam</h3><div class="rt" id="rt"></div><dl id="dl"></dl><label>Nama penumpang<input id="nm" autocomplete="name" maxlength="40"></label><div class="tot"><span id="cnt"></span><b id="tot"></b></div><a class="btn" id="go" target="_blank" rel="noopener">Pesan lewat WhatsApp</a></aside></section>
+<section class="kon" id="kondektur"><h2>Kata kondektur</h2><div class="g"><div><h3>“Telat sepuluh menit, saya telepon”</h3><p>Lewat dari itu bus jalan. Karcisnya masih berlaku untuk bus berikutnya, sekali saja, selama ada kursi.</p></div><div><h3>“Makan malam sudah termasuk”</h3><p>Berhenti sekali di rumah makan, 30 menit. Tukarkan potongan karcis. Yang vegetarian bilang waktu naik.</p></div><div><h3>“Koper di bawah, laptop di pangkuan”</h3><p>Bagasi 20 kg per orang dan diberi nomor. Motor bisa ikut, Rp350.000, tangkinya dikosongkan dulu.</p></div><div><h3>“Durian tidak naik”</h3><p>Ikan asin boleh, asal dibungkus tiga lapis. Kucing boleh ikut di kandang, asal dipangku sendiri.</p></div><div><h3>“Batal? Bilang sebelum sore”</h3><p>Lebih dari 12 jam sebelum berangkat, uang kembali 75%. Setelah itu jadwalnya saja yang bisa digeser.</p></div><div><h3>“Turun di mana, bilang dari awal”</h3><p>Kami bangunkan sepuluh menit sebelumnya. Belum pernah ada yang kebablasan karena kami lupa.</p></div></div></section>
+<section class="cls" id="kelas"><h2>Duduk atau rebahan</h2><table><thead><tr><td></td><th scope="col">Eksekutif</th><th scope="col">Sleeper</th></tr></thead><tbody><tr><th scope="row">Susunan</th><td>2 dan 2, 32 kursi</td><td>2 dan 1, 21 kursi</td></tr><tr><th scope="row">Sandaran</th><td>145 derajat</td><td>170 derajat</td></tr><tr><th scope="row">Selimut dan bantal</th><td>Ada</td><td>Ada, dicuci tiap jalan</td></tr><tr><th scope="row">Colokan</th><td>USB, satu per kursi</td><td>USB dan listrik biasa</td></tr><tr><th scope="row">Toilet</th><td>Belakang</td><td>Belakang</td></tr></tbody></table></section>
+<section class="agn" id="agen"><h2>Loket kami</h2><div class="g"><div><h3>Jakarta</h3><p>Terminal Pulo Gebang, loket 00. Buka 24 jam.</p></div><div><h3>Semarang</h3><p>Terminal Mangkang, loket 00. 06.00 sampai 22.00.</p></div><div><h3>Surabaya</h3><p>Terminal Purabaya, loket 00. Buka 24 jam.</p></div><div><h3>Denpasar</h3><p>Terminal Mengwi, loket 00. 06.00 sampai 20.00 WITA.</p></div></div></section>
 </main>
-<!-- Footer -->
-<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant">
-<div class="w-full py-12 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-start max-w-max-width mx-auto gap-8">
-<div class="space-y-4">
-<span class="font-display text-headline-md font-bold text-on-surface">Sinar &amp; Bahari Travel</span>
-<p class="max-w-xs text-on-surface-variant font-body-md">Connecting Indonesia's major cities with unparalleled safety and modern reliability since 1998.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
-<div class="space-y-4">
-<h4 class="font-bold text-secondary">Company</h4>
-<ul class="space-y-2 text-on-surface-variant font-label-md">
-<li><a class="hover:text-primary transition-colors" href="#">Routes</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Tour Packages</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
-</ul>
-</div>
-<div class="space-y-4">
-<h4 class="font-bold text-secondary">Support</h4>
-<ul class="space-y-2 text-on-surface-variant font-label-md">
-<li><a class="hover:text-primary transition-colors" href="#">Safety &amp; Security</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Support</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">FAQs</a></li>
-</ul>
-</div>
-</div>
-</div>
-<div class="border-t border-outline-variant/30 py-6 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto text-center md:text-left">
-<p class="text-on-surface-variant font-label-sm">© 2024 Sinar &amp; Bahari Travel Group. Jakarta Headquarters. All rights reserved.</p>
-</div>
-</footer>
+<footer><span>© <span id="year"></span> PO Bahari Alam</span><span>halo@bahari-alam.example</span><span>Jadwal dan kursi adalah contoh. Template oleh Vanaila Digital</span></footer>
 <script>
-        // Scroll Progress Logic
-        window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = winScroll / height;
-            document.getElementById('scrollProgress').style.transform = `scaleY(${scrolled})`;
-        });
-
-        // Intersection Observer for Reveal Animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal, .bus-card-slide').forEach(el => observer.observe(el));
-
-        // Form Submission Micro-interaction
-        document.querySelector('form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = e.target.querySelector('button');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Searching...';
-            btn.disabled = true;
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                alert('Searching for available Bahari Alam Executive routes...');
-            }, 1500);
-        });
-    </script>
-</body></html>
+(function(){
+const WA='6281200000000',$=s=>document.querySelector(s),rp=n=>'Rp'+n.toLocaleString('id-ID'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,p2=n=>String(n).padStart(2,'0');
+/* asal: [tujuan, jam berangkat, lama (jam), kelas E/S, harga, selisih zona waktu tujuan] */
+const R={Jakarta:[['Semarang','19.00',7.5,'E',230000,0],['Yogyakarta','19.45',9.5,'E',260000,0],['Surabaya','17.30',11.5,'S',450000,0],['Malang','15.30',13.5,'S',480000,0],['Solo','20.30',9,'E',250000,0],['Denpasar','12.00',22,'S',650000,1]],
+Semarang:[['Jakarta','20.00',7.5,'E',230000,0],['Surabaya','22.30',5,'E',160000,0],['Bandung','19.15',8,'E',210000,0],['Malang','21.00',6.5,'E',190000,0],['Denpasar','16.00',15,'S',480000,1],['Bogor','18.30',8.5,'E',250000,0]],
+Surabaya:[['Jakarta','16.00',11.5,'S',450000,0],['Denpasar','20.00',10.5,'S',340000,1],['Semarang','07.30',5,'E',160000,0],['Yogyakarta','08.15',5.5,'E',170000,0],['Bandung','17.00',12,'S',430000,0],['Mataram','13.00',18,'S',520000,1]]};
+const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let S={o:'Jakarta',r:null,d:0,s:[]};
+const at=(r,d)=>{const t=new Date();t.setDate(t.getDate()+d);const[h,m]=r[1].split('.');t.setHours(+h,+m,0,0);return t},next=r=>at(r,at(r,0)>new Date()?0:1),tgl=t=>`${HR[t.getDay()]}, ${t.getDate()} ${BL[t.getMonth()]}`,jam=t=>p2(t.getHours())+'.'+p2(t.getMinutes()),kls=r=>r[3]==='S'?'Sleeper':'Eksekutif';
+const rowsN=r=>r[3]==='S'?7:8,cols=r=>r[3]==='S'?['A','B','','C']:['A','B','','C','D'];
+/* data contoh: kursi yang sudah terisi */
+function taken(r,t,seat){let h=7;for(const c of S.o+r[0]+t.getDate()+t.getMonth()+seat)h=(h*31+c.charCodeAt(0))%9973;h=(h*2654435761)>>>0;return(h>>>9)%100<44}
+const free=(r,t)=>{let n=0;for(let i=1;i<=rowsN(r);i++)cols(r).forEach(c=>c&&!taken(r,t,i+c)&&n++);return n};
+$('#from').innerHTML=Object.keys(R).map(k=>`<button type="button" data-o="${k}">${k}</button>`).join('');
+/* papan balik */
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';let timers=[];
+const cells=(s,n)=>`<span class="fl" aria-hidden="true">${s.toUpperCase().padEnd(n).split('').map(c=>`<i data-c="${c}">${c===' '?'':c}</i>`).join('')}</span>`;
+function board(anim){timers.forEach(clearInterval);timers=[];const L=R[S.o].slice().sort((a,b)=>next(a)-next(b));$('#from').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===S.o));
+ $('#rows').innerHTML=L.map(r=>{const t=next(r),i=R[S.o].indexOf(r),f=free(r,t);return`<button type="button" class="dep" data-i="${i}" aria-label="${r[0]}, ${tgl(t)} jam ${r[1]}, ${kls(r)}, ${rp(r[4])}, sisa ${f} kursi">${cells(r[1],5)}${cells(r[0],10)}<b>${kls(r)}</b><b>${f} kursi</b><b>${rp(r[4])}${at(r,0)>new Date()?'':'<small>besok</small>'}</b></button>`}).join('');cur();
+ if(anim&&!calm)$('#rows').querySelectorAll('.fl i').forEach((e,k)=>{const c=e.dataset.c;if(c==='.')return;let n=4+(k%15)*.9+Math.floor(k/15)*2|0;e.classList.add('t');const id=setInterval(()=>{if(n--<=0){clearInterval(id);e.textContent=c===' '?'':c;e.classList.remove('t')}else e.textContent=AB[Math.random()*36|0]},48);timers.push(id)})}
+const cur=()=>$('#rows').querySelectorAll('.dep').forEach(b=>b.setAttribute('aria-current',S.r===R[S.o][b.dataset.i]));
+function choose(r,scroll){S.r=r;S.d=at(r,0)>new Date()?0:1;S.s=[];cur();dates();seats();if(scroll)$('#kursi').scrollIntoView({behavior:calm?'auto':'smooth'})}
+function dates(){let h='';for(let i=at(S.r,0)>new Date()?0:1,n=0;n<10;i++,n++)h+=`<option value="${i}">${tgl(at(S.r,i))}</option>`;$('#tg').innerHTML=h;$('#tg').value=S.d}
+const small=matchMedia('(max-width:640px)');
+function seats(){const r=S.r,t=at(r,S.d),n=rowsN(r),C=cols(r),el=$('#seats'),v=small.matches;$('#kh').textContent='Ke '+r[0]+', duduk di mana?';$('#inf').textContent=`${kls(r)}, sisa ${free(r,t)} kursi`;
+ let h='';const bt=(i,c)=>`<button type="button" class="st" data-s="${i+c}" ${taken(r,t,i+c)?'disabled':''} aria-pressed="false" aria-label="Kursi ${i+c}${taken(r,t,i+c)?', terisi':''}">${i+c}</button>`;
+ if(v){el.style.gridTemplateColumns=C.map(c=>c?'1fr':'34px').join(' ');el.style.gridTemplateRows='';for(let i=1;i<=n;i++)C.forEach(c=>h+=c?bt(i,c):`<span></span>`)}
+ else{el.style.gridTemplateRows=C.map(c=>c?'auto':'30px').join(' ');el.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;for(let i=n;i>=1;i--)C.forEach((c,k)=>h+=c?bt(i,c):`<span class="ais">${i===n?'Toilet':''}</span>`)}
+ el.innerHTML=h;say(null);tix()}
+/* komentar kondektur per kursi */
+function say(s){let m='Pilih dulu. Nanti saya bilang enaknya di mana.';if(s){const i=parseInt(s),c=s.slice(-1),n=rowsN(S.r),win=c==='A'||c===cols(S.r).at(-1);
+ m=i===1?(win?'Paling depan, pinggir jendela. Kakinya lega, tapi nanti ikut ngerem.':'Paling depan. Bisa ngobrol sama sopir, tapi jangan soal politik.'):i===n?'Dekat toilet. Gampang kalau kebelet, ramai kalau yang lain kebelet.':i===n-1?'Agak belakang. Paling goyang, tapi biasanya sebelahnya kosong.':Math.abs(i-n/2)<=1?(win?'Ini kursi langganan saya kalau libur. Tengah, jendela, tidak goyang.':'Tengah-tengah, paling anteng. Turun ke rumah makan juga cepat.'):win?'Jendela. Gordennya bisa ditutup, kepalanya bisa nyender.':S.r[3]==='S'&&c==='C'?'Sendirian, tidak ada tetangga.':'Lorong. Gampang berdiri, tapi siap-siap kesenggol tas.';if(S.r[3]==='S'&&c==='C'&&i>1&&i<n-1)m='Sendirian, jendela pula. Ini yang paling cepat habis.'}
+ $('#say').innerHTML='<span>'+(s?'Soal kursi '+s:'Kondektur')+'</span>“'+m+'”'}
+function tix(){const r=S.r,a=at(r,S.d),b=new Date(+a+(r[2]+r[5])*36e5),z=r[5]?'WITA':'WIB',n=S.s.length,k=n*r[4];$('#rt').textContent=S.o+' ke '+r[0];
+ $('#dl').innerHTML=[['Berangkat',tgl(a)],['Jam',jam(a)+' WIB'],['Sampai',tgl(b)],['Sekitar',jam(b)+' '+z],['Kelas',kls(r)],['Kursi',n?S.s.join(', '):'belum dipilih']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+ $('#cnt').textContent=n?`${n} orang`:'Per orang';$('#tot').textContent=rp(n?k:r[4]);const g=$('#go');g.setAttribute('aria-disabled',!n);g.textContent=n?'Pesan lewat WhatsApp':'Pilih kursi dulu';
+ if(n)g.href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Halo PO Bahari Alam, saya ${$('#nm').value.trim()||'mau pesan karcis'}. ${S.o} ke ${r[0]}, ${tgl(a)} jam ${jam(a)}, kelas ${kls(r)}, kursi ${S.s.join(', ')}. Totalnya ${rp(k)}.`);else g.removeAttribute('href')}
+$('#from').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.o=b.dataset.o;S.r=null;board(true);choose(R[S.o].slice().sort((a,b)=>next(a)-next(b))[0])};
+$('#rows').onclick=e=>{const b=e.target.closest('.dep');if(b)choose(R[S.o][b.dataset.i],true)};
+$('#seats').onclick=e=>{const b=e.target.closest('.st');if(!b||b.disabled)return;const s=b.dataset.s,i=S.s.indexOf(s);if(i>=0)S.s.splice(i,1);else{if(S.s.length>=4){$('#say').innerHTML='<span>Kondektur</span>“Empat kursi per pesanan. Kalau rombongan, chat saja, saya atur.”';return}S.s.push(s)}b.setAttribute('aria-pressed',i<0);say(i<0?s:S.s.at(-1));tix()};
+$('#tg').onchange=e=>{S.d=+e.target.value;S.s=[];seats()};$('#nm').oninput=tix;small.addEventListener('change',()=>{const k=S.s.slice();seats();S.s=k;document.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',k.includes(b.dataset.s)));tix()});
+board(true);choose(R.Jakarta.slice().sort((a,b)=>next(a)-next(b))[0]);$('#year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
