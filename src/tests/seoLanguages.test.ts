@@ -72,7 +72,11 @@ describe('sitemap', () => {
     const urls = (await sitemap()).map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain('https://example.com/lms');
-    expect(urls).not.toContain('https://example.com/id/lms');
-    expect(urls).toEqual(expect.arrayContaining(['https://example.com/id', 'https://example.com/id/about']));
+    expect(urls).not.toContain('https://example.com/id/templates');
+    expect(urls).toEqual(
+      expect.arrayContaining(
+        ['', '/about', '/lms', '/products', '/website-development'].map((path) => `https://example.com/id${path}`)
+      )
+    );
   });
 });

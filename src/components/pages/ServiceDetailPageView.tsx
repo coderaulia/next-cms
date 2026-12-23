@@ -4,17 +4,24 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { Action, Closing, Corners, HeroCut, useWhatsApp } from '@/components/brand';
 import { servicePricesMillion } from '@/config/offers';
-import { million, servicePages, type ServicePageConfig } from '@/config/service-pages';
-import { isServiceDetailPageId } from '@/config/site-profile';
+import type { ServicePageConfig } from '@/config/service-pages';
+import type { ServiceDetailPageId } from '@/config/site-profile';
+import { serviceDetailCopy } from '@/content/serviceDetail';
 import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { useCopy } from '@/i18n/pageCopy';
 
 import { isOwnProject, ownProjectPage } from './listing';
 import { plainHeading } from './sectionContent';
 import './service-detail.css';
 
 type ServiceDetailPageViewProps = {
+  pageId: ServiceDetailPageId;
+  /** The CMS page and the rest of the content, both in the visitor's language: see localizeServicePage. */
   page: LandingPage;
+  config: ServicePageConfig;
+  /** Names in analytics, by section id: the same in every language. */
+  trackNames: Record<string, string>;
   portfolioProjects?: PortfolioProject[];
 };
 
@@ -27,16 +34,14 @@ function numbered(page: LandingPage, prefix: string) {
   return page.sections.filter((section) => section.id.startsWith(prefix) && section.id !== `${prefix}intro` && section.heading);
 }
 
-export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceDetailPageViewProps) {
+export function ServiceDetailPageView({ pageId, page, config, trackNames, portfolioProjects = [] }: ServiceDetailPageViewProps) {
   const whatsApp = useWhatsApp();
+  const t = useCopy(serviceDetailCopy);
   const section = (id: string) => page.sections.find((item) => item.id === id);
   const plans = numbered(page, 'plan-');
   const suggested = plans.find((plan) => plan.layout === 'split') ?? plans[0];
   const [choice, setChoice] = useState<Choice | null>(null);
 
-  if (!isServiceDetailPageId(page.id)) return null;
-
-  const config = servicePages[page.id];
   const hero = section('hero');
   const cta = section('cta');
   const why = numbered(page, 'why-');
@@ -47,17 +52,17 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
   // In the CMS "/contact" is the default link; here that means a WhatsApp chat with the first message written.
   const linkOr = (href: string | undefined, message: string) => (href && href !== '/contact' ? href : whatsApp(message));
   const mainHref = linkOr(cta?.ctaHref, config.message);
-  const mainLabel = cta?.ctaLabel || 'Get a quote';
+  const mainLabel = cta?.ctaLabel || t.quote;
 
   const [title, accent] = halves(hero?.heading || page.title);
-  const price = `From ${million(servicePricesMillion[page.id])}`;
+  const price = t.fromPrice(t.million(servicePricesMillion[pageId]));
   const picture = hero?.mediaImage
     ? { src: hero.mediaImage, alt: hero.mediaAlt, position: config.heroImage?.src === hero.mediaImage ? config.heroImage.position : 'top' }
     : config.heroImage;
   // The hero's cut-outs take the colour of the section below it.
   const heroStyle = (plans.length > 0 ? undefined : { '--next': 'var(--b-paper)' }) as CSSProperties | undefined;
   const mainButton = (
-    <Action href={mainHref} track={`Service hero: ${page.title}`}>
+    <Action href={mainHref} track={`Service hero: ${trackNames.page}`}>
       {mainLabel}
     </Action>
   );
@@ -77,14 +82,14 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
   });
   const serviceHref = page.seo.slug ? `/${page.seo.slug}` : '';
   const projects = portfolioProjects
-    .filter((project) => project.relatedServicePageIds?.some((id) => id === page.id) || project.projectUrl === serviceHref)
+    .filter((project) => project.relatedServicePageIds?.some((id) => id === pageId) || project.projectUrl === serviceHref)
     // Vanaila's own products are not client work, and nothing is shown twice.
     .filter((project) => !isOwnProject(project) || ownProjectPage(project)?.startsWith('/templates'))
     .filter((project) => !config.related.some((item) => item.href.endsWith(`/${project.seo.slug}`)))
     .sort((a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder)
     .slice(0, 4);
 
-  const [ctaFirst, ctaSecond] = halves(cta?.heading || 'Tell us what you need.');
+  const [ctaFirst, ctaSecond] = halves(cta?.heading || t.closingFallback);
 
   return (
     <main className="pg-service">
@@ -98,7 +103,7 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
                 {mainButton}
                 {plans.length > 0 ? (
                   <a className="b-btn b-btn--line" href="#plans">
-                    See the plans
+                    {t.seePlans}
                   </a>
                 ) : null}
               </div>
@@ -148,7 +153,14 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
           </div>
           <div className="b-cards sv-plans" data-count={plans.length}>
             {plans.map((plan) => (
-              <PlanCard key={plan.id} plan={plan} config={config} active={plan.id === activePlan} answer={choice?.plan === plan.id ? choice.label : ''} />
+              <PlanCard
+                key={plan.id}
+                plan={plan}
+                config={config}
+                active={plan.id === activePlan}
+                answer={choice?.plan === plan.id ? choice.label : ''}
+                trackName={trackNames[plan.id]}
+              />
             ))}
           </div>
         </section>
@@ -156,7 +168,7 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
 
       {why.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.whyTone}>
-          <h2 className="b-h2--big sv-why__title">{plainHeading(section('why-intro')?.heading || 'What you get.')}</h2>
+          <h2 className="b-h2--big sv-why__title">{plainHeading(section('why-intro')?.heading || t.whyFallback)}</h2>
           <div className="sv-why">
             {why.map((item) => (
               <div key={item.id}>
@@ -173,7 +185,7 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
         <div className="b-cards sv-rels">
           {config.quote ? (
             <figure className="b-quote" data-tone="pink">
-              <blockquote>“Excellent service, and fast. Everything I wanted on my business website was delivered well.”</blockquote>
+              <blockquote>“{t.customerQuote}”</blockquote>
               <figcaption>
                 <strong>Hawin</strong>
                 <span>CEO, Maza Adventure</span>
@@ -191,7 +203,7 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
         </div>
         {projects.length > 0 ? (
           <div className="sv-work">
-            <h3 className="b-h4">More work like this</h3>
+            <h3 className="b-h4">{t.moreWork}</h3>
             <div className="b-rows">
               {projects.map((project) => (
                 <Link key={project.id} className="b-row" href={`/portfolio/${project.seo.slug}`}>
@@ -206,7 +218,7 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
 
       {steps.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.stepsTone}>
-          <h2 className="b-h2">{plainHeading(section('lifecycle-intro')?.heading || 'How it goes.')}</h2>
+          <h2 className="b-h2">{plainHeading(section('lifecycle-intro')?.heading || t.stepsFallback)}</h2>
           <ol className="b-steps">
             {steps.map((item) => (
               <li key={item.id}>
@@ -242,16 +254,16 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
         }
       >
         <div className="b-btns">
-          <Action href={mainHref} track={`Service closing: ${page.title}`} className="b-btn b-btn--lg">
+          <Action href={mainHref} track={`Service closing: ${trackNames.page}`} className="b-btn b-btn--lg">
             {mainLabel}
           </Action>
           {cta?.mediaAlt && cta.mediaImage ? (
-            <Action href={linkOr(cta.mediaImage, `Hi Vanaila, I have a question about: ${config.noun}.`)} track={`Service closing, second: ${page.title}`} className="b-btn b-btn--lg b-btn--line">
+            <Action href={linkOr(cta.mediaImage, t.question(config.noun))} track={`Service closing, second: ${trackNames.page}`} className="b-btn b-btn--lg b-btn--line">
               {cta.mediaAlt}
             </Action>
           ) : null}
         </div>
-        <span className="sv-close">{cta?.body || 'A founder replies within 24 business hours.'}</span>
+        <span className="sv-close">{cta?.body || t.reply}</span>
       </Closing>
     </main>
   );
@@ -261,17 +273,20 @@ export function ServiceDetailPageView({ page, portfolioProjects = [] }: ServiceD
  * How a plan uses the CMS fields: heading = name, ctaLabel = who it is for, mediaAlt = price, body = one feature per line,
  * theme.accent = button text (unless it is a colour), layout "split" = the plan lit up first.
  */
-function PlanCard({ plan, config, active, answer }: { plan: PageSection; config: ServicePageConfig; active: boolean; answer: string }) {
+type PlanCardProps = { plan: PageSection; config: ServicePageConfig; active: boolean; answer: string; trackName: string };
+
+function PlanCard({ plan, config, active, answer, trackName }: PlanCardProps) {
   const whatsApp = useWhatsApp();
-  const price = plan.mediaAlt || 'Custom quote';
-  const message = `Hi Vanaila, I am interested in the ${plan.heading} plan (${config.noun}).${answer ? ` What I need: ${answer}.` : ''}`;
-  const label = plan.theme.accent && !plan.theme.accent.startsWith('#') ? plan.theme.accent : 'Ask about this plan';
+  const t = useCopy(serviceDetailCopy);
+  const price = plan.mediaAlt || t.plan.custom;
+  const message = t.plan.message(plan.heading, config.noun, answer);
+  const label = plan.theme.accent && !plan.theme.accent.startsWith('#') ? plan.theme.accent : t.plan.ask;
   return (
     <article className="b-card sv-plan" data-tone={active ? config.tone : 'white'}>
       <h3 className="b-h3">{plainHeading(plan.heading)}</h3>
       {plan.ctaLabel ? <p>{plan.ctaLabel}</p> : null}
       <span className="sv-cost">
-        <small>{/\d/.test(price) ? 'From' : 'Priced for you'}</small>
+        <small>{/\d/.test(price) ? t.from : t.plan.priced}</small>
         {price}
       </span>
       <ul className="b-ticks">
@@ -281,7 +296,7 @@ function PlanCard({ plan, config, active, answer }: { plan: PageSection; config:
       </ul>
       <Action
         href={plan.ctaHref && plan.ctaHref !== '/contact' ? plan.ctaHref : whatsApp(message)}
-        track={`Service plan: ${plan.heading}`}
+        track={`Service plan: ${trackName}`}
         className={active ? 'b-btn' : 'b-btn b-btn--line'}
         aria-label={`${label}: ${plan.heading}`}
       >
@@ -291,81 +306,81 @@ function PlanCard({ plan, config, active, answer }: { plan: PageSection; config:
   );
 }
 
-const appNeeds = [
-  { id: 'offline', label: 'Works without signal' },
-  { id: 'push', label: 'Sends notifications' },
-  { id: 'daily', label: 'Opened every day' },
-  { id: 'search', label: 'Found through Google' },
-  { id: 'info', label: 'Shows our services' }
-];
+const appNeeds = ['offline', 'push', 'daily', 'search', 'info'] as const;
+type AppNeed = (typeof appNeeds)[number];
 
 function AppCheck({ plans, onChoose }: { plans: PageSection[]; onChoose: (choice: Choice | null) => void }) {
   const whatsApp = useWhatsApp();
-  const [picked, setPicked] = useState<string[]>([]);
+  const copy = useCopy(serviceDetailCopy);
+  const t = copy.app;
+  const [picked, setPicked] = useState<AppNeed[]>([]);
   const native = picked.includes('offline') || picked.includes('push');
   const daily = picked.includes('daily');
   const web = picked.includes('search') || picked.includes('info');
   // Offline use and notifications are part of plan-2; a simple app is plan-1.
   const plan = plans.find((item) => item.id === (native ? 'plan-2' : 'plan-1'));
-  const planPrice = plan && /\d/.test(plan.mediaAlt) ? ` from ${plan.mediaAlt}` : '';
-  const website = `from ${million(servicePricesMillion['service-website-development'])}`;
+  const planPrice = plan && /\d/.test(plan.mediaAlt) ? plan.mediaAlt : '';
+  const website = copy.million(servicePricesMillion['service-website-development']);
 
-  let verdict: ReactNode = 'Pick at least one and we’ll tell you what fits.';
+  let verdict: ReactNode = t.empty;
   if (native) {
     verdict = (
       <>
-        <strong>Sounds like an app.</strong> {plan ? `Look at the ${plan.heading} plan,${planPrice}.` : ''}
-        {web ? ' Add a website if people should find you through Google.' : ''}
+        <strong>{t.isApp}</strong> {plan ? t.seePlan(plan.heading, planPrice) : ''}
+        {web ? ` ${t.addWebsite}` : ''}
       </>
     );
   } else if (daily && web) {
     verdict = (
       <>
-        <strong>Both could work.</strong> A website is the smaller first step, {website}.
+        <strong>{t.both}</strong> {t.websiteFirst(website)}
       </>
     );
   } else if (daily) {
     verdict = (
       <>
-        <strong>An app could fit.</strong> {plan ? `Start with the ${plan.heading} plan,${planPrice}.` : ''}
+        <strong>{t.maybeApp}</strong> {plan ? t.startWith(plan.heading, planPrice) : ''}
       </>
     );
   } else if (web) {
     verdict = (
       <>
-        <strong>A website may do the job,</strong> {website}.{' '}
+        <strong>{t.isWebsite}</strong> {t.websitePrice(website)}{' '}
         <Link href="/website-development" className="sv-inline">
-          See website plans
+          {t.seeWebsites}
         </Link>
       </>
     );
   }
 
-  const toggle = (id: string) => {
-    const next = picked.includes(id) ? picked.filter((item) => item !== id) : [...picked, id];
+  const labels = (needs: AppNeed[]) =>
+    appNeeds
+      .filter((need) => needs.includes(need))
+      .map((need) => t.needs[need].charAt(0).toLowerCase() + t.needs[need].slice(1))
+      .join(', ');
+  const toggle = (need: AppNeed) => {
+    const next = picked.includes(need) ? picked.filter((item) => item !== need) : [...picked, need];
     setPicked(next);
     const target = next.includes('offline') || next.includes('push') ? 'plan-2' : next.includes('daily') ? 'plan-1' : null;
     onChoose(target && plans.some((item) => item.id === target) ? { plan: target, label: labels(next) } : null);
   };
-  const labels = (ids: string[]) => appNeeds.filter((need) => ids.includes(need.id)).map((need) => need.label.toLowerCase()).join(', ');
-  const message = picked.length ? `Hi Vanaila, do I need an app or a website? What I need: ${labels(picked)}.` : 'Hi Vanaila, do I need an app or a website?';
 
   return (
     <div className="b-card sv-ask" data-tone="white">
-      <h2 className="b-h3">App or website?</h2>
-      <p id="app-check-hint">Pick what you need. We’ll tell you honestly.</p>
+      <h2 className="b-h3">{t.heading}</h2>
+      <p id="app-check-hint">{t.hint}</p>
       <div role="group" aria-labelledby="app-check-hint" className="b-pills">
         {appNeeds.map((need) => (
-          <button key={need.id} type="button" className="b-pill" aria-pressed={picked.includes(need.id)} onClick={() => toggle(need.id)}>
-            {need.label}
+          <button key={need} type="button" className="b-pill" aria-pressed={picked.includes(need)} onClick={() => toggle(need)}>
+            {t.needs[need]}
           </button>
         ))}
       </div>
       <div aria-live="polite" className="b-well">
         {verdict}
       </div>
-      <Action href={whatsApp(message)} track="App or website">
-        Send this on WhatsApp
+      <Action href={whatsApp(t.message(labels(picked)))} track="App or website">
+        {t.send}
       </Action>
     </div>
   );
@@ -373,6 +388,7 @@ function AppCheck({ plans, onChoose }: { plans: PageSection[]; onChoose: (choice
 
 function EmailName() {
   const whatsApp = useWhatsApp();
+  const t = useCopy(serviceDetailCopy).email;
   const [name, setName] = useState('');
   const domain =
     name
@@ -385,7 +401,7 @@ function EmailName() {
   return (
     <div className="b-card sv-ask" data-tone="white">
       <label className="b-field">
-        <span className="b-h3">Try your business name</span>
+        <span className="b-h3">{t.label}</span>
         <input
           className="b-input"
           type="text"
@@ -398,12 +414,14 @@ function EmailName() {
       </label>
       <div aria-live="polite" className="b-well sv-names">
         <s>{domain}@gmail.com</s>
-        <span>hello@{domain}.com</span>
+        <span>
+          {t.hello}@{domain}.com
+        </span>
         <span>sales@{domain}.com</span>
       </div>
-      <p className="b-note">Examples only. Your address depends on the domain you own or register.</p>
-      <Action href={whatsApp(`Hi Vanaila, I want business email${business ? ` for ${business}` : ' on my own domain'}.`)} track="Email name">
-        Ask for this address
+      <p className="b-note">{t.note}</p>
+      <Action href={whatsApp(t.message(business))} track="Email name">
+        {t.ask}
       </Action>
     </div>
   );

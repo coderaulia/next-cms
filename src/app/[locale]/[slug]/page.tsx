@@ -11,8 +11,10 @@ import { ServiceDetailPageView } from '@/components/pages/ServiceDetailPageView'
 import { ServicePageView } from '@/components/pages/ServicePageView';
 import { customPageRegistry } from '@/config/custom-pages';
 import { isReservedPublicSlug, isServiceDetailPageId } from '@/config/site-profile';
+import { localizeServicePage } from '@/content/localizeServicePage';
+import { servicePagesId } from '@/content/servicePagesId';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
-import { buildMetadata } from '@/features/cms/seo';
+import { buildMetadata, withLanguages } from '@/features/cms/seo';
 import {
   getPreviewPageBySlug,
   getPreviewPortfolioProjects,
@@ -23,7 +25,7 @@ import {
 } from '@/features/cms/publicApi';
 
 type DynamicPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export async function generateStaticParams() {
@@ -36,7 +38,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: DynamicPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   if (isReservedPublicSlug(slug)) return {};
   const isPreview = (await draftMode()).isEnabled;
   const [settings, page] = await Promise.all([
@@ -44,11 +46,16 @@ export async function generateMetadata({ params }: DynamicPageProps) {
     isPreview ? getPreviewPageBySlug(slug) : getPublishedPageBySlug(slug)
   ]);
   if (!page) return { title: 'Page not found' };
+  if (isServiceDetailPageId(page.id)) {
+    const words = locale === 'id' ? servicePagesId[page.id].seo : null;
+    const seo = words ? { ...page.seo, metaTitle: words.title, metaDescription: words.description } : page.seo;
+    return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
+  }
   return buildMetadata(settings, page.seo, page.title, page.seo.metaDescription);
 }
 
 export default async function DynamicLandingPage({ params }: DynamicPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   if (isReservedPublicSlug(slug)) notFound();
   const isPreview = (await draftMode()).isEnabled;
   const [page, settings] = await Promise.all([
@@ -103,7 +110,11 @@ export default async function DynamicLandingPage({ params }: DynamicPageProps) {
     return (
       <>
         {previewBanner}
-        <ServiceDetailPageView page={page} portfolioProjects={portfolioProjects} />
+        <ServiceDetailPageView
+          {...localizeServicePage({ ...page, id: page.id }, locale)}
+          pageId={page.id}
+          portfolioProjects={portfolioProjects}
+        />
       </>
     );
   }

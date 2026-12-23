@@ -1,0 +1,443 @@
+import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
+import type { ServiceDetailPageId } from '@/config/site-profile';
+
+// The Indonesian service pages. The English ones come from the CMS (sections) and src/config/service-pages.ts (the rest).
+// Which sections and plans exist, and what the plans cost, always comes from the CMS: only the words live here.
+
+type SectionText = { heading: string; body?: string; ctaLabel?: string };
+
+export type ServicePageText = {
+  title: string;
+  seo: { title: string; description: string };
+  noun: string;
+  message: string;
+  heroAlt?: string;
+  plansHeading: string;
+  plansIntro: string;
+  /** Keyed by plan id, like `answers` in service-pages.ts. */
+  answers: Record<string, string>;
+  relatedHeading: string;
+  /** Same order as `related` in service-pages.ts. */
+  related: Array<{ title: string; text: string; note: string; alt: string }>;
+  faqHeading: string;
+  faq: Array<{ question: string; answer: string }>;
+  /** Keyed by CMS section id. */
+  sections: Record<string, SectionText>;
+};
+
+const from = (amount: number) => `Mulai ${priceInMillions.id(amount)}`;
+const reply = 'Pendiri kami membalas dalam 24 jam kerja.';
+const yours = { heading: 'Menjadi milik Anda', body: 'Kodenya milik Anda. Boleh dibawa ke developer lain kapan saja.' };
+const startingPrice = {
+  question: 'Apakah harga awal itu harga akhirnya?',
+  answer:
+    'Itu harga awal paketnya. Kami pelajari dulu kebutuhan Anda, lalu mengirim satu harga pasti sebelum pekerjaan dimulai. Setelah itu, Anda yang memutuskan.'
+};
+const extras = {
+  question: 'Bagaimana kalau kebutuhan saya tidak ada di daftar?',
+  answer: 'Sampaikan di pesan pertama. Fitur tambahan kami hitung terpisah, jadi Anda bebas memakainya atau tidak.'
+};
+const templateCard = (title: string, text: string) => ({ title, text, note: 'Lihat desain ini', alt: `Desain toko ${title}` });
+
+export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
+  'service-website-development': {
+    title: 'Website bisnis',
+    seo: {
+      title: 'Jasa Pembuatan Website Bisnis | Vanaila',
+      description: `Desain dan pembuatan website bisnis mulai ${priceInMillions.id(servicePricesMillion['service-website-development'])}. Cepat dibuka, siap untuk Google, dengan harga pasti sebelum mulai. Kodenya milik Anda.`
+    },
+    noun: 'website',
+    message: 'Halo Vanaila, saya mau penawaran untuk website bisnis.',
+    heroAlt: 'Website Maza Adventure buatan Vanaila',
+    plansHeading: 'Apa tugas pertama website Anda?',
+    plansIntro: 'Pilih satu. Paket yang cocok akan menyala.',
+    answers: {
+      'plan-landing': 'Menjual satu penawaran',
+      'plan-1': 'Memperkenalkan perusahaan',
+      'plan-2': 'Ditemukan di Google',
+      'plan-3': 'Sesuatu yang lebih besar'
+    },
+    relatedHeading: 'Lihat yang sudah kami buat.',
+    related: [
+      {
+        title: 'Rumah Psikologi',
+        text: 'Website yang tenang untuk praktik psikologi, yang memandu pengunjung memulai konsultasi.',
+        note: 'Lihat hasil kerja',
+        alt: 'Website Rumah Psikologi'
+      },
+      {
+        title: 'Lebih suka desain siap pakai?',
+        text: 'Lihat template website kami dan beri tahu mana yang paling terasa seperti Anda.',
+        note: 'Lihat template',
+        alt: 'Template website Lumen'
+      }
+    ],
+    faqHeading: 'Sebelum Anda minta penawaran.',
+    faq: [
+      startingPrice,
+      {
+        question: 'Bisakah mulai dari satu halaman dulu?',
+        answer: 'Bisa. Mulai dari landing page. Saat Anda butuh lebih banyak halaman, kami hitung langkah berikutnya.'
+      },
+      { question: 'Setelah selesai, siapa pemiliknya?', answer: 'Anda, termasuk kodenya.' }
+    ],
+    sections: {
+      hero: {
+        heading: 'Pelanggan mencari Anda dulu.|Beri mereka alasan untuk menghubungi.',
+        body: 'Kami merancang dan membangun website bisnis Anda, supaya orang paham apa yang Anda tawarkan dan cara menghubungi Anda.'
+      },
+      'plan-landing': {
+        heading: 'Landing page',
+        ctaLabel: 'Untuk satu penawaran, satu kampanye, atau langkah pertama online.',
+        body: 'Satu halaman dengan satu tujuan yang jelas\nDirancang untuk HP lebih dulu\nCara menghubungi Anda yang jelas'
+      },
+      'plan-1': {
+        heading: 'Website perusahaan',
+        ctaLabel: 'Untuk bisnis yang butuh rumah yang layak di internet.',
+        body: '5 halaman\nDirancang untuk HP lebih dulu\nCepat dibuka\nIsinya bisa Anda ubah sendiri'
+      },
+      'plan-2': {
+        heading: 'Website berkembang',
+        ctaLabel: 'Untuk perusahaan yang ingin mendapat calon pelanggan dari Google.',
+        body: 'Sampai 12 halaman\nDesain berdasarkan riset pengguna\nPengaturan teknis untuk pencarian Google\nHalaman yang dirancang agar orang menghubungi Anda\nTerhubung ke sistem lain'
+      },
+      'plan-3': {
+        heading: 'Website besar',
+        ctaLabel: 'Untuk banyak halaman, banyak editor, atau fungsi khusus.',
+        body: 'Halaman sebanyak yang Anda butuhkan\nFitur khusus di balik layar\nKeamanan tambahan\nDukungan server khusus'
+      },
+      'why-intro': { heading: 'Website seharusnya menjawab sebelum Anda.' },
+      'why-1': { heading: 'Langsung dipahami', body: 'Halaman yang jelas menyampaikan apa yang Anda jual, untuk siapa, dan apa langkah berikutnya.' },
+      'why-2': { heading: 'Nyaman di genggaman', body: 'Kami merancang untuk layar HP dulu, baru untuk desktop.' },
+      'why-3': {
+        heading: 'Bisa Anda ubah sendiri',
+        body: 'Dengan paket Website perusahaan dan editor isinya, Anda memperbarui halaman tanpa memanggil developer.'
+      },
+      'why-4': yours,
+      'lifecycle-intro': { heading: 'Dari obrolan pertama sampai website tayang.' },
+      'lifecycle-1': { heading: 'Bicara', body: 'Anda bercerita tentang bisnis, pelanggan, dan tujuan Anda.' },
+      'lifecycle-2': { heading: 'Rencanakan', body: 'Kita sepakati halamannya dan isi masing-masing.' },
+      'lifecycle-3': { heading: 'Bangun', body: 'Kami merancang dan membangun website dengan konten Anda.' },
+      'lifecycle-4': { heading: 'Periksa', body: 'Kami menguji websitenya dan kemudahan pemakaiannya.' },
+      'lifecycle-5': { heading: 'Tayang', body: 'Kami menayangkannya dan menyiapkan hosting.' },
+      cta: { heading: 'Siap mudah ditemukan?', body: reply, ctaLabel: 'Minta penawaran website' }
+    }
+  },
+  'service-secure-online-shops': {
+    title: 'Toko online',
+    seo: {
+      title: 'Jasa Pembuatan Toko Online dengan WooCommerce | Vanaila',
+      description: `Pembuatan toko online untuk UMKM dan penjual yang sedang tumbuh, mulai ${priceInMillions.id(servicePricesMillion['service-secure-online-shops'])}. Pembayaran, stok yang sinkron, dan toko yang aman.`
+    },
+    noun: 'toko online',
+    message: 'Halo Vanaila, saya mau penawaran untuk toko online.',
+    heroAlt: 'Toko online Greenretech buatan Vanaila',
+    plansHeading: 'Sudah sampai mana toko Anda?',
+    plansIntro: 'Harganya mengikuti fitur yang Anda butuhkan. Anda tahu jumlah lengkapnya sebelum kami mulai.',
+    answers: {
+      'plan-small-shop': 'Kami baru mulai',
+      'plan-1': 'Produk kami sampai 50',
+      'plan-2': 'Pembayaran dan stok menyita waktu',
+      'plan-3': 'Kami juga menjual ke bisnis lain'
+    },
+    relatedHeading: 'Temukan tampilan yang Anda suka.',
+    related: [
+      templateCard('BDO.CLTH', 'Streetwear yang berani, dengan foto produk besar.'),
+      templateCard('Javanesa', 'Hangat dan alami, dibuat untuk produk kecantikan.'),
+      templateCard('Toko Meubel Rahayu', 'Ruangan yang tenang dan koleksi yang tertata untuk furnitur.')
+    ],
+    faqHeading: 'Yang sering ditanyakan pemilik toko.',
+    faq: [
+      {
+        question: 'Apa yang membuat harganya naik?',
+        answer:
+          'Fiturnya. Pembayaran otomatis, sinkronisasi stok, program loyalitas, atau aplikasi sendiri menambah pekerjaan. Harga lengkapnya pasti sebelum kami mulai.'
+      },
+      {
+        question: 'Produk saya baru sedikit. Apakah cukup?',
+        answer: 'Cukup. Kami juga membuat toko kecil. Kirim daftar produk Anda, dan kami beri tahu apa yang dibutuhkan.'
+      },
+      extras
+    ],
+    sections: {
+      hero: {
+        heading: 'Berhenti jualan satu chat demi satu chat.|Buka toko yang tidak pernah tutup.',
+        body: 'Pelanggan melihat produk dan harga Anda sendiri, bahkan saat Anda sibuk mengemas pesanan.'
+      },
+      'plan-small-shop': {
+        heading: 'Toko kecil',
+        ctaLabel: 'Untuk UMKM dan yang baru pertama jualan online.',
+        body: 'Produk Anda dengan foto dan harga\nDirancang untuk HP lebih dulu\nJumlah produk dan cara pemesanan disepakati di penawaran'
+      },
+      'plan-1': {
+        heading: 'Toko pemula',
+        ctaLabel: 'Untuk penjual dengan katalog yang sudah tetap.',
+        body: 'Dibuat dengan WooCommerce\nSampai 50 produk\nTerhubung ke WhatsApp\nCepat dibuka'
+      },
+      'plan-2': {
+        heading: 'Toko berkembang',
+        ctaLabel: 'Untuk toko yang penjualannya terhambat pekerjaan manual.',
+        body: 'Pembayaran otomatis\nStok selalu sinkron\nLapisan keamanan tambahan\nAnalitik penjualan terperinci\nTampilan toko yang dibuat khusus'
+      },
+      'plan-3': {
+        heading: 'Ritel besar',
+        ctaLabel: 'Untuk merek dengan reseller atau pelanggan setia.',
+        body: 'Tampilan toko yang dirancang untuk Anda\nAplikasi mobile sendiri\nProgram loyalitas\nPortal untuk pembeli bisnis'
+      },
+      'why-intro': { heading: 'Lebih sedikit menagih. Lebih banyak mengemas.' },
+      'why-1': {
+        heading: 'Pembayaran yang dikenal pembeli',
+        body: 'Kami menghubungkan Midtrans untuk pembeli di Indonesia dan Stripe untuk pembeli luar negeri.'
+      },
+      'why-2': { heading: 'Stok yang sesuai rak', body: 'Dengan sinkronisasi stok, toko dan inventaris Anda menampilkan angka yang sama.' },
+      'why-3': {
+        heading: 'Pengiriman yang cocok untuk Indonesia',
+        body: 'Kami bisa menghubungkan jasa pengiriman lokal yang sudah biasa dipakai pelanggan Anda.'
+      },
+      'why-4': yours,
+      'lifecycle-intro': { heading: 'Dari daftar produk sampai pesanan pertama.' },
+      'lifecycle-1': { heading: 'Data', body: 'Kita bahas produk, stok, dan target penjualan Anda.' },
+      'lifecycle-2': { heading: 'Pilih', body: 'Kami memilih sistem toko dan hosting yang sesuai ukuran bisnis Anda.' },
+      'lifecycle-3': { heading: 'Rancang', body: 'Kami merancang halaman produk dan alur pembeliannya.' },
+      'lifecycle-4': { heading: 'Hubungkan', body: 'Kami menghubungkan pembayaran dan pengiriman sesuai paket Anda.' },
+      'lifecycle-5': { heading: 'Buka', body: 'Kami meluncurkan tokonya dan mendampingi setelah dibuka.' },
+      cta: { heading: 'Kirimkan daftar produk Anda.', body: reply, ctaLabel: 'Minta penawaran toko' }
+    }
+  },
+  'service-custom-business-tools': {
+    title: 'Aplikasi internal',
+    seo: {
+      title: 'Jasa Pembuatan Aplikasi Internal dan Otomatisasi | Vanaila',
+      description: `Dashboard internal, otomatisasi kerja, dan software khusus yang mengikuti cara kerja tim Anda. Mulai ${priceInMillions.id(servicePricesMillion['service-custom-business-tools'])}, harga pasti di awal.`
+    },
+    noun: 'aplikasi internal',
+    message: 'Halo Vanaila, tim saya mengulang pekerjaan ini secara manual: ',
+    heroAlt: 'Direktori karyawan di aplikasi HR buatan Vanaila',
+    plansHeading: 'Apa yang menyita waktu tim Anda?',
+    plansIntro: 'Pilih yang paling mirip. Kita mulai dari sana.',
+    answers: {
+      'plan-1': 'Satu pekerjaan yang diulang manual',
+      'plan-2': 'Pekerjaan tersebar di banyak file',
+      'plan-3': 'Software lama yang sulit ditinggalkan'
+    },
+    relatedHeading: 'Mungkin sudah pernah kami buat.',
+    related: [
+      {
+        title: 'Vanaila HRIS',
+        text: 'Target, penilaian, dan surat HR di satu data karyawan.',
+        note: `${from(productPrices.hrisLifetimeMillion)}, sekali bayar`,
+        alt: 'Tampilan Vanaila HRIS'
+      },
+      {
+        title: 'Flowraze',
+        text: 'Semua calon pembeli di satu pipeline, jadi Anda tahu siapa yang harus dihubungi berikutnya.',
+        note: 'Segera hadir',
+        alt: 'Tampilan deal Flowraze'
+      },
+      {
+        title: 'Vanaila LMS',
+        text: 'Kursus, kuis, dan sertifikat di satu tempat.',
+        note: `${from(productPrices.lmsLifetimeMillion)}, sekali bayar`,
+        alt: 'Vanaila LMS yang berjalan di Briliamind'
+      }
+    ],
+    faqHeading: 'Yang pertama kali ditanyakan tim.',
+    faq: [
+      {
+        question: 'Apakah saya perlu menulis dokumen teknis?',
+        answer: 'Tidak. Ceritakan langkah kerja tim Anda dengan bahasa sendiri. Kami yang mengubahnya menjadi rencana.'
+      },
+      startingPrice,
+      {
+        question: 'Bisakah tetap memakai software yang sekarang?',
+        answer: 'Sering kali bisa. Beri tahu kami sistem yang Anda pakai, dan kami periksa apa saja yang bisa dihubungkan.'
+      }
+    ],
+    sections: {
+      hero: {
+        heading: 'Spreadsheet Anda sudah kewalahan.|Saatnya punya aplikasi sendiri.',
+        body: 'Kami mengubah pekerjaan yang diulang manual oleh tim Anda menjadi satu aplikasi, sesuai cara kerja yang sudah berjalan.'
+      },
+      'plan-1': {
+        heading: 'Satu proses',
+        ctaLabel: 'Lepaskan satu pekerjaan berulang dari meja tim Anda.',
+        body: 'Alur kerja berjalan otomatis\nDashboard untuk tim Anda\nTerhubung ke satu sistem lain\nDukungan pemeliharaan standar'
+      },
+      'plan-2': {
+        heading: 'Seluruh operasional',
+        ctaLabel: 'Satukan pekerjaan harian, data, dan persetujuan di satu tempat.',
+        body: 'Satu portal untuk operasional harian\nAkses sesuai peran\nDatabase yang dirancang untuk data Anda\nLaporan khusus untuk Anda'
+      },
+      'plan-3': {
+        heading: 'Banyak sistem',
+        ctaLabel: 'Ganti software lama dan satukan sisanya.',
+        body: 'Sistem lama dibangun ulang\nAliran data yang aman antar sistem\nAI di bagian yang membutuhkan\nDukungan prioritas'
+      },
+      'why-intro': { heading: 'Mengikuti cara kerja Anda, bukan sebaliknya.' },
+      'why-1': { heading: 'Cukup ketik sekali', body: 'Aplikasi Anda bisa berbagi data dengan Slack, Google Workspace, dan CRM Anda.' },
+      'why-2': { heading: 'Semua melihat bagiannya', body: 'Peran menentukan siapa yang boleh melihat, mengubah, dan menyetujui.' },
+      'why-3': { heading: 'Proses Anda tetap milik Anda', body: 'Kami mulai dari cara kerja tim Anda hari ini. Bukan template umum.' },
+      'why-4': yours,
+      'lifecycle-intro': { heading: 'Dari proses yang berantakan menjadi aplikasi yang jalan.' },
+      'lifecycle-1': { heading: 'Amati', body: 'Kami melihat bagaimana pekerjaannya dilakukan sekarang dan di mana macetnya.' },
+      'lifecycle-2': { heading: 'Petakan', body: 'Kami merancang datanya, supaya tidak ada yang hilang atau ganda.' },
+      'lifecycle-3': { heading: 'Bangun', body: 'Kami membangun aplikasinya mengikuti aturan Anda.' },
+      'lifecycle-4': { heading: 'Coba', body: 'Kami mengujinya dengan situasi yang benar-benar dihadapi tim Anda.' },
+      'lifecycle-5': { heading: 'Pindah', body: 'Kami memindahkan data Anda dan melatih tim.' },
+      cta: { heading: 'Ceritakan pekerjaan yang tidak disukai siapa pun.', body: reply, ctaLabel: 'Ceritakan proses Anda' }
+    }
+  },
+  'service-mobile-business-app': {
+    title: 'Aplikasi mobile',
+    seo: {
+      title: 'Jasa Pembuatan Aplikasi Android dan iPhone | Vanaila',
+      description: `Pembuatan aplikasi mobile bisnis dengan React Native: satu aplikasi untuk iPhone dan Android, terbit di kedua toko aplikasi. Mulai ${priceInMillions.id(servicePricesMillion['service-mobile-business-app'])}.`
+    },
+    noun: 'aplikasi mobile',
+    message: 'Halo Vanaila, saya mau penawaran untuk aplikasi mobile.',
+    plansHeading: 'Mulai kecil atau langsung lebih jauh.',
+    plansIntro: 'Luncurkan fitur dasarnya dulu, atau tambahkan fitur yang dipakai orang setiap hari.',
+    answers: {},
+    relatedHeading: 'Aplikasi tidak selalu jawabannya.',
+    related: [
+      {
+        title: 'Website bisnis',
+        text: 'Lebih cocok kalau orang perlu menemukan Anda lewat pencarian.',
+        note: from(servicePricesMillion['service-website-development']),
+        alt: 'Website Maza Adventure'
+      },
+      {
+        title: 'Toko online',
+        text: 'Lebih cocok kalau pelanggan membeli sesekali.',
+        note: from(servicePricesMillion['service-secure-online-shops']),
+        alt: 'Toko online Greenretech'
+      },
+      {
+        title: 'Aplikasi internal',
+        text: 'Lebih cocok kalau tim Anda bekerja di depan komputer.',
+        note: from(servicePricesMillion['service-custom-business-tools']),
+        alt: 'Catatan KPI di aplikasi HR'
+      }
+    ],
+    faqHeading: 'Pertanyaan bagus sebelum membuat aplikasi.',
+    faq: [
+      {
+        question: 'Apakah iPhone dan Android perlu aplikasi terpisah?',
+        answer: 'Tidak. Kami memakai React Native, jadi satu aplikasi berjalan di keduanya.'
+      },
+      startingPrice,
+      extras
+    ],
+    sections: {
+      hero: {
+        heading: 'Bisnis Anda, sekali ketuk.',
+        body: 'Kami membuat satu aplikasi yang berjalan di iPhone dan Android, lalu membantu Anda menerbitkannya di toko aplikasi.'
+      },
+      'plan-1': {
+        heading: 'Aplikasi pertama',
+        ctaLabel: 'Taruh ide utama Anda di tangan orang.',
+        body: 'Satu aplikasi untuk iPhone dan Android\nFitur inti Anda\nDibuat dengan React Native\nTerbit di kedua toko aplikasi'
+      },
+      'plan-2': {
+        heading: 'Aplikasi harian',
+        ctaLabel: 'Untuk pelanggan atau staf yang sering membukanya.',
+        body: 'Desain khusus untuk merek Anda\nNotifikasi\nBisa offline, lalu sinkron\nLogin sidik jari atau wajah\nBantuan persetujuan toko aplikasi'
+      },
+      'plan-3': {
+        heading: 'Aplikasi terhubung',
+        ctaLabel: 'Untuk aplikasi yang terhubung ke pembayaran dan sistem perusahaan.',
+        body: 'Terhubung ke sistem yang rumit\nPembayaran di dalam aplikasi\nAnalitik khusus\nHosting di beberapa wilayah'
+      },
+      'why-intro': { heading: 'Satu aplikasi. Untuk semua jenis HP.' },
+      'why-1': { heading: 'Dibuat sekali, bukan dua kali', body: 'iPhone dan Android memakai kode yang sama, jadi Anda membayar satu kali pembuatan.' },
+      'why-2': { heading: 'Terasa pas di HP', body: 'Menu dan gesturnya bekerja seperti yang biasa dipakai orang.' },
+      'why-3': { heading: 'Selaras dengan website Anda', body: 'Data di aplikasi dan web bisa sinkron secara langsung.' },
+      'why-4': { heading: 'Toko aplikasi kami yang urus', body: 'Kami mengurus pengajuan aplikasi ke App Store dan Google Play.' },
+      'lifecycle-intro': { heading: 'Dari sketsa sampai toko aplikasi.' },
+      'lifecycle-1': { heading: 'Sketsa', body: 'Kami menggambar setiap layar dan alur pemakaiannya.' },
+      'lifecycle-2': { heading: 'Bangun', body: 'Kami membuat aplikasi untuk iPhone dan Android sekaligus.' },
+      'lifecycle-3': { heading: 'Hubungkan', body: 'Kami menghubungkannya ke data dan sistem Anda.' },
+      'lifecycle-4': { heading: 'Uji', body: 'Orang mencobanya, memberi tahu apa yang terasa salah, dan kami memperbaikinya.' },
+      'lifecycle-5': { heading: 'Luncurkan', body: 'Kami mengajukannya ke toko aplikasi.' },
+      cta: { heading: 'Punya ide aplikasi? Uji ke kami dulu.', body: reply, ctaLabel: 'Minta penawaran aplikasi' }
+    }
+  },
+  'service-official-business-email': {
+    title: 'Email bisnis',
+    seo: {
+      title: 'Jasa Setup Email Bisnis dengan Google Workspace | Vanaila',
+      description: `Email dengan domain Anda sendiri, disiapkan dengan Google Workspace, SPF, DKIM, dan DMARC. Kami bantu memindahkan email lama. Mulai ${priceInMillions.id(servicePricesMillion['service-official-business-email'])}.`
+    },
+    noun: 'email bisnis',
+    message: 'Halo Vanaila, saya mau email bisnis dengan domain sendiri.',
+    plansHeading: 'Seberapa banyak yang perlu kami siapkan?',
+    plansIntro: 'Satu pemilik atau satu perusahaan, langkah pertamanya sama: domain Anda sendiri.',
+    answers: {},
+    relatedHeading: 'Yang perlu dibenahi berikutnya.',
+    related: [
+      {
+        title: 'Website yang serasi',
+        text: 'Orang akan mengetik domain baru Anda di browser. Siapkan sesuatu untuk mereka lihat.',
+        note: from(servicePricesMillion['service-website-development']),
+        alt: 'Template website Maritim Corp'
+      },
+      {
+        title: 'Penawaran yang lebih rapi',
+        text: 'Buat proposal, invoice, dan kuitansi di Vanaila Studio.',
+        note: 'Gratis',
+        alt: 'Alat dokumen Vanaila Studio'
+      },
+      {
+        title: 'Daftar siapa yang perlu dibalas',
+        text: 'Simpan semua calon pembeli di Flowraze, supaya tidak ada pesan yang terlupakan.',
+        note: 'Segera hadir',
+        alt: 'Daftar calon pembeli Flowraze'
+      }
+    ],
+    faqHeading: 'Wajar kalau khawatir. Mudah dijawab.',
+    faq: [
+      {
+        question: 'Apakah email lama saya akan hilang?',
+        answer: 'Memindahkan kotak masuk lama termasuk dalam pekerjaan kami. Beri tahu di mana email Anda sekarang, dan kita rencanakan pemindahannya bersama.'
+      },
+      { question: 'Bisakah tim saya memakainya di HP?', answer: 'Bisa. Kotak masuk yang sama berjalan di HP dan komputer.' },
+      startingPrice
+    ],
+    sections: {
+      hero: {
+        heading: 'Masih kirim penawaran dari @gmail.com?',
+        body: 'Pakai alamat dengan nama bisnis Anda. Kami menyiapkan Google Workspace dan memindahkan email lama Anda.'
+      },
+      'plan-1': {
+        heading: 'Alamat sendiri',
+        ctaLabel: 'Untuk pemilik usaha dan tim kecil yang ingin tampil meyakinkan.',
+        body: 'Setup Google Workspace\nPengaturan domain kami yang urus\nBantuan memindahkan email lama\nPerlindungan spam'
+      },
+      'plan-2': {
+        heading: 'Satu perusahaan',
+        ctaLabel: 'Untuk tim yang menulis ke pelanggan setiap hari.',
+        body: 'Panduan untuk semua pengguna\nPengaturan keamanan lanjutan\nTanda tangan email yang seragam\nKalender bersama\nPemantauan pengiriman'
+      },
+      'plan-3': {
+        heading: 'Keamanan tinggi',
+        ctaLabel: 'Untuk perusahaan dengan aturan data yang ketat.',
+        body: 'Pencegahan kebocoran data\nArsip email dan pencarian untuk keperluan hukum\nUji phishing untuk staf\nKeamanan kami yang kelola'
+      },
+      'why-intro': { heading: 'Perubahan kecil yang disadari pelanggan.' },
+      'why-1': { heading: 'Mereka tahu itu Anda', body: 'Nama Anda setelah @ menunjukkan bahwa pesannya datang dari bisnis Anda.' },
+      'why-2': {
+        heading: 'Lebih kecil risiko masuk spam',
+        body: 'Kami memasang SPF, DKIM, dan DMARC. Catatan ini membantu membuktikan bahwa pesannya benar dari Anda.'
+      },
+      'why-3': { heading: 'Kotak masuk yang sama di mana saja', body: 'Baca di HP, balas di laptop. Semuanya tetap sinkron.' },
+      'why-4': { heading: 'Lebih dari sekadar email', body: 'Google Workspace juga memberi tim Anda kalender bersama dan penyimpanan cloud.' },
+      'lifecycle-intro': { heading: 'Dari alamat lama ke alamat baru.' },
+      'lifecycle-1': { heading: 'Periksa', body: 'Kami melihat domain Anda dan pengaturannya saat ini.' },
+      'lifecycle-2': { heading: 'Buat', body: 'Kami menyiapkan Google Workspace dan akun untuk setiap orang.' },
+      'lifecycle-3': { heading: 'Lindungi', body: 'Kami menambahkan catatan yang menjaga nama domain Anda.' },
+      'lifecycle-4': { heading: 'Pindahkan', body: 'Kami memindahkan email Anda yang lama.' },
+      'lifecycle-5': { heading: 'Uji', body: 'Kami memastikan pesan Anda sampai di tempat yang benar.' },
+      cta: { heading: 'Pasang nama Anda setelah @.', body: reply, ctaLabel: 'Siapkan email saya' }
+    }
+  }
+};

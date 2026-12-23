@@ -24,3 +24,9 @@ export const productLinks = {
   vanailachat: 'https://github.com/coderaulia/vanailachat/releases/latest',
   muzikplayer: 'https://github.com/coderaulia/muzik'
 } as const;
+
+/** A price in millions of rupiah, written the way each language does. */
+export const priceInMillions = {
+  en: (amount: number) => `IDR\u00a0${amount}\u00a0million`,
+  id: (amount: number) => `Rp${String(amount).replace('.', ',')}\u00a0juta`
+};

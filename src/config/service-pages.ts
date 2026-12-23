@@ -1,9 +1,10 @@
 import type { Tone } from '@/components/brand';
 
-import { productPrices, servicePricesMillion } from './offers';
+import { priceInMillions, productPrices, servicePricesMillion } from './offers';
 import type { ServiceDetailPageId } from './site-profile';
 
 // What the five service pages show around their CMS sections (hero, plan-*, why-*, lifecycle-*, cta).
+// The Indonesian words are in src/content/servicePagesId.ts: change both together.
 
 export type ServiceRelatedItem = {
   title: string;
@@ -38,7 +39,7 @@ export type ServicePageConfig = {
   faq: Array<{ question: string; answer: string }>;
 };
 
-export const million = (amount: number) => `IDR\u00a0${amount}\u00a0million`;
+const million = priceInMillions.en;
 
 const startingPrice = {
   question: 'Is the starting price the final price?',

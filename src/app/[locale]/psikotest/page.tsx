@@ -1,17 +1,12 @@
-import type { Metadata } from 'next';
-
 import { PsikotestPageView } from '@/components/pages/PsikotestPageView';
+import { psikotestCopy } from '@/content/psikotest';
+import { pageMetadata } from '@/i18n/pageMetadata';
 
-const title = 'Psikotest | Psychometric Hiring & Talent Assessment';
-const description =
-  'Send DISC, IQ and Kraepelin tests in one link, score them automatically and see every candidate on one ATS hiring board. From IDR 99k a month.';
+type PageProps = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/psikotest' },
-  title,
-  description,
-  openGraph: { title, description, images: ['/psikotest/new-assessment.png'] },
-};
+export function generateMetadata({ params }: PageProps) {
+  return pageMetadata(params, psikotestCopy, '/psikotest', '/psikotest/new-assessment.png');
+}
 
 export default function PsikotestPage() {
   return <PsikotestPageView />;

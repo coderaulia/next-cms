@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { siteProfile } from '@/config/site-profile';
 import {
   getPublishedBlogPosts,
   getPublishedPages,
@@ -7,8 +8,24 @@ import {
   getSiteSettings
 } from '@/features/cms/publicApi';
 
-// Pages with an Indonesian version under /id.
-const translatedPageIds = new Set(['home', 'about', 'service', 'contact']);
+// Pages with an Indonesian version under /id. Product pages are known by their address: some also exist in the CMS.
+const { productsIndex, productLinks } = siteProfile.navigation;
+const translatedPageIds = new Set<string>(['home', 'about', 'service', 'contact', ...siteProfile.routing.serviceDetailPageIds]);
+const translatedPaths = new Set<string>([productsIndex.href, ...productLinks.map((product) => product.href)]);
+
+type Entry = MetadataRoute.Sitemap[number];
+
+/** The page itself, plus its Indonesian version when there is one, each naming the other. */
+function inEveryLanguage(baseUrl: string, path: string, translated: boolean, entry: Omit<Entry, 'url'>): Entry[] {
+  const en = `${baseUrl}${path}`;
+  if (!translated) return [{ url: en, ...entry }];
+  const id = `${baseUrl}/id${path}`;
+  const alternates = { languages: { en, id } };
+  return [
+    { url: en, ...entry, alternates },
+    { url: id, ...entry, alternates }
+  ];
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [settings, pages, posts, portfolioProjects] = await Promise.all([
@@ -40,20 +57,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pageEntries: MetadataRoute.Sitemap = settings.sitemap.includePages
     ? pages.flatMap((page) => {
         const path = page.seo.slug ? `/${page.seo.slug}` : '';
-        const en = `${settings.baseUrl}${path}`;
-        const entry = {
-          url: en,
+        return inEveryLanguage(settings.baseUrl, path, translatedPageIds.has(page.id) || translatedPaths.has(path), {
           lastModified: toLastModified(page.updatedAt),
-          changeFrequency: 'weekly' as const,
+          changeFrequency: 'weekly',
           priority: page.id === 'home' ? 1 : 0.7
-        };
-        if (!translatedPageIds.has(page.id)) return [entry];
-        const id = `${settings.baseUrl}/id${path}`;
-        const alternates = { languages: { en, id } };
-        return [
-          { ...entry, alternates },
-          { ...entry, url: id, alternates }
-        ];
+        });
       })
     : [];
 
@@ -75,17 +83,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     : [];
 
-  const staticEntries: MetadataRoute.Sitemap = [
-    { url: `${settings.baseUrl}/products`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${settings.baseUrl}/psikotest`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${settings.baseUrl}/atelier`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${settings.baseUrl}/lms`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${settings.baseUrl}/muzikplayer`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${settings.baseUrl}/vanailachat`, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${settings.baseUrl}/templates`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${settings.baseUrl}/blog`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${settings.baseUrl}/portfolio`, changeFrequency: 'weekly', priority: 0.7 }
+  const staticPages: Array<[path: string, changeFrequency: Entry['changeFrequency'], priority: number]> = [
+    ['/products', 'monthly', 0.8],
+    ['/psikotest', 'monthly', 0.8],
+    ['/hris', 'monthly', 0.8],
+    ['/flowraze', 'monthly', 0.8],
+    ['/atelier', 'monthly', 0.8],
+    ['/lms', 'monthly', 0.8],
+    ['/muzikplayer', 'monthly', 0.8],
+    ['/vanailachat', 'weekly', 0.9],
+    ['/templates', 'monthly', 0.6],
+    ['/blog', 'daily', 0.8],
+    ['/portfolio', 'weekly', 0.7]
   ];
+  const staticEntries = staticPages.flatMap(([path, changeFrequency, priority]) =>
+    inEveryLanguage(settings.baseUrl, path, translatedPaths.has(path), { changeFrequency, priority })
+  );
 
   // Product pages can exist in the CMS as well as in the fixed list: keep the first of each address.
   const seen = new Set<string>();
