@@ -1,7 +1,8 @@
-import { productPrices } from '@/config/offers';
+import { priceInMillions, productPrices } from '@/config/offers';
 import { defineCopy } from '@/i18n/pageCopy';
 
-const amount = productPrices.psikotestMonthlyThousand;
+const en = priceInMillions.en(productPrices.psikotestMonthlyMillion);
+const id = priceInMillions.id(productPrices.psikotestMonthlyMillion);
 
 // tests follows the order in PsikotestPageView. `short` is the test's name inside a sentence.
 export const psikotestCopy = defineCopy({
@@ -9,9 +10,9 @@ export const psikotestCopy = defineCopy({
     seo: {
       title: 'Psikotest | Psychometric Hiring & Talent Assessment',
       description:
-        'Send DISC, IQ and Kraepelin tests in one link, score them automatically and see every candidate on one ATS hiring board. From IDR 99k a month.'
+        `Send DISC, IQ and Kraepelin tests in one link, score them automatically and see every candidate on one ATS hiring board. From ${en} a month.`
     },
-    price: `From IDR ${amount}k a month`,
+    price: `From ${en} a month`,
     try: 'Try Psikotest',
     hero: {
       title: 'Test every candidate with one link.',
@@ -76,9 +77,9 @@ export const psikotestCopy = defineCopy({
     },
     cost: {
       from: 'From',
-      amount: `IDR ${amount}k`,
+      amount: en,
       per: 'a month',
-      lead: 'Sign up online and set up your first test today. No sales call needed.',
+      lead: 'Sign up online and set up your first test today. No sales call needed. Billed in rupiah: IDR 99,000 a month.',
       steps: [
         { title: 'Create your workspace', text: 'Sign up and add your company profile.' },
         { title: 'Choose the tests', text: 'Pick from the library or upload your own.' },
@@ -123,9 +124,9 @@ export const psikotestCopy = defineCopy({
   id: {
     seo: {
       title: 'Psikotest Online untuk Rekrutmen dan Asesmen Karyawan | Vanaila',
-      description: `Kirim tes DISC, IQ, dan Kraepelin lewat satu link, skornya otomatis, dan semua kandidat tampil di satu papan rekrutmen. Mulai Rp${amount} ribu per bulan.`
+      description: `Kirim tes DISC, IQ, dan Kraepelin lewat satu link, skornya otomatis, dan semua kandidat tampil di satu papan rekrutmen. Mulai ${id} per bulan.`
     },
-    price: `Mulai Rp${amount}\u00a0ribu per bulan`,
+    price: `Mulai ${id} per bulan`,
     try: 'Coba Psikotest',
     hero: {
       title: 'Tes semua kandidat lewat satu link.',
@@ -191,7 +192,7 @@ export const psikotestCopy = defineCopy({
     },
     cost: {
       from: 'Mulai',
-      amount: `Rp${amount}\u00a0ribu`,
+      amount: id,
       per: 'per bulan',
       lead: 'Daftar online dan siapkan tes pertama Anda hari ini. Tidak perlu telepon dengan sales.',
       steps: [

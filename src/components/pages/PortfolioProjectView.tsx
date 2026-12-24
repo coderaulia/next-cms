@@ -1,7 +1,8 @@
+import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 
 import { Action, Closing, Corners, HeroCut } from '@/components/brand';
-import { priceInMillions, servicePricesMillion } from '@/config/offers';
+import { englishPagePrice, servicePricesMillion } from '@/config/offers';
 import type { PortfolioProject, ServiceDetailPageId } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -21,21 +22,20 @@ type PortfolioProjectViewProps = {
 type ServiceCopy = {
   cta: string;
   link: string;
-  cost: string;
+  cost: (price: string) => string;
   question: string;
   /** Button text, then how it continues "I want …" in the message. */
   answers: Array<[string, string]>;
   closing: string;
 };
 
-const price = (id: ServiceDetailPageId) => priceInMillions.en(servicePricesMillion[id]);
 const fixedQuote = 'You get a fixed quote before we start, and the code is yours.';
 
 const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-website-development': {
     cta: 'Get a website like this',
     link: 'How we build business websites',
-    cost: `Business websites start at ${price('service-website-development')} for a landing page. ${fixedQuote}`,
+    cost: (price) => `Business websites start at ${price} for a landing page. ${fixedQuote}`,
     question: 'What should your website do first?',
     answers: [
       ['Show what we offer', 'a website that shows what we offer'],
@@ -48,7 +48,7 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-secure-online-shops': {
     cta: 'Get a shop like this',
     link: 'How we build online shops',
-    cost: `Online shops start at ${price('service-secure-online-shops')} for a small business. Extra features are quoted before we start.`,
+    cost: (price) => `Online shops start at ${price} for a small business. Extra features are quoted before we start.`,
     question: 'What should your shop do first?',
     answers: [
       ['Sell to local buyers', 'an online shop for local buyers'],
@@ -61,7 +61,7 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-custom-business-tools': {
     cta: 'Get a tool like this',
     link: 'How we build business tools',
-    cost: `Custom business tools start at ${price('service-custom-business-tools')}. ${fixedQuote}`,
+    cost: (price) => `Custom business tools start at ${price}. ${fixedQuote}`,
     question: 'What should your tool fix first?',
     answers: [
       ['Replace our spreadsheets', 'a tool that replaces our spreadsheets'],
@@ -74,7 +74,7 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-ai-for-business': {
     cta: 'Get AI help like this',
     link: 'How we build AI for business',
-    cost: `AI for business starts at ${price('service-ai-for-business')}. You get a fixed quote before we start.`,
+    cost: (price) => `AI for business starts at ${price}. You get a fixed quote before we start.`,
     question: 'Which task should AI take first?',
     answers: [
       ['Draft replies', 'AI that drafts our replies'],
@@ -87,7 +87,7 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-marketing-videos': {
     cta: 'Get videos like this',
     link: 'How we make marketing videos',
-    cost: `Marketing videos start at ${price('service-marketing-videos')} each. You approve the script before we animate.`,
+    cost: (price) => `Marketing videos start at ${price} each. You approve the script before we animate.`,
     question: 'What should your first video do?',
     answers: [
       ['Launch something new', 'a launch video'],
@@ -100,7 +100,7 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-mobile-business-app': {
     cta: 'Get an app like this',
     link: 'How we build mobile apps',
-    cost: `Mobile apps start at ${price('service-mobile-business-app')}. ${fixedQuote}`,
+    cost: (price) => `Mobile apps start at ${price}. ${fixedQuote}`,
     question: 'What should your app do first?',
     answers: [
       ['Take orders', 'an app that takes orders'],
@@ -113,7 +113,7 @@ const serviceCopy: Record<ServiceDetailPageId, ServiceCopy> = {
   'service-official-business-email': {
     cta: 'Set up my business email',
     link: 'How we set up business email',
-    cost: `Business email setup starts at ${price('service-official-business-email')}. You get a fixed quote before we start.`,
+    cost: (price) => `Business email setup starts at ${price}. You get a fixed quote before we start.`,
     question: 'What do you need first?',
     answers: [
       ['Email on our own domain', 'email on our own domain'],
@@ -133,8 +133,12 @@ const clientQuotes: Record<string, { text: string; name: string; role: string }>
 };
 
 export function PortfolioProjectView({ project, related, relatedServiceLink = null }: PortfolioProjectViewProps) {
-  const own = isOwnProject(project) ? ownProjectInfo(project) : null;
-  const copy = serviceCopy[project.relatedServicePageIds?.[0] ?? 'service-website-development'] ?? serviceCopy['service-website-development'];
+  const locale = useLocale();
+  const own = isOwnProject(project) ? ownProjectInfo(project, locale) : null;
+  const wanted = project.relatedServicePageIds?.[0];
+  const serviceId = wanted && serviceCopy[wanted] ? wanted : 'service-website-development';
+  const copy = serviceCopy[serviceId];
+  const cost = copy.cost(englishPagePrice(locale)(servicePricesMillion[serviceId]));
   const quote = clientQuotes[project.seo.slug];
   const message = (want: string) => `Hi Vanaila, I saw your ${project.title} project. I want ${want}.`;
   const picture = hasRealCover(project.coverImage);
@@ -259,7 +263,7 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
         <div className="b-two b-two--mid">
           <div className="b-col">
             <h2 className="b-h2--big">What would yours cost?</h2>
-            <p className="b-lead wk-lead">{copy.cost}</p>
+            <p className="b-lead wk-lead">{cost}</p>
             {relatedServiceLink ? (
               <Link className="b-link" href={relatedServiceLink.href}>
                 {copy.link}

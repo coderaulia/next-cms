@@ -64,7 +64,7 @@ export const muzikPlayerCopy = defineCopy({
     },
     custom: {
       heading: 'Need software that nobody sells?',
-      lead: `We build tools for businesses too, from IDR ${custom} million. You get a fixed quote before work starts, and you own the code.`,
+      lead: `We build tools for businesses too, from ${priceInMillions.en(custom)}. You get a fixed quote before work starts, and you own the code.`,
       cta: 'Tell us what you need',
       message: 'Hi Vanaila, I am looking for software that can: '
     },

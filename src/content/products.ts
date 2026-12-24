@@ -1,14 +1,14 @@
 import { priceInMillions, productPrices } from '@/config/offers';
 import { defineCopy } from '@/i18n/pageCopy';
 
-const { psikotestMonthlyThousand, hrisLifetimeMillion, lmsLifetimeMillion } = productPrices;
+const { psikotestMonthlyMillion, hrisLifetimeMillion, lmsLifetimeMillion } = productPrices;
 const en = {
-  psikotest: `IDR ${psikotestMonthlyThousand}k`,
+  psikotest: priceInMillions.en(psikotestMonthlyMillion),
   hris: priceInMillions.en(hrisLifetimeMillion),
   lms: priceInMillions.en(lmsLifetimeMillion)
 };
 const id = {
-  psikotest: `Rp${psikotestMonthlyThousand}\u00a0ribu`,
+  psikotest: priceInMillions.id(psikotestMonthlyMillion),
   hris: priceInMillions.id(hrisLifetimeMillion),
   lms: priceInMillions.id(lmsLifetimeMillion)
 };

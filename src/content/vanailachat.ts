@@ -116,7 +116,7 @@ export const vanailaChatCopy = defineCopy({
     team: {
       heading: 'Want private AI for your whole team?',
       lead: "Tell us what your people ask all day and which files they need. We'll build the tool around that, with a fixed quote before work starts.",
-      price: `AI for business from IDR ${ai} million`,
+      price: `AI for business from ${priceInMillions.en(ai)}`,
       cta: 'Ask about a team version',
       more: 'See AI for business',
       message: 'Hi Vanaila, we want a private AI tool for our team. We would use it for: '

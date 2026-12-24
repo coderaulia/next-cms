@@ -11,7 +11,7 @@ export const hrisCopy = defineCopy({
     seo: {
       title: 'Vanaila HRIS | KPI, Reviews and HR Letters in One Record',
       description:
-        'Human Resource Information System for Indonesian teams: KPIs, skill assessments, probation and HR letters in one record. From IDR 5 million, lifetime.'
+        `Human Resource Information System for Indonesian teams: KPIs, skill assessments, probation and HR letters in one record. From ${en}, lifetime.`
     },
     bookDemo: 'Book an HRIS demo',
     demoMessage: 'Hi Vanaila, we run HR in spreadsheets. I want an HRIS demo.',

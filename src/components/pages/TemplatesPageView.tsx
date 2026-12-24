@@ -1,10 +1,11 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
 import { templateGroups, type TemplateMetadata } from '@/components/templates/registry';
-import { servicePricesMillion } from '@/config/offers';
+import { englishPagePrice, servicePricesMillion } from '@/config/offers';
 import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 
@@ -27,49 +28,56 @@ const heroPictures = [
   { slug: 'iron-fit', alt: 'Website design for a gym' }
 ];
 
-const appPrice = `IDR ${servicePricesMillion['service-mobile-business-app']} million`;
-const landingPrice = `IDR ${servicePricesMillion['service-website-development']} million`;
-const shopPrice = `IDR ${servicePricesMillion['service-secure-online-shops']} million`;
+/** This page is in English for everyone; the prices follow the visitor's language. */
+function pricedCopy(price: (amount: number) => string) {
+  const appPrice = price(servicePricesMillion['service-mobile-business-app']);
+  const landingPrice = price(servicePricesMillion['service-website-development']);
+  const shopPrice = price(servicePricesMillion['service-secure-online-shops']);
 
-const needs = [
-  { label: 'One landing page', price: `from ${landingPrice}`, words: 'one landing page' },
-  { label: 'A site with more pages', price: 'fixed quote', words: 'a site with more pages' },
-  { label: 'An online shop', price: `from ${shopPrice}`, words: 'an online shop' }
-];
-const appNeeds = [
-  { label: 'An app for my customers', price: `from ${appPrice}`, words: 'an app for my customers' },
-  { label: 'An app for my team', price: `from ${appPrice}`, words: 'an app for my team' },
-  { label: 'App and website together', price: 'fixed quote', words: 'an app and a website' }
-];
+  const needs = [
+    { label: 'One landing page', price: `from ${landingPrice}`, words: 'one landing page' },
+    { label: 'A site with more pages', price: 'fixed quote', words: 'a site with more pages' },
+    { label: 'An online shop', price: `from ${shopPrice}`, words: 'an online shop' }
+  ];
+  const appNeeds = [
+    { label: 'An app for my customers', price: `from ${appPrice}`, words: 'an app for my customers' },
+    { label: 'An app for my team', price: `from ${appPrice}`, words: 'an app for my team' },
+    { label: 'App and website together', price: 'fixed quote', words: 'an app and a website' }
+  ];
 
-const questions = [
-  {
-    ask: `What do I get for ${landingPrice}?`,
-    answer:
-      'One landing page based on the design you pick. More pages, a shop or special features are quoted first, so you know the full price before we start.'
-  },
-  {
-    ask: 'Are the mobile apps ready to use?',
-    answer: `They are working samples, so you can feel how yours could behave. We build your app for iPhone and Android with your own content and features, from ${appPrice}.`
-  },
-  {
-    ask: 'Can the colours and pictures change?',
-    answer:
-      'Yes. The design is a starting point. We change the name, words, pictures and colours to match your business.'
-  },
-  {
-    ask: 'Can my design become an online shop?',
-    answer: `Yes. A shop for a small business starts at ${shopPrice}. The price goes up with the features you add.`
-  },
-  {
-    ask: 'Are the businesses in the designs real?',
-    answer:
-      'No. The names, prices, reviews and numbers are samples. Yours shows only what is true for you.'
-  }
-];
+  const questions = [
+    {
+      ask: `What do I get for ${landingPrice}?`,
+      answer:
+        'One landing page based on the design you pick. More pages, a shop or special features are quoted first, so you know the full price before we start.'
+    },
+    {
+      ask: 'Are the mobile apps ready to use?',
+      answer: `They are working samples, so you can feel how yours could behave. We build your app for iPhone and Android with your own content and features, from ${appPrice}.`
+    },
+    {
+      ask: 'Can the colours and pictures change?',
+      answer:
+        'Yes. The design is a starting point. We change the name, words, pictures and colours to match your business.'
+    },
+    {
+      ask: 'Can my design become an online shop?',
+      answer: `Yes. A shop for a small business starts at ${shopPrice}. The price goes up with the features you add.`
+    },
+    {
+      ask: 'Are the businesses in the designs real?',
+      answer:
+        'No. The names, prices, reviews and numbers are samples. Yours shows only what is true for you.'
+    }
+  ];
+
+  return { appPrice, landingPrice, needs, appNeeds, questions };
+}
 
 export function TemplatesPageView({ templates, initialGroup = null }: TemplatesPageViewProps) {
   const whatsApp = useWhatsApp();
+  const locale = useLocale();
+  const { appPrice, landingPrice, needs, appNeeds, questions } = useMemo(() => pricedCopy(englishPagePrice(locale)), [locale]);
   const [group, setGroup] = useState<Group | null>(initialGroup);
   const [showAll, setShowAll] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);

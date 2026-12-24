@@ -1,8 +1,9 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
-import { spotlightClip, spotlightCopy, spotlightDesigns, type SpotlightSlug } from '@/config/spotlight';
+import { spotlightClip, spotlightCopy, spotlightDesigns, spotlightPriceIn, type SpotlightSlug } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -23,6 +24,7 @@ type TemplateSpotlightProps = {
 /** Five designs to try. Each one plays a short clip once when it is picked, so nothing keeps moving on its own. */
 export function TemplateSpotlight({ place, first, tone = 'ink', locale }: TemplateSpotlightProps) {
   const language: Locale = locale === 'id' ? 'id' : 'en';
+  const visitor = useLocale();
   const copy = spotlightCopy[language];
   const whatsApp = useWhatsApp();
   const [active, setActive] = useState<SpotlightSlug>(first);
@@ -59,7 +61,7 @@ export function TemplateSpotlight({ place, first, tone = 'ink', locale }: Templa
         <h2 className="b-h2--big">{copy.heading}</h2>
         <div className="b-col">
           <p className="b-lead">{copy.lead}</p>
-          <strong className="b-price">{copy.price}</strong>
+          <strong className="b-price">{language === 'en' ? spotlightPriceIn(visitor) : copy.price}</strong>
         </div>
       </div>
       <div className="b-spot__body">

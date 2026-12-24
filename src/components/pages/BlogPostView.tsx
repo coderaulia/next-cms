@@ -1,8 +1,9 @@
+import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 import ReactMarkdown from 'react-markdown';
 
 import { Action, Closing, Corners } from '@/components/brand';
-import { servicePricesMillion } from '@/config/offers';
+import { englishPagePrice, postPricesToDollars, servicePricesMillion } from '@/config/offers';
 import { spotlightCopy, spotlightFor } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
 import type { BlogPost } from '@/features/cms/types';
@@ -18,11 +19,12 @@ type BlogPostViewProps = {
   related: BlogPost[];
 };
 
-const websitePrice = `IDR ${servicePricesMillion['service-website-development']} million`;
 const topicHref = (tag: string) => listUrl({ path: '/blog', query: '', tag: tag.trim().toLowerCase() });
 
 export function BlogPostView({ post, related }: BlogPostViewProps) {
   const quoteMessage = `Hi Vanaila, I read "${post.title}". I want a quote for a website.`;
+  const locale = useLocale();
+  const websitePrice = englishPagePrice(locale)(servicePricesMillion['service-website-development']);
   const design = spotlightFor(post.id);
   const date = formatDateLabel(post.publishedAt || post.updatedAt);
 
@@ -46,7 +48,7 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
         <div className="in-body">
           <article className="b-prose">
             {/* The page title is the only h1, so a "# heading" in the post becomes an h2. */}
-            <ReactMarkdown components={{ h1: 'h2' }}>{post.content}</ReactMarkdown>
+            <ReactMarkdown components={{ h1: 'h2' }}>{locale === 'id' ? post.content : postPricesToDollars(post.content)}</ReactMarkdown>
           </article>
           <aside className="in-side">
             <div className="b-card" data-tone="mango">

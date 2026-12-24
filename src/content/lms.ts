@@ -1,7 +1,7 @@
 import { priceInMillions, productPrices } from '@/config/offers';
 import { defineCopy } from '@/i18n/pageCopy';
 
-const en = `IDR ${productPrices.lmsLifetimeMillion}\u00a0million`;
+const en = priceInMillions.en(productPrices.lmsLifetimeMillion);
 const id = priceInMillions.id(productPrices.lmsLifetimeMillion);
 
 export const lmsCopy = defineCopy({
@@ -9,7 +9,7 @@ export const lmsCopy = defineCopy({
     seo: {
       title: 'Vanaila LMS | Online Learning and Academy Platform',
       description:
-        'Run online courses with video lessons, quizzes and certificates on your own learning platform. Live at briliamind.asia, from IDR 5 million, lifetime.'
+        `Run online courses with video lessons, quizzes and certificates on your own learning platform. Live at briliamind.asia, from ${en}, lifetime.`
     },
     seeLive: 'See the LMS live',
     hero: {

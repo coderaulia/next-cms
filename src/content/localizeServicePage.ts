@@ -1,4 +1,4 @@
-import { priceInMillions } from '@/config/offers';
+import { priceInMillions, pricesToDollars } from '@/config/offers';
 import { servicePages, type ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
 import type { LandingPage, PageSection } from '@/features/cms/types';
@@ -9,7 +9,9 @@ import { servicePagesId } from './servicePagesId';
 const buttonsId: Record<string, string> = { 'Get a Free Technical Audit': 'Minta audit teknis gratis' };
 
 /** "IDR 3.5 million" or "IDR 3.5M" becomes "Rp3,5 juta", "IDR 200,000" becomes "Rp200 ribu"; "a month" is kept. A price without a number gets the "custom quote" words of the page. */
-export function priceToIndonesian(price: string) {
+export function priceToIndonesian(text: string) {
+  // The dollar price after a slash is for the English page.
+  const price = text.replace(/\s*\/\s*\$.*$/, '');
   if (!/\d/.test(price)) return '';
   const [, millions, thousands, monthly] =
     /^\s*(?:IDR|Rp)\s*(?:(\d+(?:\.\d+)?)\s*(?:M|million)|(\d{1,3}),000)(\s+a\s+month)?\s*$/i.exec(price) ?? [];
@@ -24,7 +26,12 @@ export function localizeServicePage(
 ): { page: LandingPage; config: ServicePageConfig; trackNames: Record<string, string> } {
   const config = servicePages[page.id];
   const trackNames = { ...Object.fromEntries(page.sections.map(({ id, heading }) => [id, heading])), page: page.title, noun: config.noun };
-  if (locale !== 'id') return { page, config, trackNames };
+  if (locale !== 'id') {
+    const sections = page.sections.map((section) =>
+      section.id.startsWith('plan-') ? { ...section, body: pricesToDollars(section.body), mediaAlt: pricesToDollars(section.mediaAlt) } : section
+    );
+    return { page: { ...page, sections }, config, trackNames };
+  }
 
   const text = servicePagesId[page.id];
   const toIndonesian = (section: PageSection): PageSection => {

@@ -1,10 +1,11 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { Action, useWhatsApp } from '@/components/brand';
 import type { TemplateMetadata } from '@/components/templates/registry';
-import { servicePricesMillion } from '@/config/offers';
+import { englishPagePrice, servicePricesMillion } from '@/config/offers';
 import { Link } from '@/i18n/navigation';
 
 import './template-preview.css';
@@ -18,7 +19,7 @@ type TemplatePreviewShellProps = {
 export function TemplatePreviewShell({ template, children }: TemplatePreviewShellProps) {
   const whatsApp = useWhatsApp();
   const isApp = template.group === 'Mobile apps';
-  const price = servicePricesMillion[isApp ? 'service-mobile-business-app' : 'service-website-development'];
+  const price = englishPagePrice(useLocale())(servicePricesMillion[isApp ? 'service-mobile-business-app' : 'service-website-development']);
 
   return (
     <div className="b-site pg-preview">
@@ -31,7 +32,7 @@ export function TemplatePreviewShell({ template, children }: TemplatePreviewShel
           <span>{template.trade}</span>
         </div>
         <div className="pv-go">
-          <strong>From IDR {price} million</strong>
+          <strong>From {price}</strong>
           <Action
             href={whatsApp(`Hi Vanaila, I want the ${template.name} design for my ${isApp ? 'mobile app' : 'website'}.`)}
             track={`Template preview: ${template.name}`}

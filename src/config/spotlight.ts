@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/routing';
 
-import { servicePricesMillion } from './offers';
+import { englishPagePrice, priceInMillions, servicePricesMillion } from './offers';
 
 /** The five designs shown on other pages to lead visitors to /templates. Slugs must exist in the template registry. */
 export const spotlightDesigns = [
@@ -58,6 +58,9 @@ export const spotlightDesigns = [
 
 export type SpotlightSlug = (typeof spotlightDesigns)[number]['slug'];
 
+/** The price line on a page that is in English for everyone. */
+export const spotlightPriceIn = (locale: string) => `Landing pages from ${englishPagePrice(locale)(price)}`;
+
 /** Five seconds of the design in use, without sound. */
 export const spotlightClip = (slug: SpotlightSlug) => `/templates-static/previews/${slug}.mp4`;
 
@@ -70,7 +73,7 @@ export const spotlightCopy: Record<
   en: {
     heading: 'Websites your customers will play with.',
     lead: 'Pick a design. We put in your name, your words and your pictures.',
-    price: `Landing pages from IDR ${price} million`,
+    price: `Landing pages from ${priceInMillions.en(price)}`,
     choose: 'Choose a design',
     open: 'Try it live',
     want: 'I want one like this',
@@ -80,7 +83,7 @@ export const spotlightCopy: Record<
   id: {
     heading: 'Website yang bikin pelanggan betah.',
     lead: 'Pilih satu desain. Kami isi dengan nama, tulisan, dan foto usaha Anda.',
-    price: `Landing page mulai Rp${String(price).replace('.', ',')} juta`,
+    price: `Landing page mulai ${priceInMillions.id(price)}`,
     choose: 'Pilih desain',
     open: 'Coba langsung',
     want: 'Saya mau yang seperti ini',

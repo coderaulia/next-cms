@@ -1,8 +1,9 @@
+import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 
 import { Action, Closing, Corners, HeroCut } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
-import { priceInMillions, servicePricesMillion } from '@/config/offers';
+import { englishPagePrice, servicePricesMillion } from '@/config/offers';
 import type { PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -33,35 +34,35 @@ type PortfolioPageViewProps = {
 const quoteMessage = 'Hi Vanaila, I saw your client work and I want a quote.';
 const fixedQuote = 'You get a fixed quote before we start, and the code is yours.';
 
-const needs: AnswerOption[] = [
+const needs = (price: (amount: number) => string): AnswerOption[] => [
   {
     label: 'Business website',
-    note: `Business websites start at IDR ${servicePricesMillion['service-website-development']} million for a landing page. ${fixedQuote}`,
+    note: `Business websites start at ${price(servicePricesMillion['service-website-development'])} for a landing page. ${fixedQuote}`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for a business website.'
   },
   {
     label: 'Online shop',
-    note: `Online shops start at IDR ${servicePricesMillion['service-secure-online-shops']} million for a small business. Extra features are quoted before we start.`,
+    note: `Online shops start at ${price(servicePricesMillion['service-secure-online-shops'])} for a small business. Extra features are quoted before we start.`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for an online shop.'
   },
   {
     label: 'Business tool',
-    note: `Custom business tools start at IDR ${servicePricesMillion['service-custom-business-tools']} million. ${fixedQuote}`,
+    note: `Custom business tools start at ${price(servicePricesMillion['service-custom-business-tools'])}. ${fixedQuote}`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for a custom business tool.'
   },
   {
     label: 'AI help',
-    note: `AI for business starts at IDR ${servicePricesMillion['service-ai-for-business']} million. You get a fixed quote before we start.`,
+    note: `AI for business starts at ${price(servicePricesMillion['service-ai-for-business'])}. You get a fixed quote before we start.`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for AI for business.'
   },
   {
     label: 'Videos',
-    note: `Marketing videos start at ${priceInMillions.en(servicePricesMillion['service-marketing-videos'])}, up to 30 seconds. You approve the script first.`,
+    note: `Marketing videos start at ${price(servicePricesMillion['service-marketing-videos'])}, up to 30 seconds. You approve the script first.`,
     message: 'Hi Vanaila, I saw your client work. I want marketing videos.'
   },
   {
     label: 'Mobile app',
-    note: `Mobile apps start at IDR ${servicePricesMillion['service-mobile-business-app']} million. ${fixedQuote}`,
+    note: `Mobile apps start at ${price(servicePricesMillion['service-mobile-business-app'])}. ${fixedQuote}`,
     message: 'Hi Vanaila, I saw your client work. I want a quote for a mobile app.'
   },
   {
@@ -84,6 +85,7 @@ function ProjectsFound({ count, filter }: { count: number; filter: ListFilter })
 }
 
 export function PortfolioPageView({ projects, query, activeTag, page, pageSize = 6 }: PortfolioPageViewProps) {
+  const locale = useLocale();
   const filter = readFilter('/portfolio', query, activeTag, projects.map((project) => project.tags));
   const filtered = filter.tag !== 'all' || query.trim().length > 0;
 
@@ -191,7 +193,7 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
               <span>CEO, Maza Adventure</span>
             </figcaption>
           </figure>
-          <AnswerPicker question="What do you need built?" heading="h2" options={needs} cta="Ask for a quote" track="Client work picker" />
+          <AnswerPicker question="What do you need built?" heading="h2" options={needs(englishPagePrice(locale))} cta="Ask for a quote" track="Client work picker" />
         </div>
       </section>
 
@@ -205,7 +207,7 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
           </div>
           <div className="b-cols wk-own" style={{ '--cols': Math.min(own.length, 3) } as CSSProperties}>
             {own.map((project) => {
-              const info = ownProjectInfo(project);
+              const info = ownProjectInfo(project, locale);
               return (
                 <article key={project.id} data-tone={info.tone}>
                   <h3 className="b-h3">

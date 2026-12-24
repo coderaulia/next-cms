@@ -94,7 +94,7 @@ export const studioCopy = defineCopy({
     custom: {
       heading: 'Doing the same job by hand every week?',
       text: 'We can build a tool around your own forms and steps. You get a fixed quote first, and you own the code.',
-      price: `Custom tools from IDR ${custom} million`,
+      price: `Custom tools from ${priceInMillions.en(custom)}`,
       cta: 'Describe it on WhatsApp',
       message: 'Hi Vanaila, we do this job by hand every week: '
     },

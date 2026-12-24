@@ -329,7 +329,7 @@ function PlanCard({ plan, config, active, answer, trackName }: PlanCardProps) {
   const whatsApp = useWhatsApp();
   const t = useCopy(serviceDetailCopy);
   const price = plan.mediaAlt || t.plan.custom;
-  // "IDR 1.2 million a month": the period goes under the amount.
+  // "$320 a month": the period goes under the amount.
   const [, amount, period] = /^(.*?)(?:\s+(a month|per bulan))?$/.exec(price) ?? [price, price];
   const message = t.plan.message(plan.heading, config.noun, answer);
   const label = plan.theme.accent && !plan.theme.accent.startsWith('#') ? plan.theme.accent : t.plan.ask;

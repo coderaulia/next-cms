@@ -45,10 +45,10 @@ export function ServicePageView({ page }: ServicePageViewProps) {
   const intro = english ? page.sections[0] : undefined;
 
   const ready = [
-    { key: 'psikotest', href: '/psikotest', price: t('monthly', { price: productPrices.psikotestMonthlyThousand }) },
-    { key: 'hris', href: '/hris', price: t('lifetime', { price: productPrices.hrisLifetimeMillion }) },
+    { key: 'psikotest', href: '/psikotest', price: t('monthly', { price: price(productPrices.psikotestMonthlyMillion) }) },
+    { key: 'hris', href: '/hris', price: t('lifetime', { price: price(productPrices.hrisLifetimeMillion) }) },
     { key: 'flowraze', href: '/flowraze', price: t('comingSoon') },
-    { key: 'lms', href: '/lms', price: t('lifetime', { price: productPrices.lmsLifetimeMillion }) }
+    { key: 'lms', href: '/lms', price: t('lifetime', { price: price(productPrices.lmsLifetimeMillion) }) }
   ] as const;
 
   return (

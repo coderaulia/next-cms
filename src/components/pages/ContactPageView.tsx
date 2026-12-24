@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { type CSSProperties, type FormEvent, useRef, useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
@@ -47,7 +47,7 @@ const focusOnMount = (element: HTMLElement | null) => element?.focus();
 export function ContactPageView({ page, settings, initialInterest, initialOverview, interestKey = '' }: ContactPageViewProps) {
   const t = useTranslations('contact');
   const locale = useLocale();
-  const format = useFormatter();
+  const price = locale === 'id' ? priceInMillions.id : priceInMillions.en;
   const whatsApp = useWhatsApp();
   const contact = settings?.contact;
   const emailValue = contact?.emailValue || 'care@vanaila.com';
@@ -326,12 +326,12 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
               <summary>{t('costQuestion')}</summary>
               <p>
                 {t('costAnswer', {
-                  website: format.number(servicePricesMillion['service-website-development']),
-                  shop: format.number(servicePricesMillion['service-secure-online-shops']),
-                  tool: format.number(servicePricesMillion['service-custom-business-tools']),
-                  ai: format.number(servicePricesMillion['service-ai-for-business']),
-                  video: (locale === 'id' ? priceInMillions.id : priceInMillions.en)(servicePricesMillion['service-marketing-videos']),
-                  mobile: format.number(servicePricesMillion['service-mobile-business-app'])
+                  website: price(servicePricesMillion['service-website-development']),
+                  shop: price(servicePricesMillion['service-secure-online-shops']),
+                  tool: price(servicePricesMillion['service-custom-business-tools']),
+                  ai: price(servicePricesMillion['service-ai-for-business']),
+                  video: price(servicePricesMillion['service-marketing-videos']),
+                  mobile: price(servicePricesMillion['service-mobile-business-app'])
                 })}
               </p>
             </details>

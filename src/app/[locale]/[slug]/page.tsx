@@ -10,6 +10,7 @@ import { ProductHrisPageView } from '@/components/pages/ProductHrisPageView';
 import { ServiceDetailPageView } from '@/components/pages/ServiceDetailPageView';
 import { ServicePageView } from '@/components/pages/ServicePageView';
 import { customPageRegistry } from '@/config/custom-pages';
+import { pricesToDollars } from '@/config/offers';
 import { isReservedPublicSlug, isServiceDetailPageId } from '@/config/site-profile';
 import { localizeServicePage } from '@/content/localizeServicePage';
 import { servicePagesId } from '@/content/servicePagesId';
@@ -48,10 +49,10 @@ export async function generateMetadata({ params }: DynamicPageProps) {
   if (!page) return { title: 'Page not found' };
   if (isServiceDetailPageId(page.id)) {
     const words = locale === 'id' ? servicePagesId[page.id].seo : null;
-    const seo = words ? { ...page.seo, metaTitle: words.title, metaDescription: words.description } : page.seo;
+    const seo = words ? { ...page.seo, metaTitle: words.title, metaDescription: words.description } : { ...page.seo, metaDescription: pricesToDollars(page.seo.metaDescription) };
     return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
   }
-  return buildMetadata(settings, page.seo, page.title, page.seo.metaDescription);
+  return buildMetadata(settings, page.seo, page.title, pricesToDollars(page.seo.metaDescription));
 }
 
 export default async function DynamicLandingPage({ params }: DynamicPageProps) {

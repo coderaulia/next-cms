@@ -4,10 +4,10 @@ import { defineCopy } from '@/i18n/pageCopy';
 const custom = servicePricesMillion['service-custom-business-tools'];
 
 /** Splits an amount in millions into a short number and tells whether it is in billions. */
-function short(million: number, locale: string) {
+function short(million: number) {
   const billions = million >= 1000;
   const amount = billions ? million / 1000 : million;
-  return { billions, amount: amount.toLocaleString(locale, { maximumFractionDigits: amount < 20 ? 1 : 0 }) };
+  return { billions, amount: amount.toLocaleString('id-ID', { maximumFractionDigits: amount < 20 ? 1 : 0 }) };
 }
 
 // views follows the order of the pictures in FlowrazePageView.
@@ -34,9 +34,9 @@ export const flowrazeCopy = defineCopy({
       leadsValue: (leads: number) => `${leads} a month`,
       buyers: 'Buyers out of every 10 you call',
       sale: 'Average sale',
-      rupiah: (million: number) => {
-        const { amount, billions } = short(million, 'en-US');
-        return `IDR ${amount} ${billions ? 'billion' : 'million'}`;
+      money: (million: number) => {
+        // Same slider, dollar steps: one million on the Indonesian page is 100 dollars here.
+        return `$${Math.round(million * 100).toLocaleString('en-US')}`;
       },
       missing: 'You could be missing',
       perMonth: 'a month.',
@@ -150,8 +150,8 @@ export const flowrazeCopy = defineCopy({
       leadsValue: (leads) => `${leads} per bulan`,
       buyers: 'Yang membeli dari setiap 10 yang dihubungi',
       sale: 'Rata-rata nilai penjualan',
-      rupiah: (million) => {
-        const { amount, billions } = short(million, 'id-ID');
+      money: (million) => {
+        const { amount, billions } = short(million);
         return `Rp${amount} ${billions ? 'miliar' : 'juta'}`;
       },
       missing: 'Anda mungkin kehilangan',

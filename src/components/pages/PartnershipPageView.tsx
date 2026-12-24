@@ -1,9 +1,10 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
-import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
+import { englishPagePrice, productPrices, servicePricesMillion } from '@/config/offers';
 import type { LandingPage } from '@/features/cms/types';
 import { plainHeading } from './sectionContent';
 
@@ -72,24 +73,24 @@ const ways: Array<{
   }
 ];
 
-const priceLists = [
+const priceLists = (price: (amount: number) => string) => [
   {
     heading: 'Built for them',
     rows: [
-      ['Business website', `from IDR ${servicePricesMillion['service-website-development']} million`],
-      ['Online shop', `from IDR ${servicePricesMillion['service-secure-online-shops']} million`],
-      ['Custom business tool', `from IDR ${servicePricesMillion['service-custom-business-tools']} million`],
-      ['AI for business', `from IDR ${servicePricesMillion['service-ai-for-business']} million`],
-      ['Marketing video', `from ${priceInMillions.en(servicePricesMillion['service-marketing-videos'])}`],
-      ['Mobile app', `from IDR ${servicePricesMillion['service-mobile-business-app']} million`]
+      ['Business website', `from ${price(servicePricesMillion['service-website-development'])}`],
+      ['Online shop', `from ${price(servicePricesMillion['service-secure-online-shops'])}`],
+      ['Custom business tool', `from ${price(servicePricesMillion['service-custom-business-tools'])}`],
+      ['AI for business', `from ${price(servicePricesMillion['service-ai-for-business'])}`],
+      ['Marketing video', `from ${price(servicePricesMillion['service-marketing-videos'])}`],
+      ['Mobile app', `from ${price(servicePricesMillion['service-mobile-business-app'])}`]
     ]
   },
   {
     heading: 'Our products',
     rows: [
-      ['Psikotest', `from IDR ${productPrices.psikotestMonthlyThousand}k a month`],
-      ['Vanaila HRIS', `from IDR ${productPrices.hrisLifetimeMillion} million`],
-      ['Vanaila LMS', `from IDR ${productPrices.lmsLifetimeMillion} million`],
+      ['Psikotest', `from ${price(productPrices.psikotestMonthlyMillion)} a month`],
+      ['Vanaila HRIS', `from ${price(productPrices.hrisLifetimeMillion)}`],
+      ['Vanaila LMS', `from ${price(productPrices.lmsLifetimeMillion)}`],
       ['Flowraze', 'coming soon']
     ]
   }
@@ -116,6 +117,7 @@ const standards = [
 
 export function PartnershipPageView({ page }: PartnershipPageViewProps) {
   const whatsApp = useWhatsApp();
+  const prices = priceLists(englishPagePrice(useLocale()));
   const [client, setClient] = useState('');
   const [need, setNeed] = useState(0);
 
@@ -216,7 +218,7 @@ export function PartnershipPageView({ page }: PartnershipPageViewProps) {
           <p className="b-lead">Your client will ask what it costs. Now you can answer before the first meeting.</p>
         </div>
         <div className="b-two">
-          {priceLists.map((list) => (
+          {prices.map((list) => (
             <div key={list.heading}>
               <h3 className="b-h4">{plainHeading(list.heading)}</h3>
               <div className="b-rows">

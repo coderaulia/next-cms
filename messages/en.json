@@ -42,8 +42,8 @@
       }
     ],
     "price": {
-      "monthly": "From IDR {amount}k a month",
-      "lifetime": "From IDR {amount} million, lifetime",
+      "monthly": "From {amount} a month",
+      "lifetime": "From {amount}, lifetime",
       "soon": "Coming soon",
       "free": "Free"
     },
@@ -81,7 +81,7 @@
       {
         "ask": "Will I pay every month?",
         "head": "Often not.",
-        "text": "Vanaila HRIS and Vanaila LMS are lifetime licences. Psikotest is monthly, from IDR 99k."
+        "text": "Vanaila HRIS and Vanaila LMS are lifetime licences. Psikotest is monthly, from $6."
       }
     ],
     "followUp": "Ask a follow-up",
@@ -325,8 +325,8 @@
       "flowraze": "Follow up leads with Flowraze",
       "lms": "Train people with Vanaila LMS"
     },
-    "monthly": "from IDR {price}k a month",
-    "lifetime": "from IDR {price} million, lifetime",
+    "monthly": "from {price} a month",
+    "lifetime": "from {price}, lifetime",
     "comingSoon": "coming soon",
     "workHeading": "Built for real businesses.",
     "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
@@ -348,7 +348,7 @@
       },
       {
         "q": "Can we start small?",
-        "a": "Yes. A landing page starts at IDR 1.5 million and a small shop at IDR 3.5 million. Add more when you need it."
+        "a": "Yes. A landing page starts at $350 and a small shop at $750. Add more when you need it."
       },
       {
         "q": "Who owns the result?",
@@ -462,7 +462,7 @@
     "officeValue": "Bogor, Indonesia (GMT+7)",
     "faqHeading": "Before you write, you may want to know.",
     "costQuestion": "What does a project cost?",
-    "costAnswer": "Business websites start at IDR {website} million for a landing page, online shops at IDR {shop} million, custom business tools at IDR {tool} million, AI for business at IDR {ai} million, marketing videos at {video} and mobile apps at IDR {mobile} million. Your own price is fixed before we begin.",
+    "costAnswer": "Business websites start at {website} for a landing page, online shops at {shop}, custom business tools at {tool}, AI for business at {ai}, marketing videos at {video} and mobile apps at {mobile}. Your own price is fixed before we begin.",
     "faq": [
       {
         "ask": "What if I don't know what I need?",
@@ -525,7 +525,7 @@
         "label": "Hiring takes too long",
         "product": "Psikotest",
         "fix": "Send one test link to every candidate and compare them on one hiring board.",
-        "price": "From IDR 99k a month",
+        "price": "From $6 a month",
         "cta": "Try Psikotest",
         "before": "Stop reading every CV twice.",
         "after": "21 ready-made tests, automatic scoring and a report you can hand to the hiring manager.",
@@ -541,7 +541,7 @@
         "label": "I manage my team in spreadsheets",
         "product": "Vanaila HRIS",
         "fix": "Targets, reviews and HR letters live in one employee record.",
-        "price": "From IDR 5 million, lifetime, on premise",
+        "price": "From $1,200, lifetime, on premise",
         "cta": "Book an HRIS demo",
         "before": "Retire the HR spreadsheet.",
         "after": "KPIs, probation reviews and HR letters follow one approval flow, with a record of every change.",
@@ -573,7 +573,7 @@
         "label": "Training my people is messy",
         "product": "Vanaila LMS",
         "fix": "Courses, quizzes and certificates in one place. Live now at briliamind.asia.",
-        "price": "From IDR 5 million, lifetime, on premise",
+        "price": "From $1,200, lifetime, on premise",
         "cta": "See the LMS live",
         "before": "Teach once. Train everyone.",
         "after": "Build a course, add a quiz and let certificates go out automatically.",
@@ -589,7 +589,7 @@
         "label": "No software fits how we work",
         "product": "Custom build",
         "fix": "We design and build it around your workflow, and you own the code.",
-        "price": "From IDR 1.5 million, fixed quote",
+        "price": "From $350, fixed quote",
         "cta": "Start a custom build",
         "before": "Software shaped like your business.",
         "after": "Websites, online shops, mobile apps, internal tools and AI, with a fixed quote before we start.",
@@ -668,10 +668,10 @@
     "chatMessage": "Hi Vanaila, I have a question.",
     "productNotes": {
       "/products": "Compare them side by side",
-      "/psikotest": "Hiring tests, from IDR 99k a month",
-      "/hris": "HR records and reviews, from IDR 5 million",
+      "/psikotest": "Hiring tests, from $6 a month",
+      "/hris": "HR records and reviews, from $1,200",
       "/flowraze": "Sales pipeline, coming soon",
-      "/lms": "Online training, from IDR 5 million",
+      "/lms": "Online training, from $1,200",
       "/atelier": "Documents, PDFs and posts, free",
       "/vanailachat": "Private AI on your computer, free",
       "/muzikplayer": "Music player for Linux, free"

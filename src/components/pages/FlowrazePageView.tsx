@@ -93,13 +93,13 @@ export function FlowrazePageView() {
             <div className="slides">
               <Slider label={t.cost.leads} value={leads} shown={t.cost.leadsValue(leads)} max={50} onChange={setLeads} />
               <Slider label={t.cost.buyers} value={buyers} shown={String(buyers)} max={10} onChange={setBuyers} />
-              <Slider label={t.cost.sale} value={saleMillion} shown={t.cost.rupiah(saleMillion)} max={100} onChange={setSaleMillion} />
+              <Slider label={t.cost.sale} value={saleMillion} shown={t.cost.money(saleMillion)} max={100} onChange={setSaleMillion} />
             </div>
           </div>
           <div className="b-card sum" data-tone="plum">
             <div role="status">
               <p>{t.cost.missing}</p>
-              <strong>{t.cost.rupiah(sales * saleMillion)}</strong>
+              <strong>{t.cost.money(sales * saleMillion)}</strong>
               <p>
                 {t.cost.perMonth} {t.cost.missed(sales)}
               </p>

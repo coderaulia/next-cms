@@ -1,10 +1,10 @@
 'use client';
 
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
-import { productPrices } from '@/config/offers';
+import { priceInMillions, productPrices } from '@/config/offers';
 import type { LandingPage } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -18,7 +18,7 @@ type AboutPageViewProps = {
 
 // Same order as about.products in messages/*.json.
 const productLooks: Array<{ tone: Tone; href: string; price: 'monthly' | 'lifetime' | 'soon' | 'free'; amount?: number }> = [
-  { tone: 'violet', href: '/psikotest', price: 'monthly', amount: productPrices.psikotestMonthlyThousand },
+  { tone: 'violet', href: '/psikotest', price: 'monthly', amount: productPrices.psikotestMonthlyMillion },
   { tone: 'coral', href: '/hris', price: 'lifetime', amount: productPrices.hrisLifetimeMillion },
   { tone: 'mango', href: '/flowraze', price: 'soon' },
   { tone: 'sky', href: '/lms', price: 'lifetime', amount: productPrices.lmsLifetimeMillion },
@@ -30,7 +30,7 @@ const productLooks: Array<{ tone: Tone; href: string; price: 'monthly' | 'lifeti
 export function AboutPageView({ page }: AboutPageViewProps) {
   const t = useTranslations('about');
   const locale = useLocale();
-  const format = useFormatter();
+  const price = locale === 'id' ? priceInMillions.id : priceInMillions.en;
   const whatsApp = useWhatsApp();
   const [active, setActive] = useState(0);
 
@@ -75,7 +75,7 @@ export function AboutPageView({ page }: AboutPageViewProps) {
             <Link key={product.name} href={look.href} data-tone={look.tone}>
               <h2 className="b-h3">{product.name}</h2>
               <p>{product.line}</p>
-              <strong>{t(`price.${look.price}`, { amount: format.number(look.amount ?? 0) })}</strong>
+              <strong>{t(`price.${look.price}`, { amount: look.amount ? price(look.amount) : '' })}</strong>
             </Link>
           );
         })}

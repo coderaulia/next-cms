@@ -1,7 +1,8 @@
+import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import type { Tone } from '@/components/brand';
-import { productPrices } from '@/config/offers';
+import { englishPagePrice, productPrices } from '@/config/offers';
 import type { BlogPost, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -40,7 +41,7 @@ export function isOwnProject(project: PortfolioProject) {
   return ownProjectPage(project) !== null;
 }
 
-export function ownProjectInfo(project: PortfolioProject): { tone: Tone; meta: string; cta: string; href: string } {
+export function ownProjectInfo(project: PortfolioProject, locale: string): { tone: Tone; meta: string; cta: string; href: string } {
   const href = ownProjectPage(project) ?? project.projectUrl;
   const cta = `See ${project.title.replace(/^Vanaila /, '').replace(/ - .*$/, '')}`;
   if (href.startsWith('/templates/')) {
@@ -52,7 +53,7 @@ export function ownProjectInfo(project: PortfolioProject): { tone: Tone; meta: s
     };
   }
   if (href.startsWith('/psikotest')) {
-    return { tone: 'violet', meta: `Our product, from IDR ${productPrices.psikotestMonthlyThousand}k a month`, cta, href };
+    return { tone: 'violet', meta: `Our product, from ${englishPagePrice(locale)(productPrices.psikotestMonthlyMillion)} a month`, cta, href };
   }
   if (href.startsWith('/vanailachat')) return { tone: 'ink', meta: 'Our product, free to download', cta, href };
   return { tone: 'plum', meta: 'Our own product', cta, href };
@@ -86,6 +87,7 @@ function withTones<T extends { id: string; coverImage: string }>(items: T[]) {
 }
 
 export function ProjectGrid({ projects }: { projects: PortfolioProject[] }) {
+  const locale = useLocale();
   return (
     <div className="wk-grid wk-grid--fill">
       {withTones(projects).map(({ item, tone }) => (
@@ -100,7 +102,7 @@ export function ProjectGrid({ projects }: { projects: PortfolioProject[] }) {
           <div className="wk-text">
             <h3 className="b-h3">{titleText(item.title)}</h3>
             <p className="wk-meta">
-              {isOwnProject(item) ? ownProjectInfo(item).meta : [item.serviceType, item.industry].filter(Boolean).join(', ')}
+              {isOwnProject(item) ? ownProjectInfo(item, locale).meta : [item.serviceType, item.industry].filter(Boolean).join(', ')}
             </p>
             <p className="wk-sum">{item.summary}</p>
             <span className="b-link">See the project</span>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { priceInMillions, servicePricesMillion } from '@/config/offers';
+import { priceInMillions, postPricesToDollars, pricesToDollars, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
 import { servicePages } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
@@ -66,13 +66,13 @@ describe('Indonesian service pages', () => {
     const localized = localizeServicePage({ ...page, sections }, 'id').page.sections;
     expect(localized.some((section) => section.id === 'plan-landing')).toBe(false);
     expect(localized.find((section) => section.id === 'plan-1')).toMatchObject({ heading: 'Website perusahaan', mediaAlt: 'Rp4\u00a0juta' });
-    expect(localizeServicePage(page, 'en').page).toBe(page);
+    expect(localizeServicePage(page, 'en').page).toEqual({ ...page, sections: page.sections.map((section) => expect.objectContaining({ id: section.id, heading: section.heading })) });
   });
 
   it('shows the same video prices on the page and in the estimator', () => {
     const plans = cmsPage('service-marketing-videos').sections.filter((section) => section.id.startsWith('plan-'));
     const prices = serviceEstimator.find((item) => item.id === 'video')!.prices;
-    expect(plans.map((plan) => plan.mediaAlt.replace(' a month', '').replace(/ /g, '\u00a0'))).toEqual(prices.map(priceInMillions.en));
+    expect(plans.map((plan) => pricesToDollars(plan.mediaAlt).replace(' a month', '').replace(/ /g, '\u00a0'))).toEqual(prices.map(priceInMillions.en));
     expect(prices[0]).toBe(servicePricesMillion['service-marketing-videos']);
   });
 
@@ -83,5 +83,29 @@ describe('Indonesian service pages', () => {
     expect(priceToIndonesian('IDR 1.2 million a month')).toBe('Rp1,2\u00a0juta per bulan');
     expect(priceToIndonesian('Custom Pricing')).toBe('');
     expect(priceToIndonesian('IDR 500k a month')).toBe('IDR 500k a month');
+    expect(priceToIndonesian('IDR 2 million / $450')).toBe('Rp2\u00a0juta');
+  });
+
+  it('writes CMS prices in dollars on the English page', () => {
+    expect(pricesToDollars('IDR 1.5 million')).toBe('$350');
+    expect(pricesToDollars('IDR 1.2 million a month')).toBe('$320 a month');
+    expect(pricesToDollars('1 revision per video\nIDR 175,000 per video')).toBe('1 revision per video\n$45 per video');
+    expect(pricesToDollars('IDR 2 million / $450')).toBe('$450');
+    // No dollar price set for this amount, so it is not made up.
+    expect(pricesToDollars('IDR 2 million')).toBe('IDR\u00a02\u00a0million');
+    expect(pricesToDollars('IDR 1,000,000')).toBe('IDR 1,000,000');
+  });
+
+  it('converts only our own prices in a blog post', () => {
+    expect(postPricesToDollars('A fee went from Rp40,000 to IDR 200,000. We make [videos](/marketing-videos) from IDR 200,000, and tests start from IDR 99k a month.')).toBe(
+      'A fee went from Rp40,000 to IDR 200,000. We make [videos](/marketing-videos) from $50, and tests start from $6 a month.'
+    );
+  });
+
+  it('has a dollar price for every price in the default content', () => {
+    for (const page of Object.values(getDefaultContent().pages)) {
+      const texts = [page.seo.metaDescription, ...page.sections.flatMap(({ mediaAlt, body }) => [mediaAlt, body])];
+      for (const text of texts) expect(pricesToDollars(text ?? '')).not.toMatch(/IDR|Rp/);
+    }
   });
 });

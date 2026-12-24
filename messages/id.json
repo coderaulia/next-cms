@@ -42,8 +42,8 @@
       }
     ],
     "price": {
-      "monthly": "Mulai Rp{amount} ribu per bulan",
-      "lifetime": "Mulai Rp{amount} juta, sekali bayar",
+      "monthly": "Mulai {amount} per bulan",
+      "lifetime": "Mulai {amount}, sekali bayar",
       "soon": "Segera hadir",
       "free": "Gratis"
     },
@@ -325,8 +325,8 @@
       "flowraze": "Pantau calon pembeli di Flowraze",
       "lms": "Latih tim dengan Vanaila LMS"
     },
-    "monthly": "mulai Rp{price} ribu per bulan",
-    "lifetime": "mulai Rp{price} juta, sekali bayar",
+    "monthly": "mulai {price} per bulan",
+    "lifetime": "mulai {price}, sekali bayar",
     "comingSoon": "segera hadir",
     "workHeading": "Sudah dipakai bisnis sungguhan.",
     "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",
@@ -462,7 +462,7 @@
     "officeValue": "Bogor, Indonesia (WIB)",
     "faqHeading": "Mungkin ini yang ingin Anda tahu dulu.",
     "costQuestion": "Berapa biaya sebuah proyek?",
-    "costAnswer": "Website bisnis mulai Rp{website} juta untuk landing page, toko online mulai Rp{shop} juta, aplikasi internal mulai Rp{tool} juta, AI untuk bisnis mulai Rp{ai} juta, video marketing mulai {video}, dan aplikasi mobile mulai Rp{mobile} juta. Harga untuk Anda sudah pasti sebelum kami mulai.",
+    "costAnswer": "Website bisnis mulai {website} untuk landing page, toko online mulai {shop}, aplikasi internal mulai {tool}, AI untuk bisnis mulai {ai}, video marketing mulai {video}, dan aplikasi mobile mulai {mobile}. Harga untuk Anda sudah pasti sebelum kami mulai.",
     "faq": [
       {
         "ask": "Bagaimana kalau saya belum tahu butuh apa?",

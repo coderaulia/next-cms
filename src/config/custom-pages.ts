@@ -59,7 +59,7 @@ export const customPageRegistry: CustomPageEntry[] = [
     seo: {
       metaTitle: 'Vanaila LMS | Online Learning and Academy Platform',
       metaDescription:
-        'Run online courses with video lessons, quizzes and certificates on your own learning platform. Live at briliamind.asia, from IDR 5 million, lifetime.',
+        'Run online courses with video lessons, quizzes and certificates on your own learning platform. Live at briliamind.asia, from $1,200, lifetime.',
       socialImage: '/lms/lms-live.jpg',
       noIndex: false,
       keywords: ['vanaila lms', 'learning management system', 'online academy', 'course platform', 'edtech indonesia'],
