@@ -480,6 +480,10 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
         answer: 'Peluncuran produk, promo, penjelasan produk, video edukasi, cerita brand, dan pengumuman perusahaan. Belum tahu mana yang cocok? Ceritakan tujuannya, nanti kami sarankan.'
       },
       {
+        question: 'Bisakah setiap video punya gaya berbeda?',
+        answer: 'Bisa, sampai tiga gaya, tergantung paketnya: satu gaya untuk satu video, dua untuk seri 4 video, dan tiga untuk 8 video sebulan.'
+      },
+      {
         question: 'Apakah saya perlu merekam video?',
         answer: 'Tidak. Semuanya kami animasikan, jadi tidak perlu kamera atau pemeran. Kalau ada foto produk, itu membantu.'
       },
@@ -509,17 +513,17 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-1': {
         heading: 'Satu video',
         ctaLabel: 'Untuk satu peluncuran, promo, atau pesan.',
-        body: 'Sampai 30 detik\nNaskah dengan gaya bicara brand Anda\nAnimasi, musik, dan caption\n1 kali revisi'
+        body: 'Sampai 30 detik\n1 gaya\nNaskah dengan gaya bicara brand Anda\nAnimasi, musik, dan caption\n1 kali revisi'
       },
       'plan-2': {
         heading: 'Seri 4 video',
         ctaLabel: 'Untuk kampanye atau produk baru.',
-        body: 'Empat video dengan satu gaya\nBebas campur peluncuran, promo, dan edukasi\nNaskah, animasi, musik, dan caption\n1 kali revisi per video\nRp175 ribu per video'
+        body: 'Empat video, sampai 2 gaya\nBebas campur peluncuran, promo, dan edukasi\nNaskah, animasi, musik, dan caption\n1 kali revisi per video\nRp175 ribu per video'
       },
       'plan-3': {
         heading: '8 video sebulan',
         ctaLabel: 'Untuk tayang dua kali seminggu.',
-        body: 'Delapan video dengan satu gaya\nRencana topik bulanan\nNaskah, animasi, musik, dan caption\n1 kali revisi per video\nRp150 ribu per video'
+        body: 'Delapan video, sampai 3 gaya\nRencana topik bulanan\nNaskah, animasi, musik, dan caption\n1 kali revisi per video\nRp150 ribu per video'
       },
       'why-intro': { heading: 'Setiap video punya satu tugas.' },
       'why-1': { heading: 'Satu video, satu pesan', body: 'Peluncuran, penawaran, atau jawaban. Setiap video menyampaikan satu hal dengan jelas.' },
@@ -648,6 +652,10 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
         question: 'Apakah email lama saya akan hilang?',
         answer: 'Memindahkan kotak masuk lama termasuk dalam pekerjaan kami. Beri tahu di mana email Anda sekarang, dan kita rencanakan pemindahannya bersama.'
       },
+      {
+        question: 'Apakah langganan Google Workspace sudah termasuk?',
+        answer: 'Belum. Harga kami untuk setup, termasuk beberapa akun. Biaya langganan dari Google dibayar terpisah.'
+      },
       { question: 'Bisakah tim saya memakainya di HP?', answer: 'Bisa. Kotak masuk yang sama berjalan di HP dan komputer.' },
       startingPrice
     ],
@@ -659,7 +667,7 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
       'plan-1': {
         heading: 'Alamat sendiri',
         ctaLabel: 'Untuk pemilik usaha dan tim kecil yang ingin tampil meyakinkan.',
-        body: 'Setup Google Workspace\nPengaturan domain kami yang urus\nBantuan memindahkan email lama\nPerlindungan spam'
+        body: 'Setup Google Workspace\nTermasuk beberapa akun\nPengaturan domain kami yang urus\nBantuan memindahkan email lama\nPerlindungan spam'
       },
       'plan-2': {
         heading: 'Satu perusahaan',

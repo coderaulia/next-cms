@@ -404,6 +404,10 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         answer: 'Product launches, promos, product explainers, educational videos, brand stories and company announcements. Not sure which one fits? Tell us your goal and we’ll suggest one.'
       },
       {
+        question: 'Can each video have a different style?',
+        answer: 'Yes, up to three styles, depending on the package: one for a single video, two for a series of 4 and three for 8 every month.'
+      },
+      {
         question: 'Do I need to film anything?',
         answer: 'No. We animate everything, so there is no camera and no actor. Photos of your product help if you have them.'
       },
@@ -523,6 +527,10 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
       {
         question: 'Will I lose my old email?',
         answer: 'Moving your existing mailbox is part of the work. Tell us where your email is now and we plan the move with you.'
+      },
+      {
+        question: 'Is the Google Workspace subscription included?',
+        answer: 'No. Our price is for the setup, including several accounts. Google’s subscription fee is paid separately.'
       },
       { question: 'Can my team use it on their phones?', answer: 'Yes. The same inbox works on phones and computers.' },
       startingPrice

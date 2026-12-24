@@ -1790,7 +1790,7 @@
         {
           "id": "plan-1",
           "heading": "One video",
-          "body": "Up to 30 seconds\nScript in your brand’s voice\nAnimation, music and caption\n1 revision",
+          "body": "Up to 30 seconds\n1 style\nScript in your brand’s voice\nAnimation, music and caption\n1 revision",
           "ctaLabel": "For one launch, promo or message.",
           "ctaHref": "/contact",
           "mediaImage": "",
@@ -1805,7 +1805,7 @@
         {
           "id": "plan-2",
           "heading": "Series of 4",
-          "body": "Four videos in one style\nAny mix of launch, promo and education\nScript, animation, music and captions\n1 revision per video\nIDR 175,000 per video",
+          "body": "Four videos, up to 2 styles\nAny mix of launch, promo and education\nScript, animation, music and captions\n1 revision per video\nIDR 175,000 per video",
           "ctaLabel": "For a campaign or a new product.",
           "ctaHref": "/contact",
           "mediaImage": "",
@@ -1820,7 +1820,7 @@
         {
           "id": "plan-3",
           "heading": "8 every month",
-          "body": "Eight videos in one style\nMonthly topic plan\nScript, animation, music and captions\n1 revision per video\nIDR 150,000 per video",
+          "body": "Eight videos, up to 3 styles\nMonthly topic plan\nScript, animation, music and captions\n1 revision per video\nIDR 150,000 per video",
           "ctaLabel": "For posting twice a week.",
           "ctaHref": "/contact",
           "mediaImage": "",
@@ -2594,7 +2594,7 @@
         {
           "id": "plan-1",
           "heading": "Own address",
-          "body": "Google Workspace setup\nDomain settings done for you\nHelp moving your old email\nSpam protection",
+          "body": "Google Workspace setup\nSeveral accounts included\nDomain settings done for you\nHelp moving your old email\nSpam protection",
           "ctaLabel": "For owners and small teams who need to look the part.",
           "ctaHref": "/contact",
           "mediaImage": "",
