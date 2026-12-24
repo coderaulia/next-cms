@@ -14,15 +14,16 @@ export function resolveStoredAssetUrl(value: string) {
     return raw;
   }
 
+  // Uploads live in media/. Pictures in portfolio/ ship with the site (public/portfolio) and are not in the storage.
+  if (raw.startsWith(`${baseUrl}/portfolio/`)) {
+    return raw.slice(baseUrl.length);
+  }
+
   try {
     const parsed = new URL(raw, env.siteUrl);
     const normalizedPath = parsed.pathname.replace(/^\/+/, '');
 
-    if (!normalizedPath.startsWith('media/') && !normalizedPath.startsWith('portfolio/')) {
-      return raw;
-    }
-
-    return `${baseUrl}/${normalizedPath}`;
+    return normalizedPath.startsWith('media/') ? `${baseUrl}/${normalizedPath}` : raw;
   } catch {
     return raw;
   }
