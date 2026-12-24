@@ -63,7 +63,7 @@
 .pg-service .sv-videos button{display:block;position:relative;width:100%;padding:0;border:0;border-radius:clamp(16px,1.6vw,24px);overflow:hidden;background:var(--b-ink);cursor:pointer;box-shadow:0 18px 36px -18px rgba(29,19,51,.55)}
 .pg-service .sv-videos img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .pg-service .sv-videos button:hover img{transform:scale(1.03)}
-.pg-service .sv-videos svg{position:absolute;left:14px;bottom:14px;width:54px;height:54px;fill:#fff}
+.pg-service .sv-videos svg{position:absolute;left:14px;bottom:14px;width:54px;height:54px;fill:#fff;filter:drop-shadow(0 4px 10px rgba(29,19,51,.38))}
 .pg-service .sv-videos svg path{fill:var(--b-ink)}
 .b-site .pg-service .sv-videos h3{font-size:clamp(18px,1.35vw,21px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:4px;text-wrap:balance}
 .pg-service .sv-videos .sv-kind{margin-top:16px;font-weight:600;color:inherit}

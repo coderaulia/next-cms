@@ -21,7 +21,7 @@ export function VideoCards({ slugs }: { slugs: readonly VideoSlug[] }) {
     <>
       <ul className="b-plain sv-videos" data-count={slugs.length}>
         {slugs.map((slug) => {
-          const { brand, kind, seconds, demo, title } = videoSamples[slug];
+          const { brand, kind, seconds, title, ...video } = videoSamples[slug];
           return (
             <li key={slug}>
               <button
@@ -40,7 +40,7 @@ export function VideoCards({ slugs }: { slugs: readonly VideoSlug[] }) {
               <p className="sv-kind">{t.kinds[kind]}</p>
               <h3>{title[language]}</h3>
               <p>
-                {demo ? `${t.demo}: ${brand}` : t.own}
+                {'style' in video ? t.style(video.style[language]) : `${t.demo}: ${brand}`}
                 <br />
                 {t.seconds(seconds)}
               </p>
@@ -84,7 +84,7 @@ export function OwnVideos() {
 export function VideoCovers() {
   return (
     <span className="sx-covers" aria-hidden="true">
-      {(['kopi-rentak', 'business-tool', 'adem-ac', 'check-the-sender', 'choosing-applicants'] as const).map((slug) => (
+      {(['marketplace-fees', 'teach-once', 'late-night-chat', 'check-the-sender', 'choosing-applicants'] as const).map((slug) => (
         <img key={slug} src={videoCover(slug)} alt="" width={540} height={960} loading="lazy" decoding="async" />
       ))}
     </span>
