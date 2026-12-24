@@ -12,9 +12,9 @@ export const videoSamples = {
   'adem-ac': { brand: 'Adem AC', kind: 'education', seconds: 29, demo: true, title: { en: 'Set to 16°, so why is it still hot?', id: 'Sudah 16°, kok masih panas?' } },
   'website-launch': { brand: 'Vanaila', kind: 'launch', seconds: 27, demo: false, title: { en: 'Our old website has retired.', id: 'Website lama kami resmi pensiun.' } },
   'business-tool': { brand: 'Vanaila', kind: 'promo', seconds: 18, demo: false, title: { en: 'Your spreadsheet can’t keep up.', id: 'Spreadsheet Anda sudah kewalahan.' } },
-  'check-the-sender': { brand: 'Vanaila', kind: 'education', seconds: 55, demo: false, title: { en: 'Which email is the real one?', id: 'Mana email yang asli?' } },
+  'check-the-sender': { brand: 'Vanaila', kind: 'education', seconds: 41, demo: false, title: { en: 'Which email is the real one?', id: 'Mana email yang asli?' } },
   'online-shop': { brand: 'Vanaila', kind: 'promo', seconds: 21, demo: false, title: { en: 'Stop selling one chat at a time.', id: 'Berhenti jualan satu chat demi satu chat.' } },
-  'choosing-applicants': { brand: 'Vanaila', kind: 'education', seconds: 58, demo: false, title: { en: 'Three applicants. Pick one.', id: 'Tiga pelamar. Pilih satu.' } },
+  'choosing-applicants': { brand: 'Vanaila', kind: 'education', seconds: 43, demo: false, title: { en: 'Three applicants. Pick one.', id: 'Tiga pelamar. Pilih satu.' } },
   'ai-for-business': { brand: 'Vanaila', kind: 'explainer', seconds: 29, demo: false, title: { en: 'The same tasks, every day.', id: 'Tugas yang sama. Setiap hari.' } }
 } as const satisfies Record<string, VideoSample>;
 
