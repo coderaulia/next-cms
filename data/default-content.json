@@ -974,8 +974,8 @@
           "body": "We design and build your business website, so people see what you do and how to reach you.",
           "ctaLabel": "Get a website quote",
           "ctaHref": "/contact",
-          "mediaImage": "/portfolio/maza.jpg",
-          "mediaAlt": "Maza Adventure website, built by Vanaila",
+          "mediaImage": "/templates-static/previews/kantor-hukum.jpg",
+          "mediaAlt": "Law firm website design with falling dominoes",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",
@@ -2041,8 +2041,8 @@
           "body": "Customers see your products and prices on their own, even while you are busy packing.",
           "ctaLabel": "Get a shop quote",
           "ctaHref": "/contact",
-          "mediaImage": "/portfolio/Greenretech.jpg",
-          "mediaAlt": "Greenretech online shop, built by Vanaila",
+          "mediaImage": "/templates-static/previews/satu-seragam.jpg",
+          "mediaAlt": "Uniform shop design with a logo tried on a shirt",
           "layout": "stacked",
           "theme": {
             "background": "#f9fafb",

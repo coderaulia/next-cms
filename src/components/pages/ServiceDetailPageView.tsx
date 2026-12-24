@@ -8,12 +8,16 @@ import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { ServiceHelper, ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
+import { spotlightDesigns } from '@/config/spotlight';
 import { demoVideos } from '@/config/videos';
 import { serviceDetailCopy } from '@/content/serviceDetail';
 import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 import { useCopy } from '@/i18n/pageCopy';
 
+import { AppGallery, HeroPhones } from './AppMockups';
+import { EmailDomain, WebsiteDomain } from './DomainCheck';
+import { HeroTemplate } from './HeroTemplate';
 import { isOwnProject, ownProjectPage } from './listing';
 import { plainHeading } from './sectionContent';
 import { OwnVideos, VideoCards } from './VideoSamples';
@@ -64,8 +68,10 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
   const picture = hero?.mediaImage
     ? { src: hero.mediaImage, alt: hero.mediaAlt, position: config.heroImage?.src === hero.mediaImage ? config.heroImage.position : 'top' }
     : config.heroImage;
+  // An editor can still put another picture in the hero.
+  const template = spotlightDesigns.find((design) => design.image === picture?.src);
   // The hero's cut-outs take the colour of the section below it.
-  const heroNext = config.tool === 'videos' ? 'white' : plans.length > 0 ? null : 'paper';
+  const heroNext = config.tool === 'videos' ? 'white' : config.tool === 'app-check' ? 'paper' : plans.length > 0 ? null : 'paper';
   const heroStyle = (heroNext ? { '--next': heroNext === 'white' ? '#fff' : 'var(--b-paper)' } : undefined) as CSSProperties | undefined;
   const mainButton = (
     <Action href={mainHref} track={`Service hero: ${trackNames.page}`}>
@@ -114,9 +120,9 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
                 ) : null}
               </div>
             </div>
-            {config.tool === 'app-check' ? <AppCheck plans={plans} onChoose={setChoice} /> : null}
+            {config.tool === 'app-check' ? <HeroPhones /> : null}
             {config.tool === 'ai-tasks' ? <AiTasks /> : null}
-            {config.tool === 'email-name' ? <EmailName /> : null}
+            {config.tool === 'email-name' ? <EmailDomain /> : null}
             {config.tool === 'videos' ? <VideoCards slugs={demoVideos} /> : null}
           </div>
           <Corners />
@@ -130,8 +136,15 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
             <div className="b-say">
               {heroHeadline}
               {mainButton}
+              {template ? (
+                <Link className="b-link" href={`/templates/${template.slug}`}>
+                  {t.openDesign(template.name)}
+                </Link>
+              ) : null}
             </div>
-            {picture ? (
+            {template ? (
+              <HeroTemplate design={template} alt={picture?.alt ?? template.name} />
+            ) : picture ? (
               <img className="b-screen" src={picture.src} alt={picture.alt} style={{ objectPosition: picture.position }} fetchPriority="high" />
             ) : null}
           </div>
@@ -140,6 +153,12 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
       )}
 
       {config.tool === 'videos' ? <OwnVideos /> : null}
+      {config.tool === 'app-check' ? (
+        <>
+          <AppGallery />
+          <AppCheck plans={plans} onChoose={setChoice} />
+        </>
+      ) : null}
 
       {plans.length > 0 ? (
         <section className="b-sec b-stack" data-tone="lilac" id="plans">
@@ -238,6 +257,8 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
 
       {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} locale={locale} /> : null}
 
+      {pageId === 'service-website-development' ? <WebsiteDomain /> : null}
+
       {steps.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.stepsTone}>
           <h2 className="b-h2">{plainHeading(section('lifecycle-intro')?.heading || t.stepsFallback)}</h2>
@@ -295,7 +316,13 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
  * How a plan uses the CMS fields: heading = name, ctaLabel = who it is for, mediaAlt = price, body = one feature per line,
  * theme.accent = button text (unless it is a colour), layout "split" = the plan lit up first.
  */
-type PlanCardProps = { plan: PageSection; config: ServicePageConfig; active: boolean; answer: string; trackName: string };
+type PlanCardProps = {
+  plan: PageSection;
+  config: ServicePageConfig;
+  active: boolean;
+  answer: string;
+  trackName: string;
+};
 
 function PlanCard({ plan, config, active, answer, trackName }: PlanCardProps) {
   const whatsApp = useWhatsApp();
@@ -391,23 +418,31 @@ function AppCheck({ plans, onChoose }: { plans: PageSection[]; onChoose: (choice
   };
 
   return (
-    <div className="b-card sv-ask" data-tone="white">
-      <h2 className="b-h3">{t.heading}</h2>
-      <p id="app-check-hint">{t.hint}</p>
-      <div role="group" aria-labelledby="app-check-hint" className="b-pills">
-        {appNeeds.map((need) => (
-          <button key={need} type="button" className="b-pill" aria-pressed={picked.includes(need)} onClick={() => toggle(need)}>
-            {t.needs[need]}
-          </button>
-        ))}
+    <section className="b-sec" data-tone="violet">
+      <div className="b-two b-two--mid">
+        <div className="b-col">
+          <h2 className="b-h2--big">{t.heading}</h2>
+          <p className="b-lead" id="app-check-hint">
+            {t.hint}
+          </p>
+        </div>
+        <div className="b-card sv-ask" data-tone="white">
+          <div role="group" aria-labelledby="app-check-hint" className="b-pills">
+            {appNeeds.map((need) => (
+              <button key={need} type="button" className="b-pill" aria-pressed={picked.includes(need)} onClick={() => toggle(need)}>
+                {t.needs[need]}
+              </button>
+            ))}
+          </div>
+          <div aria-live="polite" className="b-well">
+            {verdict}
+          </div>
+          <Action href={whatsApp(t.message(labels(picked)))} track="App or website">
+            {t.send}
+          </Action>
+        </div>
       </div>
-      <div aria-live="polite" className="b-well">
-        {verdict}
-      </div>
-      <Action href={whatsApp(t.message(labels(picked)))} track="App or website">
-        {t.send}
-      </Action>
-    </div>
+    </section>
   );
 }
 
@@ -493,47 +528,6 @@ function AiTasks() {
       </div>
       <p className="b-note">{t.note}</p>
       <Action href={whatsApp(t.message(current.task))} track={`AI task: ${serviceDetailCopy.en.ai.tasks[active].team}`}>
-        {t.ask}
-      </Action>
-    </div>
-  );
-}
-
-function EmailName() {
-  const whatsApp = useWhatsApp();
-  const t = useCopy(serviceDetailCopy).email;
-  const [name, setName] = useState('');
-  const domain =
-    name
-      .toLowerCase()
-      .replace(/^\s*(pt|cv)\.?\s+/, '')
-      .normalize('NFD')
-      .replace(/[^a-z0-9]/g, '')
-      .slice(0, 30) || 'tokosinar';
-  const business = name.trim();
-  return (
-    <div className="b-card sv-ask" data-tone="white">
-      <label className="b-field">
-        <span className="b-h3">{t.label}</span>
-        <input
-          className="b-input"
-          type="text"
-          value={name}
-          maxLength={60}
-          placeholder="Toko Sinar"
-          autoComplete="organization"
-          onChange={(event) => setName(event.target.value)}
-        />
-      </label>
-      <div aria-live="polite" className="b-well sv-names">
-        <s>{domain}@gmail.com</s>
-        <span>
-          {t.hello}@{domain}.com
-        </span>
-        <span>sales@{domain}.com</span>
-      </div>
-      <p className="b-note">{t.note}</p>
-      <Action href={whatsApp(t.message(business))} track="Email name">
         {t.ask}
       </Action>
     </div>

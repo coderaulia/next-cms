@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const template = getTemplateMetadata(slug);
   if (!template) return {};
   return {
-    title: `${template.name}: ${template.trade} website template | Vanaila`,
+    title: `${template.name}: ${template.trade} ${template.group === 'Mobile apps' ? 'app' : 'website'} template | Vanaila`,
     description: template.description,
     robots: { index: false },
   };

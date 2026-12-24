@@ -90,7 +90,7 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
     tone: 'mango',
     whyTone: 'violet',
     stepsTone: 'sky',
-    heroImage: { src: '/portfolio/maza.jpg', alt: 'Maza Adventure website, built by Vanaila', position: 'center 42%' },
+    heroImage: { src: '/templates-static/previews/kantor-hukum.jpg', alt: 'Law firm website design with falling dominoes', position: 'top' },
     plansHeading: 'What should your website do first?',
     plansIntro: 'Pick one. The plan that fits lights up.',
     answers: [
@@ -138,7 +138,7 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
     tone: 'coral',
     whyTone: 'plum',
     stepsTone: 'mango',
-    heroImage: { src: '/portfolio/Greenretech.jpg', alt: 'Greenretech online shop, built by Vanaila', position: 'center 60%' },
+    heroImage: { src: '/templates-static/previews/satu-seragam.jpg', alt: 'Uniform shop design with a logo tried on a shirt', position: 'top' },
     plansHeading: 'Where is your shop today?',
     plansIntro: 'The price grows with the features you need. You see the full amount before we start.',
     answers: [
@@ -187,7 +187,7 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
     },
     relatedHeading: 'Find a look you like.',
     related: [
-      templateCard('Satu Seragam', 'Shoppers see their own name on the shirt before they order.', 'satu-seragam'),
+      templateCard('Rak Miring', 'A bookshop shelf where every book opens.', 'rak-miring'),
       templateCard('BDO.CLTH', 'Bold streetwear, big product photos.', 'bdo-clth'),
       templateCard('Toko Meubel Rahayu', 'Calm rooms and clear collections for furniture.', 'toko-meubel-rahayu', 'toko-meubel-rahayu-card')
     ],

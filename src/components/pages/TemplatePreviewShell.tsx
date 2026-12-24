@@ -17,11 +17,13 @@ type TemplatePreviewShellProps = {
 /** Full-screen preview: a slim Vanaila bar above the live design. Needs a BrandContactProvider around it. */
 export function TemplatePreviewShell({ template, children }: TemplatePreviewShellProps) {
   const whatsApp = useWhatsApp();
+  const isApp = template.group === 'Mobile apps';
+  const price = servicePricesMillion[isApp ? 'service-mobile-business-app' : 'service-website-development'];
 
   return (
     <div className="b-site pg-preview">
       <header className="pv-bar" data-tone="mango">
-        <Link href="/templates#designs" className="b-link">
+        <Link href={isApp ? '/templates?for=mobile-apps#designs' : '/templates#designs'} className="b-link">
           All designs
         </Link>
         <div className="pv-name">
@@ -29,9 +31,9 @@ export function TemplatePreviewShell({ template, children }: TemplatePreviewShel
           <span>{template.trade}</span>
         </div>
         <div className="pv-go">
-          <strong>From IDR {servicePricesMillion['service-website-development']} million</strong>
+          <strong>From IDR {price} million</strong>
           <Action
-            href={whatsApp(`Hi Vanaila, I want the ${template.name} design for my website.`)}
+            href={whatsApp(`Hi Vanaila, I want the ${template.name} design for my ${isApp ? 'mobile app' : 'website'}.`)}
             track={`Template preview: ${template.name}`}
             className="b-btn b-btn--sm"
           >

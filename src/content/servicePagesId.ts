@@ -51,7 +51,7 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
     },
     noun: 'website',
     message: 'Halo Vanaila, saya mau penawaran untuk website bisnis.',
-    heroAlt: 'Website Maza Adventure buatan Vanaila',
+    heroAlt: 'Desain website kantor hukum dengan domino yang berjatuhan',
     plansHeading: 'Apa tugas pertama website Anda?',
     plansIntro: 'Pilih satu. Paket yang cocok akan menyala.',
     answers: {
@@ -134,7 +134,7 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
     },
     noun: 'toko online',
     message: 'Halo Vanaila, saya mau penawaran untuk toko online.',
-    heroAlt: 'Toko online Greenretech buatan Vanaila',
+    heroAlt: 'Desain toko seragam, logo dicoba langsung di baju',
     plansHeading: 'Sudah sampai mana toko Anda?',
     plansIntro: 'Harganya mengikuti fitur yang Anda butuhkan. Anda tahu jumlah lengkapnya sebelum kami mulai.',
     answers: {
@@ -183,7 +183,7 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
     },
     relatedHeading: 'Temukan tampilan yang Anda suka.',
     related: {
-      '/templates/satu-seragam': templateCard('Satu Seragam', 'Pembeli melihat nama mereka di baju sebelum memesan.'),
+      '/templates/rak-miring': templateCard('Rak Miring', 'Rak toko buku yang setiap bukunya bisa dibuka.'),
       '/templates/bdo-clth': templateCard('BDO.CLTH', 'Streetwear yang berani, dengan foto produk besar.'),
       '/templates/toko-meubel-rahayu': templateCard('Toko Meubel Rahayu', 'Ruangan yang tenang dan koleksi yang tertata untuk furnitur.')
     },

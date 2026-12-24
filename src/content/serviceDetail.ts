@@ -98,8 +98,39 @@ export const serviceDetailCopy = defineCopy({
       hello: 'hello',
       note: 'Examples only. Your address depends on the domain you own or register.',
       message: (business: string) => `Hi Vanaila, I want business email${business ? ` for ${business}` : ' on my own domain'}.`,
+      domainMessage: (domain: string) => `Hi Vanaila, I want business email on ${domain}.`,
       ask: 'Ask for this address'
-    }
+    },
+    domain: {
+      heading: 'Is your name still free?',
+      lead: 'Your website needs an address. Type your business name and see if someone already has it.',
+      label: 'Your business name',
+      check: 'Check domain',
+      checking: 'Asking the registries…',
+      invalid: 'Type a business name or a domain, with at least two letters.',
+      failed: 'The check isn’t working right now. Send us the name and we’ll look it up for you.',
+      free: 'Not registered yet',
+      taken: 'Already registered',
+      unknown: 'No answer from the registry',
+      since: (month: string) => `since ${month}`,
+      until: (month: string) => `until ${month}`,
+      at: (registrar: string) => `at ${registrar}`,
+      papers: 'Needs your business documents',
+      choose: 'Use this one',
+      chosen: 'Your pick',
+      allTaken: 'All taken. If one is yours, we can use it. If not, try adding your city or what you sell.',
+      note: 'Checked just now at the domain registries. A name is only yours once it is registered.',
+      message: (domain: string) => `Hi Vanaila, I want a website on ${domain}.`,
+      ask: 'Ask for this domain',
+      askOther: 'Ask us about this name'
+    },
+    apps: {
+      heading: 'Six apps you can tap right now.',
+      lead: 'Each one is a working sample with its own look. Open it on your phone and try it.',
+      open: 'Try this app',
+      all: 'See all app designs'
+    },
+    openDesign: (name: string) => `Try this design: ${name}`
   },
   id: {
     million: priceInMillions.id,
@@ -197,7 +228,38 @@ export const serviceDetailCopy = defineCopy({
       hello: 'halo',
       note: 'Hanya contoh. Alamat Anda tergantung domain yang Anda miliki atau daftarkan.',
       message: (business) => `Halo Vanaila, saya mau email bisnis${business ? ` untuk ${business}` : ' dengan domain sendiri'}.`,
+      domainMessage: (domain) => `Halo Vanaila, saya mau email bisnis dengan domain ${domain}.`,
       ask: 'Minta alamat ini'
-    }
+    },
+    domain: {
+      heading: 'Nama Anda masih tersedia?',
+      lead: 'Website Anda perlu alamat. Ketik nama bisnis Anda dan lihat apakah sudah ada yang memakainya.',
+      label: 'Nama bisnis Anda',
+      check: 'Cek domain',
+      checking: 'Bertanya ke registri domain…',
+      invalid: 'Ketik nama bisnis atau domain, minimal dua huruf.',
+      failed: 'Pengecekan sedang bermasalah. Kirim namanya ke kami, nanti kami cekkan.',
+      free: 'Belum terdaftar',
+      taken: 'Sudah terdaftar',
+      unknown: 'Registri tidak menjawab',
+      since: (month) => `sejak ${month}`,
+      until: (month) => `sampai ${month}`,
+      at: (registrar) => `di ${registrar}`,
+      papers: 'Perlu dokumen usaha Anda',
+      choose: 'Pakai ini',
+      chosen: 'Pilihan Anda',
+      allTaken: 'Semua sudah terdaftar. Kalau salah satunya milik Anda, bisa kami pakai. Kalau bukan, coba tambahkan nama kota atau produk Anda.',
+      note: 'Baru saja dicek ke registri domain. Nama baru menjadi milik Anda setelah didaftarkan.',
+      message: (domain) => `Halo Vanaila, saya mau website dengan domain ${domain}.`,
+      ask: 'Minta domain ini',
+      askOther: 'Tanya soal nama ini'
+    },
+    apps: {
+      heading: 'Enam aplikasi yang bisa Anda coba sekarang.',
+      lead: 'Setiap contoh bisa dipakai dan punya gayanya sendiri. Buka di HP Anda dan coba.',
+      open: 'Coba aplikasinya',
+      all: 'Lihat semua desain aplikasi'
+    },
+    openDesign: (name) => `Coba desain ini: ${name}`
   }
 });

@@ -11,7 +11,8 @@ export const templateGroups = [
   'Automotive',
   'Homes and property',
   'Schools and courses',
-  'AI and apps'
+  'AI and apps',
+  'Mobile apps'
 ] as const;
 
 export type TemplateMetadata = {
@@ -96,6 +97,39 @@ const staticTemplate = (src: string, title: string) =>
 // Newest templates first: the /templates page lists entries in this order.
 export const templateRegistry: TemplateEntry[] = [
   {
+    slug: 'cuci-kilat',
+    previewImage: '/templates-static/previews/cuci-kilat.jpg',
+    name: 'Cuci Kilat',
+    category: 'Laundry',
+    trade: 'Laundry app',
+    group: 'Mobile apps',
+    description: 'Turn the dial on the machine and follow an order from wash to parcel.',
+    tags: ['laundry', 'tracking', 'blue', 'playful'],
+    component: staticTemplate('/templates-static/cuci-kilat.html', 'Cuci Kilat'),
+  },
+  {
+    slug: 'rute-sales',
+    previewImage: '/templates-static/previews/rute-sales.jpg',
+    name: 'Rute',
+    category: 'Field team',
+    trade: 'Field sales app',
+    group: 'Mobile apps',
+    description: 'Visit shops along a road and keep saving orders without a signal.',
+    tags: ['offline', 'sales team', 'route', 'green'],
+    component: staticTemplate('/templates-static/rute-sales.html', 'Rute'),
+  },
+  {
+    slug: 'giliran',
+    previewImage: '/templates-static/previews/giliran.jpg',
+    name: 'Giliran',
+    category: 'Healthcare',
+    trade: 'Clinic queue app',
+    group: 'Mobile apps',
+    description: 'Pull a paper queue ticket and see when it is time to leave home.',
+    tags: ['clinic', 'queue', 'warm', 'illustrated'],
+    component: staticTemplate('/templates-static/giliran.html', 'Giliran'),
+  },
+  {
     slug: 'tegak-karya',
     previewImage: '/templates-static/previews/tegak-karya.jpg',
     name: 'Tegak Karya',
@@ -160,6 +194,39 @@ export const templateRegistry: TemplateEntry[] = [
     description: 'One night at the camp from dusk to sunrise, and booking by moon phase.',
     tags: ['camping', 'nature', 'storytelling', 'night'],
     component: staticTemplate('/templates-static/semalam.html', 'Semalam'),
+  },
+  {
+    slug: 'pagi-panen',
+    previewImage: '/templates-static/previews/pagi-panen.jpg',
+    name: 'Pagi Panen',
+    category: 'Fresh food',
+    trade: 'Vegetable order app',
+    group: 'Mobile apps',
+    description: 'Pull vegetables out of the soil and get them at the door by morning.',
+    tags: ['vegetables', 'delivery', 'illustrated', 'ordering'],
+    component: staticTemplate('/templates-static/pagi-panen.html', 'Pagi Panen'),
+  },
+  {
+    slug: 'buku-penghubung',
+    previewImage: '/templates-static/previews/buku-penghubung.jpg',
+    name: 'Buku Penghubung',
+    category: 'Education',
+    trade: 'Kindergarten app',
+    group: 'Mobile apps',
+    description: 'Turn the pages of a paper pop-up book to see a child’s day.',
+    tags: ['school', 'parents', 'paper', '3d'],
+    component: staticTemplate('/templates-static/buku-penghubung.html', 'Buku Penghubung'),
+  },
+  {
+    slug: 'potong-rapi',
+    previewImage: '/templates-static/previews/potong-rapi.jpg',
+    name: 'Potong Rapi',
+    category: 'Barbershop',
+    trade: 'Barbershop app',
+    group: 'Mobile apps',
+    description: 'Drag the clipper to try a cut, then book the chair and time.',
+    tags: ['barber', 'booking', 'poster', 'red'],
+    component: staticTemplate('/templates-static/potong-rapi.html', 'Potong Rapi'),
   },
   {
     slug: 'putar',

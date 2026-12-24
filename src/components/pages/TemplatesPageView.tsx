@@ -11,6 +11,8 @@ import './templates.css';
 
 type TemplatesPageViewProps = {
   templates: TemplateMetadata[];
+  /** The filter that is on when the page opens. */
+  initialGroup?: Group | null;
 };
 
 type Group = (typeof templateGroups)[number];
@@ -24,6 +26,7 @@ const heroPictures = [
   { slug: 'iron-fit', alt: 'Website design for a gym' }
 ];
 
+const appPrice = `IDR ${servicePricesMillion['service-mobile-business-app']} million`;
 const landingPrice = `IDR ${servicePricesMillion['service-website-development']} million`;
 const shopPrice = `IDR ${servicePricesMillion['service-secure-online-shops']} million`;
 
@@ -32,12 +35,21 @@ const needs = [
   { label: 'A site with more pages', price: 'fixed quote', words: 'a site with more pages' },
   { label: 'An online shop', price: `from ${shopPrice}`, words: 'an online shop' }
 ];
+const appNeeds = [
+  { label: 'An app for my customers', price: `from ${appPrice}`, words: 'an app for my customers' },
+  { label: 'An app for my team', price: `from ${appPrice}`, words: 'an app for my team' },
+  { label: 'App and website together', price: 'fixed quote', words: 'an app and a website' }
+];
 
 const questions = [
   {
     ask: `What do I get for ${landingPrice}?`,
     answer:
       'One landing page based on the design you pick. More pages, a shop or special features are quoted first, so you know the full price before we start.'
+  },
+  {
+    ask: 'Are the mobile apps ready to use?',
+    answer: `They are working samples, so you can feel how yours could behave. We build your app for iPhone and Android with your own content and features, from ${appPrice}.`
   },
   {
     ask: 'Can the colours and pictures change?',
@@ -51,13 +63,13 @@ const questions = [
   {
     ask: 'Are the businesses in the designs real?',
     answer:
-      'No. The names, prices, reviews and numbers are samples. Your website shows only what is true for you.'
+      'No. The names, prices, reviews and numbers are samples. Yours shows only what is true for you.'
   }
 ];
 
-export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
+export function TemplatesPageView({ templates, initialGroup = null }: TemplatesPageViewProps) {
   const whatsApp = useWhatsApp();
-  const [group, setGroup] = useState<Group | null>(null);
+  const [group, setGroup] = useState<Group | null>(initialGroup);
   const [showAll, setShowAll] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [need, setNeed] = useState(0);
@@ -79,6 +91,8 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
     if (showAll) gridRef.current?.querySelectorAll('button')[FIRST_SHOWN]?.focus({ preventScroll: true });
   }, [showAll]);
 
+  const options = choice?.group === 'Mobile apps' ? appNeeds : needs;
+
   const choose = (slug: string) => {
     setPicked(slug);
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,7 +102,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
 
   const name = business.trim();
   const message = choice
-    ? `Hi Vanaila, I want the ${choice.name} design for ${needs[need].words}.${name ? ` My business is called ${name}.` : ''}`
+    ? `Hi Vanaila, I want the ${choice.name} design for ${options[need].words}.${name ? ` My business is called ${name}.` : ''}`
     : '';
 
   return (
@@ -102,10 +116,10 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
           </h1>
           <div className="b-col">
             <p className="b-lead">
-              Choose from {templates.length} website designs. We build yours with your name, your words and your
+              Choose from {templates.length} designs for websites and mobile apps. We build yours with your name, your words and your
               pictures, and you own the code.
             </p>
-            <strong className="b-price">Landing pages from {landingPrice}</strong>
+            <strong className="b-price">Landing pages from {landingPrice}, apps from {appPrice}</strong>
             <Action href="#designs" track="Templates hero" className="b-btn b-btn--lg">
               See the designs
             </Action>
@@ -176,7 +190,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
           })}
           <article className="b-card tpl-none" data-tone="pink">
             <h3 className="b-h3">None of these fit?</h3>
-            <p>Tell us what your business does. We can design your website from scratch and quote it before we start.</p>
+            <p>Tell us what your business does. We can design your website or app from scratch and quote it before we start.</p>
             <Action
               href={whatsApp('Hi Vanaila, I looked at the templates but I need my own design. My business is:')}
               track="Templates own design"
@@ -202,7 +216,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
               </h2>
               <img
                 src={choice.previewImage}
-                alt={`${choice.name} website design`}
+                alt={`${choice.name} design`}
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -217,7 +231,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
                 What do you need?
               </h3>
               <div role="group" aria-labelledby="tpl-need" className="tpl-opts">
-                {needs.map(({ label, price }, index) => (
+                {options.map(({ label, price }, index) => (
                   <button
                     key={label}
                     type="button"
@@ -254,7 +268,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
 
       <section className="b-sec b-stack" data-tone="lilac">
         <div className="b-head">
-          <h2 className="b-h2">From picture to your own website.</h2>
+          <h2 className="b-h2">From picture to your own.</h2>
         </div>
         <ol className="b-steps">
           <li>
@@ -271,7 +285,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
           </li>
           <li>
             <h3 className="b-h4">Own the result</h3>
-            <p>The website and its code are yours to keep.</p>
+            <p>Your website or app is yours to keep, with its code.</p>
           </li>
         </ol>
       </section>
@@ -292,7 +306,7 @@ export function TemplatesPageView({ templates }: TemplatesPageViewProps) {
 
       <Closing tone="mango" title="Found one you like?">
         <Action
-          href={whatsApp(picked ? message : 'Hi Vanaila, I found a website design I like:')}
+          href={whatsApp(picked ? message : 'Hi Vanaila, I found a design I like:')}
           track="Templates closing"
           className="b-btn b-btn--lg"
         >
