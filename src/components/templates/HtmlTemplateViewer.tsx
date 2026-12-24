@@ -1,5 +1,7 @@
 'use client';
 
+import { templateAsset } from '@/config/template-asset';
+
 type Props = {
   src: string;
   title?: string;
@@ -8,7 +10,7 @@ type Props = {
 export function HtmlTemplateViewer({ src, title = 'Template Preview' }: Props) {
   return (
     <iframe
-      src={src}
+      src={templateAsset(src)}
       title={title}
       style={{
         width: '100%',

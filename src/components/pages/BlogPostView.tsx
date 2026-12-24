@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import { Action, Closing, Corners } from '@/components/brand';
 import { servicePricesMillion } from '@/config/offers';
 import { spotlightCopy, spotlightFor } from '@/config/spotlight';
+import { templateAsset } from '@/config/template-asset';
 import type { BlogPost } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -57,7 +58,7 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
             </div>
             <div className="b-card in-design" data-tone="white">
               <Link href={`/templates/${design.slug}`} tabIndex={-1} aria-hidden="true" data-cursor="view">
-                <img src={design.image} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+                <img src={templateAsset(design.image)} alt="" width={1440} height={900} loading="lazy" decoding="async" />
               </Link>
               <h2 className="b-h4">Start from a ready design</h2>
               <p>

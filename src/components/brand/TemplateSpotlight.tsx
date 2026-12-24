@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { spotlightClip, spotlightCopy, spotlightDesigns, type SpotlightSlug } from '@/config/spotlight';
+import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 
@@ -73,8 +74,8 @@ export function TemplateSpotlight({ place, first, tone = 'ink', locale }: Templa
           <video
             key={design.slug}
             ref={video}
-            src={spotlightClip(design.slug)}
-            poster={design.image}
+            src={templateAsset(spotlightClip(design.slug))}
+            poster={templateAsset(design.image)}
             width={1440}
             height={900}
             preload="none"

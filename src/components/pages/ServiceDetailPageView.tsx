@@ -8,6 +8,7 @@ import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { ServiceHelper, ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
+import { templateAsset } from '@/config/template-asset';
 import { demoVideos } from '@/config/videos';
 import { serviceDetailCopy } from '@/content/serviceDetail';
 import type { LandingPage, PageSection, PortfolioProject } from '@/features/cms/types';
@@ -207,7 +208,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
           ) : null}
           {related.map((item) => (
             <Link key={item.title} className="b-col sv-rel" href={item.href} data-cursor="view">
-              <img className="b-pic" src={item.image} alt={item.alt} style={{ objectPosition: item.position }} loading="lazy" decoding="async" />
+              <img className="b-pic" src={templateAsset(item.image)} alt={item.alt} style={{ objectPosition: item.position }} loading="lazy" decoding="async" />
               <h3 className="b-h4">{item.title}</h3>
               <p>{item.text}</p>
               <strong className={item.priced ? 'b-price' : 'b-link'}>{item.note}</strong>

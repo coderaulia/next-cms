@@ -125,6 +125,7 @@ Public pages use one brand kit. Read these before changing a public page:
 - `src/config/offers.ts` — starting prices and product links used across pages
 - `src/config/spotlight.ts` — the five featured templates and their copy (both languages), shown by `TemplateSpotlight` on home, service, website development and portfolio, and as one card on blog posts. Each needs a preview picture and a short clip in `public/templates-static/previews/<slug>.mp4`
 - `src/config/videos.ts` — the sample videos on `/marketing-videos` (files in `public/videos/`). Made-up brands must keep `demo: true`, which labels them
+- `src/config/template-asset.ts` — wrap every `/templates-static/...` address in `templateAsset()`; browsers cache those files for a week and this gives a changed file a new address
 - `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
 - `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links
 
