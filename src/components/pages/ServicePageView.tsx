@@ -71,7 +71,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
               <Link key={look.href} className="b-card" data-tone={look.tone} href={look.href}>
                 <h3 className="b-h2">{card.name}</h3>
                 <p>{card.text}</p>
-                <strong className="b-price">{t('fromPrice', { price: price(look.price) })}</strong>
+                <strong className="b-price">{t('fromPrice', { price: price(look.price, `service-${look.href.slice(1)}`) })}</strong>
                 <span className="b-link">{card.link}</span>
                 {look.image ? <img src={look.image} alt={card.alt} style={{ objectPosition: look.position }} loading="lazy" decoding="async" /> : null}
                 {look.covers ? <VideoCovers /> : null}
@@ -160,14 +160,15 @@ export function ServicePageView({ page }: ServicePageViewProps) {
 /** Shows the smallest plan that already includes every picked feature. It never prices a single feature. */
 function Estimator() {
   const t = useTranslations('service');
-  const inMillions = useLocale() === 'en' ? priceInMillions.en : priceInMillions.id;
+  const writePrice = useLocale() === 'en' ? priceInMillions.en : priceInMillions.id;
   const whatsApp = useWhatsApp();
   const copy = t.raw('estimator') as EstimatorCopy[];
   const [active, setActive] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
 
   const service = copy[active];
-  const { prices, features } = serviceEstimator[active];
+  const { id, prices, features } = serviceEstimator[active];
+  const inMillions = (million: number) => writePrice(million, id === 'email' ? 'service-official-business-email' : undefined);
   const names = (indexes: number[]) => indexes.map((index) => service.features[index]).join(', ');
   const included = picked.filter((index) => features[index] !== null);
   const extras = picked.filter((index) => features[index] === null);

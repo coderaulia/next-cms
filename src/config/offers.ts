@@ -44,7 +44,6 @@ const dollars: Record<number, number> = {
   1.5: 350,
   2.5: 500,
   3.5: 750,
-  4.5: 950,
   5: 1200,
   5.5: 1500,
   6.5: 1600,
@@ -55,31 +54,42 @@ const dollars: Record<number, number> = {
   35: 8000
 };
 
+/** Dollar prices of one service that differ from the list above, by page id. */
+const serviceDollars: Partial<Record<string, Record<number, number>>> = {
+  'service-official-business-email': { 1.5: 150, 4.5: 400 }
+};
+
 const thousands = (amount: number) => Math.round(amount * 1000);
 
 /** Rupiah in English words. Below one million it is written in thousands. */
 const rupiahInEnglish = (amount: number) => (amount < 1 ? `IDR\u00a0${thousands(amount)},000` : `IDR\u00a0${amount}\u00a0million`);
 
-/** A price in millions of rupiah, written for each language: dollars in English, rupiah in Indonesian. */
-export const priceInMillions = {
-  en: (amount: number) => (dollars[amount] ? `$${dollars[amount].toLocaleString('en-US')}` : rupiahInEnglish(amount)),
-  id: (amount: number) => (amount < 1 ? `Rp${thousands(amount)}\u00a0ribu` : `Rp${String(amount).replace('.', ',')}\u00a0juta`)
+/** A price in millions of rupiah, written for each language: dollars in English, rupiah in Indonesian. Pass the page id when the price belongs to a service. */
+type PriceWriter = (amount: number, service?: string) => string;
+export const priceInMillions: { en: PriceWriter; id: PriceWriter } = {
+  en: (amount, service) => {
+    const price = (service && serviceDollars[service]?.[amount]) || dollars[amount];
+    return price ? `$${price.toLocaleString('en-US')}` : rupiahInEnglish(amount);
+  },
+  id: (amount) => (amount < 1 ? `Rp${thousands(amount)}\u00a0ribu` : `Rp${String(amount).replace('.', ',')}\u00a0juta`)
 };
 
 /** For pages that exist only in English: under /id the visitor still gets rupiah. */
-export const englishPagePrice = (locale: string) => (locale === 'id' ? rupiahInEnglish : priceInMillions.en);
+export const englishPagePrice = (locale: string): PriceWriter => (locale === 'id' ? rupiahInEnglish : priceInMillions.en);
 
 const RUPIAH = /(?:IDR|Rp)\s*(?:(\d+(?:\.\d+)?)\s*(?:million|M)\b|(\d{1,3})(?:,000(?!,?\d)|k\b))/gi;
 
 /** Our own prices in a blog post are always written "from IDR …"; those become dollars. Other rupiah amounts in the story stay. */
 export const postPricesToDollars = (post: string) =>
-  post.replace(/\bfrom IDR\s\d[\d.,]*(?:\smillion|k\b)?/g, (price) => pricesToDollars(price));
+  post.replace(/(?:\]\(\/([a-z-]+)\) )?\bfrom IDR\s\d[\d.,]*(?:\smillion|k\b)?/g, (price, page?: string) =>
+    pricesToDollars(price, page && `service-${page}`)
+  );
 
 /** Rupiah prices inside a CMS text, in dollars. "IDR 2 million / $450" sets the dollar price by hand. */
-export function pricesToDollars(text: string) {
+export function pricesToDollars(text: string, service?: string) {
   const byHand = /^[^$]*\/\s*(\$.*)$/.exec(text.trim());
   if (byHand) return byHand[1];
   return text.replace(RUPIAH, (_, millions?: string, thousand?: string) =>
-    priceInMillions.en(millions ? Number(millions) : Number(thousand) / 1000)
+    priceInMillions.en(millions ? Number(millions) : Number(thousand) / 1000, service)
   );
 }

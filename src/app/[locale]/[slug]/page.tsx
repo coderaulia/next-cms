@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: DynamicPageProps) {
   if (!page) return { title: 'Page not found' };
   if (isServiceDetailPageId(page.id)) {
     const words = locale === 'id' ? servicePagesId[page.id].seo : null;
-    const seo = words ? { ...page.seo, metaTitle: words.title, metaDescription: words.description } : { ...page.seo, metaDescription: pricesToDollars(page.seo.metaDescription) };
+    const seo = words ? { ...page.seo, metaTitle: words.title, metaDescription: words.description } : { ...page.seo, metaDescription: pricesToDollars(page.seo.metaDescription, page.id) };
     return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
   }
   return buildMetadata(settings, page.seo, page.title, pricesToDollars(page.seo.metaDescription));

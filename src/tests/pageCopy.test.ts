@@ -72,7 +72,7 @@ describe('Indonesian service pages', () => {
   it('shows the same video prices on the page and in the estimator', () => {
     const plans = cmsPage('service-marketing-videos').sections.filter((section) => section.id.startsWith('plan-'));
     const prices = serviceEstimator.find((item) => item.id === 'video')!.prices;
-    expect(plans.map((plan) => pricesToDollars(plan.mediaAlt).replace(' a month', '').replace(/ /g, '\u00a0'))).toEqual(prices.map(priceInMillions.en));
+    expect(plans.map((plan) => pricesToDollars(plan.mediaAlt).replace(' a month', '').replace(/ /g, '\u00a0'))).toEqual(prices.map((amount) => priceInMillions.en(amount)));
     expect(prices[0]).toBe(servicePricesMillion['service-marketing-videos']);
   });
 
@@ -96,6 +96,15 @@ describe('Indonesian service pages', () => {
     expect(pricesToDollars('IDR 1,000,000')).toBe('IDR 1,000,000');
   });
 
+  it('gives business email its own dollar prices', () => {
+    const page = cmsPage('service-official-business-email');
+    const plans = localizeServicePage(page, 'en').page.sections.filter((section) => section.id.startsWith('plan-'));
+    expect(plans.map((plan) => plan.mediaAlt)).toEqual(expect.arrayContaining(['$150', '$400']));
+    expect(postPricesToDollars('[email](/official-business-email) from IDR 1.5 million, a [site](/website-development) from IDR 1.5 million')).toBe(
+      '[email](/official-business-email) from $150, a [site](/website-development) from $350'
+    );
+  });
+
   it('converts only our own prices in a blog post', () => {
     expect(postPricesToDollars('A fee went from Rp40,000 to IDR 200,000. We make [videos](/marketing-videos) from IDR 200,000, and tests start from IDR 99k a month.')).toBe(
       'A fee went from Rp40,000 to IDR 200,000. We make [videos](/marketing-videos) from $50, and tests start from $6 a month.'
@@ -105,7 +114,7 @@ describe('Indonesian service pages', () => {
   it('has a dollar price for every price in the default content', () => {
     for (const page of Object.values(getDefaultContent().pages)) {
       const texts = [page.seo.metaDescription, ...page.sections.flatMap(({ mediaAlt, body }) => [mediaAlt, body])];
-      for (const text of texts) expect(pricesToDollars(text ?? '')).not.toMatch(/IDR|Rp/);
+      for (const text of texts) expect(pricesToDollars(text ?? '', page.id)).not.toMatch(/IDR|Rp/);
     }
   });
 });

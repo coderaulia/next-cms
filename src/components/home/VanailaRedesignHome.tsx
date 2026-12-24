@@ -233,7 +233,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
               <Link key={service.href} className="b-row" href={service.href || '/service'}>
                 <span>{service.name}</span>
                 {servicePrices[service.href] ? (
-                  <span>{t('from', { price: (english ? priceInMillions.en : priceInMillions.id)(servicePrices[service.href]) })}</span>
+                  <span>{t('from', { price: (english ? priceInMillions.en : priceInMillions.id)(servicePrices[service.href], `service-${service.href.slice(1)}`) })}</span>
                 ) : null}
               </Link>
             ))}

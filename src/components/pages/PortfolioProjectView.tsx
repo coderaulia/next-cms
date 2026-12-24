@@ -138,7 +138,7 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
   const wanted = project.relatedServicePageIds?.[0];
   const serviceId = wanted && serviceCopy[wanted] ? wanted : 'service-website-development';
   const copy = serviceCopy[serviceId];
-  const cost = copy.cost(englishPagePrice(locale)(servicePricesMillion[serviceId]));
+  const cost = copy.cost(englishPagePrice(locale)(servicePricesMillion[serviceId], serviceId));
   const quote = clientQuotes[project.seo.slug];
   const message = (want: string) => `Hi Vanaila, I saw your ${project.title} project. I want ${want}.`;
   const picture = hasRealCover(project.coverImage);

@@ -65,7 +65,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
   const mainLabel = cta?.ctaLabel || t.quote;
 
   const [title, accent] = halves(hero?.heading || page.title);
-  const price = t.fromPrice(t.million(servicePricesMillion[pageId]));
+  const price = t.fromPrice(t.million(servicePricesMillion[pageId], pageId));
   const picture = hero?.mediaImage
     ? { src: hero.mediaImage, alt: hero.mediaAlt, position: config.heroImage?.src === hero.mediaImage ? config.heroImage.position : 'top' }
     : config.heroImage;

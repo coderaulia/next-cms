@@ -28,7 +28,7 @@ export function localizeServicePage(
   const trackNames = { ...Object.fromEntries(page.sections.map(({ id, heading }) => [id, heading])), page: page.title, noun: config.noun };
   if (locale !== 'id') {
     const sections = page.sections.map((section) =>
-      section.id.startsWith('plan-') ? { ...section, body: pricesToDollars(section.body), mediaAlt: pricesToDollars(section.mediaAlt) } : section
+      section.id.startsWith('plan-') ? { ...section, body: pricesToDollars(section.body, page.id), mediaAlt: pricesToDollars(section.mediaAlt, page.id) } : section
     );
     return { page: { ...page, sections }, config, trackNames };
   }
