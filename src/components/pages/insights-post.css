@@ -1,6 +1,6 @@
 .b-site .pg-insights-post .b-hero h1 { max-width: 15em; overflow-wrap: anywhere; }
 .b-site .pg-insights-post .b-crumb a { text-decoration: underline; text-underline-offset: 4px; }
-.b-site .pg-insights-post .in-cover { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: top; border-radius: 24px; box-shadow: var(--b-frame); margin-bottom: clamp(40px, 5vw, 72px); }
+.b-site .pg-insights-post .in-cover { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center; border-radius: 24px; box-shadow: var(--b-frame); margin-bottom: clamp(40px, 5vw, 72px); }
 .b-site .pg-insights-post .in-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px clamp(48px, 8vw, 120px); align-items: start; }
 .b-site .pg-insights-post .b-prose { overflow-wrap: break-word; }
 .b-site .pg-insights-post .b-prose > :first-child { margin-top: 0 !important; }

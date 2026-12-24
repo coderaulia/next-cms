@@ -5,13 +5,14 @@
 .b-site .pg-insights .in-feat__say { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 64px; align-items: end; width: 100%; }
 .b-site .pg-insights .in-feat h2 { overflow-wrap: anywhere; }
 .b-site .pg-insights .in-feat--pic { padding: 0; gap: 0; overflow: hidden; flex-direction: row; }
-.b-site .pg-insights .in-feat--pic > img { width: 50%; object-fit: cover; object-position: top left; min-height: 100%; }
-.b-site .pg-insights .in-feat--pic .in-feat__say { grid-template-columns: minmax(0, 1fr); align-content: center; padding: clamp(28px, 4vw, 56px); }
+.b-site .pg-insights .in-feat--pic > img { width: 58%; object-fit: cover; object-position: center; min-height: 100%; }
+.b-site .pg-insights .in-feat--pic .in-feat__say { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 20px; padding: clamp(28px, 3vw, 44px); }
+.b-site .pg-insights .in-feat--pic h2 { font-size: clamp(30px, 2.9vw, 44px); }
 @media (max-width: 1000px) {
   .b-site .pg-insights :is(.in-top, .in-feat__say) { grid-template-columns: minmax(0, 1fr); }
+  .b-site .pg-insights .in-feat--pic { flex-direction: column; }
+  .b-site .pg-insights .in-feat--pic > img { width: 100%; min-height: 0; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 740px) {
   .b-site .pg-insights .in-feat h2 { font-size: 35px; }
-  .b-site .pg-insights .in-feat--pic { flex-direction: column; }
-  .b-site .pg-insights .in-feat--pic > img { width: 100%; min-height: 0; aspect-ratio: 16 / 9; }
 }
