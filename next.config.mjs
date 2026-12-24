@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+
 import bundleAnalyzer from '@next/bundle-analyzer';
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -7,9 +10,23 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
+// Changes whenever a template file changes, so browsers fetch the new one (see src/config/template-asset.ts).
+function templatesVersion() {
+  const folder = new URL('./public/templates-static/', import.meta.url);
+  if (!existsSync(folder)) return '';
+  const hash = createHash('sha256');
+  const files = readdirSync(folder, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => `${entry.parentPath}/${entry.name}`)
+    .sort();
+  for (const file of files) hash.update(readFileSync(file));
+  return hash.digest('hex').slice(0, 10);
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
+  env: { NEXT_PUBLIC_TEMPLATES_VERSION: templatesVersion() },
   productionBrowserSourceMaps: false,
   experimental: {
     // Limit parallel build workers. Each one holds its own database pool while prerendering, and

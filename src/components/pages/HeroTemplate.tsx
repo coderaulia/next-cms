@@ -4,12 +4,13 @@ import { useEffect, useRef } from 'react';
 import { preload } from 'react-dom';
 
 import { spotlightClip, type spotlightDesigns } from '@/config/spotlight';
+import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 
 /** One of the featured templates as the hero picture: it shows the design in use once, and opens the live one. */
 export function HeroTemplate({ design, alt }: { design: (typeof spotlightDesigns)[number]; alt: string }) {
   const video = useRef<HTMLVideoElement>(null);
-  preload(design.image, { as: 'image', fetchPriority: 'high' });
+  preload(templateAsset(design.image), { as: 'image', fetchPriority: 'high' });
 
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -24,8 +25,8 @@ export function HeroTemplate({ design, alt }: { design: (typeof spotlightDesigns
         ref={video}
         className="b-screen"
         style={{ objectPosition: 'top left' }}
-        src={spotlightClip(design.slug)}
-        poster={design.image}
+        src={templateAsset(spotlightClip(design.slug))}
+        poster={templateAsset(design.image)}
         width={1440}
         height={900}
         preload="none"

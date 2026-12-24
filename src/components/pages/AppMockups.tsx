@@ -4,6 +4,7 @@ import { useLocale } from 'next-intl';
 
 import { Action } from '@/components/brand';
 import { appDesigns, appScreen, heroApps, type AppDesign } from '@/config/app-designs';
+import { templateAsset } from '@/config/template-asset';
 import { serviceDetailCopy } from '@/content/serviceDetail';
 import { Link } from '@/i18n/navigation';
 import { useCopy } from '@/i18n/pageCopy';
@@ -13,7 +14,7 @@ function Phone({ design, screen, alt, eager }: { design: AppDesign; screen: 1 | 
   return (
     <span className="ap-phone">
       <img
-        src={appScreen(design.slug, screen)}
+        src={templateAsset(appScreen(design.slug, screen))}
         alt={alt}
         width={585}
         height={1266}

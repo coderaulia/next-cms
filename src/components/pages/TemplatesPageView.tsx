@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
 import { templateGroups, type TemplateMetadata } from '@/components/templates/registry';
 import { servicePricesMillion } from '@/config/offers';
+import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 
 import './templates.css';
@@ -129,7 +130,7 @@ export function TemplatesPageView({ templates, initialGroup = null }: TemplatesP
           {heroPictures.map(({ slug, alt }, index) => (
             <img
               key={slug}
-              src={`/templates-static/previews/${slug}.jpg`}
+              src={templateAsset(`/templates-static/previews/${slug}.jpg`)}
               alt={alt}
               width={1440}
               height={900}
@@ -170,7 +171,7 @@ export function TemplatesPageView({ templates, initialGroup = null }: TemplatesP
             return (
               <article key={template.slug} className="b-card tpl-card" data-tone="white">
                 <Link href={`/templates/${template.slug}`} tabIndex={-1} aria-hidden="true" data-cursor="view">
-                  <img src={template.previewImage} alt="" width={1440} height={900} loading="lazy" decoding="async" />
+                  <img src={templateAsset(template.previewImage)} alt="" width={1440} height={900} loading="lazy" decoding="async" />
                 </Link>
                 <h3 className="b-h4">
                   {template.name} <span>{template.trade}</span>
@@ -215,7 +216,7 @@ export function TemplatesPageView({ templates, initialGroup = null }: TemplatesP
                 {picked ? `Your pick: ${choice.name}.` : `Start with ${choice.name}?`}
               </h2>
               <img
-                src={choice.previewImage}
+                src={templateAsset(choice.previewImage)}
                 alt={`${choice.name} design`}
                 width={1440}
                 height={900}

@@ -127,6 +127,7 @@ Public pages use one brand kit. Read these before changing a public page:
 - `src/config/app-designs.ts` — the mobile app designs (template group "Mobile apps") shown as phones on the mobile app page. Each needs `public/templates-static/<slug>.html`, a preview picture and three screens in `public/templates-static/apps/` (open the design with `?shot=1..3` at 390 × 844)
 - `src/services/domainCheck.ts` — the domain check on the business email and website pages (`GET /api/domain-check?name=`). It asks the official registries over RDAP and never shows who owns a domain
 - `src/config/videos.ts` — the sample videos on `/marketing-videos` (files in `public/videos/`). Made-up brands must keep `demo: true`, which labels them
+- `src/config/template-asset.ts` — wrap every `/templates-static/...` address in `templateAsset()`; browsers cache those files for a week and this gives a changed file a new address
 - `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
 - `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links
 
