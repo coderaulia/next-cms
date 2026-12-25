@@ -14,16 +14,19 @@ import { copyFor, useCopy } from '@/i18n/pageCopy';
 import { PostQuestion, WhatsAppAction } from './AskOnWhatsApp';
 import { hasRealCover, listUrl, PostGrid, readingMinutes, titleText, topicLabel } from './listing';
 import { formatDateLabel } from './sectionContent';
+import { SharePost } from './SharePost';
 import './insights-post.css';
 
 type BlogPostViewProps = {
   post: BlogPost;
   related: BlogPost[];
+  /** Full public address of the post, for the share links. */
+  url: string;
 };
 
 const topicHref = (tag: string) => listUrl({ path: '/blog', query: '', tag: tag.trim().toLowerCase() });
 
-export function BlogPostView({ post, related }: BlogPostViewProps) {
+export function BlogPostView({ post, related, url }: BlogPostViewProps) {
   const { name, minRead, quote, list: { allPosts }, post: t } = useCopy(blogCopy);
   const quoteMessage = t.quoteMessage(post.title);
   const locale = useLocale();
@@ -49,10 +52,13 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
       <section className="b-sec" data-tone="paper">
         {hasRealCover(post.coverImage) ? <img className="in-cover" src={post.coverImage} alt="" decoding="async" /> : null}
         <div className="in-body">
-          <article className="b-prose">
-            {/* The page title is the only h1, so a "# heading" in the post becomes an h2. */}
-            <ReactMarkdown components={{ h1: 'h2' }}>{locale === 'id' ? post.content : postPricesToDollars(post.content)}</ReactMarkdown>
-          </article>
+          <div>
+            <article className="b-prose">
+              {/* The page title is the only h1, so a "# heading" in the post becomes an h2. */}
+              <ReactMarkdown components={{ h1: 'h2' }}>{locale === 'id' ? post.content : postPricesToDollars(post.content)}</ReactMarkdown>
+            </article>
+            <SharePost title={post.title} url={url} />
+          </div>
           <aside className="in-side">
             <div className="b-card" data-tone="mango">
               <h2 className="b-h3">{t.buildTitle}</h2>

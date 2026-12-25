@@ -5,6 +5,9 @@
 .b-site .pg-insights-post .b-prose { overflow-wrap: break-word; }
 .b-site .pg-insights-post .b-prose > :first-child { margin-top: 0 !important; }
 .b-site .pg-insights-post .b-prose pre { overflow-x: auto; }
+.b-site .pg-insights-post .in-share { max-width: 42em; margin-top: 48px; padding-top: 28px; border-top: 2px solid rgba(29, 19, 51, .14); }
+.b-site .pg-insights-post .in-share h2 { margin-bottom: 16px; }
+.b-site .pg-insights-post .in-share .b-pill { display: inline-flex; align-items: center; gap: 10px; }
 .b-site .pg-insights-post .in-side { position: sticky; top: 108px; display: flex; flex-direction: column; gap: 24px; }
 .b-site .pg-insights-post .in-side p { text-wrap: pretty; }
 @media (max-width: 1000px) {

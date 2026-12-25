@@ -99,7 +99,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     <>
       {isPreview ? <PreviewModeBanner path={`/blog/${slug}`} /> : null}
       <SeoJsonLd data={postSchemas(settings, locale, post, url, inIndonesian)} />
-      <BlogPostView post={post} related={related} />
+      <BlogPostView post={post} related={related} url={url} />
     </>
   );
 }

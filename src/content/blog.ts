@@ -56,6 +56,8 @@ export const blogCopy = defineCopy({
     post: {
       breadcrumb: 'Breadcrumb',
       tags: 'Topics in this post',
+      shareTitle: 'Know someone who needs this?',
+      shareOn: (place: string) => (place === 'Email' ? 'Share by Email' : `Share on ${place}`),
       quoteMessage: (title: string) => `Hi Vanaila, I read "${title}". I want a quote for a website.`,
       buildTitle: 'Rather have us build it?',
       buildText: (price: string) => `Landing pages start at ${price}. You get a fixed quote before we start, and the code is yours.`,
@@ -125,6 +127,8 @@ export const blogCopy = defineCopy({
     post: {
       breadcrumb: 'Posisi halaman',
       tags: 'Topik artikel ini',
+      shareTitle: 'Ada teman yang perlu membaca ini?',
+      shareOn: (place: string) => (place === 'Email' ? 'Bagikan lewat Email' : `Bagikan ke ${place}`),
       quoteMessage: (title: string) => `Halo Vanaila, saya membaca "${title}". Saya ingin minta harga untuk website.`,
       buildTitle: 'Mau kami yang buat?',
       buildText: (price: string) => `Landing page mulai ${price}. Anda menerima harga pasti sebelum kami mulai, dan kodenya milik Anda.`,
