@@ -5,6 +5,7 @@ type PostWords = { title: string; excerpt: string; metaTitle: string; metaDescri
 /**
  * Indonesian versions of blog posts, by the address of the English post. The post itself (date, picture, topics) stays in
  * the CMS; a post that is not in this list stays English under /id. Only write figures that have a source.
+ * A post written only in Indonesian is not listed here: see isIndonesianPost below.
  */
 const postsId: Record<string, PostWords> = {
   'marketplace-fees-vs-your-own-shop': {
@@ -354,9 +355,14 @@ export function localizePost(post: BlogPost, locale: string): BlogPost {
   return { ...post, title, excerpt, content, seo: { ...post.seo, metaTitle, metaDescription } };
 }
 
-/** For Indonesian readers: translated posts come first, each group keeping its order. */
+/** A post written only in Indonesian: its canonical address in the CMS is its own page under /id. */
+export const isIndonesianPost = (post: BlogPost) => /(^|\/)id\/blog\//.test(post.seo.canonical);
+
+export const readsInIndonesian = (post: BlogPost) => isIndonesianPost(post) || hasIndonesianPost(post.seo.slug);
+
+/** English readers don't see posts that are only in Indonesian. Indonesian readers see what they can read first. */
 export function localizePosts(posts: BlogPost[], locale: string): BlogPost[] {
-  if (locale !== 'id') return posts;
-  const translated = posts.filter((post) => hasIndonesianPost(post.seo.slug));
-  return [...translated.map((post) => localizePost(post, locale)), ...posts.filter((post) => !translated.includes(post))];
+  if (locale !== 'id') return posts.filter((post) => !isIndonesianPost(post));
+  const readable = posts.filter(readsInIndonesian);
+  return [...readable.map((post) => localizePost(post, locale)), ...posts.filter((post) => !readable.includes(post))];
 }

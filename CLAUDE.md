@@ -142,7 +142,7 @@ A database keeps its own page texts, so new ones in `data/default-content.json` 
 - `src/app/sitemap.ts` — every public address in both languages. Pages with `noIndex` or a canonical to another page are left out
 - `src/features/cms/structuredData.ts` — schema.org data (company, services, products, videos, posts). Company facts are in `organization` in `src/config/site-profile.ts`
 - `src/features/cms/sharePictures.ts` — the picture shown when a page is shared, `public/og/<name>-<locale>.jpg`, drawn by `node scripts/capture-share-pictures.mjs`. A picture set in the CMS wins
-- `src/content/postsId.ts` — Indonesian versions of blog posts, by the address of the English post; a post without one stays English under `/id`. Blog page words are in `src/content/blog.ts`
+- `src/content/postsId.ts` — Indonesian versions of blog posts, by the address of the English post; a post without one stays English under `/id`. A post written only in Indonesian has its canonical set to `https://vanaila.com/id/blog/<slug>` in the CMS: it shows only under `/id`, and its English address redirects there. Its links start with `/id/`. Blog page words are in `src/content/blog.ts`
 - `src/features/cms/tracking.ts` + `src/components/GoogleTag.tsx` — Google Ads and Analytics, set in Admin → Settings → Google & Bing. Without an id nothing loads and no cookie question shows. With one, consent starts as denied, and WhatsApp clicks and sent forms count as conversions. The privacy pages change their wording by themselves
 - `src/proxy.ts` sends `www.` to the main address. Each demo page in `public/templates-static/` needs `<meta name="robots" content="noindex">`, because the host serves those files without the proxy
 
