@@ -125,7 +125,7 @@
       },
       {
         "when": "2016",
-        "what": "Kuliah psikologi"
+        "what": "Mulai kuliah psikologi"
       },
       {
         "when": "Kini",
@@ -767,6 +767,10 @@
       {
         "q": "Bagaimana kalau saya tidak paham istilah teknis?",
         "a": "Tidak masalah. Ceritakan saja kendala Anda sehari-hari. Kami yang memilih teknologinya dan menjelaskannya dengan bahasa sederhana."
+      },
+      {
+        "q": "Berapa lama pengerjaannya?",
+        "a": "Proyek sederhana selesai dalam 1 sampai 2 minggu. Proyek yang lebih besar butuh 4 minggu sampai beberapa bulan, tergantung kebutuhan Anda."
       },
       {
         "q": "Apakah harganya bisa berubah di tengah jalan?",

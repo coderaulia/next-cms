@@ -125,7 +125,7 @@
       },
       {
         "when": "2016",
-        "what": "Studied psychology"
+        "what": "Started studying psychology"
       },
       {
         "when": "Now",
@@ -767,6 +767,10 @@
       {
         "q": "What if I don't know the technical words?",
         "a": "You don't need them. Tell us what goes wrong in your day. We choose the technology and explain it plainly."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "A simple project takes 1 to 2 weeks. A bigger one takes from 4 weeks to a few months, depending on what you need."
       },
       {
         "q": "Will the price change halfway?",
