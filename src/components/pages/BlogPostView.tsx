@@ -3,11 +3,13 @@ import type { CSSProperties } from 'react';
 import ReactMarkdown from 'react-markdown';
 
 import { Action, Closing, Corners } from '@/components/brand';
-import { englishPagePrice, postPricesToDollars, servicePricesMillion } from '@/config/offers';
+import { postPricesToDollars, priceInMillions, servicePricesMillion } from '@/config/offers';
 import { spotlightCopy, spotlightFor } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
+import { blogCopy } from '@/content/blog';
 import type { BlogPost } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { copyFor, useCopy } from '@/i18n/pageCopy';
 
 import { PostQuestion, WhatsAppAction } from './AskOnWhatsApp';
 import { hasRealCover, listUrl, PostGrid, readingMinutes, titleText, topicLabel } from './listing';
@@ -22,23 +24,24 @@ type BlogPostViewProps = {
 const topicHref = (tag: string) => listUrl({ path: '/blog', query: '', tag: tag.trim().toLowerCase() });
 
 export function BlogPostView({ post, related }: BlogPostViewProps) {
-  const quoteMessage = `Hi Vanaila, I read "${post.title}". I want a quote for a website.`;
+  const { name, minRead, quote, list: { allPosts }, post: t } = useCopy(blogCopy);
+  const quoteMessage = t.quoteMessage(post.title);
   const locale = useLocale();
-  const websitePrice = englishPagePrice(locale)(servicePricesMillion['service-website-development']);
+  const websitePrice = copyFor(priceInMillions, locale)(servicePricesMillion['service-website-development']);
   const design = spotlightFor(post.id);
-  const date = formatDateLabel(post.publishedAt || post.updatedAt);
+  const date = formatDateLabel(post.publishedAt || post.updatedAt, locale);
 
   return (
     <main className="pg-insights-post">
       <section className="b-hero b-hero--plain" data-tone="violet" style={{ '--next': 'var(--b-paper)' } as CSSProperties}>
         <div className="b-hero__top">
-          <nav className="b-crumb" aria-label="Breadcrumb">
-            <Link href="/blog">Insights</Link>
+          <nav className="b-crumb" aria-label={t.breadcrumb}>
+            <Link href="/blog">{name}</Link>
             {post.tags[0] ? <Link href={topicHref(post.tags[0])}>{topicLabel(post.tags[0])}</Link> : null}
           </nav>
           <h1 className="b-h1--mid">{titleText(post.title)}</h1>
           <p className="b-lead wk-lead">{post.excerpt}</p>
-          <p>{[post.author, date, `${readingMinutes(post.content)} min read`].filter(Boolean).join(', ')}</p>
+          <p>{[post.author, date, minRead(readingMinutes(post.content))].filter(Boolean).join(', ')}</p>
         </div>
         <Corners />
       </section>
@@ -52,31 +55,31 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
           </article>
           <aside className="in-side">
             <div className="b-card" data-tone="mango">
-              <h2 className="b-h3">Rather have us build it?</h2>
-              <p>Landing pages start at {websitePrice}. You get a fixed quote before we start, and the code is yours.</p>
+              <h2 className="b-h3">{t.buildTitle}</h2>
+              <p>{t.buildText(websitePrice)}</p>
               <WhatsAppAction message={quoteMessage} track="Insights post sidebar">
-                Ask for a quote
+                {quote}
               </WhatsAppAction>
             </div>
             <div className="b-card in-design" data-tone="white">
               <Link href={`/templates/${design.slug}`} tabIndex={-1} aria-hidden="true" data-cursor="view">
                 <img src={templateAsset(design.image)} alt="" width={1440} height={900} loading="lazy" decoding="async" />
               </Link>
-              <h2 className="b-h4">Start from a ready design</h2>
+              <h2 className="b-h4">{t.designTitle}</h2>
               <p>
-                {design.trade.en}: {design.line.en}
+                {copyFor(design.trade, locale)}: {copyFor(design.line, locale)}
               </p>
               <div className="in-design__go">
                 <Action href={`/templates/${design.slug}`} track={`Insights post design: ${design.name}`} className="b-link">
-                  Try it live
+                  {t.tryLive}
                 </Action>
                 <Action href="/templates" track="Insights post: all designs" className="b-link">
-                  {spotlightCopy.en.all}
+                  {copyFor(spotlightCopy, locale).all}
                 </Action>
               </div>
             </div>
             {post.tags.length > 0 ? (
-              <nav className="b-pills" aria-label="Topics in this post">
+              <nav className="b-pills" aria-label={t.tags}>
                 {post.tags.map((tag) => (
                   <Link key={tag} className="b-pill" href={topicHref(tag)}>
                     {topicLabel(tag)}
@@ -91,10 +94,8 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
       <section className="b-sec" data-tone="lilac">
         <div className="b-two b-two--mid">
           <div className="b-col">
-            <h2 className="b-h2--big">Stuck on your own website?</h2>
-            <p className="b-lead wk-lead">
-              Tell us what you sell and what isn&apos;t working. A founder reads it and replies within 24 business hours.
-            </p>
+            <h2 className="b-h2--big">{t.stuckTitle}</h2>
+            <p className="b-lead wk-lead">{t.stuckText}</p>
           </div>
           <PostQuestion postTitle={post.title} />
         </div>
@@ -103,20 +104,20 @@ export function BlogPostView({ post, related }: BlogPostViewProps) {
       {related.length > 0 ? (
         <section className="b-sec b-stack" data-tone="paper">
           <div className="wk-tools__top">
-            <h2 className="b-h2">Read next.</h2>
+            <h2 className="b-h2">{t.next}</h2>
             <Link className="b-link" href="/blog">
-              All posts
+              {allPosts}
             </Link>
           </div>
           <PostGrid posts={related} />
         </section>
       ) : null}
 
-      <Closing tone="coral" title="Get a website that earns its keep.">
+      <Closing tone="coral" title={t.closing}>
         <WhatsAppAction message={quoteMessage} track="Insights post closing" className="b-btn b-btn--lg">
-          Ask for a quote
+          {quote}
         </WhatsAppAction>
-        <span>Landing pages from {websitePrice}.</span>
+        <span>{t.from(websitePrice)}</span>
       </Closing>
     </main>
   );

@@ -46,8 +46,8 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
   'service-website-development': {
     title: 'Website bisnis',
     seo: {
-      title: 'Jasa Pembuatan Website Bisnis | Vanaila',
-      description: `Desain dan pembuatan website bisnis mulai ${priceInMillions.id(servicePricesMillion['service-website-development'])}. Cepat dibuka, siap untuk Google, dengan harga pasti sebelum mulai. Kodenya milik Anda.`
+      title: 'Jasa Pembuatan Website Bisnis di Bogor | Vanaila',
+      description: `Desain dan pembuatan website bisnis mulai ${priceInMillions.id(servicePricesMillion['service-website-development'])}. Dari Bogor untuk seluruh Indonesia. Cepat dibuka, siap untuk Google, harga pasti sebelum mulai.`
     },
     noun: 'website',
     message: 'Halo Vanaila, saya mau penawaran untuk website bisnis.',

@@ -1,10 +1,13 @@
+import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 
 import { Closing, Corners } from '@/components/brand';
+import { blogCopy } from '@/content/blog';
 import type { BlogPost } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { useCopy } from '@/i18n/pageCopy';
 
-import { AnswerPicker, WhatsAppAction, type AnswerOption } from './AskOnWhatsApp';
+import { AnswerPicker, WhatsAppAction } from './AskOnWhatsApp';
 import {
   hasRealCover,
   ListPages,
@@ -28,17 +31,10 @@ type BlogPageViewProps = {
   pageSize?: number;
 };
 
-const questions: AnswerOption[] = [
-  { label: 'What a website should cost', message: 'Hi Vanaila, I have a question: what should a website cost?' },
-  { label: 'How to leave spreadsheets', message: 'Hi Vanaila, I have a question: how do we move our work out of spreadsheets?' },
-  { label: 'How to test job candidates', message: 'Hi Vanaila, I have a question: how do we test job candidates?' },
-  { label: 'How to stop losing leads', message: 'Hi Vanaila, I have a question: how do we stop losing leads?' },
-  { label: 'Something else', message: 'Hi Vanaila, I have a question about my business.' }
-];
-
 function FeaturedPost({ post }: { post: BlogPost }) {
   const picture = hasRealCover(post.coverImage);
-  const minutes = readingMinutes(post.content);
+  const t = useCopy(blogCopy).list;
+  const locale = useLocale();
   return (
     <Link
       href={`/blog/${post.seo.slug}`}
@@ -52,9 +48,9 @@ function FeaturedPost({ post }: { post: BlogPost }) {
         <div className="b-col">
           <p className="b-lead wk-lead">{post.excerpt}</p>
           <span className="b-btn">
-            Read it in {minutes} {minutes === 1 ? 'minute' : 'minutes'}
+            {t.read(readingMinutes(post.content))}
           </span>
-          <span className="b-note">{[post.author, formatDateLabel(post.publishedAt || post.updatedAt)].filter(Boolean).join(', ')}</span>
+          <span className="b-note">{[post.author, formatDateLabel(post.publishedAt || post.updatedAt, locale)].filter(Boolean).join(', ')}</span>
         </div>
       </div>
     </Link>
@@ -62,6 +58,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 }
 
 export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: BlogPageViewProps) {
+  const t = useCopy(blogCopy);
   const filter = readFilter('/blog', query, activeTag, posts.map((post) => post.tags));
   const filtered = filter.tag !== 'all' || query.trim().length > 0;
   const matches = posts.filter((post) => matchesFilter(post.tags, [post.title, post.excerpt, post.author, ...post.tags].join(' '), filter));
@@ -76,13 +73,11 @@ export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: Bl
     <main className="pg-insights">
       <section className="b-hero b-hero--plain" data-tone="lilac" style={{ '--next': 'var(--b-paper)' } as CSSProperties}>
         <div className="b-hero__top in-top">
-          <h1 className="b-h1 b-h1--mid">Read this before you build.</h1>
+          <h1 className="b-h1 b-h1--mid">{t.list.title}</h1>
           <div className="in-find">
-            <p className="b-lead wk-lead">
-              Short, practical notes on websites and online content, so you know what to ask for before you pay for it.
-            </p>
-            <ListSearch filter={filter} label="Search posts" placeholder="Search by word or topic" />
-            <TopicFilter filter={filter} tagLists={posts.map((post) => post.tags)} allLabel="All posts" />
+            <p className="b-lead wk-lead">{t.list.lead}</p>
+            <ListSearch filter={filter} label={t.list.searchLabel} placeholder={t.list.searchExample} />
+            <TopicFilter filter={filter} tagLists={posts.map((post) => post.tags)} allLabel={t.list.allPosts} />
           </div>
         </div>
         <Corners />
@@ -91,9 +86,7 @@ export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: Bl
       <section className="b-sec b-stack wk-list" data-tone="paper" id="posts">
         {filtered ? (
           <p className="b-lead" aria-live="polite">
-            {matches.length} {matches.length === 1 ? 'post' : 'posts'}
-            {filter.tag !== 'all' ? ` in ${filter.tagLabel}` : ''}
-            {query.trim() ? ` for “${query.trim()}”` : ''}
+            {t.list.found(matches.length, filter.tag !== 'all' ? filter.tagLabel : '', query.trim())}
           </p>
         ) : null}
         {featured ? (
@@ -103,10 +96,11 @@ export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: Bl
           </>
         ) : (
           <NothingFound
-            title={filtered ? 'No post on that yet.' : 'The first post is on its way.'}
-            text="Send us the question instead. We'll answer it on WhatsApp."
-            cta="Send my question"
-            message={filtered ? `Hi Vanaila, I have a question about: ${query.trim() || filter.tagLabel}.` : questions[4].message}
+            title={filtered ? t.list.nothing : t.list.empty}
+            text={t.list.nothingText}
+            cta={t.list.send}
+            message={filtered ? t.list.askAbout(query.trim() || filter.tagLabel) : t.ask.options[4].message}
+            showAll={t.list.showAll}
             track="Insights empty search"
             allHref="/blog"
             filtered={filtered}
@@ -118,20 +112,18 @@ export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: Bl
       <section className="b-sec" data-tone="plum">
         <div className="b-two b-two--mid">
           <div className="b-col">
-            <h2 className="b-h2--big">What do you want answered?</h2>
-            <p className="b-lead wk-lead">
-              Pick a question or bring your own. You get a reply on WhatsApp, and your question may become the next post.
-            </p>
+            <h2 className="b-h2--big">{t.ask.title}</h2>
+            <p className="b-lead wk-lead">{t.ask.text}</p>
           </div>
-          <AnswerPicker question="I'd like to know" heading="h3" options={questions} cta="Send my question" track="Insights question" />
+          <AnswerPicker question={t.ask.question} heading="h3" options={t.ask.options} cta={t.list.send} track="Insights question" />
         </div>
       </section>
 
-      <Closing tone="mango" title="Done reading? Let us build it.">
-        <WhatsAppAction message="Hi Vanaila, I read your posts and I want a quote." track="Insights closing" className="b-btn b-btn--lg">
-          Ask for a quote
+      <Closing tone="mango" title={t.listClosing.title}>
+        <WhatsAppAction message={t.listClosing.message} track="Insights closing" className="b-btn b-btn--lg">
+          {t.quote}
         </WhatsAppAction>
-        <span>Fixed quote before any work starts.</span>
+        <span>{t.listClosing.note}</span>
       </Closing>
     </main>
   );

@@ -5,6 +5,14 @@ export const siteProfile = {
     mark: 'V',
     wordmark: 'vanaila.'
   },
+  /** Facts for search engines that the CMS settings do not hold. */
+  organization: {
+    legalName: 'PT Vanaila Digital Vision',
+    locality: 'Bogor',
+    region: 'West Java',
+    country: 'ID',
+    founder: { name: 'Aulia', url: '/about#founder' }
+  },
   navigation: {
     productsIndex: { href: '/products', label: 'All Products' },
     productLinks: [

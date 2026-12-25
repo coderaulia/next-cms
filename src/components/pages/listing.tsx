@@ -3,8 +3,10 @@ import type { ReactNode } from 'react';
 
 import type { Tone } from '@/components/brand';
 import { englishPagePrice, productPrices } from '@/config/offers';
+import { blogCopy } from '@/content/blog';
 import type { BlogPost, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { copyFor, useCopy } from '@/i18n/pageCopy';
 
 import { WhatsAppAction } from './AskOnWhatsApp';
 import { formatDateLabel } from './sectionContent';
@@ -114,6 +116,8 @@ export function ProjectGrid({ projects }: { projects: PortfolioProject[] }) {
 }
 
 export function PostGrid({ posts }: { posts: BlogPost[] }) {
+  const t = useCopy(blogCopy);
+  const locale = useLocale();
   return (
     <div className="wk-grid wk-grid--3">
       {withTones(posts).map(({ item, tone }) => (
@@ -129,7 +133,7 @@ export function PostGrid({ posts }: { posts: BlogPost[] }) {
             <h3 className="b-h3">{titleText(item.title)}</h3>
             <p className="wk-sum">{item.excerpt}</p>
             <p className="wk-meta">
-              {[formatDateLabel(item.publishedAt || item.updatedAt), `${readingMinutes(item.content)} min read`].filter(Boolean).join(', ')}
+              {[formatDateLabel(item.publishedAt || item.updatedAt, locale), t.minRead(readingMinutes(item.content))].filter(Boolean).join(', ')}
             </p>
           </div>
         </Link>
@@ -139,6 +143,12 @@ export function PostGrid({ posts }: { posts: BlogPost[] }) {
 }
 
 export type ListFilter = { path: '/portfolio' | '/blog'; query: string; tag: string; tagLabel: string };
+
+/** The portfolio is English only, so its controls stay English under /id. */
+function useListWords({ path }: Pick<ListFilter, 'path'>) {
+  const locale = useLocale();
+  return copyFor(blogCopy, path === '/blog' ? locale : 'en').list;
+}
 
 /** Reads the address parameters; the topic's label comes from the content, because the address holds it in lower case. */
 export function readFilter(path: ListFilter['path'], query: string, activeTag: string, tagLists: string[][]): ListFilter {
@@ -166,6 +176,7 @@ type TopicFilterProps = { filter: ListFilter; tagLists: string[][]; allLabel: st
 
 /** The most used topics as pills; the others, if any, behind "More topics". */
 export function TopicFilter({ filter, tagLists, allLabel }: TopicFilterProps) {
+  const t = useListWords(filter);
   const counts = new Map<string, { label: string; count: number }>();
   for (const tag of tagLists.flat().map((item) => item.trim()).filter(Boolean)) {
     const key = tag.toLowerCase();
@@ -192,13 +203,13 @@ export function TopicFilter({ filter, tagLists, allLabel }: TopicFilterProps) {
   );
 
   return (
-    <nav className="b-pills wk-topics" aria-label="Filter by topic">
+    <nav className="b-pills wk-topics" aria-label={t.topics}>
       {pill('all', allLabel)}
       {shown.map((topic) => pill(topic.key, topic.label))}
       {rest.length > 0 ? (
         // The key closes the menu after a topic is chosen.
         <details className="wk-more" key={`more-${filter.tag}`}>
-          <summary className="b-pill">More topics</summary>
+          <summary className="b-pill">{t.moreTopics}</summary>
           <div className="b-card" data-tone="white">
             {rest.map((topic) => pill(topic.key, topic.label))}
           </div>
@@ -212,12 +223,13 @@ type ListSearchProps = { filter: ListFilter; label: string; placeholder: string;
 
 /** Plain GET form, so search also works before scripts load. */
 export function ListSearch({ filter, label, placeholder, anchor }: ListSearchProps) {
+  const t = useListWords(filter);
   return (
     <form className="wk-search" role="search" method="get" action={anchor} key={filter.query}>
       {filter.tag !== 'all' ? <input type="hidden" name="tag" value={filter.tag} /> : null}
       <input className="b-input" type="search" name="q" defaultValue={filter.query} aria-label={label} placeholder={placeholder} />
       <button className="b-btn b-btn--sm" type="submit">
-        Search
+        {t.search}
       </button>
     </form>
   );
@@ -226,13 +238,14 @@ export function ListSearch({ filter, label, placeholder, anchor }: ListSearchPro
 type ListPagesProps = { filter: ListFilter; page: number; total: number; anchor: string };
 
 export function ListPages({ filter, page, total, anchor }: ListPagesProps) {
+  const t = useListWords(filter);
   if (total < 2) return null;
   const to = (target: number) => `${listUrl(filter, target)}${anchor}`;
   return (
-    <nav className="b-pills wk-pages" aria-label="Pages">
+    <nav className="b-pills wk-pages" aria-label={t.pages}>
       {page > 1 ? (
         <Link className="b-pill" href={to(page - 1)} rel="prev">
-          Previous
+          {t.previous}
         </Link>
       ) : null}
       {Array.from({ length: total }, (_, index) => index + 1).map((number) => (
@@ -240,7 +253,7 @@ export function ListPages({ filter, page, total, anchor }: ListPagesProps) {
           key={number}
           className="b-pill"
           href={to(number)}
-          aria-label={`Page ${number}`}
+          aria-label={t.page(number)}
           aria-current={number === page ? 'page' : undefined}
         >
           {number}
@@ -248,16 +261,16 @@ export function ListPages({ filter, page, total, anchor }: ListPagesProps) {
       ))}
       {page < total ? (
         <Link className="b-pill" href={to(page + 1)} rel="next">
-          Next
+          {t.next}
         </Link>
       ) : null}
     </nav>
   );
 }
 
-type NothingFoundProps = { title: string; text: string; cta: string; message: string; track: string; allHref: string; filtered: boolean };
+type NothingFoundProps = { title: string; text: string; cta: string; message: string; track: string; allHref: string; filtered: boolean; showAll?: string };
 
-export function NothingFound({ title, text, cta, message, track, allHref, filtered }: NothingFoundProps) {
+export function NothingFound({ title, text, cta, message, track, allHref, filtered, showAll = 'Show everything' }: NothingFoundProps) {
   return (
     <div className="b-card wk-empty" data-tone="white">
       <h3 className="b-h3">{title}</h3>
@@ -268,7 +281,7 @@ export function NothingFound({ title, text, cta, message, track, allHref, filter
         </WhatsAppAction>
         {filtered ? (
           <Link href={allHref} scroll={false} className="b-btn b-btn--line">
-            Show everything
+            {showAll}
           </Link>
         ) : null}
       </div>

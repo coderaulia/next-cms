@@ -69,6 +69,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       settings.seo.defaultMetaDescription ||
       'High-performance CMS starter with editable pages, blog, portfolio, and admin workflows.',
+    verification: {
+      google: settings.tracking.googleSiteVerification || undefined,
+      other: settings.tracking.bingSiteVerification ? { 'msvalidate.01': settings.tracking.bingSiteVerification } : undefined
+    },
     icons: icon
       ? {
         icon,

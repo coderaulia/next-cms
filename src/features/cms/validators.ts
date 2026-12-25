@@ -15,6 +15,7 @@ import type {
   SiteSettings
 } from './types';
 import { isServiceDetailPageId } from './servicePages';
+import { asTrackingSettings } from './tracking';
 import { asBoolean, asString, isObject } from '@/lib/utils';
 
 const PAGE_IDS: PageId[] = [
@@ -641,6 +642,7 @@ export function validateSiteSettings(payload: unknown): SiteSettings | null {
   const permalinks = isObject(payload.permalinks) ? payload.permalinks : {};
   const seo = isObject(payload.seo) ? payload.seo : {};
   const sitemap = isObject(payload.sitemap) ? payload.sitemap : {};
+  const tracking = isObject(payload.tracking) ? payload.tracking : {};
 
   const siteName = asString(general.siteName) || asString(payload.siteName);
   const baseUrl = asSafeBaseUrl(general.baseUrl) || asSafeBaseUrl(payload.baseUrl);
@@ -758,6 +760,7 @@ export function validateSiteSettings(payload: unknown): SiteSettings | null {
       defaultOgImage,
       defaultNoIndex: asBoolean(seo.defaultNoIndex)
     },
+    tracking: asTrackingSettings(tracking),
     sitemap: {
       enabled: asBoolean(sitemap.enabled),
       includePages: asBoolean(sitemap.includePages),

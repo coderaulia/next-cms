@@ -81,6 +81,7 @@ export function normalizeSettings(input: unknown): SiteSettings {
   const media = isObject(source.media) ? source.media : {};
   const permalinks = isObject(source.permalinks) ? source.permalinks : {};
   const seo = isObject(source.seo) ? source.seo : {};
+  const tracking = isObject(source.tracking) ? source.tracking : {};
   const sitemap = isObject(source.sitemap) ? source.sitemap : {};
 
   const next: SiteSettings = {
@@ -114,6 +115,7 @@ export function normalizeSettings(input: unknown): SiteSettings {
     media: { ...defaults.media, ...media },
     permalinks: { ...defaults.permalinks, ...permalinks },
     seo: { ...defaults.seo, ...seo },
+    tracking: { ...defaults.tracking, ...tracking },
     sitemap: { ...defaults.sitemap, ...sitemap }
   } as SiteSettings;
 

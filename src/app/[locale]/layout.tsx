@@ -10,6 +10,7 @@ import { AppShell } from '@/components/AppShell';
 import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { siteProfile } from '@/config/site-profile';
 import { getPublishedPages, getSiteSettings } from '@/features/cms/publicApi';
+import { organizationSchema } from '@/features/cms/structuredData';
 import { routing } from '@/i18n/routing';
 
 export function generateStaticParams() {
@@ -62,14 +63,6 @@ export default async function LocaleLayout({
     .map((id) => pageNavMap.get(id))
     .filter((item): item is { href: string; label: string } => Boolean(item));
 
-  const orgSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: settings.general.siteName,
-    url: settings.general.baseUrl,
-    logo: settings.branding.headerLogo
-  };
-
   const siteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -91,8 +84,8 @@ export default async function LocaleLayout({
       <Suspense fallback={null}>
         <AnalyticsTracker />
       </Suspense>
-      <SeoJsonLd data={[orgSchema, siteSchema]} nonce={nonce} />
-      <AppShell siteName={settings.general.siteName} navItems={navItems} settings={settings}>
+      <SeoJsonLd data={[organizationSchema(settings), siteSchema]} nonce={nonce} />
+      <AppShell siteName={settings.general.siteName} navItems={navItems} settings={settings} nonce={nonce}>
         {children}
       </AppShell>
     </>

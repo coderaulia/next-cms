@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { LegalPageLayout, LegalTable } from '@/components/pages/LegalPageLayout';
 import { getSiteSettings } from '@/features/cms/publicApi';
+import { usesGoogleTag } from '@/features/cms/tracking';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/data-collection' },
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default async function DataCollectionPage() {
   const settings = await getSiteSettings();
   const companyName = settings.contact?.companyName || 'PT Vanaila Digital Vision';
+  const google = usesGoogleTag(settings);
   const email = settings.contact?.emailValue || 'care@vanaila.com';
 
   return (
@@ -28,16 +30,29 @@ export default async function DataCollectionPage() {
           content: (
             <>
               <p>
-                We collect as little data as possible. We do not use third-party advertising
-                trackers, social media pixels, or behavioural profiling tools. What we collect
-                is either something you actively give us, or anonymised technical data that
+                We collect as little data as possible. We do not use social media pixels or
+                behavioural profiling tools
+                {google ? ', and we use one outside tool: Google’s tag, to measure our ads and visits' : ', and no third-party advertising trackers'}.
+                What we collect ourselves is either something you actively give us, or anonymised technical data that
                 helps us understand how our website performs.
               </p>
               <p>
-                <strong>No third-party tracking.</strong> No Google Analytics, no Facebook Pixel,
-                no Hotjar, no ad network cookies.
-                <br />
-                <strong>No tracking cookies.</strong> Our analytics do not use cookies; they use
+                {google ? (
+                  <>
+                    <strong>Google&apos;s tag.</strong> It tells Google which page you visit and whether
+                    you opened WhatsApp or sent a form, never what you typed. Google sets cookies only
+                    if you allow them.
+                    <br />
+                    <strong>Our own analytics.</strong> No cookies; they use
+                  </>
+                ) : (
+                  <>
+                    <strong>No third-party tracking.</strong> No Google Analytics, no Facebook Pixel,
+                    no Hotjar, no ad network cookies.
+                    <br />
+                    <strong>No tracking cookies.</strong> Our analytics do not use cookies; they use
+                  </>
+                )}{' '}
                 browser localStorage with a random identifier.
                 <br />
                 <strong>No data selling.</strong> Your information is never sold or shared with
@@ -155,6 +170,7 @@ export default async function DataCollectionPage() {
                     ['cms.analytics.visitorId', 'localStorage (persists across sessions)', 'Counts unique visitors — random UUID, cannot identify you personally'],
                     ['cms.analytics.sessionId', 'sessionStorage (erased on tab close)', 'Groups page views within a single visit'],
                     ['cms.analytics.tracked.*', 'sessionStorage', 'Prevents counting the same page twice in one session'],
+                    ...(google ? [['cms.google.consent', 'localStorage', 'Remembers whether you allowed Google cookies']] : [])
                   ].map(([key, storage, purpose]) => (
                     <tr key={key}>
                       <td>{key}</td>

@@ -9,13 +9,17 @@ import { PartnershipPageView } from '@/components/pages/PartnershipPageView';
 import { ProductHrisPageView } from '@/components/pages/ProductHrisPageView';
 import { ServiceDetailPageView } from '@/components/pages/ServiceDetailPageView';
 import { ServicePageView } from '@/components/pages/ServicePageView';
+import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { customPageRegistry } from '@/config/custom-pages';
 import { pricesToDollars } from '@/config/offers';
-import { isReservedPublicSlug, isServiceDetailPageId } from '@/config/site-profile';
+import { isReservedPublicSlug, isServiceDetailPageId, type ServiceDetailPageId } from '@/config/site-profile';
 import { localizeServicePage } from '@/content/localizeServicePage';
 import { servicePagesId } from '@/content/servicePagesId';
+import { demoVideos, ownVideos } from '@/config/videos';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
 import { buildMetadata, withLanguages } from '@/features/cms/seo';
+import { serviceSchemas, videoSchemas } from '@/features/cms/structuredData';
+import type { LandingPage } from '@/features/cms/types';
 import {
   getPreviewPageBySlug,
   getPreviewPortfolioProjects,
@@ -38,6 +42,15 @@ export async function generateStaticParams() {
     }));
 }
 
+/** The search title and description of a service page: English from the CMS, with dollar prices; Indonesian from the code. */
+function serviceSeo(page: LandingPage, id: ServiceDetailPageId, locale: string) {
+  if (locale === 'id') {
+    const { title, description } = servicePagesId[id].seo;
+    return { ...page.seo, metaTitle: title, metaDescription: description };
+  }
+  return { ...page.seo, metaDescription: pricesToDollars(page.seo.metaDescription, id) };
+}
+
 export async function generateMetadata({ params }: DynamicPageProps) {
   const { locale, slug } = await params;
   if (isReservedPublicSlug(slug)) return {};
@@ -48,8 +61,7 @@ export async function generateMetadata({ params }: DynamicPageProps) {
   ]);
   if (!page) return { title: 'Page not found' };
   if (isServiceDetailPageId(page.id)) {
-    const words = locale === 'id' ? servicePagesId[page.id].seo : null;
-    const seo = words ? { ...page.seo, metaTitle: words.title, metaDescription: words.description } : { ...page.seo, metaDescription: pricesToDollars(page.seo.metaDescription, page.id) };
+    const seo = serviceSeo(page, page.id, locale);
     return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
   }
   return buildMetadata(settings, page.seo, page.title, pricesToDollars(page.seo.metaDescription));
@@ -108,9 +120,20 @@ export default async function DynamicLandingPage({ params }: DynamicPageProps) {
   }
   if (isServiceDetailPageId(page.id)) {
     const portfolioProjects = await (isPreview ? getPreviewPortfolioProjects() : getPublishedPortfolioProjects());
+    const { metaTitle, metaDescription } = serviceSeo(page, page.id, locale);
+    const schemas = [
+      ...serviceSchemas(settings, locale, {
+        pageId: page.id,
+        path: `/${page.seo.slug}`,
+        title: metaTitle || page.title,
+        description: metaDescription
+      }),
+      ...(page.id === 'service-marketing-videos' ? videoSchemas(settings, locale, [...demoVideos, ...ownVideos]) : [])
+    ];
     return (
       <>
         {previewBanner}
+        <SeoJsonLd data={schemas} />
         <ServiceDetailPageView
           {...localizeServicePage({ ...page, id: page.id }, locale)}
           pageId={page.id}

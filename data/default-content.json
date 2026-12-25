@@ -257,6 +257,14 @@
       "defaultOgImage": "https://placehold.co/1200x630/png",
       "defaultNoIndex": false
     },
+    "tracking": {
+      "googleAdsId": "",
+      "googleAdsWhatsappLabel": "",
+      "googleAdsFormLabel": "",
+      "googleAnalyticsId": "",
+      "googleSiteVerification": "",
+      "bingSiteVerification": ""
+    },
     "sitemap": {
       "enabled": true,
       "includePages": true,
@@ -277,8 +285,8 @@
       "navLabel": "Home",
       "published": true,
       "seo": {
-        "metaTitle": "Vanaila | HR, Hiring, CRM and Custom Software in Indonesia",
-        "metaDescription": "Ready-made software for hiring, HR, sales and training, plus websites, online shops and custom business tools. Clear starting prices from Bogor, Indonesia.",
+        "metaTitle": "Vanaila | Websites, Business Software, AI and Marketing Videos",
+        "metaDescription": "Websites, online shops, AI tools and marketing videos, plus ready-made software for hiring, HR and training. Clear starting prices. Based in Bogor, Indonesia.",
         "slug": "",
         "canonical": "",
         "socialImage": "https://placehold.co/1200x630/png",

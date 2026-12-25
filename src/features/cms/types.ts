@@ -379,6 +379,16 @@ export type SeoGlobalSettings = {
   defaultNoIndex: boolean;
 };
 
+/** Public ids that Google and Bing hand out. All are empty until the owner fills them in; nothing loads from Google before that. */
+export type TrackingSettings = {
+  googleAdsId: string;
+  googleAdsWhatsappLabel: string;
+  googleAdsFormLabel: string;
+  googleAnalyticsId: string;
+  googleSiteVerification: string;
+  bingSiteVerification: string;
+};
+
 export type SitemapSettings = {
   enabled: boolean;
   includePages: boolean;
@@ -398,6 +408,7 @@ export type SiteSettings = {
   discussion: DiscussionSettings;
   media: MediaSettings;
   permalinks: PermalinkSettings;
+  tracking: TrackingSettings;
   seo: SeoGlobalSettings;
   sitemap: SitemapSettings;
 

@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from 'react';
 
 import { Action, useWhatsApp } from '@/components/brand';
+import { blogCopy } from '@/content/blog';
+import { useCopy } from '@/i18n/pageCopy';
 
 type WhatsAppActionProps = { message: string; track: string; className?: string; children: ReactNode };
 
@@ -58,25 +60,26 @@ export function AnswerPicker({ question, heading: Heading, options, cta, track }
 
 /** Free question about a post; the visitor's text is added to the WhatsApp message. */
 export function PostQuestion({ postTitle }: { postTitle: string }) {
+  const t = useCopy(blogCopy).post;
   const [question, setQuestion] = useState('');
   const text = question.trim();
-  const intro = `Hi Vanaila, I read "${postTitle}"`;
+  const intro = t.questionIntro(postTitle);
 
   return (
     <div className="b-card wk-ask" data-tone="white">
       <label className="b-field">
-        <span>Your question</span>
+        <span>{t.questionLabel}</span>
         <textarea
           className="b-input"
           rows={4}
           maxLength={1000}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder="We sell catering packages. People visit the page but nobody asks for a price."
+          placeholder={t.questionExample}
         />
       </label>
-      <WhatsAppAction message={text ? `${intro}. ${text}` : `${intro} and I have a question.`} track="Insights post question">
-        Send it on WhatsApp
+      <WhatsAppAction message={text ? `${intro}. ${text}` : `${intro}${t.questionEmpty}`} track="Insights post question">
+        {t.sendWhatsApp}
       </WhatsAppAction>
     </div>
   );

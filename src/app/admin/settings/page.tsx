@@ -10,7 +10,8 @@ import { ContentRevisionPanel } from '@/components/admin/ContentRevisionPanel';
 import { GeneralLocaleFields } from '@/components/admin/GeneralLocaleFields';
 import { MediaPickerField } from '@/components/admin/MediaPickerField';
 import { NavigationLinksEditor } from '@/components/admin/NavigationLinksEditor';
-import type { Category, LandingPage, SiteSettings } from '@/features/cms/types';
+import { cleanTrackingValue } from '@/features/cms/tracking';
+import type { Category, LandingPage, SiteSettings, TrackingSettings } from '@/features/cms/types';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 type SettingsResponse = {
@@ -44,6 +45,7 @@ type SettingsTab =
   | 'media'
   | 'permalinks'
   | 'seo'
+  | 'tracking'
   | 'sitemap';
 
 type TabConfig = {
@@ -61,7 +63,47 @@ const tabs: TabConfig[] = [
   { id: 'media', label: 'Media', icon: MediaIcon, description: 'Upload constraints, image sizing, and storage' },
   { id: 'permalinks', label: 'Permalinks', icon: PermalinksIcon, description: 'URL structure, route slugs, and canonical format' },
   { id: 'seo', label: 'Meta Tags', icon: SeoIcon, description: 'Site-wide SEO, social graph, and verification' },
+  { id: 'tracking', label: 'Google & Bing', icon: SeoIcon, description: 'Search Console, Bing, Google Ads and Analytics' },
   { id: 'sitemap', label: 'Sitemaps', icon: SitemapIcon, description: 'XML sitemap settings, frequency, and indexing' }
+];
+
+const trackingFields: { key: keyof TrackingSettings; label: string; example: string; help: string }[] = [
+  {
+    key: 'googleSiteVerification',
+    label: 'Google Search Console code',
+    example: 'abc123…',
+    help: 'From Search Console, "HTML tag". Paste the code or the whole tag. Not needed if you verify by DNS.'
+  },
+  {
+    key: 'bingSiteVerification',
+    label: 'Bing Webmaster Tools code',
+    example: '0123456789ABCDEF0123456789ABCDEF',
+    help: 'From Bing, "HTML Meta Tag". Paste the code or the whole tag. Not needed if you import from Search Console.'
+  },
+  {
+    key: 'googleAdsId',
+    label: 'Google Ads tag ID',
+    example: 'AW-1234567890',
+    help: 'Once saved, public pages load Google’s tag and ask visitors about cookies.'
+  },
+  {
+    key: 'googleAnalyticsId',
+    label: 'Google Analytics ID (optional)',
+    example: 'G-ABC1234567',
+    help: 'From Analytics, Data streams.'
+  },
+  {
+    key: 'googleAdsWhatsappLabel',
+    label: 'Conversion label: WhatsApp click',
+    example: 'AbC-D_efG123',
+    help: 'The part after the slash in AW-…/label. Counts every click that opens WhatsApp.'
+  },
+  {
+    key: 'googleAdsFormLabel',
+    label: 'Conversion label: contact form',
+    example: 'AbC-D_efG123',
+    help: 'The part after the slash in AW-…/label. Counts every contact form that was sent.'
+  }
 ];
 
 function parseTab(value: string | null): SettingsTab {
@@ -1377,6 +1419,29 @@ function SettingsEditor() {
                 }
               />
             </label>
+          </div>
+        ) : null}
+
+        {activeTab === 'tracking' ? (
+          <div className="admin-grid-2">
+            {trackingFields.map(({ key, label, example, help }) => {
+              const value = settings.tracking[key];
+              const wrong = value.trim().length > 0 && !cleanTrackingValue(key, value);
+              return (
+                <label key={key}>
+                  {label}
+                  <input
+                    value={value}
+                    placeholder={example}
+                    aria-invalid={wrong}
+                    onChange={(event) =>
+                      setSettings({ ...settings, tracking: { ...settings.tracking, [key]: event.target.value } })
+                    }
+                  />
+                  <small className={wrong ? 'error' : 'muted'}>{wrong ? `This does not look right, so it will not be saved. Example: ${example}` : help}</small>
+                </label>
+              );
+            })}
           </div>
         ) : null}
 

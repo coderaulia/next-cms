@@ -1,17 +1,20 @@
 import type { MetadataRoute } from 'next';
 
 import { siteProfile } from '@/config/site-profile';
+import { hasIndonesianPost } from '@/content/postsId';
 import {
   getPublishedBlogPosts,
   getPublishedPages,
   getPublishedPortfolioProjects,
   getSiteSettings
 } from '@/features/cms/publicApi';
+import { buildCanonical } from '@/features/cms/seo';
+import type { SeoFields } from '@/features/cms/types';
 
 // Pages with an Indonesian version under /id. Product pages are known by their address: some also exist in the CMS.
 const { productsIndex, productLinks } = siteProfile.navigation;
 const translatedPageIds = new Set<string>(['home', 'about', 'service', 'contact', ...siteProfile.routing.serviceDetailPageIds]);
-const translatedPaths = new Set<string>([productsIndex.href, ...productLinks.map((product) => product.href)]);
+const translatedPaths = new Set<string>([productsIndex.href, '/blog', ...productLinks.map((product) => product.href)]);
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -20,7 +23,7 @@ function inEveryLanguage(baseUrl: string, path: string, translated: boolean, ent
   const en = `${baseUrl}${path}`;
   if (!translated) return [{ url: en, ...entry }];
   const id = `${baseUrl}/id${path}`;
-  const alternates = { languages: { en, id } };
+  const alternates = { languages: { en, id, 'x-default': en } };
   return [
     { url: en, ...entry, alternates },
     { url: id, ...entry, alternates }
@@ -54,8 +57,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return Number.isNaN(date.getTime()) ? undefined : date;
   };
 
+  // A page hidden from search engines, or whose main address is another page, does not belong here.
+  const isListed = (seo: SeoFields, path: string) =>
+    !seo.noIndex &&
+    buildCanonical(settings.baseUrl, path, seo.canonical).replace(/\/$/, '') ===
+      buildCanonical(settings.baseUrl, path).replace(/\/$/, '');
+
   const pageEntries: MetadataRoute.Sitemap = settings.sitemap.includePages
-    ? pages.flatMap((page) => {
+    ? pages.filter(({ seo }) => isListed(seo, seo.slug)).flatMap((page) => {
         const path = page.seo.slug ? `/${page.seo.slug}` : '';
         return inEveryLanguage(settings.baseUrl, path, translatedPageIds.has(page.id) || translatedPaths.has(path), {
           lastModified: toLastModified(page.updatedAt),
@@ -66,16 +75,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : [];
 
   const blogEntries: MetadataRoute.Sitemap = settings.sitemap.includePosts
-    ? posts.map((post) => ({
-        url: `${settings.baseUrl}/blog/${post.seo.slug}`,
-        lastModified: toLastModified(post.updatedAt),
-        changeFrequency: 'weekly',
-        priority: 0.6
-      }))
+    ? posts.filter(({ seo }) => isListed(seo, `blog/${seo.slug}`)).flatMap((post) =>
+        inEveryLanguage(settings.baseUrl, `/blog/${post.seo.slug}`, hasIndonesianPost(post.seo.slug), {
+          lastModified: toLastModified(post.updatedAt),
+          changeFrequency: 'weekly',
+          priority: 0.6
+        })
+      )
     : [];
 
   const portfolioEntries: MetadataRoute.Sitemap = settings.sitemap.includePortfolio
-    ? portfolioProjects.map((project) => ({
+    ? portfolioProjects.filter(({ seo }) => isListed(seo, `portfolio/${seo.slug}`)).map((project) => ({
         url: `${settings.baseUrl}/portfolio/${project.seo.slug}`,
         lastModified: toLastModified(project.updatedAt),
         changeFrequency: 'monthly',

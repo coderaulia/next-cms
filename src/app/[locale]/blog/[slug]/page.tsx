@@ -5,7 +5,9 @@ import { BlogPostView } from '@/components/pages/BlogPostView';
 import { PreviewModeBanner } from '@/components/PreviewModeBanner';
 import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
-import { buildCanonical, buildMetadata } from '@/features/cms/seo';
+import { hasIndonesianPost, localizePost, localizePosts } from '@/content/postsId';
+import { buildCanonical, buildMetadata, withLanguages } from '@/features/cms/seo';
+import { isoDate, postSchemas } from '@/features/cms/structuredData';
 import {
   getPreviewBlogPostBySlug,
   getPreviewBlogPosts,
@@ -15,7 +17,7 @@ import {
 } from '@/features/cms/publicApi';
 
 type BlogDetailPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export async function generateStaticParams() {
@@ -26,41 +28,44 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: BlogDetailPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const isPreview = (await draftMode()).isEnabled;
-  const [settings, post] = await Promise.all([
+  const [settings, source] = await Promise.all([
     getSiteSettings(),
     isPreview ? getPreviewBlogPostBySlug(slug) : getPublishedBlogPostBySlug(slug)
   ]);
-  if (!post) {
+  if (!source) {
     return {
       title: 'Not found'
     };
   }
-  return buildMetadata(
+  const post = localizePost(source, locale);
+  const seo = { ...post.seo, slug: `blog/${post.seo.slug}`, keywords: post.seo.keywords ?? post.tags };
+  const metadata = buildMetadata(
     settings,
-    { ...post.seo, slug: `blog/${post.seo.slug}`, keywords: post.seo.keywords ?? post.tags },
+    seo,
     post.title,
     post.excerpt,
     post.coverImage || undefined,
     {
-      publishedTime: post.publishedAt || undefined,
-      modifiedTime: post.updatedAt,
+      publishedTime: isoDate(post.publishedAt),
+      modifiedTime: isoDate(post.updatedAt),
       authors: post.author ? [post.author] : undefined,
       tags: post.tags.length > 0 ? post.tags : undefined
     }
   );
+  return hasIndonesianPost(post.seo.slug) ? withLanguages(metadata, settings, seo, locale) : metadata;
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const isPreview = (await draftMode()).isEnabled;
-  const [settings, post, allPosts] = await Promise.all([
+  const [settings, source, allPosts] = await Promise.all([
     getSiteSettings(),
     isPreview ? getPreviewBlogPostBySlug(slug) : getPublishedBlogPostBySlug(slug),
     isPreview ? getPreviewBlogPosts() : getPublishedBlogPosts()
   ]);
-  if (!post) {
+  if (!source) {
     const r = await getRedirectByFromPath(`/blog/${slug}`);
     if (r) {
       if (r.type === '301' || r.type === '308') permanentRedirect(r.toPath);
@@ -69,35 +74,20 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     notFound();
   }
 
-  const canonical = buildCanonical(settings.baseUrl, `blog/${post.seo.slug}`, post.seo.canonical);
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.excerpt,
-    image: post.seo.socialImage || post.coverImage || settings.defaultOgImage,
-    author: {
-      '@type': 'Person',
-      name: post.author
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: settings.organizationName,
-      logo: {
-        '@type': 'ImageObject',
-        url: settings.organizationLogo
-      }
-    },
-    mainEntityOfPage: canonical,
-    datePublished: post.publishedAt || post.updatedAt,
-    dateModified: post.updatedAt
-  };
+  const post = localizePost(source, locale);
+  const translated = locale === 'id' && hasIndonesianPost(slug);
+  const url = translated
+    ? new URL(`/id/blog/${slug}`, settings.baseUrl).toString()
+    : buildCanonical(settings.baseUrl, `blog/${slug}`, post.seo.canonical);
 
-  const related = allPosts
+  const related = localizePosts(allPosts, locale)
     .filter((row) => row.id !== post.id)
     .sort((a, b) => {
       const aScore = a.tags.some((tag) => post.tags.includes(tag)) ? 1 : 0;
       const bScore = b.tags.some((tag) => post.tags.includes(tag)) ? 1 : 0;
+      const aRead = translated && hasIndonesianPost(a.seo.slug) ? 1 : 0;
+      const bRead = translated && hasIndonesianPost(b.seo.slug) ? 1 : 0;
+      if (aRead !== bRead) return bRead - aRead;
       if (aScore !== bScore) return bScore - aScore;
       return a.updatedAt < b.updatedAt ? 1 : -1;
     })
@@ -106,7 +96,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   return (
     <>
       {isPreview ? <PreviewModeBanner path={`/blog/${slug}`} /> : null}
-      <SeoJsonLd data={jsonLd} />
+      <SeoJsonLd data={postSchemas(settings, locale, post, url, translated)} />
       <BlogPostView post={post} related={related} />
     </>
   );

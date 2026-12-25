@@ -6,6 +6,8 @@ import { PreviewModeBanner } from '@/components/PreviewModeBanner';
 import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
 import { buildCanonical, buildMetadata } from '@/features/cms/seo';
+import { hasSharePicture } from '@/features/cms/sharePictures';
+import { breadcrumbSchema, isoDate, placeNames } from '@/features/cms/structuredData';
 import {
   getPreviewPages,
   getPreviewPortfolioProjectBySlug,
@@ -74,16 +76,21 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
     '@type': 'CreativeWork',
     name: project.title,
     description: project.summary,
-    image: project.seo.socialImage || project.coverImage || settings.defaultOgImage,
+    image: [project.seo.socialImage, project.coverImage, settings.defaultOgImage].find(hasSharePicture),
     url: canonical,
-    datePublished: project.publishedAt || project.updatedAt,
-    dateModified: project.updatedAt,
+    datePublished: isoDate(project.publishedAt || project.updatedAt),
+    dateModified: isoDate(project.updatedAt),
     creator: {
       '@type': 'Organization',
       name: settings.organizationName
     },
     keywords: project.tags.join(', ')
   };
+
+  const breadcrumbs = breadcrumbSchema(settings, 'en', [
+    { name: placeNames('en').portfolio, path: '/portfolio' },
+    { name: project.title, path: `/portfolio/${project.seo.slug}` }
+  ]);
 
   const related = allProjects
     .filter((row) => row.id !== project.id)
@@ -115,7 +122,7 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
   return (
     <>
       {isPreview ? <PreviewModeBanner path={`/portfolio/${slug}`} /> : null}
-      <SeoJsonLd data={jsonLd} />
+      <SeoJsonLd data={[jsonLd, breadcrumbs]} />
       <PortfolioProjectView project={project} related={related} relatedServiceLink={relatedServiceLink} />
     </>
   );

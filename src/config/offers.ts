@@ -77,6 +77,12 @@ export const priceInMillions: { en: PriceWriter; id: PriceWriter } = {
 /** For pages that exist only in English: under /id the visitor still gets rupiah. */
 export const englishPagePrice = (locale: string): PriceWriter => (locale === 'id' ? rupiahInEnglish : priceInMillions.en);
 
+/** The same price for search engines: a plain number with its currency. */
+export function schemaPrice(amount: number, locale: string, service?: string) {
+  const price = locale === 'id' ? undefined : (service && serviceDollars[service]?.[amount]) || dollars[amount];
+  return price ? { price, priceCurrency: 'USD' } : { price: thousands(amount) * 1000, priceCurrency: 'IDR' };
+}
+
 const RUPIAH = /(?:IDR|Rp)\s*(?:(\d+(?:\.\d+)?)\s*(?:million|M)\b|(\d{1,3})(?:,000(?!,?\d)|k\b))/gi;
 
 /** Our own prices in a blog post are always written "from IDR …"; those become dollars. Other rupiah amounts in the story stay. */

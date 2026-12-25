@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import { LegalPageLayout } from '@/components/pages/LegalPageLayout';
+import { CookieChoiceButton } from '@/components/GoogleTag';
 import { getSiteSettings } from '@/features/cms/publicApi';
+import { usesGoogleTag } from '@/features/cms/tracking';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy-policy' },
@@ -15,6 +17,7 @@ export default async function PrivacyPolicyPage() {
   const settings = await getSiteSettings();
   const companyName = settings.contact?.companyName || 'PT Vanaila Digital Vision';
   const email = settings.contact?.emailValue || 'care@vanaila.com';
+  const google = usesGoogleTag(settings);
   const address = settings.contact?.addressLine1 || 'Bogor, Indonesia';
 
   return (
@@ -57,9 +60,19 @@ export default async function PrivacyPolicyPage() {
                 our self-hosted analytics system records the page URL visited, the HTTP referrer
                 (the page you came from), UTM campaign parameters (e.g., from email or ad links),
                 and a randomly generated visitor identifier stored in your browser&apos;s local
-                storage. No cookies are used for analytics. No data is sent to third-party analytics
-                platforms such as Google Analytics.
+                storage. Our own analytics system does not use cookies and sends nothing to others.
               </p>
+              {google ? (
+                <p>
+                  <strong>Google&apos;s tag</strong> — We also use Google&apos;s tag to see which ads
+                  and pages lead to a WhatsApp chat or a contact form. It sends Google the page you
+                  visit, technical data about your browser, and whether you opened WhatsApp or sent a
+                  form. It never sends what you typed. Google only stores cookies in your browser if
+                  you allow them.
+                </p>
+              ) : (
+                <p>No data is sent to third-party analytics platforms such as Google Analytics.</p>
+              )}
               <p>
                 <strong>Technical data</strong> — Our web server receives standard HTTP request
                 data including your IP address, browser type, operating system, and timestamp. This
@@ -136,11 +149,23 @@ export default async function PrivacyPolicyPage() {
           content: (
             <>
               <p>
-                Our website does <strong>not</strong> use tracking cookies. We do use the
+                {google ? (
+                  <>
+                    Google may set cookies for ad and visit measurement, but only after you allow
+                    them. Until then, and if you say no, Google receives limited measurements without
+                    cookies.
+                  </>
+                ) : (
+                  <>
+                    Our website does <strong>not</strong> use tracking cookies.
+                  </>
+                )}{' '}
+                We do use the
                 browser&apos;s <code>localStorage</code> to store a randomly generated visitor
                 identifier that helps us count unique visitors without identifying you personally.
                 This identifier cannot be used to re-identify you.
               </p>
+              {google ? <CookieChoiceButton /> : null}
               <p>
                 We may set a session cookie for administrative users who log in to the admin panel.
                 This cookie is strictly functional and is not used for tracking.
@@ -170,10 +195,18 @@ export default async function PrivacyPolicyPage() {
                   <strong>Hostinger / web host</strong> — server infrastructure for running the
                   website.
                 </li>
+                {google ? (
+                  <li>
+                    <strong>Google Ads and Google Analytics</strong> — measuring our ads and visits.
+                    Google handles this data under{' '}
+                    <a href="https://policies.google.com/technologies/partner-sites">its own privacy terms</a>.
+                  </li>
+                ) : null}
               </ul>
               <p>
-                We do not integrate Facebook Pixel, Google Analytics, Hotjar, Intercom, or any
-                advertising network trackers.
+                {google
+                  ? 'We do not use Facebook Pixel, Hotjar, or Intercom.'
+                  : 'We do not integrate Facebook Pixel, Google Analytics, Hotjar, Intercom, or any advertising network trackers.'}
               </p>
             </>
           )

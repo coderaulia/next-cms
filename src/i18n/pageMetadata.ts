@@ -18,6 +18,7 @@ export async function pageMetadata(
     title,
     description,
     alternates: { canonical: locale === 'id' ? languages.id : languages.en, languages },
-    openGraph: { title, description, images: [image] }
+    openGraph: { title, description, images: [image] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] }
   };
 }

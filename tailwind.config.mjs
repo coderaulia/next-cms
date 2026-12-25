@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 const config = {
-  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
+  // The admin has its own list (tailwind.admin.config.mjs), so public pages don't carry its classes.
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', '!./src/app/admin/**', '!./src/components/admin/**', '!./src/components/forms/**', '!./src/components/Admin*.tsx', '!./src/tests/**'],
   corePlugins: {
     preflight: false
   },

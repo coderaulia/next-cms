@@ -1,8 +1,12 @@
 import { BlogPageView } from '@/components/pages/BlogPageView';
-import { buildMetadata } from '@/features/cms/seo';
+import { blogCopy } from '@/content/blog';
+import { localizePosts } from '@/content/postsId';
+import { buildMetadata, withLanguages } from '@/features/cms/seo';
 import { getPublishedBlogPosts, getSiteSettings } from '@/features/cms/publicApi';
+import { copyFor } from '@/i18n/pageCopy';
 
 type BlogListPageProps = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     q?: string;
     /** Used by the SearchAction in the site's structured data. */
@@ -12,26 +16,24 @@ type BlogListPageProps = {
   }>;
 };
 
-export async function generateMetadata() {
-  const settings = await getSiteSettings();
-  return buildMetadata(
-    settings,
-    {
-      metaTitle: 'Insights: Web Development, SEO and Custom Software Notes',
-      metaDescription: 'Short, practical posts on web development, SEO, website performance and custom software, so you know what to ask for before you pay.',
-      slug: 'blog',
-      canonical: '',
-      socialImage: settings.defaultOgImage,
-      noIndex: false,
-      keywords: ['web development insights', 'technical seo', 'digital growth strategy', 'custom software']
-    },
-    'Insights: Web Development, SEO and Custom Software Notes',
-    'Short, practical posts on web development, SEO, website performance and custom software, so you know what to ask for before you pay.'
-  );
+export async function generateMetadata({ params }: Pick<BlogListPageProps, 'params'>) {
+  const [{ locale }, settings] = await Promise.all([params, getSiteSettings()]);
+  const { title, description } = copyFor(blogCopy, locale).seo;
+  const seo = {
+    metaTitle: title,
+    metaDescription: description,
+    slug: 'blog',
+    canonical: '',
+    socialImage: settings.defaultOgImage,
+    noIndex: false,
+    keywords: ['web development insights', 'technical seo', 'digital growth strategy', 'custom software']
+  };
+  return withLanguages(buildMetadata(settings, seo, title, description), settings, seo, locale);
 }
 
-export default async function BlogListPage({ searchParams }: BlogListPageProps) {
-  const [params, settings, posts] = await Promise.all([
+export default async function BlogListPage({ params: routeParams, searchParams }: BlogListPageProps) {
+  const [{ locale }, params, settings, posts] = await Promise.all([
+    routeParams,
     searchParams,
     getSiteSettings(),
     getPublishedBlogPosts()
@@ -44,7 +46,7 @@ export default async function BlogListPage({ searchParams }: BlogListPageProps) 
 
   return (
     <BlogPageView
-      posts={posts}
+      posts={localizePosts(posts, locale)}
       query={query}
       activeTag={activeTag}
       page={Number.isNaN(page) ? 1 : page}

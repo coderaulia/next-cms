@@ -2,6 +2,8 @@
 
 const VISITOR_ID_KEY = 'cms.analytics.visitorId';
 const SESSION_ID_KEY = 'cms.analytics.sessionId';
+/** Tells the page that a contact form was sent, so Google's tag can count it. */
+export const CONTACT_SENT_EVENT = 'cms:contact-sent';
 const TRACKED_PATH_PREFIX = 'cms.analytics.tracked.';
 
 function readOrCreateStorageValue(key: string) {
@@ -43,6 +45,8 @@ export function buildAnalyticsPayload(path: string) {
 }
 
 export async function trackClientAnalyticsEvent(eventType: 'cta_click' | 'contact_submit', label: string, path?: string) {
+  if (eventType === 'contact_submit') window.dispatchEvent(new Event(CONTACT_SENT_EVENT));
+
   const targetPath = path || window.location.pathname || '/';
   const payload = JSON.stringify({
     ...buildAnalyticsPayload(targetPath),

@@ -50,11 +50,11 @@ export function paragraphs(value: string) {
     .filter((row) => row.length > 0);
 }
 
-export function formatDateLabel(value: string | null) {
+export function formatDateLabel(value: string | null, locale = 'en') {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric'

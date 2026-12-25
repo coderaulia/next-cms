@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { hasSharePicture, ownSharePicture, sharePicture } from './sharePictures';
 import type { SeoFields, SiteSettings } from './types';
 
 const absoluteUrl = (baseUrl: string, candidate: string) => {
@@ -46,10 +47,14 @@ export function withLanguages(metadata: Metadata, site: SiteSettings, seo: SeoFi
   if (chosen.replace(/\/$/, '') !== en.replace(/\/$/, '')) return metadata;
   const id = absoluteUrl(site.general.baseUrl, `/id${path}`);
   const canonical = locale === 'id' ? id : en;
+  const picture = metadata.twitter?.images;
+  const ownPicture = Array.isArray(picture) && typeof picture[0] === 'string' && picture[0].startsWith('/og/');
+  const images = ownPicture ? { images: [sharePicture(seo.slug, locale)] } : {};
   return {
     ...metadata,
     alternates: { ...metadata.alternates, canonical, languages: { en, id, 'x-default': en } },
-    openGraph: { ...metadata.openGraph, url: canonical }
+    openGraph: { ...metadata.openGraph, url: canonical, ...images },
+    twitter: { ...metadata.twitter, ...images }
   };
 }
 
@@ -72,7 +77,10 @@ export function buildMetadata(
   const description =
     seo.metaDescription || fallbackDescription || site.seo.defaultMetaDescription || '';
   const canonical = buildCanonical(site.general.baseUrl, seo.slug, seo.canonical);
-  const ogImage = seo.socialImage || coverImage || site.seo.defaultOgImage;
+  // The page's own picture first; our drawn one replaces the grey placeholder.
+  const ogImage =
+    [seo.socialImage, coverImage, ownSharePicture(seo.slug) ? undefined : site.seo.defaultOgImage].find(hasSharePicture) ??
+    sharePicture(seo.slug);
   const keywords = Array.isArray(seo.keywords)
     ? seo.keywords
         .map((keyword) => keyword.trim())

@@ -18,6 +18,24 @@ function isNonLocalizedPath(pathname: string): boolean {
   );
 }
 
+// Google's tag (Ads and Analytics) needs these on public pages. It only loads when the owner has filled in an id.
+const googleScripts =
+  'https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com';
+const googleFrames = 'https://www.googletagmanager.com https://td.doubleclick.net';
+
+/** The site has one address: "www." goes to the bare domain, unless the site itself is set up on "www.". */
+function withoutWww(request: NextRequest) {
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '';
+  let main = '';
+  try {
+    main = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '').host;
+  } catch {
+    return null;
+  }
+  if (host.toLowerCase() !== `www.${main}`) return null;
+  return NextResponse.redirect(`https://${main}${request.nextUrl.pathname}${request.nextUrl.search}`, 301);
+}
+
 const contentSecurityPolicyBase = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -67,14 +85,23 @@ export function proxy(request: NextRequest) {
     return new NextResponse('Unsupported Content-Encoding', { status: 415 });
   }
 
+  const mainAddress = withoutWww(request);
+  if (mainAddress) return mainAddress;
+
+  const isPublicPage = !isNonLocalizedPath(pathname);
   const nonce = generateNonce();
   const csp = contentSecurityPolicyBase
+    .map((rule) => {
+      if (!isPublicPage) return rule;
+      if (rule.startsWith('script-src ')) return `${rule} ${googleScripts}`;
+      return rule.startsWith('frame-src ') ? `${rule} ${googleFrames}` : rule;
+    })
     .join('; ')
     .replace(/REPLACE_ME_NONCE/g, nonce);
 
   // Public pages go through next-intl routing; everything else passes through.
   // Security headers + CSRF below are applied to whichever response we return.
-  const response = isNonLocalizedPath(pathname) ? NextResponse.next() : intlMiddleware(request);
+  const response = isPublicPage ? intlMiddleware(request) : NextResponse.next();
 
   response.headers.set('Content-Security-Policy', csp);
   response.headers.set('x-nonce', nonce);
@@ -85,6 +112,11 @@ export function proxy(request: NextRequest) {
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   response.headers.set('Cross-Origin-Resource-Policy', 'same-site');
+
+  // The live templates show made-up businesses. Their page under /templates is what people should find.
+  if (pathname.startsWith('/templates-static/') && pathname.endsWith('.html')) {
+    response.headers.set('X-Robots-Tag', 'noindex');
+  }
 
   const csrfToken = request.cookies.get(CSRF_COOKIE_NAME)?.value;
   if (!csrfToken) {

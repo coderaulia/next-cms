@@ -137,6 +137,17 @@ The product pages keep both languages side by side in `src/content/<page>.ts` (`
 
 A database keeps its own page texts, so new ones in `data/default-content.json` do not reach an existing site by themselves. The admin does that in Data & Backup → Update website texts (`src/features/cms/siteCopy.ts`): preview, backup, then write. From the command line, `npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
 
+### Search engines and ads
+
+- `src/app/sitemap.ts` — every public address in both languages. Pages with `noIndex` or a canonical to another page are left out
+- `src/features/cms/structuredData.ts` — schema.org data (company, services, products, videos, posts). Company facts are in `organization` in `src/config/site-profile.ts`
+- `src/features/cms/sharePictures.ts` — the picture shown when a page is shared, `public/og/<name>-<locale>.jpg`, drawn by `node scripts/capture-share-pictures.mjs`. A picture set in the CMS wins
+- `src/content/postsId.ts` — Indonesian versions of blog posts, by the address of the English post; a post without one stays English under `/id`. Blog page words are in `src/content/blog.ts`
+- `src/features/cms/tracking.ts` + `src/components/GoogleTag.tsx` — Google Ads and Analytics, set in Admin → Settings → Google & Bing. Without an id nothing loads and no cookie question shows. With one, consent starts as denied, and WhatsApp clicks and sent forms count as conversions. The privacy pages change their wording by themselves
+- `src/proxy.ts` sends `www.` to the main address and keeps the demo pages in `/templates-static/` out of search results
+
+Admin styles are in `src/app/admin/admin.css` with their own `tailwind.admin.config.mjs`; public pages don't load them.
+
 ### Auth
 
 - Cookie-based sessions (`cms_admin_session`, httpOnly, 7-day TTL)
