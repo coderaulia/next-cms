@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { siteProfile } from '@/config/site-profile';
-import { hasIndonesianPost } from '@/content/postsId';
+import { hasIndonesianPost, isIndonesianPost } from '@/content/postsId';
 import {
   getPublishedBlogPosts,
   getPublishedPages,
@@ -75,13 +75,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : [];
 
   const blogEntries: MetadataRoute.Sitemap = settings.sitemap.includePosts
-    ? posts.filter(({ seo }) => isListed(seo, `blog/${seo.slug}`)).flatMap((post) =>
-        inEveryLanguage(settings.baseUrl, `/blog/${post.seo.slug}`, hasIndonesianPost(post.seo.slug), {
-          lastModified: toLastModified(post.updatedAt),
-          changeFrequency: 'weekly',
-          priority: 0.6
-        })
-      )
+    ? posts.flatMap((post) => {
+        const { seo } = post;
+        const entry = { lastModified: toLastModified(post.updatedAt), changeFrequency: 'weekly' as const, priority: 0.6 };
+        if (isIndonesianPost(post)) {
+          return isListed(seo, `id/blog/${seo.slug}`) ? [{ url: `${settings.baseUrl}/id/blog/${seo.slug}`, ...entry }] : [];
+        }
+        if (!isListed(seo, `blog/${seo.slug}`)) return [];
+        return inEveryLanguage(settings.baseUrl, `/blog/${seo.slug}`, hasIndonesianPost(seo.slug), entry);
+      })
     : [];
 
   const portfolioEntries: MetadataRoute.Sitemap = settings.sitemap.includePortfolio

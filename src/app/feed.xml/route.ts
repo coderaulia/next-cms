@@ -1,3 +1,4 @@
+import { localizePosts } from '@/content/postsId';
 import { getPublishedBlogPosts, getSiteSettings } from '@/features/cms/publicApi';
 
 export const revalidate = 3600;
@@ -12,7 +13,8 @@ function escapeXml(value: string) {
 }
 
 export async function GET() {
-  const [settings, posts] = await Promise.all([getSiteSettings(), getPublishedBlogPosts()]);
+  const [settings, allPosts] = await Promise.all([getSiteSettings(), getPublishedBlogPosts()]);
+  const posts = localizePosts(allPosts, 'en');
 
   const indexingBlocked = settings.reading.discourageSearchEngines || settings.seo.defaultNoIndex;
   if (indexingBlocked) {

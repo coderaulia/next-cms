@@ -5,7 +5,7 @@ import { BlogPostView } from '@/components/pages/BlogPostView';
 import { PreviewModeBanner } from '@/components/PreviewModeBanner';
 import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
-import { hasIndonesianPost, localizePost, localizePosts } from '@/content/postsId';
+import { hasIndonesianPost, isIndonesianPost, localizePost, localizePosts, readsInIndonesian } from '@/content/postsId';
 import { buildCanonical, buildMetadata, withLanguages } from '@/features/cms/seo';
 import { isoDate, postSchemas } from '@/features/cms/structuredData';
 import {
@@ -74,9 +74,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     notFound();
   }
 
+  if (locale !== 'id' && isIndonesianPost(source)) permanentRedirect(`/id/blog/${slug}`);
+
   const post = localizePost(source, locale);
-  const translated = locale === 'id' && hasIndonesianPost(slug);
-  const url = translated
+  const inIndonesian = locale === 'id' && readsInIndonesian(source);
+  const url = inIndonesian
     ? new URL(`/id/blog/${slug}`, settings.baseUrl).toString()
     : buildCanonical(settings.baseUrl, `blog/${slug}`, post.seo.canonical);
 
@@ -85,8 +87,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     .sort((a, b) => {
       const aScore = a.tags.some((tag) => post.tags.includes(tag)) ? 1 : 0;
       const bScore = b.tags.some((tag) => post.tags.includes(tag)) ? 1 : 0;
-      const aRead = translated && hasIndonesianPost(a.seo.slug) ? 1 : 0;
-      const bRead = translated && hasIndonesianPost(b.seo.slug) ? 1 : 0;
+      const aRead = inIndonesian && readsInIndonesian(a) ? 1 : 0;
+      const bRead = inIndonesian && readsInIndonesian(b) ? 1 : 0;
       if (aRead !== bRead) return bRead - aRead;
       if (aScore !== bScore) return bScore - aScore;
       return a.updatedAt < b.updatedAt ? 1 : -1;
@@ -96,7 +98,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   return (
     <>
       {isPreview ? <PreviewModeBanner path={`/blog/${slug}`} /> : null}
-      <SeoJsonLd data={postSchemas(settings, locale, post, url, translated)} />
+      <SeoJsonLd data={postSchemas(settings, locale, post, url, inIndonesian)} />
       <BlogPostView post={post} related={related} />
     </>
   );

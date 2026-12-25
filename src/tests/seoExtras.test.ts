@@ -73,8 +73,16 @@ describe('Indonesian posts', () => {
   it('come first for Indonesian readers and leave English readers alone', () => {
     expect(localizePosts(posts, 'id').map((item) => item.seo.slug)).toEqual(['local-seo-indonesia-starter-guide', 'english-only']);
     expect(localizePosts(posts, 'id')[0].title).toContain('SEO Lokal');
-    expect(localizePosts(posts, 'en')).toBe(posts);
+    expect(localizePosts(posts, 'en')).toEqual(posts);
     expect(hasIndonesianPost('constructor')).toBe(false);
+  });
+
+  it('written only in Indonesian stay out of the English list', () => {
+    const own = post('cara-daftar-nib');
+    own.seo = { ...own.seo, canonical: 'https://vanaila.com/id/blog/cara-daftar-nib' };
+    const all = [post('english-only'), own];
+    expect(localizePosts(all, 'en').map((item) => item.seo.slug)).toEqual(['english-only']);
+    expect(localizePosts(all, 'id').map((item) => item.seo.slug)).toEqual(['cara-daftar-nib', 'english-only']);
   });
 });
 
@@ -111,7 +119,8 @@ describe('sitemap', () => {
         post('english-only'),
         post('local-seo-indonesia-starter-guide'),
         { ...post('hidden'), seo: { ...post('hidden').seo, noIndex: true } },
-        { ...post('moved'), seo: { ...post('moved').seo, canonical: '/templates/moved' } }
+        { ...post('moved'), seo: { ...post('moved').seo, canonical: '/templates/moved' } },
+        { ...post('only-id'), seo: { ...post('only-id').seo, canonical: 'https://vanaila.com/id/blog/only-id' } }
       ],
       getPublishedPortfolioProjects: async () => []
     }));
@@ -122,6 +131,7 @@ describe('sitemap', () => {
     expect(urls).toContain('https://vanaila.com/id/blog');
     expect(urls).not.toContain('https://vanaila.com/id/blog/english-only');
     expect(urls.filter((url) => /hidden|moved/.test(url))).toEqual([]);
+    expect(urls.filter((url) => url.endsWith('/only-id'))).toEqual(['https://vanaila.com/id/blog/only-id']);
     for (const { href } of siteProfile.navigation.productLinks) expect(urls).toContain(`https://vanaila.com/id${href}`);
     vi.doUnmock('@/features/cms/publicApi');
   });
