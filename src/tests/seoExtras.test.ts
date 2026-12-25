@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -124,5 +124,14 @@ describe('sitemap', () => {
     expect(urls.filter((url) => /hidden|moved/.test(url))).toEqual([]);
     for (const { href } of siteProfile.navigation.productLinks) expect(urls).toContain(`https://vanaila.com/id${href}`);
     vi.doUnmock('@/features/cms/publicApi');
+  });
+});
+
+describe('demo websites', () => {
+  it('stay out of search results: the host serves these files itself, so the tag has to be inside', () => {
+    const folder = 'public/templates-static/';
+    for (const file of readdirSync(folder).filter((name) => name.endsWith('.html'))) {
+      expect(readFileSync(folder + file, 'utf8').includes('<meta name="robots" content="noindex">'), file).toBe(true);
+    }
   });
 });

@@ -144,7 +144,7 @@ A database keeps its own page texts, so new ones in `data/default-content.json` 
 - `src/features/cms/sharePictures.ts` — the picture shown when a page is shared, `public/og/<name>-<locale>.jpg`, drawn by `node scripts/capture-share-pictures.mjs`. A picture set in the CMS wins
 - `src/content/postsId.ts` — Indonesian versions of blog posts, by the address of the English post; a post without one stays English under `/id`. Blog page words are in `src/content/blog.ts`
 - `src/features/cms/tracking.ts` + `src/components/GoogleTag.tsx` — Google Ads and Analytics, set in Admin → Settings → Google & Bing. Without an id nothing loads and no cookie question shows. With one, consent starts as denied, and WhatsApp clicks and sent forms count as conversions. The privacy pages change their wording by themselves
-- `src/proxy.ts` sends `www.` to the main address and keeps the demo pages in `/templates-static/` out of search results
+- `src/proxy.ts` sends `www.` to the main address. Each demo page in `public/templates-static/` needs `<meta name="robots" content="noindex">`, because the host serves those files without the proxy
 
 Admin styles are in `src/app/admin/admin.css` with their own `tailwind.admin.config.mjs`; public pages don't load them.
 
