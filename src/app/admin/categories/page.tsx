@@ -259,18 +259,18 @@ function CategoriesManager() {
                       <td>
                         <strong className="text-slate-900">{category.name}</strong>
                       </td>
-                      <td>
+                      <td data-label="Slug">
                         <code className="text-[11px] font-mono bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
                           /{category.slug}
                         </code>
                       </td>
-                      <td className="text-slate-600 text-xs max-w-xs">
+                      <td data-label="Description" className="text-slate-600 text-xs max-w-xs">
                         <span className="line-clamp-2">{category.description || '—'}</span>
                       </td>
-                      <td className="text-slate-600 text-xs whitespace-nowrap">
+                      <td data-label="Updated" className="text-slate-600 text-xs whitespace-nowrap">
                         {new Date(category.updatedAt).toLocaleDateString()}
                       </td>
-                      <td className="text-right">
+                      <td data-actions="" className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"

@@ -683,7 +683,7 @@ function AnalyticsWidget({ data }: { data: DashboardSummary }) {
       {data.analytics.available ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {/* Quick numbers */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div className="admin-grid-2">
             <div style={{ padding: '12px', background: '#f8fafc', borderRadius: 12, border: '1px solid #e2e8f0' }}>
               <span className="admin-subtle" style={{ fontSize: '0.78rem' }}>Page views (30d)</span>
               <p style={{ margin: '4px 0 0', fontSize: '1.4rem', fontWeight: 700, color: '#4338ca' }}>

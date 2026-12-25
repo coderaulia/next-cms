@@ -601,22 +601,22 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
                           </code>
                         </div>
                       </td>
-                      <td className="text-slate-600 text-sm">{project.clientName || '—'}</td>
-                      <td className="text-slate-600 text-sm">{project.serviceType || '—'}</td>
-                      <td>
+                      <td data-label="Client" className="text-slate-600 text-sm">{project.clientName || '—'}</td>
+                      <td data-label="Service" className="text-slate-600 text-sm">{project.serviceType || '—'}</td>
+                      <td data-label="Status">
                         <span className={`admin-chip ${chipClass} inline-flex items-center gap-1.5`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />
                           {publicationLabel}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Featured">
                         <span className={`admin-chip ${project.featured ? 'admin-chip-success' : 'admin-chip-muted'} inline-flex items-center gap-1.5`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />
                           {project.featured ? 'featured' : 'standard'}
                         </span>
                       </td>
-                      <td className="text-slate-600 text-sm">{new Date(project.updatedAt).toLocaleDateString()}</td>
-                      <td className="text-right">
+                      <td data-label="Updated" className="text-slate-600 text-sm">{new Date(project.updatedAt).toLocaleDateString()}</td>
+                      <td data-actions="" className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <Link
                             href={`/admin/portfolio/${project.id}`}

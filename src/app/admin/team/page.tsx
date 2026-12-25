@@ -424,18 +424,18 @@ function TeamManager({ user }: TeamManagerProps) {
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Role">
                         <span className="admin-chip admin-chip-muted text-[10px] whitespace-nowrap">
                           {formatAdminRoleLabel(member.role)}
                         </span>
                       </td>
-                      <td className="text-slate-600 text-xs whitespace-nowrap">
+                      <td data-label="Last active" className="text-slate-600 text-xs whitespace-nowrap">
                         <div className="flex items-center gap-1 text-[11px]">
                           <Clock className="w-3 h-3 text-slate-400" />
                           <span>{member.lastLoginAt ? new Date(member.lastLoginAt).toLocaleDateString() : 'Never'}</span>
                         </div>
                       </td>
-                      <td className="text-right">
+                      <td data-actions="" className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"

@@ -53,5 +53,9 @@ describe('AdminPostsTable', () => {
     expect(screen.getByText('Post one')).toBeInTheDocument();
     expect(screen.getByText('Showing 11-11 of 11 posts')).toBeInTheDocument();
     expect(screen.getByText('Page 2 / 2')).toBeInTheDocument();
+
+    // On phones each row is a card, and the column names come from these labels.
+    const labels = [...document.querySelectorAll('tbody tr:first-child td[data-label]')].map((cell) => cell.getAttribute('data-label'));
+    expect(labels).toEqual(['Author', 'Categories', 'Date', 'Status', 'Views']);
   });
 });

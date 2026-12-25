@@ -264,20 +264,20 @@ function PagesList({ user }: PagesListProps) {
                       <strong className="text-slate-900">{page.navLabel}</strong>
                       <span className="admin-subtle text-xs">{page.title}</span>
                     </td>
-                    <td>
+                    <td data-label="Slug">
                       <code className="text-[11px] font-mono bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
                         /{page.seo.slug || page.id}
                       </code>
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span className={`admin-chip ${chipClass} inline-flex items-center gap-1.5`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />
                         {publicationLabel}
                       </span>
                     </td>
-                    <td className="text-slate-600 text-sm">{new Date(page.updatedAt).toLocaleDateString()}</td>
-                    <td className="text-slate-600 text-sm">{(viewCounts[page.id === 'home' ? '/' : `/${page.seo.slug || page.id}`] ?? 0).toLocaleString() || '—'}</td>
-                    <td className="text-right">
+                    <td data-label="Updated" className="text-slate-600 text-sm">{new Date(page.updatedAt).toLocaleDateString()}</td>
+                    <td data-label="Views" className="text-slate-600 text-sm">{(viewCounts[page.id === 'home' ? '/' : `/${page.seo.slug || page.id}`] ?? 0).toLocaleString() || '—'}</td>
+                    <td data-actions="" className="text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           href={`/admin/pages/${page.id}`}

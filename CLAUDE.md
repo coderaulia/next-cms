@@ -146,7 +146,7 @@ A database keeps its own page texts, so new ones in `data/default-content.json` 
 - `src/features/cms/tracking.ts` + `src/components/GoogleTag.tsx` — Google Ads and Analytics, set in Admin → Settings → Google & Bing. Without an id nothing loads and no cookie question shows. With one, consent starts as denied, and WhatsApp clicks and sent forms count as conversions. The privacy pages change their wording by themselves
 - `src/proxy.ts` sends `www.` to the main address. Each demo page in `public/templates-static/` needs `<meta name="robots" content="noindex">`, because the host serves those files without the proxy
 
-Admin styles are in `src/app/admin/admin.css` with their own `tailwind.admin.config.mjs`; public pages don't load them.
+Admin styles are in `src/app/admin/admin.css` with their own `tailwind.admin.config.mjs`; public pages don't load them. Below 900px admin tables turn into cards: give each `td` a `data-label` with its column name (`data-actions` for the buttons), and none for the title cell.
 
 ### Auth
 
