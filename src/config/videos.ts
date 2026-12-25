@@ -2,11 +2,11 @@ import { defineCopy } from '@/i18n/pageCopy';
 
 type VideoKind = 'promo' | 'education' | 'explainer';
 type Both = { en: string; id: string };
-type VideoSample = { brand: string; kind: VideoKind; seconds: number; demo: boolean; title: Both; style?: Both };
+type VideoSample = { brand: string; kind: VideoKind; seconds: number; demo: boolean; title: Both; style?: Both; english?: boolean };
 
 /**
  * The sample videos on the marketing videos page. Each one is public/videos/<slug>.mp4 with a cover <slug>.jpg.
- * The videos themselves are in Indonesian. `style` names the look of a video, since no two share one. `demo` marks a brand we made up: it must always be labelled as one.
+ * The videos themselves are in Indonesian, except the ones marked `english`, which the English home page shows. `style` names the look of a video, since no two share one. `demo` marks a brand we made up: it must always be labelled as one.
  */
 export const videoSamples = {
   'kopi-rentak': { brand: 'Kopi Rentak', kind: 'education', seconds: 30, demo: true, title: { en: 'Why is my coffee bitter?', id: 'Kopimu pahit?' } },
@@ -16,14 +16,23 @@ export const videoSamples = {
   'check-the-sender': { brand: 'Vanaila', kind: 'education', seconds: 41, demo: false, title: { en: 'Which email is the real one?', id: 'Mana email yang asli?' }, style: { en: 'Newspaper', id: 'Koran' } },
   'choosing-applicants': { brand: 'Vanaila', kind: 'education', seconds: 43, demo: false, title: { en: 'Three applicants. Pick one.', id: 'Tiga pelamar. Pilih satu.' }, style: { en: 'Retro game', id: 'Game retro' } },
   'teach-once': { brand: 'Vanaila', kind: 'explainer', seconds: 41, demo: false, title: { en: 'Record it once.', id: 'Rekam sekali.' }, style: { en: '70s cassette', id: 'Kaset tahun 70-an' } },
-  'late-night-chat': { brand: 'Vanaila', kind: 'explainer', seconds: 30, demo: false, title: { en: 'A customer asks at 23.47.', id: 'Pembeli bertanya jam 23.47.' }, style: { en: 'Night street', id: 'Jalanan malam' } }
+  'late-night-chat': { brand: 'Vanaila', kind: 'explainer', seconds: 30, demo: false, title: { en: 'A customer asks at 23.47.', id: 'Pembeli bertanya jam 23.47.' }, style: { en: 'Night street', id: 'Jalanan malam' } },
+  'shop-at-night': { brand: 'Vanaila', kind: 'explainer', seconds: 30, demo: false, english: true, title: { en: 'A customer asks at 23:47.', id: 'Pembeli bertanya jam 23.47.' }, style: { en: 'Night street', id: 'Jalanan malam' } },
+  'copy-paste': { brand: 'Vanaila', kind: 'education', seconds: 29, demo: false, english: true, title: { en: 'Copy. Paste. Repeat.', id: 'Salin. Tempel. Ulangi.' }, style: { en: 'Toy factory', id: 'Pabrik mainan' } },
+  'order-ready': { brand: 'Vanaila', kind: 'promo', seconds: 30, demo: false, english: true, title: { en: 'Is my order ready yet?', id: 'Pesananku sudah siap?' }, style: { en: 'Paper cut-out', id: 'Potongan kertas' } },
+  'name-taken': { brand: 'Vanaila', kind: 'education', seconds: 30, demo: false, english: true, title: { en: 'Is your business name taken?', id: 'Nama bisnismu sudah dipakai?' }, style: { en: 'Office forms', id: 'Formulir kantor' } }
 } as const satisfies Record<string, VideoSample>;
 
 export type VideoSlug = keyof typeof videoSamples;
 
 const slugs = Object.keys(videoSamples) as VideoSlug[];
 export const demoVideos = slugs.filter((slug) => videoSamples[slug].demo);
-export const ownVideos = slugs.filter((slug) => !videoSamples[slug].demo);
+export const ownVideos = slugs.filter((slug) => !videoSamples[slug].demo && !('english' in videoSamples[slug]));
+/** The four on the home page, in the language of the page. */
+export const homeVideos: Record<'en' | 'id', readonly VideoSlug[]> = {
+  en: ['shop-at-night', 'copy-paste', 'order-ready', 'name-taken'],
+  id: ['late-night-chat', 'marketplace-fees', 'choosing-applicants', 'teach-once']
+};
 
 export const videoFile = (slug: VideoSlug) => `/videos/${slug}.mp4`;
 export const videoCover = (slug: VideoSlug) => `/videos/${slug}.jpg`;

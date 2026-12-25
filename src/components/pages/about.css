@@ -15,6 +15,9 @@
 .b-site .pg-about .ab-qs button:hover{padding-left:10px}
 .b-site .pg-about .ab-qs button[aria-pressed=true]{background:var(--btn);color:var(--btn-fg);border-color:transparent;border-radius:16px;padding-left:20px;box-shadow:var(--b-press)}
 .pg-about .ab-answer{justify-content:center;min-height:340px}.pg-about .ab-answer .b-serif{font-size:clamp(56px,7vw,104px)}.b-site .pg-about .ab-answer .b-btn{margin-top:12px}
+.pg-about .ab-founder{display:block;margin-bottom:10px;font-size:clamp(64px,7.4vw,112px);line-height:.86}
+.pg-about .ab-path{gap:0}.pg-about .ab-path>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}.pg-about .ab-path>div:last-child{border-bottom:0}
+.pg-about .ab-path dt{font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.03em}.pg-about .ab-path dd{font-size:20px;line-height:1.35}
 .pg-about .ab-facts dt{flex:none}
 @media(max-width:1000px){.pg-about .ab-why{grid-template-columns:1fr 1fr}.pg-about .ab-why .b-col{grid-column:1/-1;padding-bottom:16px}.b-site .pg-about .ab-why .b-pic{min-height:320px}
 .pg-about .ab-tiles>a,.pg-about .ab-tiles>a:nth-child(n+5){grid-column:span 6;min-height:220px}.pg-about .ab-tiles>a:last-child{grid-column:1/-1;min-height:180px}.pg-about .ab-tiles>a:nth-child(odd){padding-left:var(--b-x)}

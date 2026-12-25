@@ -114,7 +114,7 @@ return NextResponse.json(result);
 
 ### Homepage block system
 
-`pagesTable.homeBlocks` stores a typed discriminated union: `hero | value_triplet | solutions_grid | why_split | logo_cloud | primary_cta`. The home page is rendered by `VanailaRedesignHome`, a custom component: `solutions_grid` feeds the services list, `why_split` shows as cards when enabled, `primary_cta` feeds the closing. The other block types are not shown. The product and problem copy lives in `messages/*.json` (`home`).
+`pagesTable.homeBlocks` stores a typed discriminated union: `hero | value_triplet | solutions_grid | why_split | logo_cloud | primary_cta`. The home page is rendered by `VanailaRedesignHome`, a custom component: `solutions_grid` feeds the services list, `why_split` shows as cards when enabled, `primary_cta` feeds the closing. The other block types are not shown. The product and problem copy lives in `messages/*.json` (`home`). Its eight problems follow the order of `problemLooks` in the component; the ones with a `card` picture also appear as products.
 
 ### Vanaila design system
 
@@ -126,7 +126,7 @@ Public pages use one brand kit. Read these before changing a public page:
 - `src/config/spotlight.ts` — the five featured templates and their copy (both languages), shown by `TemplateSpotlight` on home, service, website development and portfolio, and as one card on blog posts. Each needs a preview picture and a short clip in `public/templates-static/previews/<slug>.mp4`
 - `src/config/app-designs.ts` — the mobile app designs (template group "Mobile apps") shown as phones on the mobile app page. Each needs `public/templates-static/<slug>.html`, a preview picture and three screens in `public/templates-static/apps/` (open the design with `?shot=1..3` at 390 × 844)
 - `src/services/domainCheck.ts` — the domain check on the business email and website pages (`GET /api/domain-check?name=`). It asks the official registries over RDAP and never shows who owns a domain
-- `src/config/videos.ts` — the sample videos on `/marketing-videos` (files in `public/videos/`). Made-up brands must keep `demo: true`, which labels them
+- `src/config/videos.ts` — the sample videos on `/marketing-videos` (files in `public/videos/`). Made-up brands must keep `demo: true`, which labels them. `homeVideos` picks the four on the home page per language; English ones carry `english: true` and stay off the `/marketing-videos` grid
 - `src/config/template-asset.ts` — wrap every `/templates-static/...` address in `templateAsset()`; browsers cache those files for a week and this gives a changed file a new address
 - `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
 - `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links

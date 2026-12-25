@@ -94,6 +94,10 @@
         "value": "PT Vanaila Digital Vision"
       },
       {
+        "label": "Founder",
+        "value": "Aulia"
+      },
+      {
         "label": "Based in",
         "value": "Bogor, West Java, Indonesia"
       },
@@ -107,7 +111,27 @@
     "closingCta": "Chat on WhatsApp",
     "closingNote": "You get a reply within 24 business hours.",
     "metaTitle": "About Vanaila Digital | Software Company in Bogor",
-    "metaDescription": "Vanaila Digital is a software team in Bogor, Indonesia. We make our own products and build websites and custom software for small and growing businesses."
+    "metaDescription": "Vanaila Digital is a software team in Bogor, Indonesia. We make our own products and build websites and custom software for small and growing businesses.",
+    "founderName": "Aulia",
+    "founderRole": "Founder of Vanaila",
+    "founderHeading": "A developer who studied psychology and works in HR.",
+    "founderBody": "Hiring tests and HR software are easy to build badly. Vanaila's founder builds software and works in HR, so knows the work behind the form.",
+    "founderCta": "Ask Aulia on WhatsApp",
+    "founderMessage": "Hi Aulia, I have a question about Vanaila.",
+    "founderPath": [
+      {
+        "when": "2013",
+        "what": "Started building websites and software"
+      },
+      {
+        "when": "2016",
+        "what": "Studied psychology"
+      },
+      {
+        "when": "Now",
+        "what": "Works in HR while building Vanaila"
+      }
+    ]
   },
   "service": {
     "title": "What should we build for you?",
@@ -538,6 +562,22 @@
         "message": "Hi Vanaila, hiring takes us too long. I want to try Psikotest."
       },
       {
+        "label": "Customers can't find us online",
+        "product": "A new website",
+        "fix": "It says what you sell and brings the enquiry to your WhatsApp.",
+        "price": "From $350",
+        "cta": "See websites and prices",
+        "before": "Give customers somewhere to look.",
+        "after": "Pick a ready design or start from scratch. We put in your name, your words and your pictures.",
+        "ask": "What do you have now?",
+        "options": [
+          "Nothing yet",
+          "Only social media",
+          "An old website"
+        ],
+        "message": "Hi Vanaila, customers can't find us online. I want a website."
+      },
+      {
         "label": "I manage my team in spreadsheets",
         "product": "Vanaila HRIS",
         "fix": "Targets, reviews and HR letters live in one employee record.",
@@ -554,6 +594,22 @@
         "message": "Hi Vanaila, we run HR in spreadsheets. I want an HRIS demo."
       },
       {
+        "label": "We answer the same questions all day",
+        "product": "An AI assistant",
+        "fix": "It drafts the reply in your words. Your team checks it before it goes out.",
+        "price": "From $1,500 for one task",
+        "cta": "See what AI can take over",
+        "before": "Stop typing the same answer.",
+        "after": "AI sorts the messages and prepares replies in your format. Nothing is final until your team says yes.",
+        "ask": "What takes the most time?",
+        "options": [
+          "Customer messages",
+          "Follow-ups",
+          "Reports and notes"
+        ],
+        "message": "Hi Vanaila, we answer the same questions all day. I want to know if AI can help."
+      },
+      {
         "label": "Leads get lost before we reply",
         "product": "Flowraze",
         "fix": "Every lead lands in one pipeline, so you always know who to call next.",
@@ -568,6 +624,22 @@
           "More than 500"
         ],
         "message": "Hi Vanaila, we keep losing leads. Please tell me when Flowraze opens."
+      },
+      {
+        "label": "Our posts get scrolled past",
+        "product": "A short video",
+        "fix": "Up to 30 seconds, made for your brand, with script, animation and music.",
+        "price": "From $50 a video",
+        "cta": "See video examples",
+        "before": "Post something worth watching.",
+        "after": "You approve the script before we animate. When a video uses a number, we show where it comes from.",
+        "ask": "What should the video do?",
+        "options": [
+          "Launch something new",
+          "Promote an offer",
+          "Answer customer questions"
+        ],
+        "message": "Hi Vanaila, our posts get scrolled past. I want a marketing video."
       },
       {
         "label": "Training my people is messy",
@@ -648,6 +720,14 @@
       "greenretech": {
         "title": "Greenretech: wood pellets, ready for export.",
         "text": "An online shop for wood pellets, built for export inquiries."
+      },
+      "wei": {
+        "title": "WEI: targets and training needs in one HR system.",
+        "text": "A social commerce agency in Jakarta. We built the system its HR team uses to follow KPIs and plan training."
+      },
+      "briliamind": {
+        "title": "Briliamind: courses people can browse and join.",
+        "text": "A learning site with courses, mentors and certificates, built on Vanaila LMS."
       }
     },
     "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
@@ -657,7 +737,50 @@
     "closingCta": "Chat on WhatsApp",
     "closingNote": "A founder replies within 24 business hours.",
     "metaTitle": "Vanaila | HR, Hiring, CRM and Custom Software in Indonesia",
-    "metaDescription": "Ready-made software for hiring, HR, sales and training, plus websites, online shops and custom business tools. Clear starting prices from Bogor, Indonesia."
+    "metaDescription": "Ready-made software for hiring, HR, sales and training, plus websites, online shops and custom business tools. Clear starting prices from Bogor, Indonesia.",
+    "chatIn": "Is the blue shirt still available in L?",
+    "chatDraftLabel": "AI draft",
+    "chatDraft": "Yes, size L is still available. Would you like the link?",
+    "chatApprove": "Approve and send",
+    "chatEdit": "Edit",
+    "chatSample": "Sample conversation",
+    "videosHeading": "Videos people stop for.",
+    "videosBody": "We wrote, animated and scored all four. Press play.",
+    "videosCta": "See prices and more examples",
+    "stepsHeading": "You bring the problem. We do the rest.",
+    "steps": [
+      {
+        "title": "You tell us",
+        "text": "Describe it in your own words. A founder replies within 24 business hours."
+      },
+      {
+        "title": "We send one quote",
+        "text": "You see the scope and a fixed price before anything starts."
+      },
+      {
+        "title": "We build it, you own it",
+        "text": "We design, build and test it. For custom work, the code is yours."
+      }
+    ],
+    "faqHeading": "Before you write to us",
+    "faq": [
+      {
+        "q": "What if I don't know the technical words?",
+        "a": "You don't need them. Tell us what goes wrong in your day. We choose the technology and explain it plainly."
+      },
+      {
+        "q": "Will the price change halfway?",
+        "a": "No. Your quote is fixed before we start. If you want something extra, we quote it before anyone builds it."
+      },
+      {
+        "q": "Can we start small?",
+        "a": "Yes. A landing page starts at $350 and a small shop at $750. Add more when you need it."
+      },
+      {
+        "q": "What happens after launch?",
+        "a": "We maintain what we build, and we explain updates in plain language."
+      }
+    ]
   },
   "nav": {
     "main": "Main",

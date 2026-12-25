@@ -44,6 +44,7 @@ export function AboutPageView({ page }: AboutPageViewProps) {
   const questions = t.raw('questions') as Array<{ ask: string; head: string; text: string }>;
   const answer = questions[active];
   const facts = t.raw('facts') as Array<{ label: string; value: string }>;
+  const founderPath = t.raw('founderPath') as Array<{ when: string; what: string }>;
   // Without its own address in the CMS (or with the old default), the closing button opens WhatsApp.
   const closingHref = cta?.ctaHref && cta.ctaHref !== '/contact' ? cta.ctaHref : whatsApp(t('message'));
   const closing = (cta?.heading || t('closingTitle')).split('|');
@@ -110,6 +111,30 @@ export function AboutPageView({ page }: AboutPageViewProps) {
             loading="lazy"
             decoding="async"
           />
+        </div>
+      </section>
+
+      <section className="b-sec" data-tone="coral" id="founder">
+        <div className="b-two b-two--mid">
+          <div className="b-col">
+            <p>
+              <span className="b-serif ab-founder">{t('founderName')}</span>
+              <strong>{t('founderRole')}</strong>
+            </p>
+            <h2 className="b-h2">{t('founderHeading')}</h2>
+            <p className="b-lead">{t('founderBody')}</p>
+            <Action href={whatsApp(t('founderMessage'))} track="About founder">
+              {t('founderCta')}
+            </Action>
+          </div>
+          <dl className="b-card ab-path" data-tone="white">
+            {founderPath.map((step) => (
+              <div key={step.when}>
+                <dt>{step.when}</dt>
+                <dd>{step.what}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

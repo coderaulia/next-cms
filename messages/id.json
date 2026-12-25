@@ -94,6 +94,10 @@
         "value": "PT Vanaila Digital Vision"
       },
       {
+        "label": "Pendiri",
+        "value": "Aulia"
+      },
+      {
         "label": "Lokasi",
         "value": "Bogor, Jawa Barat"
       },
@@ -107,7 +111,27 @@
     "closingCta": "Chat WhatsApp",
     "closingNote": "Anda menerima balasan dalam 24 jam kerja.",
     "metaTitle": "Tentang Vanaila Digital | Perusahaan Software di Bogor",
-    "metaDescription": "Vanaila Digital adalah tim software di Bogor. Kami membuat produk sendiri serta website dan aplikasi khusus untuk usaha kecil dan yang sedang tumbuh."
+    "metaDescription": "Vanaila Digital adalah tim software di Bogor. Kami membuat produk sendiri serta website dan aplikasi khusus untuk usaha kecil dan yang sedang tumbuh.",
+    "founderName": "Aulia",
+    "founderRole": "Pendiri Vanaila",
+    "founderHeading": "Developer yang belajar psikologi dan bekerja di HR.",
+    "founderBody": "Tes rekrutmen dan software HR mudah dibuat asal jadi. Pendiri Vanaila membuat software sekaligus bekerja di HR, jadi paham pekerjaan di balik formulirnya.",
+    "founderCta": "Tanya Aulia di WhatsApp",
+    "founderMessage": "Halo Aulia, saya punya pertanyaan tentang Vanaila.",
+    "founderPath": [
+      {
+        "when": "2013",
+        "what": "Mulai membuat website dan software"
+      },
+      {
+        "when": "2016",
+        "what": "Kuliah psikologi"
+      },
+      {
+        "when": "Kini",
+        "what": "Bekerja di HR sambil membangun Vanaila"
+      }
+    ]
   },
   "service": {
     "title": "Apa yang perlu kami buatkan untuk Anda?",
@@ -525,7 +549,7 @@
         "label": "Rekrutmen terlalu lama",
         "product": "Psikotest",
         "fix": "Kirim satu link tes ke semua kandidat, lalu bandingkan hasilnya di satu papan rekrutmen.",
-        "price": "Mulai Rp99 ribu per bulan",
+        "price": "Mulai Rp99 ribu per bulan",
         "cta": "Coba Psikotest",
         "before": "Tak perlu baca CV dua kali.",
         "after": "21 tes siap pakai, skor otomatis, dan laporan yang bisa langsung diserahkan ke manajer.",
@@ -536,6 +560,22 @@
           "Lebih dari 50"
         ],
         "message": "Halo Vanaila, rekrutmen kami terlalu lama. Saya mau coba Psikotest."
+      },
+      {
+        "label": "Pelanggan sulit menemukan kami",
+        "product": "Website baru",
+        "fix": "Menjelaskan apa yang Anda jual dan mengarahkan pertanyaan ke WhatsApp Anda.",
+        "price": "Mulai Rp1,5 juta",
+        "cta": "Lihat website dan harga",
+        "before": "Beri pelanggan tempat untuk melihat.",
+        "after": "Pilih desain siap pakai atau mulai dari nol. Kami isi dengan nama, tulisan, dan foto Anda.",
+        "ask": "Apa yang Anda punya sekarang?",
+        "options": [
+          "Belum ada",
+          "Hanya media sosial",
+          "Website lama"
+        ],
+        "message": "Halo Vanaila, pelanggan sulit menemukan kami secara online. Saya mau buat website."
       },
       {
         "label": "Data tim masih di spreadsheet",
@@ -554,6 +594,22 @@
         "message": "Halo Vanaila, HR kami masih pakai spreadsheet. Saya mau demo HRIS."
       },
       {
+        "label": "Tiap hari menjawab pertanyaan yang sama",
+        "product": "Asisten AI",
+        "fix": "AI menyiapkan balasan dengan gaya bahasa Anda. Tim Anda memeriksanya sebelum dikirim.",
+        "price": "Mulai Rp7,5 juta untuk satu tugas",
+        "cta": "Lihat tugas untuk AI",
+        "before": "Tak perlu mengetik jawaban yang sama.",
+        "after": "AI memilah pesan dan menyiapkan balasan sesuai format Anda. Belum final sebelum tim Anda setuju.",
+        "ask": "Apa yang paling menyita waktu?",
+        "options": [
+          "Pesan pelanggan",
+          "Follow-up",
+          "Laporan dan catatan"
+        ],
+        "message": "Halo Vanaila, tiap hari kami menjawab pertanyaan yang sama. Saya mau tahu apakah AI bisa membantu."
+      },
+      {
         "label": "Calon pembeli hilang sebelum dibalas",
         "product": "Flowraze",
         "fix": "Semua calon pembeli masuk ke satu pipeline, jadi Anda tahu siapa yang harus dihubungi berikutnya.",
@@ -568,6 +624,22 @@
           "Lebih dari 500"
         ],
         "message": "Halo Vanaila, calon pembeli kami sering hilang. Tolong kabari saya saat Flowraze dibuka."
+      },
+      {
+        "label": "Konten kami cuma dilewati",
+        "product": "Video pendek",
+        "fix": "Sampai 30 detik, dibuat untuk brand Anda, lengkap dengan naskah, animasi, dan musik.",
+        "price": "Mulai Rp200 ribu per video",
+        "cta": "Lihat contoh video",
+        "before": "Posting yang layak ditonton.",
+        "after": "Anda menyetujui naskahnya sebelum kami animasikan. Kalau ada angka di video, kami tampilkan sumbernya.",
+        "ask": "Videonya untuk apa?",
+        "options": [
+          "Meluncurkan produk",
+          "Promo",
+          "Menjawab pertanyaan pelanggan"
+        ],
+        "message": "Halo Vanaila, konten kami cuma dilewati. Saya mau video marketing."
       },
       {
         "label": "Pelatihan tim berantakan",
@@ -648,6 +720,14 @@
       "greenretech": {
         "title": "Greenretech: wood pellet siap ekspor.",
         "text": "Toko online wood pellet, dibuat untuk permintaan ekspor."
+      },
+      "wei": {
+        "title": "WEI: target dan kebutuhan pelatihan di satu sistem HR.",
+        "text": "Agensi social commerce di Jakarta. Kami membangun sistem yang dipakai tim HR-nya untuk memantau KPI dan merencanakan pelatihan."
+      },
+      "briliamind": {
+        "title": "Briliamind: kursus yang mudah dicari dan diikuti.",
+        "text": "Situs belajar dengan kursus, mentor, dan sertifikat, dibangun dengan Vanaila LMS."
       }
     },
     "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",
@@ -657,7 +737,50 @@
     "closingCta": "Chat WhatsApp",
     "closingNote": "Pendiri kami membalas dalam 24 jam kerja.",
     "metaTitle": "Vanaila | Software HR, Rekrutmen, CRM & Website Bisnis",
-    "metaDescription": "Software siap pakai untuk rekrutmen, HR, penjualan, dan pelatihan, plus pembuatan website, toko online, dan aplikasi bisnis. Harga awal jelas."
+    "metaDescription": "Software siap pakai untuk rekrutmen, HR, penjualan, dan pelatihan, plus pembuatan website, toko online, dan aplikasi bisnis. Harga awal jelas.",
+    "chatIn": "Kemeja birunya masih ada ukuran L?",
+    "chatDraftLabel": "Draf AI",
+    "chatDraft": "Masih ada, Kak, ukuran L tersedia. Mau saya kirim link-nya?",
+    "chatApprove": "Setujui dan kirim",
+    "chatEdit": "Ubah",
+    "chatSample": "Contoh percakapan",
+    "videosHeading": "Video yang bikin orang berhenti scroll.",
+    "videosBody": "Naskah, animasi, dan musik keempatnya kami buat sendiri. Silakan putar.",
+    "videosCta": "Lihat harga dan contoh lain",
+    "stepsHeading": "Anda bawa masalahnya. Sisanya kami urus.",
+    "steps": [
+      {
+        "title": "Anda cerita",
+        "text": "Jelaskan dengan kata-kata Anda sendiri. Pendiri kami membalas dalam 24 jam kerja."
+      },
+      {
+        "title": "Kami kirim satu harga",
+        "text": "Anda melihat cakupan kerja dan harga pasti sebelum apa pun dimulai."
+      },
+      {
+        "title": "Kami bangun, Anda pemiliknya",
+        "text": "Kami rancang, bangun, dan uji. Untuk proyek khusus, kodenya milik Anda."
+      }
+    ],
+    "faqHeading": "Sebelum Anda menghubungi kami",
+    "faq": [
+      {
+        "q": "Bagaimana kalau saya tidak paham istilah teknis?",
+        "a": "Tidak masalah. Ceritakan saja kendala Anda sehari-hari. Kami yang memilih teknologinya dan menjelaskannya dengan bahasa sederhana."
+      },
+      {
+        "q": "Apakah harganya bisa berubah di tengah jalan?",
+        "a": "Tidak. Harganya pasti sebelum kami mulai. Kalau Anda ingin tambahan, kami hitung dulu sebelum dikerjakan."
+      },
+      {
+        "q": "Bisa mulai dari yang kecil?",
+        "a": "Bisa. Landing page mulai Rp1,5 juta dan toko kecil mulai Rp3,5 juta. Tambah lagi saat Anda membutuhkannya."
+      },
+      {
+        "q": "Bagaimana setelah diluncurkan?",
+        "a": "Kami merawat apa yang kami bangun, dan menjelaskan setiap pembaruan dengan bahasa biasa."
+      }
+    ]
   },
   "nav": {
     "main": "Utama",

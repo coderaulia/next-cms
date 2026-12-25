@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ownVideos, videoCover, videoFile, videosCopy, videoSamples, type VideoSlug } from '@/config/videos';
 import { useCopy } from '@/i18n/pageCopy';
 
+import './videos.css';
+
 /** Video covers that open a player. Nothing but the covers loads until someone presses one. */
 export function VideoCards({ slugs }: { slugs: readonly VideoSlug[] }) {
   const t = useCopy(videosCopy);

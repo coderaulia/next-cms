@@ -1,11 +1,12 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 
 import { Action, Closing, HeroCut, useWhatsApp, type Tone } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { priceInMillions, productLinks, servicePricesMillion } from '@/config/offers';
+import { homeVideos, videoCover } from '@/config/videos';
 import { withNewServices } from '@/config/site-profile';
 import type {
   LandingPage,
@@ -16,6 +17,7 @@ import type {
 } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 import { plainHeading } from '@/components/pages/sectionContent';
+import { VideoCards } from '@/components/pages/VideoSamples';
 
 import './home.css';
 
@@ -37,21 +39,33 @@ type ProblemCopy = {
   message: string;
 };
 
-type ProblemLook = { tone: Tone; image: string; bandImage: string; imagePosition: string; page: string; href?: string };
+type ProblemLook = {
+  tone: Tone;
+  /** A picture address, or one of the two drawn scenes. */
+  image: string | 'chat' | 'videos';
+  imagePosition?: string;
+  page: string;
+  href?: string;
+  /** Products also get a card in the products section, with this picture. */
+  card?: string;
+};
 
 // Same order as home.problems in messages/*.json. Without an href, the button opens WhatsApp with the problem written out.
 const problemLooks: ProblemLook[] = [
-  { tone: 'violet', image: '/psikotest/psikotest-saas.png', bandImage: '/psikotest/dashboard.png', imagePosition: 'top left', page: '/psikotest', href: productLinks.psikotest },
-  { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', bandImage: '/hris/hris-kpi-management.jpeg', imagePosition: 'top left', page: '/hris' },
-  { tone: 'mango', image: '/flowraze/dashboard.png', bandImage: '/flowraze/deals.png', imagePosition: 'top left', page: '/flowraze' },
-  { tone: 'sky', image: '/lms/lms-live.jpg', bandImage: '/lms/lms-live.jpg', imagePosition: 'top center', page: '/lms', href: productLinks.lms },
-  { tone: 'plum', image: '/portfolio/Greenretech.jpg', bandImage: '/portfolio/Greenretech.jpg', imagePosition: 'top center', page: '/service' }
+  { tone: 'violet', image: '/psikotest/psikotest-saas.png', page: '/psikotest', href: productLinks.psikotest, card: '/psikotest/dashboard.png' },
+  { tone: 'pink', image: '/templates-static/previews/bdo-clth.jpg', imagePosition: 'top center', page: '/website-development', href: '/website-development' },
+  { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', page: '/hris', card: '/hris/hris-kpi-management.jpeg' },
+  { tone: 'ink', image: 'chat', page: '/ai-for-business', href: '/ai-for-business' },
+  { tone: 'mango', image: '/flowraze/dashboard.png', page: '/flowraze', card: '/flowraze/deals.png' },
+  { tone: 'magenta', image: 'videos', page: '/marketing-videos', href: '/marketing-videos' },
+  { tone: 'sky', image: '/lms/lms-live.jpg', imagePosition: 'top center', page: '/lms', href: productLinks.lms, card: '/lms/lms-live.jpg' },
+  { tone: 'plum', image: '/portfolio/Greenretech.jpg', imagePosition: 'top center', page: '/service' }
 ];
 
-const freeLooks: Array<{ tone: Tone; image: string; href: string }> = [
-  { tone: 'pink', image: '/atelier/atelier-home.png', href: productLinks.studio },
-  { tone: 'ink', image: '/vanailachat/hero-mockup.png', href: productLinks.vanailachat },
-  { tone: 'magenta', image: '/muzikplayer/muzikplayer-hero.png', href: productLinks.muzikplayer }
+const freeLooks: Array<{ tone: Tone; href: string }> = [
+  { tone: 'pink', href: productLinks.studio },
+  { tone: 'ink', href: productLinks.vanailachat },
+  { tone: 'magenta', href: productLinks.muzikplayer }
 ];
 
 const servicePrices: Record<string, number> = {
@@ -66,7 +80,9 @@ const servicePrices: Record<string, number> = {
 
 const caseLooks = [
   { key: 'maza', slug: 'maza-adventure', image: '/portfolio/maza.jpg' },
-  { key: 'greenretech', slug: 'greenretech', image: '/portfolio/Greenretech.jpg' }
+  { key: 'wei', slug: 'hr-performance', image: '/portfolio/wei-hr-system.jpg' },
+  { key: 'greenretech', slug: 'greenretech', image: '/portfolio/Greenretech.jpg' },
+  { key: 'briliamind', slug: 'briliamind', image: '/lms/lms-live.jpg' }
 ] as const;
 
 function findBlock<T extends { type: string }>(page: LandingPage, type: T['type']): T | null {
@@ -89,6 +105,8 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
   const message = answer ? `${current.message} (${answer})` : current.message;
   const free = t.raw('free') as Array<{ name: string; line: string; cta: string }>;
   const serviceNames = t.raw('serviceNames') as Record<string, string>;
+  const steps = t.raw('steps') as Array<{ title: string; text: string }>;
+  const faq = t.raw('faq') as Array<{ q: string; a: string }>;
 
   // The CMS holds one language, so its texts lead on the English page and the translations lead elsewhere.
   const english = locale === 'en';
@@ -103,17 +121,58 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
     : Object.keys(servicePrices).map((href) => ({ href, name: serviceNames[href] }));
   const closingLines = plainHeading((english && cta?.heading) || t('closingTitle')).split(/(?<=[.!?])\s+/);
 
+  const videos = homeVideos[locale === 'id' ? 'id' : 'en'];
+
   const caseBySlug = (slug: string) => projects.some((project) => project.seo.slug === slug);
 
   const caseCard = ({ key, slug, image }: (typeof caseLooks)[number]) => (
-    <article className="b-col" key={slug}>
+    <article className="home-case" key={slug}>
       <img className="b-pic" src={image} alt="" loading="lazy" decoding="async" />
-      <h3 className="b-h4 home-case">
-        {caseBySlug(slug) ? <Link href={`/portfolio/${slug}`}>{t(`cases.${key}.title`)}</Link> : t(`cases.${key}.title`)}
-      </h3>
-      <p>{t(`cases.${key}.text`)}</p>
+      <div>
+        <h3 className="b-h4">
+          {caseBySlug(slug) ? <Link href={`/portfolio/${slug}`}>{t(`cases.${key}.title`)}</Link> : t(`cases.${key}.title`)}
+        </h3>
+        <p>{t(`cases.${key}.text`)}</p>
+      </div>
     </article>
   );
+
+  const heroPicture = () => {
+    if (current.image === 'chat') {
+      return (
+        <div className="b-screen home-chat">
+          <p className="home-chat__in">{t('chatIn')}</p>
+          <div className="home-chat__draft">
+            <strong>{t('chatDraftLabel')}</strong>
+            <p>{t('chatDraft')}</p>
+            <div aria-hidden="true">
+              <span>{t('chatApprove')}</span>
+              <span>{t('chatEdit')}</span>
+            </div>
+          </div>
+          <small>{t('chatSample')}</small>
+        </div>
+      );
+    }
+    if (current.image === 'videos') {
+      return (
+        <div className="b-screen home-covers" aria-hidden="true">
+          {videos.slice(0, 3).map((slug) => (
+            <img key={slug} src={videoCover(slug)} alt="" width={540} height={960} />
+          ))}
+        </div>
+      );
+    }
+    return (
+      <img
+        className="b-screen"
+        src={current.image}
+        alt={t('screenshot', { product: current.product })}
+        style={{ objectPosition: current.imagePosition }}
+        fetchPriority="high"
+      />
+    );
+  };
 
   return (
     <main>
@@ -146,13 +205,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
               {current.cta}
             </Action>
           </div>
-          <img
-            className="b-screen"
-            src={current.image}
-            alt={t('screenshot', { product: current.product })}
-            style={{ objectPosition: current.imagePosition }}
-            fetchPriority="high"
-          />
+          {heroPicture()}
         </div>
         <HeroCut />
       </section>
@@ -195,27 +248,44 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
         <div className="b-head">
           <h2 className="b-h2">{t('productsHeading')}</h2>
         </div>
-        <div>
-          {problems.slice(0, 4).map((product, index) => (
-            <article key={product.product} className={`b-band${index % 2 ? ' b-band--flip' : ''}`} data-tone={product.tone}>
-              <div className="b-tell">
-                <h3 className="b-h2--big">{product.product}</h3>
+        <div className="b-cols home-products" style={{ '--cols': 4 } as CSSProperties}>
+          {problems.map((product) =>
+            product.card ? (
+              <article key={product.product} data-tone={product.tone}>
+                <img src={product.card} alt={t('screenshot', { product: product.product })} loading="lazy" decoding="async" />
+                <h3 className="b-h3">{product.product}</h3>
                 <p>{product.fix}</p>
                 <strong className="b-price">{product.price}</strong>
-                <div className="b-btns">
-                  <Action href={product.href} track={`Home product: ${product.product}`}>
-                    {product.cta}
-                  </Action>
-                </div>
+                <Action href={product.href} track={`Home product: ${product.product}`} className="b-btn b-btn--sm">
+                  {product.cta}
+                </Action>
                 <Link className="b-link" href={product.page}>
                   {t('details', { product: product.product })}
                 </Link>
-              </div>
-              <div className="b-shot">
-                <img src={product.bandImage} alt={t('screenshot', { product: product.product })} loading="lazy" decoding="async" />
-              </div>
-            </article>
-          ))}
+              </article>
+            ) : null
+          )}
+        </div>
+      </section>
+
+      <section className="b-sec b-stack" id="work" data-tone="white">
+        <div className="b-head">
+          <h2 className="b-h2">{t('workHeading')}</h2>
+        </div>
+        <div className="home-work">
+          <figure className="b-quote" data-tone="pink">
+            <blockquote>“{t('quote')}”</blockquote>
+            <figcaption>
+              <strong>{t('quoteName')}</strong>
+              <span>{t('quoteRole')}</span>
+            </figcaption>
+          </figure>
+          {caseLooks.map(caseCard)}
+        </div>
+        <div>
+          <Link className="b-link" href="/portfolio">
+            {t('workAll')}
+          </Link>
         </div>
       </section>
 
@@ -242,7 +312,45 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
         </div>
       </section>
 
+      <section className="b-sec b-stack" data-tone="mango" id="videos">
+        <div className="b-two home-videos">
+          <h2 className="b-h2--big">{t('videosHeading')}</h2>
+          <div className="b-col">
+            <p className="b-lead">{t('videosBody')}</p>
+            <Action href="/marketing-videos" track="Home videos">
+              {t('videosCta')}
+            </Action>
+          </div>
+        </div>
+        <VideoCards slugs={videos} />
+      </section>
+
       <TemplateSpotlight place="Home" first="kantor-hukum" tone="ink" locale={locale} />
+
+      <section className="b-sec b-stack" data-tone="lilac" id="how">
+        <div className="b-head">
+          <h2 className="b-h2">{t('stepsHeading')}</h2>
+        </div>
+        <ol className="b-steps" style={{ '--cols': 3 } as CSSProperties}>
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3 className="b-h4">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="b-two home-faq">
+          <h3 className="b-h3">{t('faqHeading')}</h3>
+          <div className="b-faq">
+            {faq.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="b-sec b-sec--edge b-stack" id="free" data-tone="paper">
         <div className="b-head">
@@ -253,7 +361,6 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
             <article key={tool.name} data-tone={freeLooks[index].tone}>
               <h3 className="b-h3">{tool.name}</h3>
               <p>{tool.line}</p>
-              <img src={freeLooks[index].image} alt={t('screenshot', { product: tool.name })} loading="lazy" decoding="async" />
               <Action href={freeLooks[index].href} track={`Home free tool: ${tool.name}`} className="b-btn b-btn--sm">
                 {tool.cta}
               </Action>
@@ -279,30 +386,9 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
         </section>
       ) : null}
 
-      <section className="b-sec b-stack" id="work" data-tone="paper">
-        <div className="b-head">
-          <h2 className="b-h2">{t('workHeading')}</h2>
-        </div>
-        <div className="b-cards home-work">
-          {caseCard(caseLooks[0])}
-          <figure className="b-quote" data-tone="pink">
-            <blockquote>“{t('quote')}”</blockquote>
-            <figcaption>
-              <strong>{t('quoteName')}</strong>
-              <span>{t('quoteRole')}</span>
-            </figcaption>
-          </figure>
-          {caseCard(caseLooks[1])}
-        </div>
-        <div>
-          <Link className="b-link" href="/portfolio">
-            {t('workAll')}
-          </Link>
-        </div>
-      </section>
-
       <Closing
-        tone={current.tone}
+        // The footer below is dark, so the dark tone would run into it.
+        tone={current.tone === 'ink' ? 'violet' : current.tone}
         title={
           <>
             {closingLines.map((line) => (
