@@ -781,6 +781,14 @@
         "a": "Yes. A landing page starts at $350 and a small shop at $750. Add more when you need it."
       },
       {
+        "q": "How do I pay?",
+        "a": "Most clients pay by bank transfer or through a payment gateway. Tell us which one suits you."
+      },
+      {
+        "q": "Do you work with clients outside Indonesia?",
+        "a": "Yes. Tell us what you need on WhatsApp or by email, wherever you are. The prices on our English pages are in US dollars."
+      },
+      {
         "q": "What happens after launch?",
         "a": "We maintain what we build, and we explain updates in plain language."
       }
