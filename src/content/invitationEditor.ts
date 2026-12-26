@@ -64,7 +64,7 @@ export const editorCopy = defineCopy({
     },
     photos: {
       main: 'Main photo', mainHint: 'The large photo of the two of you. A standing (portrait) photo works best.',
-      gallery: 'Gallery', galleryHint: 'Choose several at once, or drag them here. Large photos are made smaller by themselves.',
+      gallery: 'Gallery', galleryHint: 'Choose several at once, or drag them here. Photos that are too large are made smaller by themselves.',
       choose: 'Choose photos', chooseOne: 'Choose photo', replace: 'Replace', busy: (n: number) => `Sending ${n} photo${n === 1 ? '' : 's'}…`,
       count: (used: number, all: number) => `${used} of ${all} photos used`,
       failed: (name: string) => `${name}: `, skipped: (n: number) => `${n} photo${n === 1 ? ' was' : 's were'} skipped: your package is full.`,
@@ -112,7 +112,7 @@ export const editorCopy = defineCopy({
     order: {
       heading: 'Choose your package', lead: 'One payment. You can fill in everything first and pay when you are happy with it.',
       popular: 'Recommended', months: (n: number | null) => (n === null ? 'Online for good' : `Online until ${n} month${n === 1 ? '' : 's'} after the wedding`),
-      photos: (n: number) => `${n} photos`, guests: (n: number | null) => (n === null ? 'Unlimited guests' : `Up to ${n} guests`),
+      photos: (n: number, mb: number) => `${n} photos, up to ${mb} MB each`, guests: (n: number | null) => (n === null ? 'Unlimited guests' : `Up to ${n} guests`),
       links: 'A locked link for every guest', wishes: 'Answers and wishes', door: 'Codes scanned at the door', noDoor: 'No codes at the door',
       missing: 'Still needed before you can order', problems: {
         names: 'Names of the couple', welcome: 'Greeting', event: 'Name, date and place of every event', map: 'A Google Maps or Waze link that works',
@@ -189,7 +189,7 @@ export const editorCopy = defineCopy({
     },
     photos: {
       main: 'Foto utama', mainHint: 'Foto besar Anda berdua. Paling bagus foto tegak.',
-      gallery: 'Galeri', galleryHint: 'Pilih beberapa sekaligus, atau seret ke sini. Foto besar otomatis dikecilkan.',
+      gallery: 'Galeri', galleryHint: 'Pilih beberapa sekaligus, atau seret ke sini. Foto yang terlalu besar otomatis dikecilkan.',
       choose: 'Pilih foto', chooseOne: 'Pilih foto', replace: 'Ganti', busy: (n: number) => `Mengirim ${n} foto…`,
       count: (used: number, all: number) => `${used} dari ${all} foto terpakai`,
       failed: (name: string) => `${name}: `, skipped: (n: number) => `${n} foto dilewati karena jatah paket penuh.`,
@@ -237,7 +237,7 @@ export const editorCopy = defineCopy({
     order: {
       heading: 'Pilih paket Anda', lead: 'Sekali bayar. Isi semuanya dulu, bayar setelah Anda puas dengan hasilnya.',
       popular: 'Paling disarankan', months: (n: number | null) => (n === null ? 'Online selamanya' : `Online sampai ${n} bulan setelah acara`),
-      photos: (n: number) => `${n} foto`, guests: (n: number | null) => (n === null ? 'Tamu tanpa batas' : `Sampai ${n} tamu`),
+      photos: (n: number, mb: number) => `${n} foto, maksimal ${String(mb).replace('.', ',')} MB per foto`, guests: (n: number | null) => (n === null ? 'Tamu tanpa batas' : `Sampai ${n} tamu`),
       links: 'Tautan terkunci untuk setiap tamu', wishes: 'Konfirmasi kehadiran dan ucapan', door: 'Pindai kode di pintu masuk', noDoor: 'Tanpa kode di pintu masuk',
       missing: 'Yang masih perlu diisi sebelum memesan', problems: {
         names: 'Nama kedua mempelai', welcome: 'Salam pembuka', event: 'Nama, tanggal, dan tempat setiap acara', map: 'Tautan Google Maps atau Waze yang benar',

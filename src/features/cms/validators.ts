@@ -570,7 +570,8 @@ export function validateContactSubmission(payload: unknown): ContactSubmission |
   const serviceCategory = validateServiceCategory(asString(payload.serviceCategory));
   const projectOverview = asString(payload.projectOverview).trim();
 
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  // Without the characters that would add fields to the mail the admin writes back.
+  const emailOk = /^[^\s@?&%#,;:<>"()\\/]+@[^\s@?&%#,;:<>"()\\/]+\.[^\s@?&%#,;:<>"()\\/]+$/.test(email);
   const lengthsOk =
     name.length <= contactSubmissionMaxLengths.name &&
     company.length <= contactSubmissionMaxLengths.company &&

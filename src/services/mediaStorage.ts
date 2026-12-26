@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
-import { dirname, extname, join, normalize, relative, resolve } from 'node:path';
+import { dirname, join, normalize, relative, resolve } from 'node:path';
 
 import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { createClient } from '@supabase/supabase-js';
@@ -34,7 +34,7 @@ const MIME_MAGIC: Record<string, MagicSignature[]> = {
   'image/png':  [{ offset: 0, bytes: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] }],
   'image/gif':  [{ offset: 0, bytes: [0x47, 0x49, 0x46, 0x38] }],
   'image/webp': [{ offset: 0, bytes: [0x52, 0x49, 0x46, 0x46] }],
-  'image/heic': [], // HEIC/HEIF uses a variable-length box format; skip magic check
+  'image/heic': [{ offset: 4, bytes: [0x66, 0x74, 0x79, 0x70] }], // 'ftyp' box at byte 4
   'video/mp4':  [{ offset: 4, bytes: [0x66, 0x74, 0x79, 0x70] }], // 'ftyp' box at byte 4
   'video/webm': [{ offset: 0, bytes: [0x1a, 0x45, 0xdf, 0xa3] }],
 };
@@ -54,12 +54,8 @@ function sanitizeFilename(value: string) {
   return safe || randomUUID();
 }
 
-function getExtFromMimeType(mimeType: string, fallbackName: string) {
-  const fromName = extname(fallbackName || '').toLowerCase();
-  if (fromName.length > 1) {
-    return fromName;
-  }
-
+/** Never the ending of the sent name: a file called .html could then be opened as a page. */
+function getExtFromMimeType(mimeType: string) {
   const map: Record<string, string> = {
     'image/jpeg': '.jpg',
     'image/jpg': '.jpg',
@@ -71,7 +67,7 @@ function getExtFromMimeType(mimeType: string, fallbackName: string) {
     'video/webm': '.webm'
   };
 
-  return map[mimeType] ?? FALLBACK_EXTENSION;
+  return map[mimeType.toLowerCase()] ?? FALLBACK_EXTENSION;
 }
 
 function isAllowedMimeType(file: File) {
@@ -81,7 +77,6 @@ function isAllowedMimeType(file: File) {
 function validateMagicBytes(buffer: Buffer, mimeType: string): boolean {
   const sigs = MIME_MAGIC[mimeType.toLowerCase()];
   if (sigs === undefined) return false;
-  if (sigs.length === 0) return true; // no magic signature defined (e.g. HEIC)
   return sigs.some(({ offset, bytes }) => {
     if (buffer.length < offset + bytes.length) return false;
     return bytes.every((b, i) => buffer[offset + i] === b);
@@ -169,7 +164,7 @@ function generateStorageKey(file: File) {
   const year = String(now.getFullYear());
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const base = sanitizeFilename(file.name || randomUUID());
-  const extension = getExtFromMimeType(file.type || '', file.name || '');
+  const extension = getExtFromMimeType(file.type || '');
   const id = randomUUID();
   const filename = `${base}-${id.slice(0, 6)}${extension}`;
   return `media/${year}/${month}/${filename}`;

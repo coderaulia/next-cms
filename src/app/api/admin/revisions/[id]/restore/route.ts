@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, logAdminAuditEvent } from '@/features/cms/adminAuth';
+import { hasAdminPermission } from '@/features/cms/adminPermissions';
 import { getContentRevision, restoreContentRevision } from '@/features/cms/contentRevisions';
 import { revalidatePublicCmsCache } from '@/features/cms/publicCache';
 import type { CmsRevisionEntityType } from '@/features/cms/types';
@@ -14,15 +15,20 @@ function requiredPermission(entityType: CmsRevisionEntityType) {
 }
 
 export async function POST(request: Request, { params }: RouteContext) {
+  // An old version can put a page online or take it offline.
+  const auth = await assertAdminPermission(request, 'content:publish');
+  if ('error' in auth) return auth.error;
+  const session = auth.session;
+
   const { id } = await params;
   const revision = await getContentRevision(id);
   if (!revision) {
     return NextResponse.json({ error: 'Revision not found.' }, { status: 404 });
   }
 
-  const auth = await assertAdminPermission(request, requiredPermission(revision.entityType));
-  if ('error' in auth) return auth.error;
-  const session = auth.session;
+  if (!hasAdminPermission(session.user.role, requiredPermission(revision.entityType))) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
 
   const restored = await restoreContentRevision(id, {
     userId: session.user.id,

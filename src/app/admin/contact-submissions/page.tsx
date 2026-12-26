@@ -199,7 +199,7 @@ function ContactSubmissionsManager() {
                       <strong className="text-slate-900">{submission.name}</strong>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <a
-                          href={`mailto:${submission.email}?subject=Re:%20Consultation%20Inquiry%20-%20Vanaila`}
+                          href={`mailto:${encodeURIComponent(submission.email)}?subject=Re:%20Consultation%20Inquiry%20-%20Vanaila`}
                           className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 hover:underline font-medium"
                           title="Click to email lead directly"
                         >

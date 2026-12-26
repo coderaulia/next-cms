@@ -5,7 +5,7 @@ import { deleteCustomer, isPasswordOf, registerCustomer, startSession } from '@/
 import { validateRegistration } from '@/features/invitations/validators';
 import { consentOf } from '@/features/privacy/request';
 import { saveLead } from '@/features/privacy/store';
-import { assertRateLimit } from '@/services/requestSecurity';
+import { countLogin } from '@/services/requestSecurity';
 
 /** Registers a customer and logs them in. */
 export async function POST(request: Request) {
@@ -24,7 +24,7 @@ export async function DELETE(request: Request) {
   const who = await whoIsAsking(request);
   if ('error' in who) return who.error;
   if (who.admin) return refuse('forbidden', 403);
-  if (await assertRateLimit(request, `invitation-login:${who.customer.email}`, 10, 900_000)) return refuse('slow', 429);
+  if (await countLogin(request, 'invitation-login-email', who.customer.email, 10, 900_000)) return refuse('slow', 429);
   const read = await readBody(request, 1024);
   if ('error' in read) return read.error;
   if (typeof read.body.password !== 'string' || !(await isPasswordOf(who.customer.id, read.body.password))) return refuse('password', 403);

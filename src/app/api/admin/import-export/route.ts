@@ -62,6 +62,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const authPerm = await assertAdminPermission(request, 'data:manage');
+  if ('error' in authPerm) return authPerm.error;
+  const permissionSession = authPerm.session;
+
   const body = (await request.json().catch(() => null)) as {
     collection?: string;
     mode?: CmsImportMode;
@@ -72,10 +76,6 @@ export async function POST(request: Request) {
   if (!collection) {
     return NextResponse.json({ error: 'Invalid collection.' }, { status: 400 });
   }
-
-  const authPerm = await assertAdminPermission(request, requiredPermission(collection));
-  if ('error' in authPerm) return authPerm.error;
-  const permissionSession = authPerm.session;
 
   try {
     const result = await importCmsJson(collection, body?.payload ?? null, parseMode(body?.mode));

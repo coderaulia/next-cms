@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto';
+
 import { NextResponse } from 'next/server';
-import { and, eq, gt, lt, sql } from 'drizzle-orm';
+import { inArray, lt, sql } from 'drizzle-orm';
 
 import { getDb } from '@/db/client';
 import { requestRateLimitsTable } from '@/db/schema';
@@ -129,110 +131,35 @@ export function assertCsrfToken(request: Request) {
   return null;
 }
 
-async function assertRateLimitInDatabase(
-  request: Request,
-  scope: string,
-  limit: number,
-  windowMs: number
-) {
-  const now = Date.now();
-  const key = `${scope}:${getClientIdentifier(request)}`;
-  const nowIso = new Date(now).toISOString();
-  const resetAtIso = new Date(now + windowMs).toISOString();
+type Counted = { count: number; resetAt: number };
 
-  const rows = await getDb()
-    .select()
-    .from(requestRateLimitsTable)
-    .where(eq(requestRateLimitsTable.key, key))
-    .limit(1);
-
-  const current = rows[0];
-
-  // Try to atomically increment if exists and not expired and count < limit
-  const updateResult = await getDb()
-    .update(requestRateLimitsTable)
-    .set({
-      count: sql`${requestRateLimitsTable.count} + 1`,
-      updatedAt: nowIso
-    })
-    .where(
-      and(
-        eq(requestRateLimitsTable.key, key),
-        lt(requestRateLimitsTable.count, limit),
-        gt(requestRateLimitsTable.resetAt, nowIso)
-      )
-    )
-    .returning({ count: requestRateLimitsTable.count });
-
-  if (updateResult.length > 0) {
-    // Successfully incremented
-    return null;
-  }
-
-  // Check if blocked
-  if (current && new Date(current.resetAt).getTime() > now && current.count >= limit) {
-    const retryAfter = Math.max(1, Math.ceil((new Date(current.resetAt).getTime() - now) / 1000));
-    return NextResponse.json(
-      { error: 'Too many requests. Please retry later.' },
-      {
-        status: 429,
-        headers: {
-          'Retry-After': String(retryAfter),
-          'Cache-Control': 'no-store'
-        }
-      }
-    );
-  }
-
-  // Insert or reset if not exists or expired
-  await getDb()
-    .insert(requestRateLimitsTable)
-    .values({
-      key,
-      count: 1,
-      resetAt: resetAtIso,
-      updatedAt: nowIso
-    })
+/** One statement, so that requests sent at the same moment are all counted. */
+async function countInDatabase(key: string, windowMs: number): Promise<Counted> {
+  const now = new Date();
+  const table = requestRateLimitsTable;
+  const expired = sql`${table.resetAt} <= ${now.toISOString()}::timestamptz`;
+  const [row] = await getDb()
+    .insert(table)
+    .values({ key, count: 1, resetAt: new Date(now.getTime() + windowMs).toISOString(), updatedAt: now.toISOString() })
     .onConflictDoUpdate({
-      target: requestRateLimitsTable.key,
+      target: table.key,
       set: {
-        count: 1,
-        resetAt: resetAtIso,
-        updatedAt: nowIso
+        count: sql`case when ${expired} then 1 else least(${table.count}, 1000000) + 1 end`,
+        resetAt: sql`case when ${expired} then excluded.reset_at else ${table.resetAt} end`,
+        updatedAt: now.toISOString()
       }
-    });
-
-  return null;
+    })
+    .returning({ count: table.count, resetAt: table.resetAt });
+  return { count: row.count, resetAt: new Date(row.resetAt).getTime() };
 }
 
-function assertRateLimitInMemory(request: Request, scope: string, limit: number, windowMs: number) {
+function countInMemory(key: string, windowMs: number): Counted {
   const store = getRateLimitStore();
   const now = Date.now();
-  const key = `${scope}:${getClientIdentifier(request)}`;
   const current = store.get(key);
-
-  if (!current || current.resetAt <= now) {
-    store.set(key, { count: 1, resetAt: now + windowMs });
-    return null;
-  }
-
-  if (current.count >= limit) {
-    const retryAfter = Math.max(1, Math.ceil((current.resetAt - now) / 1000));
-    return NextResponse.json(
-      { error: 'Too many requests. Please retry later.' },
-      {
-        status: 429,
-        headers: {
-          'Retry-After': String(retryAfter),
-          'Cache-Control': 'no-store'
-        }
-      }
-    );
-  }
-
-  current.count += 1;
-  store.set(key, current);
-  return null;
+  const next = current && current.resetAt > now ? { ...current, count: current.count + 1 } : { count: 1, resetAt: now + windowMs };
+  store.set(key, next);
+  return next;
 }
 
 async function pruneExpiredRateLimits() {
@@ -245,20 +172,53 @@ async function pruneExpiredRateLimits() {
   }
 }
 
-export async function assertRateLimit(request: Request, scope: string, limit: number, windowMs: number) {
+/** Counts one attempt. Returns how many seconds to wait when there were too many, otherwise 0. */
+export async function countAttempt(key: string, limit: number, windowMs: number): Promise<number> {
+  let counted: Counted | null = null;
   if (env.databaseUrl) {
     if (Math.random() < 0.01) {
       void pruneExpiredRateLimits();
     }
 
     try {
-      return await assertRateLimitInDatabase(request, scope, limit, windowMs);
+      counted = await countInDatabase(key, windowMs);
     } catch {
       // fallback if database is temporarily unavailable
     }
   }
+  counted ??= countInMemory(key, windowMs);
+  return counted.count > limit ? Math.max(1, Math.ceil((counted.resetAt - Date.now()) / 1000)) : 0;
+}
 
-  return assertRateLimitInMemory(request, scope, limit, windowMs);
+const loginKeys = (request: Request, scope: string, email: string) => {
+  const account = createHash('sha256').update(email.trim().toLowerCase()).digest('hex');
+  return [`${scope}:${account}:${getClientIdentifier(request)}`, `${scope}:${account}`];
+};
+
+/**
+ * Counts a login before the password is checked, so that many at the same moment cannot slip through. The limit is for
+ * one visitor on one account; ten times that for all visitors together, so that a stranger cannot easily lock the
+ * owner out. Returns how many seconds to wait, or 0.
+ */
+export async function countLogin(request: Request, scope: string, email: string, limit: number, windowMs: number) {
+  const [own, all] = loginKeys(request, scope, email);
+  return (await countAttempt(own, limit, windowMs)) || (await countAttempt(all, limit * 10, windowMs));
+}
+
+/** After the right password. */
+export async function forgetLogins(request: Request, scope: string, email: string) {
+  const keys = loginKeys(request, scope, email);
+  for (const key of keys) getRateLimitStore().delete(key);
+  if (env.databaseUrl) await getDb().delete(requestRateLimitsTable).where(inArray(requestRateLimitsTable.key, keys));
+}
+
+export async function assertRateLimit(request: Request, scope: string, limit: number, windowMs: number) {
+  const retryAfter = await countAttempt(`${scope}:${getClientIdentifier(request)}`, limit, windowMs);
+  if (!retryAfter) return null;
+  return NextResponse.json(
+    { error: 'Too many requests. Please retry later.' },
+    { status: 429, headers: { 'Retry-After': String(retryAfter), 'Cache-Control': 'no-store' } }
+  );
 }
 
 export async function readJsonWithLimit(request: Request, maxBytes: number): Promise<LimitedJsonResult> {
@@ -312,6 +272,26 @@ export async function readJsonWithLimit(request: Request, maxBytes: number): Pro
   } catch {
     return { ok: true, value: null };
   }
+}
+
+/** The fields of a sent form, or null when it is larger than allowed. Counts what arrives, not what the sender claims. */
+export async function readFormWithLimit(request: Request, maxBytes: number): Promise<FormData | null> {
+  if (Number(request.headers.get('content-length') ?? 0) > maxBytes) return null;
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let received = 0;
+  const reader = request.body?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    received += value.byteLength;
+    if (received > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value as Uint8Array<ArrayBuffer>);
+  }
+  const headers = { 'content-type': request.headers.get('content-type') ?? '' };
+  return new Response(new Blob(chunks), { headers }).formData().catch(() => new FormData());
 }
 
 export function serializeJsonForScript(data: unknown) {

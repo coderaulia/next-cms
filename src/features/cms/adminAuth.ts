@@ -5,14 +5,13 @@ import { and, desc, eq, gt, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
 import { getDb } from '@/db/client';
-import { adminAuditLogsTable, adminLoginLockoutsTable, adminSessionsTable, adminUsersTable } from '@/db/schema';
+import { adminAuditLogsTable, adminSessionsTable, adminUsersTable } from '@/db/schema';
 import { env } from '@/services/env';
 import {
   assertCsrfToken,
   assertTrustedMutationRequest,
   getClientIdentifier
 } from '@/services/requestSecurity';
-import { ADMIN_LOGIN_LOCK_THRESHOLD, ADMIN_LOGIN_LOCK_WINDOW_MS } from '@/services/securityConstants';
 
 import type { AdminSessionUser } from './adminTypes';
 import { hasAdminPermission, normalizeAdminRole, permissionsForRole } from './adminPermissions';
@@ -39,16 +38,6 @@ type AdminLoginResult = {
   expiresAt: string;
 };
 
-type LoginLockState = {
-  locked: boolean;
-  retryAfter: number;
-};
-
-type LoginLockEntry = {
-  failedCount: number;
-  lockoutUntil: number | null;
-};
-
 type AdminAuditEvent = {
   action: string;
   entityType: string;
@@ -70,7 +59,6 @@ export type AdminAuditLogEntry = {
 };
 
 declare global {
-  var __cmsAdminLoginLockouts: Map<string, LoginLockEntry> | undefined;
   var __cmsAdminFallbackSessions: Map<string, AdminSession> | undefined;
 }
 
@@ -91,25 +79,12 @@ function isMissingAdminSchemaError(error: unknown) {
   return code === '42P01' || code === '42703';
 }
 
-function getLoginLockStore() {
-  if (!globalThis.__cmsAdminLoginLockouts) {
-    globalThis.__cmsAdminLoginLockouts = new Map<string, LoginLockEntry>();
-  }
-
-  return globalThis.__cmsAdminLoginLockouts;
-}
-
 function getFallbackSessionStore() {
   if (!globalThis.__cmsAdminFallbackSessions) {
     globalThis.__cmsAdminFallbackSessions = new Map<string, AdminSession>();
   }
 
   return globalThis.__cmsAdminFallbackSessions;
-}
-
-function normalizeLoginIdentifier(email: string) {
-  const normalized = normalize(email).toLowerCase();
-  return normalized.length > 0 ? normalized : 'unknown';
 }
 
 function mapAdminUser(row: AdminUserRow): AdminSessionUser {
@@ -341,130 +316,6 @@ async function deleteSessionByRawToken(rawToken: string) {
   }
 }
 
-async function getLoginLockStateFromDb(identifier: string): Promise<LoginLockState> {
-  const now = Date.now();
-  const rows = await getDb()
-    .select()
-    .from(adminLoginLockoutsTable)
-    .where(eq(adminLoginLockoutsTable.identifier, identifier))
-    .limit(1);
-
-  const lockout = rows[0];
-  if (!lockout) {
-    return { locked: false, retryAfter: 0 };
-  }
-
-  const lockoutUntil = lockout.lockoutUntil ? new Date(lockout.lockoutUntil).getTime() : 0;
-  if (lockoutUntil > now) {
-    return {
-      locked: true,
-      retryAfter: Math.max(1, Math.ceil((lockoutUntil - now) / 1000))
-    };
-  }
-
-  if (lockout.failedCount !== 0 || lockout.lockoutUntil) {
-    await getDb()
-      .update(adminLoginLockoutsTable)
-      .set({ failedCount: 0, lockoutUntil: null, updatedAt: nowIso() })
-      .where(eq(adminLoginLockoutsTable.identifier, identifier));
-  }
-
-  return { locked: false, retryAfter: 0 };
-}
-
-async function registerFailedLoginFromDb(identifier: string): Promise<LoginLockState> {
-  const state = await getLoginLockStateFromDb(identifier);
-  if (state.locked) {
-    return state;
-  }
-
-  const rows = await getDb()
-    .select()
-    .from(adminLoginLockoutsTable)
-    .where(eq(adminLoginLockoutsTable.identifier, identifier))
-    .limit(1);
-
-  const current = rows[0];
-  const nextFailedCount = (current?.failedCount ?? 0) + 1;
-  const lockoutUntilIso =
-    nextFailedCount >= ADMIN_LOGIN_LOCK_THRESHOLD
-      ? new Date(Date.now() + ADMIN_LOGIN_LOCK_WINDOW_MS).toISOString()
-      : null;
-
-  await getDb()
-    .insert(adminLoginLockoutsTable)
-    .values({
-      identifier,
-      failedCount: nextFailedCount,
-      lockoutUntil: lockoutUntilIso,
-      updatedAt: nowIso()
-    })
-    .onConflictDoUpdate({
-      target: adminLoginLockoutsTable.identifier,
-      set: {
-        failedCount: nextFailedCount,
-        lockoutUntil: lockoutUntilIso,
-        updatedAt: nowIso()
-      }
-    });
-
-  if (!lockoutUntilIso) {
-    return { locked: false, retryAfter: 0 };
-  }
-
-  return {
-    locked: true,
-    retryAfter: Math.max(1, Math.ceil((new Date(lockoutUntilIso).getTime() - Date.now()) / 1000))
-  };
-}
-
-function getLoginLockStateFromMemory(identifier: string): LoginLockState {
-  const now = Date.now();
-  const entry = getLoginLockStore().get(identifier);
-
-  if (!entry) {
-    return { locked: false, retryAfter: 0 };
-  }
-
-  if (!entry.lockoutUntil || entry.lockoutUntil <= now) {
-    if (entry.failedCount > 0 || entry.lockoutUntil) {
-      getLoginLockStore().set(identifier, { failedCount: 0, lockoutUntil: null });
-    }
-    return { locked: false, retryAfter: 0 };
-  }
-
-  return {
-    locked: true,
-    retryAfter: Math.max(1, Math.ceil((entry.lockoutUntil - now) / 1000))
-  };
-}
-
-function registerFailedLoginFromMemory(identifier: string): LoginLockState {
-  const current = getLoginLockStore().get(identifier) ?? { failedCount: 0, lockoutUntil: null };
-  const state = getLoginLockStateFromMemory(identifier);
-  if (state.locked) {
-    return state;
-  }
-
-  const nextFailedCount = current.failedCount + 1;
-  const lockoutUntil =
-    nextFailedCount >= ADMIN_LOGIN_LOCK_THRESHOLD ? Date.now() + ADMIN_LOGIN_LOCK_WINDOW_MS : null;
-
-  getLoginLockStore().set(identifier, {
-    failedCount: nextFailedCount,
-    lockoutUntil
-  });
-
-  if (!lockoutUntil) {
-    return { locked: false, retryAfter: 0 };
-  }
-
-  return {
-    locked: true,
-    retryAfter: Math.max(1, Math.ceil((lockoutUntil - Date.now()) / 1000))
-  };
-}
-
 export function isValidAdminToken(token: string | null) {
   const input = normalize(token);
   const expected = normalize(env.adminToken);
@@ -472,55 +323,6 @@ export function isValidAdminToken(token: string | null) {
   const inputHash = createHash('sha256').update(input).digest();
   const expectedHash = createHash('sha256').update(expected).digest();
   return timingSafeEqual(inputHash, expectedHash);
-}
-
-export async function getLoginLockoutState(email: string): Promise<LoginLockState> {
-  const identifier = normalizeLoginIdentifier(email);
-
-  if (env.databaseUrl) {
-    try {
-      return await getLoginLockStateFromDb(identifier);
-    } catch (error) {
-      if (!isMissingAdminSchemaError(error)) {
-        throw error;
-      }
-    }
-  }
-
-  return getLoginLockStateFromMemory(identifier);
-}
-
-export async function registerFailedLoginAttempt(email: string): Promise<LoginLockState> {
-  const identifier = normalizeLoginIdentifier(email);
-
-  if (env.databaseUrl) {
-    try {
-      return await registerFailedLoginFromDb(identifier);
-    } catch (error) {
-      if (!isMissingAdminSchemaError(error)) {
-        throw error;
-      }
-    }
-  }
-
-  return registerFailedLoginFromMemory(identifier);
-}
-
-export async function clearLoginLockout(email: string): Promise<void> {
-  const identifier = normalizeLoginIdentifier(email);
-
-  if (env.databaseUrl) {
-    try {
-      await getDb().delete(adminLoginLockoutsTable).where(eq(adminLoginLockoutsTable.identifier, identifier));
-      return;
-    } catch (error) {
-      if (!isMissingAdminSchemaError(error)) {
-        throw error;
-      }
-    }
-  }
-
-  getLoginLockStore().delete(identifier);
 }
 
 export async function logAdminAuditEvent(request: Request, event: AdminAuditEvent) {
@@ -695,6 +497,8 @@ export async function loginAdminUser(email: string, password: string): Promise<A
 
     const user = await findAdminUserByEmail(normalizedEmail);
     if (!user) {
+      // As much work as for a real account, so that the time taken does not tell which emails have one.
+      await hashAdminPassword(normalizedPassword);
       return null;
     }
 

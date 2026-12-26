@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, assertAdminRequest, logAdminAuditEvent } from '@/features/cms/adminAuth';
+import { draftOnly, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { createPortfolioProject, queryPortfolioProjects } from '@/features/cms/contentStore';
 import { revalidatePublicCmsCache } from '@/features/cms/publicCache';
 import type { PortfolioProject } from '@/features/cms/types';
@@ -41,7 +42,10 @@ export async function POST(request: Request) {
   const session = auth.session;
 
   const payload = (await request.json().catch(() => null)) as Partial<PortfolioProject> | null;
-  const project = await createPortfolioProject(payload ?? {});
+  const project = await createPortfolioProject({
+    ...payload,
+    ...(hasAdminPermission(session.user.role, 'content:publish') ? {} : draftOnly)
+  });
 
   try {
     await logAdminAuditEvent(request, {

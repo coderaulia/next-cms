@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 
-import { applyAdminSessionCookie, assertAdminRequest, clearAdminSessionCookie, clearLoginLockout, getLoginLockoutState, logAdminAuditEvent, loginAdminUser, logoutAdminUser, registerFailedLoginAttempt } from '@/features/cms/adminAuth';
+import { applyAdminSessionCookie, assertAdminRequest, clearAdminSessionCookie, logAdminAuditEvent, loginAdminUser, logoutAdminUser } from '@/features/cms/adminAuth';
 import type { AdminLoginPayload } from '@/features/cms/adminTypes';
-import { assertCsrfToken, assertRateLimit, assertTrustedMutationRequest } from '@/services/requestSecurity';
+import { assertCsrfToken, assertRateLimit, assertTrustedMutationRequest, countLogin, forgetLogins, readJsonWithLimit } from '@/services/requestSecurity';
+import { ADMIN_LOGIN_LOCK_THRESHOLD, ADMIN_LOGIN_LOCK_WINDOW_MS } from '@/services/securityConstants';
 
 export async function GET(request: Request) {
   const auth = await assertAdminRequest(request);
@@ -22,22 +23,22 @@ export async function POST(request: Request) {
   const rateLimitFailure = await assertRateLimit(request, 'admin-login', 8, 60_000);
   if (rateLimitFailure) return rateLimitFailure;
 
-  const body = (await request.json().catch(() => null)) as Partial<AdminLoginPayload> | null;
-  const email = body?.email ?? '';
-  const password = body?.password ?? '';
+  const read = await readJsonWithLimit(request, 4 * 1024);
+  if (!read.ok) return read.response;
+  const body = read.value as Partial<AdminLoginPayload> | null;
+  const email = typeof body?.email === 'string' ? body.email.slice(0, 254) : '';
+  const password = typeof body?.password === 'string' ? body.password.slice(0, 1024) : '';
 
-  const lockState = await getLoginLockoutState(email);
-  if (lockState.locked) {
+  const retryAfter = await countLogin(request, 'admin-login-email', email, ADMIN_LOGIN_LOCK_THRESHOLD, ADMIN_LOGIN_LOCK_WINDOW_MS);
+  if (retryAfter) {
     return NextResponse.json(
-      { error: `Too many failed login attempts. Try again in ${lockState.retryAfter} seconds.` },
-      { status: 429, headers: { 'Retry-After': String(lockState.retryAfter), 'Cache-Control': 'no-store' } }
+      { error: `Too many failed login attempts. Try again in ${retryAfter} seconds.` },
+      { status: 429, headers: { 'Retry-After': String(retryAfter), 'Cache-Control': 'no-store' } }
     );
   }
 
   const session = await loginAdminUser(email, password);
   if (!session) {
-    const failedState = await registerFailedLoginAttempt(email);
-
     try {
       await logAdminAuditEvent(request, {
         action: 'admin.login.failed',
@@ -48,17 +49,10 @@ export async function POST(request: Request) {
       // swallow audit log failures
     }
 
-    if (failedState.locked) {
-      return NextResponse.json(
-        { error: `Too many failed login attempts. Try again in ${failedState.retryAfter} seconds.` },
-        { status: 429, headers: { 'Retry-After': String(failedState.retryAfter), 'Cache-Control': 'no-store' } }
-      );
-    }
-
     return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
   }
 
-  await clearLoginLockout(email);
+  await forgetLogins(request, 'admin-login-email', email);
 
   try {
     await logAdminAuditEvent(request, {

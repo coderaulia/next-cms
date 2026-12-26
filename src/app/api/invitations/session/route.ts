@@ -1,11 +1,9 @@
-import { createHash } from 'node:crypto';
-
 import { NextResponse } from 'next/server';
 
 import { accountRequest, refuse } from '@/features/invitations/access';
 import { currentCustomer, endSession, loginCustomer, startSession } from '@/features/invitations/customers';
 import { invitationsAvailable } from '@/features/invitations/store';
-import { assertCsrfToken, assertRateLimit, assertTrustedMutationRequest } from '@/services/requestSecurity';
+import { assertCsrfToken, assertTrustedMutationRequest, countLogin, forgetLogins } from '@/services/requestSecurity';
 
 /** Who is logged in; `customer` is null for a visitor. */
 export async function GET(request: Request) {
@@ -17,11 +15,10 @@ export async function POST(request: Request) {
   if ('error' in asked) return asked.error;
   const { email, password } = asked.body;
   if (typeof email !== 'string' || typeof password !== 'string' || email.length > 200 || password.length > 200) return refuse('wrong', 401);
-  // Ten tries for one account in fifteen minutes, wherever they come from.
-  const account = createHash('sha256').update(email.trim().toLowerCase()).digest('hex').slice(0, 24);
-  if (await assertRateLimit(request, `invitation-login:${account}`, 10, 900_000)) return refuse('slow', 429);
+  if (await countLogin(request, 'invitation-login-email', email, 10, 900_000)) return refuse('slow', 429);
   const customer = await loginCustomer(email, password);
   if (!customer) return refuse('wrong', 401);
+  await forgetLogins(request, 'invitation-login-email', email);
   return startSession(NextResponse.json({ customer }), customer.id);
 }
 

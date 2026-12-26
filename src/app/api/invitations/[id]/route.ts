@@ -86,7 +86,7 @@ export async function PUT(request: Request, { params }: Context) {
   if (after.status === 'live' && (change.data || change.status) && invitationProblems(after.data).length) return refuse('incomplete', 409);
 
   const saved = await updateInvitation(invitation.id, change);
-  if (!saved) return refuse('missing', 404);
+  if (!saved) return change.plan ? refuse('guests', 409) : refuse('missing', 404);
   if (change.data) await cleanPhotos(saved.id, picturesOf(saved.data));
   return NextResponse.json({ invitation: saved, lastDay: lastDayOnline(saved) });
 }

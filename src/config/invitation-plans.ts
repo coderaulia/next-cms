@@ -11,6 +11,8 @@ export type InvitationPlan = {
   /** Months the invitation stays online after the last event; null means it has no end date */
   months: number | null;
   photos: number;
+  /** The largest file of one photo, in MB. Photos are made smaller in the browser until they fit */
+  photoMb: number;
   /** Links in the guest list, one for each guest or family; null means no limit */
   guests: number | null;
   /** Entry codes and the guest book at the door */
@@ -19,10 +21,10 @@ export type InvitationPlan = {
 };
 
 export const invitationPlans: InvitationPlan[] = [
-  { id: 'mini', name: 'Mini', price: 59_000, months: 1, photos: 10, guests: 50, door: false },
-  { id: 'essential', name: 'Essential', price: 129_000, months: 3, photos: 15, guests: 150, door: false },
-  { id: 'celebration', name: 'Celebration', price: 219_000, months: 12, photos: 20, guests: 500, door: true, recommended: true },
-  { id: 'signature', name: 'Signature', price: 349_000, months: null, photos: 30, guests: null, door: true }
+  { id: 'mini', name: 'Mini', price: 59_000, months: 1, photos: 10, photoMb: 1, guests: 50, door: false },
+  { id: 'essential', name: 'Essential', price: 129_000, months: 3, photos: 15, photoMb: 1, guests: 150, door: false },
+  { id: 'celebration', name: 'Celebration', price: 219_000, months: 12, photos: 20, photoMb: 1.5, guests: 500, door: true, recommended: true },
+  { id: 'signature', name: 'Signature', price: 349_000, months: null, photos: 30, photoMb: 2, guests: null, door: true }
 ];
 
 export const defaultPlan: InvitationPlanId = 'celebration';
@@ -35,6 +37,8 @@ export const rupiah = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
 /** What one account may do before it has paid, so that nobody can fill the storage for free. */
 export const accountLimits = {
   unpaidInvitations: 2,
+  /** Uploads above the number of the package, to try other photos before the unused ones are deleted */
+  sparePhotos: 10,
   /** For a plan without a guest limit */
   guestsBeforePaying: 1000
 };

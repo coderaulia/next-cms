@@ -235,10 +235,11 @@ export type InvitationChange = Partial<Pick<Invitation, 'status' | 'plan' | 'onl
   newDoorKey?: boolean;
 };
 
+/** Returns null when it is gone, or when the new package is too small for the guest list. */
 export async function updateInvitation(id: string, change: InvitationChange): Promise<Invitation | null> {
   const { data, newDoorKey, status, ...rest } = change;
   const now = nowIso();
-  const [row] = await getDb()
+  const write = async (db: Pick<ReturnType<typeof getDb>, 'update'>) => db
     .update(invitations)
     .set({
       ...rest,
@@ -251,6 +252,15 @@ export async function updateInvitation(id: string, change: InvitationChange): Pr
     })
     .where(eq(invitations.id, id))
     .returning();
+  const [row] = !rest.plan
+    ? await write(getDb())
+    : await getDb().transaction(async (tx) => {
+        // Guests may be added at the same moment, so they wait for this and are counted here.
+        const [before] = await tx.select({ publishedAt: invitations.publishedAt }).from(invitations).where(eq(invitations.id, id)).for('update');
+        if (!before) return [];
+        const [{ count }] = await tx.select({ count: sql<number>`count(*)::int` }).from(guests).where(eq(guests.invitationId, id));
+        return count > guestLimit(rest.plan!, before.publishedAt !== null) ? [] : write(tx);
+      });
   return row ? toInvitation(row) : null;
 }
 
@@ -272,8 +282,7 @@ async function removeFiles(files: { storageKey: string; storageProvider: string 
   await Promise.allSettled(files.map((file) => deleteUploadedMedia(file.storageKey, file.storageProvider)));
 }
 
-/** Room to try other photos than the ones in use, without letting an account fill the storage. */
-const uploadsFor = (plan: string) => planOf(plan).photos * 2;
+const uploadsFor = (plan: string) => planOf(plan).photos + accountLimits.sparePhotos;
 
 /** Returns null when this invitation has too many photos. */
 export async function addPhoto(invitation: Invitation, file: File): Promise<string | null> {
@@ -288,11 +297,20 @@ export async function addPhoto(invitation: Invitation, file: File): Promise<stri
   // Files this website shows itself get an address without the domain, which also works while testing.
   const site = env.siteUrl.replace(/\/+$/, '');
   const url = stored.url.startsWith(`${site}/`) ? stored.url.slice(site.length) : stored.url;
-  await getDb().insert(photos).values({
-    id: crypto.randomUUID(), invitationId: invitation.id, url,
-    storageKey: stored.storageKey, storageProvider: stored.storageProvider, createdAt: nowIso()
+  // Counted again one at a time: many photos sent at the same moment all saw room above.
+  const added = await getDb().transaction(async (tx) => {
+    const [row] = await tx.select({ plan: invitations.plan }).from(invitations).where(eq(invitations.id, invitation.id)).for('update');
+    if (!row) return false;
+    const [{ count }] = await tx.select({ count: sql<number>`count(*)::int` }).from(photos).where(eq(photos.invitationId, invitation.id));
+    if (count >= uploadsFor(row.plan)) return false;
+    await tx.insert(photos).values({
+      id: crypto.randomUUID(), invitationId: invitation.id, url,
+      storageKey: stored.storageKey, storageProvider: stored.storageProvider, createdAt: nowIso()
+    });
+    return true;
   });
-  return url;
+  if (!added) await removeFiles([stored]);
+  return added ? url : null;
 }
 
 /** Deletes photos the invitation no longer uses. New ones are left alone: they may not be saved in the texts yet. */

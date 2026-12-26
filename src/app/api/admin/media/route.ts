@@ -27,7 +27,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid media asset payload' }, { status: 400 });
   }
 
-  const mediaAsset = await createMediaAsset(payload);
+  // Only the upload may say which stored file belongs to an asset: deleting the asset deletes that file.
+  const mediaAsset = await createMediaAsset({ ...payload, storageProvider: 'external-url', storageKey: null });
 
   try {
     await logAdminAuditEvent(request, {

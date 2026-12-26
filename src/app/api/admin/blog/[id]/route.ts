@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, assertAdminRequest, logAdminAuditEvent } from '@/features/cms/adminAuth';
+import { changesPublishing, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { captureContentRevision } from '@/features/cms/contentRevisions';
 import { deleteBlogPost, getBlogPostById, updateBlogPost } from '@/features/cms/contentStore';
 import { revalidateBlogCache } from '@/features/cms/publicCache';
@@ -33,6 +34,10 @@ export async function PUT(request: Request, { params }: RouteContext) {
   if (!payload || payload.id !== id) {
     validationFailed('/api/admin/blog/[id]', body);
     return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
+  }
+  const existing = await getBlogPostById(id);
+  if (existing && changesPublishing(existing, payload) && !hasAdminPermission(session.user.role, 'content:publish')) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
   const post = await updateBlogPost(id, payload);
   if (!post) {

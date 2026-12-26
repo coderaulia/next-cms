@@ -11,6 +11,9 @@ type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
+const isStored = (asset: { storageProvider: string; storageKey: string | null }) =>
+  Boolean(asset.storageKey) && ['local', 'supabase', 'r2'].includes(asset.storageProvider);
+
 export async function GET(request: Request, { params }: RouteContext) {
   const auth = await assertAdminRequest(request);
   if (auth instanceof NextResponse) return auth;
@@ -44,14 +47,15 @@ export async function PUT(request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: 'Invalid media asset payload' }, { status: 400 });
   }
 
-  const usesManagedStorage =
-    !!existing.storageKey && (existing.storageProvider === 'local' || existing.storageProvider === 'supabase');
-  const shouldCleanup =
-    usesManagedStorage &&
-    (payload.storageProvider !== existing.storageProvider ||
-      payload.storageKey !== existing.storageKey);
+  // The stored file stays with its address, and is never taken from the request: deleting the asset deletes that file.
+  const sameFile = payload.url === existing.url;
+  const shouldCleanup = !sameFile && isStored(existing);
 
-  const mediaAsset = await updateMediaAsset(id, payload);
+  const mediaAsset = await updateMediaAsset(id, {
+    ...payload,
+    storageProvider: sameFile ? existing.storageProvider : 'external-url',
+    storageKey: sameFile ? existing.storageKey : null
+  });
   if (!mediaAsset) {
     return NextResponse.json({ error: 'Media asset not found' }, { status: 404 });
   }
@@ -107,12 +111,9 @@ export async function DELETE(request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: 'Media asset not found' }, { status: 404 });
   }
 
-  if (
-    mediaAsset.storageKey &&
-    (mediaAsset.storageProvider === 'local' || mediaAsset.storageProvider === 'supabase')
-  ) {
+  if (isStored(mediaAsset)) {
     try {
-      await deleteUploadedMedia(mediaAsset.storageKey, mediaAsset.storageProvider);
+      await deleteUploadedMedia(mediaAsset.storageKey ?? '', mediaAsset.storageProvider);
     } catch {
       // keep deletion behavior stable even if file cleanup fails
     }

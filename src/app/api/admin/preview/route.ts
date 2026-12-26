@@ -5,10 +5,12 @@ import { assertAdminPermission } from '@/features/cms/adminAuth';
 import { env } from '@/services/env';
 
 function sanitizePath(value: string | null) {
+  const home = new URL('/', env.siteUrl);
   const candidate = (value ?? '').trim();
-  if (!candidate.startsWith('/')) return '/';
-  if (candidate.startsWith('//')) return '/';
-  return candidate;
+  if (!candidate.startsWith('/')) return home;
+  // Compared after reading it as a browser does: "/\\other.site" also leads away.
+  const target = URL.canParse(candidate, home) ? new URL(candidate, home) : home;
+  return target.origin === home.origin ? target : home;
 }
 
 export async function GET(request: Request) {
@@ -28,6 +30,5 @@ export async function GET(request: Request) {
     draft.enable();
   }
 
-  const baseUrl = env.siteUrl;
-  return NextResponse.redirect(new URL(redirectTo, baseUrl));
+  return NextResponse.redirect(redirectTo);
 }

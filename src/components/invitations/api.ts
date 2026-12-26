@@ -22,27 +22,32 @@ export async function call<T = object>(path: string, admin: boolean, method = 'G
   }
 }
 
-/** Phone photos are often 5 MB or more. The invitation needs far less, so they are made smaller before sending. */
-export async function shrinkPhoto(file: File, longest = 1600): Promise<File> {
+/** Phone photos are often 5 MB or more, so each is made smaller before sending until it fits the package. */
+export async function shrinkPhoto(file: File, maxBytes: number): Promise<File> {
   const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, longest / Math.max(picture.width, picture.height));
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(picture.width * scale);
-  canvas.height = Math.round(picture.height * scale);
-  const context = canvas.getContext('2d')!;
-  context.fillStyle = '#fff';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(picture, 0, 0, canvas.width, canvas.height);
-  picture.close();
-  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.84));
-  if (!blob) throw new Error('picture');
-  return new File([blob], 'photo.jpg', { type: 'image/jpeg' });
+  try {
+    for (const [longest, quality] of [[1600, 0.84], [1600, 0.7], [1280, 0.7], [1024, 0.6]]) {
+      const scale = Math.min(1, longest / Math.max(picture.width, picture.height));
+      canvas.width = Math.max(1, Math.round(picture.width * scale));
+      canvas.height = Math.max(1, Math.round(picture.height * scale));
+      const context = canvas.getContext('2d')!;
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', quality));
+      if (blob && blob.size <= maxBytes) return new File([blob], 'photo.jpg', { type: 'image/jpeg' });
+    }
+  } finally {
+    picture.close();
+  }
+  throw new Error('picture');
 }
 
-export async function sendPhoto(invitationId: string, admin: boolean, file: File): Promise<Answer<{ url: string }>> {
+export async function sendPhoto(invitationId: string, admin: boolean, file: File, maxMb: number): Promise<Answer<{ url: string }>> {
   const form = new FormData();
   try {
-    form.set('file', await shrinkPhoto(file));
+    form.set('file', await shrinkPhoto(file, maxMb * 1024 * 1024));
   } catch {
     return { ok: false, error: 'picture' };
   }

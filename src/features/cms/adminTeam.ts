@@ -6,7 +6,7 @@ import { getDb } from '@/db/client';
 import { adminSessionsTable, adminUsersTable } from '@/db/schema';
 import { env } from '@/services/env';
 
-import { hashAdminPassword } from './adminAuth';
+import { hashAdminPassword, logoutAllSessions } from './adminAuth';
 import { normalizeAdminRole, permissionsForRole } from './adminPermissions';
 import type { AdminTeamMember } from './adminTypes';
 import { nowIso } from './storeShared';
@@ -188,6 +188,8 @@ export async function updateAdminTeamMember(
   }
 
   await getDb().update(adminUsersTable).set(updates).where(eq(adminUsersTable.id, id));
+  // Whoever was logged in with the old password has to log in again.
+  if (password) await logoutAllSessions(id);
   return mapAdminTeamMember({
     ...existing,
     ...updates

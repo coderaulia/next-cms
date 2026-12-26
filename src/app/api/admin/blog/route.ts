@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, getAdminSession, logAdminAuditEvent } from '@/features/cms/adminAuth';
+import { draftOnly, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { createBlogPost, queryBlogPosts } from '@/features/cms/contentStore';
 import { revalidateBlogCache } from '@/features/cms/publicCache';
 import { getViewCountsForPaths } from '@/features/cms/analyticsStore';
@@ -45,7 +46,10 @@ export async function POST(request: Request) {
   const session = auth.session;
 
   const payload = (await request.json().catch(() => null)) as Partial<BlogPost> | null;
-  const post = await createBlogPost(payload ?? {});
+  const post = await createBlogPost({
+    ...payload,
+    ...(hasAdminPermission(session.user.role, 'content:publish') ? {} : draftOnly)
+  });
 
   try {
     await logAdminAuditEvent(request, {

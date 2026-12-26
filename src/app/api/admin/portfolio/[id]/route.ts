@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, assertAdminRequest, logAdminAuditEvent } from '@/features/cms/adminAuth';
+import { changesPublishing, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { captureContentRevision } from '@/features/cms/contentRevisions';
 import {
   deletePortfolioProject,
@@ -41,6 +42,10 @@ export async function PUT(request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: 'Invalid portfolio payload' }, { status: 400 });
   }
 
+  const existing = await getPortfolioProjectById(id);
+  if (existing && changesPublishing(existing, payload) && !hasAdminPermission(session.user.role, 'content:publish')) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
   const project = await updatePortfolioProject(id, payload);
   if (!project) {
     return NextResponse.json({ error: 'Portfolio project not found' }, { status: 404 });

@@ -146,7 +146,7 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
       {tab === 'details' ? (
         <div className="iw-split">
           <DetailsForm
-            data={data} change={change} send={(file) => sendPhoto(id, isAdmin, file)} room={plan.photos - used} used={used} photosAllowed={plan.photos}
+            data={data} change={change} send={(file) => sendPhoto(id, isAdmin, file, plan.photoMb)} room={plan.photos - used} used={used} photosAllowed={plan.photos}
             fixed={Boolean(invitation.publishedAt) && !isAdmin} t={t} onPart={(name) => setPart({ name, at: Date.now() })}
           />
           <aside className={previewOpen && !isWide ? 'is-open' : ''}>

@@ -1,15 +1,17 @@
 import { NextResponse } from 'next/server';
 
+import { planOf } from '@/config/invitation-plans';
 import { openInvitation, refuse } from '@/features/invitations/access';
 import { addPhoto } from '@/features/invitations/store';
-
-const maxBytes = 10 * 1024 * 1024;
+import { readFormWithLimit } from '@/services/requestSecurity';
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const asked = await openInvitation(request, (await params).id);
   if ('error' in asked) return asked.error;
-  if (Number(request.headers.get('content-length') ?? 0) > maxBytes + 10_000) return refuse('big', 413);
-  const file = (await request.formData().catch(() => null))?.get('file');
+  const maxBytes = planOf(asked.invitation.plan).photoMb * 1024 * 1024;
+  const form = await readFormWithLimit(request, maxBytes + 10_000);
+  if (!form) return refuse('big', 413);
+  const file = form.get('file');
   if (!(file instanceof File) || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return refuse('picture', 415);
   if (file.size > maxBytes) return refuse('big', 413);
   try {

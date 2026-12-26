@@ -922,7 +922,7 @@ function MediaLibraryManager({ user }: MediaLibraryManagerProps) {
                     Storage provider
                     <input
                       value={form.storageProvider}
-                      onChange={(event) => setForm({ ...form, storageProvider: event.target.value })}
+                      readOnly
                       className="mt-0.5 text-xs"
                     />
                   </label>
@@ -962,7 +962,7 @@ function MediaLibraryManager({ user }: MediaLibraryManagerProps) {
                   Storage key
                   <input
                     value={form.storageKey ?? ''}
-                    onChange={(event) => setForm({ ...form, storageKey: event.target.value || null })}
+                    readOnly
                     className="mt-0.5 text-xs"
                   />
                 </label>
