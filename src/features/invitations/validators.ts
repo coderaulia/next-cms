@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { invitationDesignIds } from '@/config/invitation-designs';
+
 import { maxSeats, type GuestInput, type InvitationData } from './types';
 
 const text = (max: number) => z.string().max(max);
@@ -15,7 +17,7 @@ const person = z.object({ short: text(30), full: text(80), parents: text(160), p
 
 // Unfinished work can be saved, so empty fields are fine here. `invitationProblems` says what is still needed.
 const invitation = z.object({
-  design: z.literal('renda'),
+  design: z.enum(invitationDesignIds),
   bride: person,
   groom: person,
   city: text(60),

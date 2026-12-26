@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
+import { designPicture, invitationDesigns } from '@/config/invitation-designs';
 import { firstEvent, greetings, type EditorCopy } from '@/content/invitationEditor';
 import type { InvitationData, InvitationPerson, Zone } from '@/features/invitations/types';
 import { invitationProblems, safeLink } from '@/features/invitations/validators';
@@ -75,6 +76,18 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
   return (
     <div className="iw-form">
       {fixed ? <p className="iw-note">{t.fixedNote}</p> : null}
+      <fieldset className="iw-card iw-pad iw-designs">
+        <legend>{t.design}</legend>
+        <div>
+          {invitationDesigns.map(({ id, name }) => (
+            <label key={id}>
+              <input type="radio" name="design" checked={data.design === id} onChange={() => { set({ design: id }); onPart('opening'); }} />
+              <img src={designPicture(id)} alt="" width={390} height={800} loading="lazy" />
+              <span>{name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       {section('couple', 'couple', problems.includes('names') ? 'todo' : 'done', <>{person('bride')}{person('groom')}</>)}
 
       {section('events', 'events', problems.includes('event') || problems.includes('map') ? 'todo' : 'done', (

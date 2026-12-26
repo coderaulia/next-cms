@@ -1,5 +1,5 @@
 import { renderDoor } from '@/features/invitations/door';
-import { renderClosed } from '@/features/invitations/renda';
+import { renderClosed } from '@/features/invitations/page';
 import { html } from '@/features/invitations/respond';
 import { findDoor } from '@/features/invitations/store';
 

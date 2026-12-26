@@ -6,14 +6,18 @@ export const invitationsCopy = defineCopy({
     seo: { title: 'Digital Wedding Invitations | Vanaila', description: 'Make your own wedding invitation website. Every guest gets a locked link with their name and number of seats. Fill it in first, pay when you like it.' },
     title: ['One wedding.', 'A link for every guest.'],
     lead: 'An online invitation where every guest’s name and number of seats are locked. Nobody can change the name and pass it on.',
-    start: { heading: 'Start with your names', bride: 'Bride’s nickname', groom: 'Groom’s nickname', date: 'Wedding date', go: 'Make my invitation', note: 'Free to fill in and preview. You pay only when you publish.' },
-    example: 'Open an example', examplePhone: 'Example invitation: an envelope with lace and a wax seal', exampleInside: 'Example invitation: names and wedding date', exampleReply: 'Example invitation: the couple and their parents',
+    start: { heading: 'Start with your names', bride: 'Bride’s nickname', groom: 'Groom’s nickname', date: 'Wedding date', design: 'Design', go: 'Make my invitation', note: 'Free to fill in and preview. You pay only when you publish.' },
+    example: 'Open an example', examplePhone: 'Example invitation: names of the couple between strings of jasmine', exampleInside: 'Example invitation: batik stars around the names of the couple', exampleReply: 'Example invitation: the couple and their parents',
+    designsHeading: 'Four designs. Open each one.', designsText: 'You can switch at any time. Your texts, photos and guests stay.', designTry: 'Open', designPick: 'Use this design', designChosen: 'Chosen', designAlt: (name: string) => `Cover of the ${name} design`,
+    designs: {
+      melati: 'Strings of jasmine that your guest sweeps aside.', truntum: 'Indigo batik with the star that parents wear on the day.', temu: 'Two circles with your names. Your guest brings them together.', renda: 'Burgundy velvet, lace and a wax seal.'
+    },
     lockHeading: 'The guest list stays yours.', lockText: 'Most online invitations put the guest’s name in the address, so anyone can type another one. Ours holds a random code. The name and number of seats stay with us.',
     lockPoints: ['A changed address opens nothing', 'One answer per guest, never for more people than you invited', 'A link sent to the wrong person can be replaced', 'With Celebration and Signature, each code opens the door once'],
     lockNote: 'A guest can still forward their own link. It then keeps showing their name, and the seats do not grow.',
     insideHeading: 'What your guests see.',
     inside: [
-      ['An envelope to open', 'With your initials in the wax seal, soft music and lace.'],
+      ['A cover to open', 'Every design opens in its own way, with soft music.'],
       ['Date, place and countdown', 'With a map and a button that saves the date in their calendar.'],
       ['Photos and your story', 'Your gallery, how you met, and small facts about you both.'],
       ['Answers and wishes', 'They say who is coming and leave you a message.'],
@@ -52,14 +56,18 @@ export const invitationsCopy = defineCopy({
     seo: { title: 'Undangan Pernikahan Digital | Vanaila', description: 'Buat website undangan pernikahan Anda sendiri. Setiap tamu mendapat tautan terkunci dengan nama dan jumlah kursinya. Isi dulu, bayar setelah cocok.' },
     title: ['Satu pernikahan.', 'Satu tautan per tamu.'],
     lead: 'Undangan online dengan nama dan jumlah kursi yang terkunci untuk setiap tamu. Tidak ada yang bisa mengganti nama lalu meneruskannya.',
-    start: { heading: 'Mulai dari nama Anda berdua', bride: 'Panggilan mempelai wanita', groom: 'Panggilan mempelai pria', date: 'Tanggal pernikahan', go: 'Buat undangan saya', note: 'Gratis mengisi dan melihat hasilnya. Bayar hanya saat diterbitkan.' },
-    example: 'Buka contoh', examplePhone: 'Contoh undangan: amplop dengan renda dan segel lilin', exampleInside: 'Contoh undangan: nama dan tanggal pernikahan', exampleReply: 'Contoh undangan: kedua mempelai dan orang tuanya',
+    start: { heading: 'Mulai dari nama Anda berdua', bride: 'Panggilan mempelai wanita', groom: 'Panggilan mempelai pria', date: 'Tanggal pernikahan', design: 'Desain', go: 'Buat undangan saya', note: 'Gratis mengisi dan melihat hasilnya. Bayar hanya saat diterbitkan.' },
+    example: 'Buka contoh', examplePhone: 'Contoh undangan: nama mempelai di antara untaian melati', exampleInside: 'Contoh undangan: bintang batik mengelilingi nama mempelai', exampleReply: 'Contoh undangan: kedua mempelai dan orang tuanya',
+    designsHeading: 'Empat desain. Coba buka satu per satu.', designsText: 'Desain bisa diganti kapan saja. Teks, foto, dan daftar tamu Anda tetap tersimpan.', designTry: 'Buka', designPick: 'Pakai desain ini', designChosen: 'Dipilih', designAlt: (name: string) => `Sampul desain ${name}`,
+    designs: {
+      melati: 'Untaian melati yang disibak tamu Anda.', truntum: 'Batik nila dengan motif yang dikenakan orang tua di hari pernikahan.', temu: 'Dua lingkaran berisi nama Anda berdua. Tamu yang mempertemukannya.', renda: 'Beludru merah anggur, renda, dan segel lilin.'
+    },
     lockHeading: 'Daftar tamu tetap di tangan Anda.', lockText: 'Banyak undangan online menaruh nama tamu di alamat tautannya, jadi siapa pun bisa mengetik nama lain. Tautan kami hanya berisi kode acak. Nama dan jumlah kursi tersimpan di sistem kami.',
     lockPoints: ['Alamat yang diubah tidak membuka apa pun', 'Satu jawaban per tamu, tidak bisa melebihi jumlah yang Anda undang', 'Tautan yang salah kirim bisa diganti', 'Di paket Celebration dan Signature, setiap kode hanya bisa masuk sekali'],
     lockNote: 'Tamu tetap bisa meneruskan tautannya sendiri. Namanya tetap nama tamu itu, dan jumlah kursinya tidak bertambah.',
     insideHeading: 'Yang dilihat tamu Anda.',
     inside: [
-      ['Amplop yang dibuka', 'Dengan inisial Anda di segel lilin, musik lembut, dan renda.'],
+      ['Sampul yang dibuka', 'Setiap desain punya cara membuka sendiri, diiringi musik lembut.'],
       ['Tanggal, tempat, dan hitung mundur', 'Lengkap dengan peta dan tombol simpan ke kalender.'],
       ['Foto dan kisah Anda', 'Galeri, awal bertemu, dan hal kecil tentang Anda berdua.'],
       ['Konfirmasi dan ucapan', 'Tamu mengabari siapa yang hadir dan meninggalkan pesan.'],

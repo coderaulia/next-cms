@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
 import { planPoints } from '@/components/invitations/OrderPanel';
+import { designExample, designPicture, invitationDesigns, type InvitationDesign } from '@/config/invitation-designs';
 import { invitationPlans, rupiah } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
 import { invitationsCopy, startKey } from '@/content/invitations';
@@ -12,18 +13,17 @@ import { useCopy } from '@/i18n/pageCopy';
 
 import './invitations.css';
 
-const example = '/inv/contoh';
-
 export function InvitationsPageView() {
   const t = useCopy(invitationsCopy);
   const words = useCopy(editorCopy).order;
   const whatsApp = useWhatsApp();
   const router = useRouter();
   const [names, setNames] = useState({ bride: '', groom: '', date: '' });
+  const [design, setDesign] = useState<InvitationDesign>('melati');
 
   const start = (event: FormEvent) => {
     event.preventDefault();
-    localStorage.setItem(startKey, JSON.stringify(names));
+    localStorage.setItem(startKey, JSON.stringify({ ...names, design }));
     router.push('/my-invitations');
   };
 
@@ -39,20 +39,43 @@ export function InvitationsPageView() {
               <label className="b-field">{t.start.bride}<input className="b-input" required maxLength={30} value={names.bride} onChange={(event) => setNames({ ...names, bride: event.target.value })} /></label>
               <label className="b-field">{t.start.groom}<input className="b-input" required maxLength={30} value={names.groom} onChange={(event) => setNames({ ...names, groom: event.target.value })} /></label>
               <label className="b-field ivp-date">{t.start.date}<input className="b-input" type="date" min="2020-01-01" max="2099-12-31" value={names.date} onChange={(event) => setNames({ ...names, date: event.target.value })} /></label>
+              <p className="ivp-chosen"><a href="#designs">{t.start.design}: <b>{invitationDesigns.find(({ id }) => id === design)?.name}</b></a></p>
               <button className="b-btn b-btn--lg" data-analytics-event="cta_click" data-analytics-label="Invitations start">{t.start.go}</button>
               <p className="b-note">{t.start.note}</p>
             </form>
           </div>
-          <a className="ivp-phones" href={example} target="_blank" rel="noopener noreferrer">
-            <img src="/invitations/screens/gate.webp" alt={t.examplePhone} width={390} height={800} fetchPriority="high" />
-            <img src="/invitations/screens/opening.webp" alt={t.exampleInside} width={390} height={800} />
+          <a className="ivp-phones" href={designExample('melati')} target="_blank" rel="noopener noreferrer">
+            <img src="/invitations/screens/melati.webp" alt={t.examplePhone} width={390} height={800} fetchPriority="high" />
+            <img src="/invitations/screens/truntum-open.webp" alt={t.exampleInside} width={390} height={800} />
             <span className="b-btn b-btn--line">{t.example}</span>
           </a>
         </div>
         <Corners />
       </section>
 
-      <section className="b-sec" data-tone="white">
+      <section className="b-sec b-stack" data-tone="white" id="designs">
+        <div className="b-stack ivp-lead">
+          <h2 className="b-h2--big">{t.designsHeading}</h2>
+          <p className="b-lead">{t.designsText}</p>
+        </div>
+        <ul className="ivp-designs">
+          {invitationDesigns.map(({ id, name }) => (
+            <li key={id}>
+              <a href={designExample(id)} target="_blank" rel="noopener noreferrer" data-cursor="view" data-analytics-event="cta_click" data-analytics-label={`Invitation example ${name}`}>
+                <img src={designPicture(id)} alt={t.designAlt(name)} width={390} height={800} loading="lazy" />
+              </a>
+              <h3 className="b-h4">{name}</h3>
+              <p>{t.designs[id]}</p>
+              <div>
+                <button type="button" className={design === id ? 'b-btn' : 'b-btn b-btn--line'} aria-pressed={design === id} onClick={() => { setDesign(id); document.getElementById('start')?.scrollIntoView({ block: 'center' }); }}>{design === id ? t.designChosen : t.designPick}</button>
+                <a className="b-link" href={designExample(id)} target="_blank" rel="noopener noreferrer" aria-label={`${t.designTry} ${name}`}>{t.designTry}</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="b-sec" data-tone="lilac">
         <div className="b-two b-two--mid">
           <div className="b-col">
             <h2 className="b-h2--big">{t.lockHeading}</h2>
