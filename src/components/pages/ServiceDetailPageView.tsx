@@ -104,6 +104,8 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
     .sort((a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder)
     .slice(0, 4);
 
+  // Only websites and shops can live at vanaila.com/w; tools need a server of their own.
+  const hosted = pageId === 'service-website-development' || pageId === 'service-secure-online-shops';
   const [ctaFirst, ctaSecond] = halves(cta?.heading || t.closingFallback);
 
   return (
@@ -196,6 +198,14 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
               />
             ))}
           </div>
+          {hosted ? (
+            <p className="cs-host">
+              {t.concepts.hosting}
+              <a className="b-link" href="#concepts">
+                {t.concepts.hostingLink}
+              </a>
+            </p>
+          ) : null}
         </section>
       ) : null}
 

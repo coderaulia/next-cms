@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import { Action, useWhatsApp } from '@/components/brand';
-import { clientSitePath, clientSites } from '@/config/client-sites';
+import { clientSitePath, clientSites, type ClientSite } from '@/config/client-sites';
 import type { ServiceDetailPageId } from '@/config/site-profile';
 import { serviceDetailCopy } from '@/content/serviceDetail';
 import type { PortfolioProject } from '@/features/cms/types';
@@ -62,6 +62,39 @@ function FreeAddress({ shop }: { shop: boolean }) {
   );
 }
 
+/** Cards that open the finished sites; with a case study link when the CMS has one. */
+export function ConceptSiteCards({ sites, projects = [] }: { sites: ClientSite[]; projects?: PortfolioProject[] }) {
+  const t = useCopy(serviceDetailCopy).concepts;
+  return (
+    <div className="cs-sites" data-count={sites.length}>
+      {sites.map((site) => {
+        const path = clientSitePath(site.slug);
+        const study = projects.find((project) => project.projectUrl === path);
+        return (
+          <div key={site.slug} className="b-col cs-site">
+            <Action href={path} track={`Concept site: ${site.name}`} className="cs-open" data-cursor="view">
+              <img className="b-pic" src={`/portfolio/${site.slug}.jpg`} alt="" loading="lazy" decoding="async" />
+              <h3 className="b-h4">{site.name}</h3>
+              <span>{t.about[site.slug]}</span>
+            </Action>
+            <div className="cs-links">
+              <Action href={path} track={`Concept site: ${site.name}`} className="b-link">
+                {t.open}
+                <span className="sr-only"> {site.name}</span>
+              </Action>
+              {study ? (
+                <Link href={`/portfolio/${study.seo.slug}`} className="b-link">
+                  {t.study}
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Finished sites for made-up companies, and the address we lend to businesses without a domain. */
 export function ConceptSites({ pageId, projects }: { pageId: ServiceDetailPageId; projects: PortfolioProject[] }) {
   const t = useCopy(serviceDetailCopy).concepts;
@@ -80,32 +113,7 @@ export function ConceptSites({ pageId, projects }: { pageId: ServiceDetailPageId
       )}
       <div className="cs-examples">
         {tools ? null : <h3 className="b-h3">{t.examples}</h3>}
-        <div className="cs-sites">
-          {sites.map((site) => {
-            const path = clientSitePath(site.slug);
-            const study = projects.find((project) => project.projectUrl === path);
-            return (
-              <div key={site.slug} className="b-col cs-site">
-                <Action href={path} track={`Concept site: ${site.name}`} className="cs-open" data-cursor="view">
-                  <img className="b-pic" src={`/portfolio/${site.slug}.jpg`} alt="" loading="lazy" decoding="async" />
-                  <h3 className="b-h4">{site.name}</h3>
-                  <span>{t.about[site.slug]}</span>
-                </Action>
-                <div className="cs-links">
-                  <Action href={path} track={`Concept site: ${site.name}`} className="b-link">
-                    {t.open}
-                    <span className="sr-only"> {site.name}</span>
-                  </Action>
-                  {study ? (
-                    <Link href={`/portfolio/${study.seo.slug}`} className="b-link">
-                      {t.study}
-                    </Link>
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ConceptSiteCards sites={sites} projects={projects} />
         <p className="b-note">{t.note}</p>
       </div>
     </section>

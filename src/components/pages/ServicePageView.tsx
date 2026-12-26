@@ -5,10 +5,12 @@ import { useState } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
+import { clientSites } from '@/config/client-sites';
 import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
 import type { LandingPage } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
+import { ConceptSiteCards } from './ConceptSites';
 import { plainHeading } from './sectionContent';
 import { VideoCovers } from './VideoSamples';
 
@@ -130,6 +132,23 @@ export function ServicePageView({ page }: ServicePageViewProps) {
               {t('workAll')}
             </Link>
           </article>
+        </div>
+      </section>
+
+      <section className="b-sec b-stack" data-tone="sky" id="concepts">
+        <div className="b-head">
+          <h2 className="b-h2--big">{t('conceptHeading')}</h2>
+          <p className="b-lead">{t('conceptText')}</p>
+        </div>
+        <ConceptSiteCards sites={clientSites.filter((site) => site.concept)} />
+        <div className="b-card cs-free" data-tone="white">
+          <div>
+            <h3 className="b-h3">{t('hostingHeading')}</h3>
+            <p>{t('hostingText')}</p>
+          </div>
+          <Action href="/website-development#concepts" track="Services free hosting">
+            {t('hostingCta')}
+          </Action>
         </div>
       </section>
 
