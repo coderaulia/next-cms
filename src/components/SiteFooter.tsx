@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
-import { siteProfile, withNewServices, withProductLinks } from '@/config/site-profile';
+import { englishMenuLabel, siteProfile, withNewServices, withProductLinks } from '@/config/site-profile';
 import type { SiteSettings } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -65,7 +65,7 @@ export function SiteFooter({ siteName, settings }: SiteFooterProps) {
             <h2>{group.title}</h2>
             {group.links.map((link) => (
               <Link key={`${link.href}-${link.label}`} href={link.href}>
-                {locale === 'en' ? link.label : translated[link.href] || link.label}
+                {locale === 'en' ? englishMenuLabel(link) : translated[link.href] || link.label}
               </Link>
             ))}
           </nav>

@@ -1,7 +1,7 @@
 import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 
-import { Action, Closing, Corners, HeroCut } from '@/components/brand';
+import { Action, Closing, Corners } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { englishPagePrice, servicePricesMillion } from '@/config/offers';
 import type { PortfolioProject } from '@/features/cms/types';
@@ -18,10 +18,12 @@ import {
   NothingFound,
   ownProjectInfo,
   ProjectGrid,
+  projectTags,
   readFilter,
   TopicFilter,
   type ListFilter
 } from './listing';
+import { WorkHero } from './WorkHero';
 import './work.css';
 
 type PortfolioPageViewProps = {
@@ -32,44 +34,44 @@ type PortfolioPageViewProps = {
   pageSize?: number;
 };
 
-const quoteMessage = 'Hi Vanaila, I saw your client work and I want a quote.';
+const quoteMessage = 'Hi Vanaila, I saw your work and I want a quote.';
 const fixedQuote = 'You get a fixed quote before we start, and the code is yours.';
 
 const needs = (price: (amount: number) => string): AnswerOption[] => [
   {
     label: 'Business website',
     note: `Business websites start at ${price(servicePricesMillion['service-website-development'])} for a landing page. ${fixedQuote}`,
-    message: 'Hi Vanaila, I saw your client work. I want a quote for a business website.'
+    message: 'Hi Vanaila, I saw your work. I want a quote for a business website.'
   },
   {
     label: 'Online shop',
     note: `Online shops start at ${price(servicePricesMillion['service-secure-online-shops'])} for a small business. Extra features are quoted before we start.`,
-    message: 'Hi Vanaila, I saw your client work. I want a quote for an online shop.'
+    message: 'Hi Vanaila, I saw your work. I want a quote for an online shop.'
   },
   {
     label: 'Business tool',
     note: `Custom business tools start at ${price(servicePricesMillion['service-custom-business-tools'])}. ${fixedQuote}`,
-    message: 'Hi Vanaila, I saw your client work. I want a quote for a custom business tool.'
+    message: 'Hi Vanaila, I saw your work. I want a quote for a custom business tool.'
   },
   {
     label: 'AI help',
     note: `AI for business starts at ${price(servicePricesMillion['service-ai-for-business'])}. You get a fixed quote before we start.`,
-    message: 'Hi Vanaila, I saw your client work. I want a quote for AI for business.'
+    message: 'Hi Vanaila, I saw your work. I want a quote for AI for business.'
   },
   {
     label: 'Videos',
     note: `Marketing videos start at ${price(servicePricesMillion['service-marketing-videos'])}, up to 30 seconds. You approve the script first.`,
-    message: 'Hi Vanaila, I saw your client work. I want marketing videos.'
+    message: 'Hi Vanaila, I saw your work. I want marketing videos.'
   },
   {
     label: 'Mobile app',
     note: `Mobile apps start at ${price(servicePricesMillion['service-mobile-business-app'])}. ${fixedQuote}`,
-    message: 'Hi Vanaila, I saw your client work. I want a quote for a mobile app.'
+    message: 'Hi Vanaila, I saw your work. I want a quote for a mobile app.'
   },
   {
     label: 'Not sure yet',
     note: "Tell us the problem in a sentence or two. We'll suggest what to build, and quote it before we start.",
-    message: "Hi Vanaila, I saw your client work. I'm not sure what I need yet. My problem is: "
+    message: "Hi Vanaila, I saw your work. I'm not sure what I need yet. My problem is: "
   }
 ];
 
@@ -85,9 +87,9 @@ function ProjectsFound({ count, filter }: { count: number; filter: ListFilter })
   );
 }
 
-export function PortfolioPageView({ projects, query, activeTag, page, pageSize = 6 }: PortfolioPageViewProps) {
+export function PortfolioPageView({ projects, query, activeTag, page, pageSize = 12 }: PortfolioPageViewProps) {
   const locale = useLocale();
-  const filter = readFilter('/portfolio', query, activeTag, projects.map((project) => project.tags));
+  const filter = readFilter('/portfolio', query, activeTag, projects.map(projectTags));
   const filtered = filter.tag !== 'all' || query.trim().length > 0;
 
   const sorted = [...projects].sort((a, b) => {
@@ -95,12 +97,16 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
     if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
     return a.updatedAt < b.updatedAt ? 1 : -1;
   });
-  const client = sorted.filter((project) => !isOwnProject(project) && !isConceptProject(project));
-  const concepts = sorted.filter(isConceptProject);
+  const work = sorted.filter((project) => !isOwnProject(project));
   const own = sorted.filter(isOwnProject);
-  const lead = client.find((project) => hasRealCover(project.coverImage)) ?? null;
+  const pictured = work.filter((project) => hasRealCover(project.coverImage));
+  // The first project leads, then the ones visitors can open and click through.
+  const heroProjects = pictured
+    .filter((project, index) => index === 0 || isConceptProject(project))
+    .slice(0, 7)
+    .map((project) => ({ slug: project.seo.slug, title: project.title, summary: project.summary, image: project.coverImage, imagePosition: isConceptProject(project) ? 'left top' : undefined }));
 
-  // A search or topic looks through everything, our own products and concept projects included.
+  // A search or topic looks through everything, our own products included.
   const matches = filtered
     ? sorted.filter((project) =>
         matchesFilter(
@@ -109,18 +115,17 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
           filter
         )
       )
-    : client.filter((project) => project !== lead);
+    : work;
   const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
   const currentPage = Math.min(Math.max(page, 1), totalPages);
   const visible = matches.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-  const showList = matches.length > 0 || filtered || !lead;
 
   const heroTop = (
     <div className="b-hero__top wk-top">
       <h1 className="b-h1">See our work before you hire us.</h1>
       <div className="b-col">
         <p className="b-lead">
-          Websites, online shops and business tools we made for other companies. Find one close to yours, then ask what it would cost.
+          Websites, online shops and business tools we created. Find one close to yours, then ask what it would cost.
         </p>
         <WhatsAppAction message={quoteMessage} track="Client work hero">
           Ask for a quote
@@ -131,23 +136,8 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
 
   return (
     <main className="pg-work">
-      {lead ? (
-        <section className="b-hero" data-tone="violet" style={{ '--next': 'var(--b-paper)' } as CSSProperties}>
-          {heroTop}
-          <div className="b-stage">
-            <div className="b-say wk-say">
-              <h2>
-                <span className="b-serif">{lead.title}</span>
-              </h2>
-              <p className="wk-sum">{lead.summary}</p>
-              <Link className="b-link" href={`/portfolio/${lead.seo.slug}`}>
-                See the project
-              </Link>
-            </div>
-            <img className="b-screen" src={lead.coverImage} alt={`${lead.title} project`} fetchPriority="high" />
-          </div>
-          <HeroCut />
-        </section>
+      {heroProjects.length > 0 ? (
+        <WorkHero projects={heroProjects}>{heroTop}</WorkHero>
       ) : (
         <section className="b-hero b-hero--plain" data-tone="violet" style={{ '--next': 'var(--b-paper)' } as CSSProperties}>
           {heroTop}
@@ -155,18 +145,17 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
         </section>
       )}
 
-      {showList ? (
         <section className="b-sec b-stack wk-list" data-tone="paper" id="projects">
           <div className="wk-tools">
             <div className="wk-tools__top">
-              <h2 className="b-h2">{filtered ? 'What we found.' : 'More client work.'}</h2>
+              <h2 className="b-h2">{filtered ? 'What we found.' : 'Websites and apps we created.'}</h2>
               <ListSearch filter={filter} label="Search projects" placeholder="Try “education”" anchor="#projects" />
             </div>
-            <TopicFilter filter={filter} tagLists={client.map((project) => project.tags)} allLabel="All client work" />
+            <TopicFilter filter={filter} tagLists={work.map(projectTags)} allLabel="All our work" />
             <ProjectsFound count={matches.length} filter={filter} />
           </div>
           {visible.length > 0 ? (
-            <ProjectGrid projects={visible} />
+            <ProjectGrid projects={visible} columns={3} />
           ) : (
             <NothingFound
               title={filtered ? 'Nothing like that here yet.' : 'Nothing here yet.'}
@@ -184,7 +173,6 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
           )}
           <ListPages filter={filter} page={currentPage} total={totalPages} anchor="#projects" />
         </section>
-      ) : null}
 
       <section className="b-sec" data-tone="lilac">
         <div className="b-two wk-even">
@@ -198,18 +186,6 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
           <AnswerPicker question="What do you need built?" heading="h2" options={needs(englishPagePrice(locale))} cta="Ask for a quote" track="Client work picker" />
         </div>
       </section>
-
-      {concepts.length > 0 ? (
-        <section className="b-sec b-stack" data-tone="white" id="concepts">
-          <div className="b-head">
-            <h2 className="b-h2">Concept projects you can click through.</h2>
-            <p className="b-lead wk-lead">
-              The companies are made up. The websites, shops and tools work, so you can try them before you ask us for yours.
-            </p>
-          </div>
-          <ProjectGrid projects={concepts} columns={3} />
-        </section>
-      ) : null}
 
       <TemplateSpotlight place="Client work" first="putar" />
 

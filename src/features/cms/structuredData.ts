@@ -12,7 +12,7 @@ type Crumb = { name: string; path: string };
 
 const context = 'https://schema.org';
 const places = {
-  en: { home: 'Home', services: 'Services', products: 'Products', blog: 'Insights', portfolio: 'Client work' },
+  en: { home: 'Home', services: 'Services', products: 'Products', blog: 'Insights', portfolio: 'Our work' },
   id: { home: 'Beranda', services: 'Layanan', products: 'Produk', blog: 'Artikel', portfolio: 'Klien' }
 };
 

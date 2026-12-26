@@ -2,7 +2,7 @@ import { draftMode } from 'next/headers';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 
 import { PortfolioProjectView } from '@/components/pages/PortfolioProjectView';
-import { isConceptProject } from '@/components/pages/listing';
+import { projectTags } from '@/components/pages/listing';
 import { PreviewModeBanner } from '@/components/PreviewModeBanner';
 import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
@@ -85,7 +85,7 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
       '@type': 'Organization',
       name: settings.organizationName
     },
-    keywords: project.tags.join(', ')
+    keywords: projectTags(project).join(', ')
   };
 
   const breadcrumbs = breadcrumbSchema(settings, 'en', [
@@ -96,11 +96,8 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
   const related = allProjects
     .filter((row) => row.id !== project.id)
     .sort((a, b) => {
-      // Concept projects stay together, so they never push client work aside.
-      const kind = Number(isConceptProject(b) === isConceptProject(project)) - Number(isConceptProject(a) === isConceptProject(project));
-      if (kind !== 0) return kind;
-      const aScore = a.tags.some((tag) => project.tags.includes(tag)) ? 1 : 0;
-      const bScore = b.tags.some((tag) => project.tags.includes(tag)) ? 1 : 0;
+      const aScore = projectTags(a).some((tag) => project.tags.includes(tag)) ? 1 : 0;
+      const bScore = projectTags(b).some((tag) => project.tags.includes(tag)) ? 1 : 0;
       if (aScore !== bScore) return bScore - aScore;
       return a.updatedAt < b.updatedAt ? 1 : -1;
     })

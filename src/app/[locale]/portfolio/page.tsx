@@ -17,7 +17,7 @@ export async function generateMetadata() {
     {
       metaTitle: 'Portfolio: Web Development and Online Shop Case Studies',
       metaDescription:
-        'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools made for clients, plus our own products and templates.',
+        'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools we created, plus our own products and templates.',
       slug: 'portfolio',
       canonical: '',
       socialImage: settings.defaultOgImage,
@@ -25,7 +25,7 @@ export async function generateMetadata() {
       keywords: ['portfolio case study', 'web development portfolio', 'digital agency projects']
     },
     'Portfolio: Web Development and Online Shop Case Studies',
-    'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools made for clients, plus our own products and templates.'
+    'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools we created, plus our own products and templates.'
   );
 }
 
@@ -39,7 +39,7 @@ export default async function PortfolioListPage({ searchParams }: PortfolioListP
   const query = params.q ?? '';
   const activeTag = params.tag ?? 'all';
   const page = Number.parseInt(params.page ?? '1', 10);
-  const pageSize = Math.max(1, Math.min(settings.reading.postsPerPage, 24));
+  const pageSize = Math.max(12, Math.min(settings.reading.postsPerPage, 24));
 
   return (
     <PortfolioPageView

@@ -53,13 +53,13 @@ type ProblemLook = {
 // Same order as home.problems in messages/*.json. Without an href, the button opens WhatsApp with the problem written out.
 const problemLooks: ProblemLook[] = [
   { tone: 'violet', image: '/psikotest/psikotest-saas.png', page: '/psikotest', href: productLinks.psikotest, card: '/psikotest/dashboard.png' },
-  { tone: 'pink', image: '/templates-static/previews/bdo-clth.jpg', imagePosition: 'top center', page: '/website-development', href: '/website-development' },
+  { tone: 'pink', image: '/portfolio/sawindra-lestari.jpg', page: '/website-development', href: '/website-development' },
   { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', page: '/hris', card: '/hris/hris-kpi-management.jpeg' },
   { tone: 'ink', image: 'chat', page: '/ai-for-business', href: '/ai-for-business' },
   { tone: 'mango', image: '/flowraze/dashboard.png', page: '/flowraze', card: '/flowraze/deals.png' },
   { tone: 'magenta', image: 'videos', page: '/marketing-videos', href: '/marketing-videos' },
   { tone: 'sky', image: '/lms/lms-live.jpg', imagePosition: 'top center', page: '/lms', href: productLinks.lms, card: '/lms/lms-live.jpg' },
-  { tone: 'plum', image: '/portfolio/Greenretech.jpg', imagePosition: 'top center', page: '/service' }
+  { tone: 'plum', image: '/portfolio/alat-tegap.jpg', page: '/service' }
 ];
 
 const freeLooks: Array<{ tone: Tone; href: string }> = [
@@ -82,7 +82,13 @@ const caseLooks = [
   { key: 'maza', slug: 'maza-adventure', image: '/portfolio/maza.jpg' },
   { key: 'wei', slug: 'hr-performance', image: '/portfolio/wei-hr-system.jpg' },
   { key: 'greenretech', slug: 'greenretech', image: '/portfolio/Greenretech.jpg' },
-  { key: 'briliamind', slug: 'briliamind', image: '/lms/lms-live.jpg' }
+  { key: 'briliamind', slug: 'briliamind', image: '/lms/lms-live.jpg' },
+  { key: 'tilu', slug: 'tilu-rupa', image: '/portfolio/tilu-rupa.jpg' },
+  { key: 'sandangkala', slug: 'sandangkala', image: '/portfolio/sandangkala.jpg' },
+  { key: 'dermaga', slug: 'dermaga-dingin', image: '/portfolio/dermaga-dingin.jpg' },
+  { key: 'sawindra', slug: 'sawindra-lestari', image: '/portfolio/sawindra-lestari.jpg' },
+  { key: 'embunara', slug: 'embunara', image: '/portfolio/embunara.jpg' },
+  { key: 'alat', slug: 'alat-tegap', image: '/portfolio/alat-tegap.jpg' }
 ] as const;
 
 function findBlock<T extends { type: string }>(page: LandingPage, type: T['type']): T | null {

@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Link, usePathname } from '@/i18n/navigation';
-import { siteProfile, withProductsMenu } from '@/config/site-profile';
+import { englishMenuLabel, siteProfile, withProductsMenu } from '@/config/site-profile';
 import type { SiteSettings } from '@/features/cms/types';
 
 import { Action, useWhatsApp } from './brand';
@@ -65,7 +65,7 @@ export function SiteHeader({ siteName, navItems, settings }: SiteHeaderProps) {
     );
   }, [navItems, productLinks, settings.navigation.headerLinks]);
 
-  const labelFor = (link: NavItem) => (locale === 'en' ? link.label : translated[link.href] || link.label);
+  const labelFor = (link: NavItem) => (locale === 'en' ? englishMenuLabel(link) : translated[link.href] || link.label);
   // "/products" reads "All products" as a link, but its menu is just "Products".
   const menuLabel = (link: NavItem) => labelFor(link.href === '/products' ? { ...link, href: '#products' } : link);
   // The menu name is a button, so its own page is listed first unless the menu already has it.

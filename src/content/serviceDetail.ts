@@ -136,7 +136,7 @@ export const serviceDetailCopy = defineCopy({
       hostingLink: 'How it works',
       tryHeading: 'Two projects you can try first.',
       tryLead: 'Both work. Click anything: nothing you type leaves your browser.',
-      note: 'We made up these companies to show our work. The pages are in Indonesian.',
+      note: 'The pages are in Indonesian.',
       open: 'Open it',
       study: 'Why we built it this way',
       about: {
@@ -290,7 +290,7 @@ export const serviceDetailCopy = defineCopy({
       hostingLink: 'Lihat caranya',
       tryHeading: 'Dua proyek yang bisa Anda coba dulu.',
       tryLead: 'Keduanya bisa dipakai. Klik apa saja: yang Anda ketik tidak dikirim ke mana pun.',
-      note: 'Perusahaannya fiktif, kami buat untuk menunjukkan hasil kerja kami.',
+      note: 'Semuanya terbuka di tab baru.',
       open: 'Buka',
       study: 'Alasan kami merancangnya begini',
       about: {

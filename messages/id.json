@@ -361,7 +361,7 @@
     "workAlt": "Website Rumah Psikologi",
     "workAll": "Lihat semua hasil kerja",
     "conceptHeading": "Enam proyek yang bisa Anda buka sekarang.",
-    "conceptText": "Dua website, dua toko online, dan dua aplikasi bisnis. Perusahaannya fiktif, pengerjaannya asli dari kami.",
+    "conceptText": "Dua website, dua toko online, dan dua aplikasi bisnis.",
     "hostingHeading": "Hosting website gratis di tahun pertama.",
     "hostingText": "Belum punya domain? Website Anda tayang di vanaila.com/w/nama-bisnis. Tahun pertama sudah termasuk biaya proyek, dan kami pindahkan saat domain Anda siap.",
     "hostingCta": "Lihat alamat Anda",
@@ -715,7 +715,7 @@
         "cta": "Dapatkan MuzikPlayer"
       }
     ],
-    "workHeading": "Yang kami buat untuk klien.",
+    "workHeading": "Website dan aplikasi yang kami buat.",
     "workAll": "Lihat semua hasil kerja",
     "cases": {
       "maza": {
@@ -733,6 +733,30 @@
       "briliamind": {
         "title": "Briliamind: kursus yang mudah dicari dan diikuti.",
         "text": "Situs belajar dengan kursus, mentor, dan sertifikat, dibangun dengan Vanaila LMS."
+      },
+      "tilu": {
+        "title": "Tilu Rupa: karya dan harga di satu halaman.",
+        "text": "Website agensi kreatif, tempat pengunjung menyusun brief sendiri."
+      },
+      "sandangkala": {
+        "title": "Sandangkala: temukan ukuran, lalu beli.",
+        "text": "Toko online dengan pencari ukuran dan stok setiap ukuran."
+      },
+      "dermaga": {
+        "title": "Dermaga Dingin: stok terlama keluar duluan.",
+        "text": "Aplikasi gudang beku: peta rak, peringatan suhu, dan tagihan."
+      },
+      "sawindra": {
+        "title": "Sawindra Lestari: setiap pengunjung punya pintunya.",
+        "text": "Website perusahaan sawit dua bahasa, untuk pembeli, pelamar, dan warga sekitar."
+      },
+      "embunara": {
+        "title": "Embunara: tiga pertanyaan, satu rutinitas.",
+        "text": "Toko skincare online dengan kuis yang menyarankan produk."
+      },
+      "alat": {
+        "title": "Alat Tegap: tidak ada unit yang dipesan dua kali.",
+        "text": "Aplikasi sewa alat berat: jadwal, pengingat servis, dan tagihan."
       }
     },
     "quote": "Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di‑deliver dengan baik.",

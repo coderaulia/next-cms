@@ -31,7 +31,7 @@ const ownTitles: [RegExp, string][] = [
 ];
 
 /**
- * The page of our own product or template that a project is about, or null for client work.
+ * The page of our own product or template that a project is about, or null for other work.
  * Falls back to the title, because a project may link elsewhere (a repository, the app itself) or nowhere.
  */
 export function ownProjectPage(project: PortfolioProject) {
@@ -43,13 +43,15 @@ export function isOwnProject(project: PortfolioProject) {
   return ownProjectPage(project) !== null;
 }
 
-/** Work for a company we made up, to show what we can build. It links to the site under /w. */
+/** Work we made to show what we can build, without a client behind it. It links to the site under /w. */
 export function isConceptProject(project: PortfolioProject) {
   return project.projectUrl.startsWith('/w/');
 }
 
+/** A site may still store the label older imports carried. */
+export const projectTags = (project: PortfolioProject) => project.tags.filter((tag) => tag !== 'Concept project');
+
 function projectMeta(project: PortfolioProject, locale: string) {
-  if (isConceptProject(project)) return `Concept project, ${project.industry.toLowerCase()}`;
   if (isOwnProject(project)) return ownProjectInfo(project, locale).meta;
   return [project.serviceType, project.industry].filter(Boolean).join(', ');
 }

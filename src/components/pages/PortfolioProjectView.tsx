@@ -146,8 +146,8 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
   const gallery = project.gallery.filter((url) => hasRealCover(url) && url !== project.coverImage);
 
   const facts = [
-    // Our own products have no client.
-    concept ? ['Concept project', 'The company is made up'] : ['Client', own ? '' : project.clientName],
+    // Our own products and showcase work have no client.
+    ['Client', own || concept ? '' : project.clientName],
     ['Service', project.serviceType],
     ['Industry', project.industry]
   ].filter(([, value]) => value);
@@ -195,7 +195,7 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
       >
         <div className="b-hero__top">
           <nav className="b-crumb" aria-label="Breadcrumb">
-            {concept ? <Link href="/portfolio#concepts">Concept projects</Link> : <Link href="/portfolio">Client work</Link>}
+            <Link href="/portfolio">Our work</Link>
             <span aria-current="page">{project.title}</span>
           </nav>
           <h1 className={`b-h1 wk-h1${project.title.length > 28 ? ' wk-h1--long' : ''}`}>{titleText(project.title)}</h1>

@@ -49,7 +49,7 @@
     },
     "storyHeading": "Good looks or good software? Take both.",
     "storyBody": "We started because too many businesses had to choose: a website that looked good, or one that worked. We put both in the same build.\n\nThe aim has not changed. Fast, reliable software should be normal for a small business too.",
-    "storyLink": "See our client work",
+    "storyLink": "See our work",
     "storyImageAlt": "The Maza Adventure website, built by Vanaila",
     "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
     "quoteName": "Hawin",
@@ -359,9 +359,9 @@
     "workTitle": "Rumah Psikologi: a softer first step.",
     "workText": "A company website for a psychology practice, with a clear path to a consultation.",
     "workAlt": "Rumah Psikologi website",
-    "workAll": "See all client work",
+    "workAll": "See all our work",
     "conceptHeading": "Six projects you can open now.",
-    "conceptText": "Two websites, two online shops and two business tools. The companies are made up, the work is ours. The pages are in Indonesian.",
+    "conceptText": "Two websites, two online shops and two business tools. The pages are in Indonesian.",
     "hostingHeading": "Free website hosting for the first year.",
     "hostingText": "No domain yet? We put your website at vanaila.com/w/your-business. The first year is part of your project fee, and we move it when your own domain is ready.",
     "hostingCta": "See your address",
@@ -525,7 +525,7 @@
       "landing": "Hi, I need a landing page for my product or campaign.",
       "shop": "Hi, I want an online shop for my business.",
       "blog": "Hi, I read your blog and want to talk about a project.",
-      "portfolio": "Hi, I saw your client work and want something similar for my business."
+      "portfolio": "Hi, I saw your work and want something similar for my business."
     },
     "metaTitle": "Contact Vanaila Digital | Get a Fixed Quote",
     "metaDescription": "Contact Vanaila Digital on WhatsApp, by email or with a short brief about your website or software. A founder replies within 24 business hours."
@@ -715,8 +715,8 @@
         "cta": "Get MuzikPlayer"
       }
     ],
-    "workHeading": "What we made for others.",
-    "workAll": "See all client work",
+    "workHeading": "Websites and apps we created.",
+    "workAll": "See all our work",
     "cases": {
       "maza": {
         "title": "Maza Adventure: tours and packages, easy to find.",
@@ -733,6 +733,30 @@
       "briliamind": {
         "title": "Briliamind: courses people can browse and join.",
         "text": "A learning site with courses, mentors and certificates, built on Vanaila LMS."
+      },
+      "tilu": {
+        "title": "Tilu Rupa: the work, the prices, one page.",
+        "text": "A website for a creative agency, where visitors build their own brief."
+      },
+      "sandangkala": {
+        "title": "Sandangkala: find your size, then buy.",
+        "text": "An online shop with a size finder and the stock of every size."
+      },
+      "dermaga": {
+        "title": "Dermaga Dingin: the oldest stock leaves first.",
+        "text": "A tool for a cold store: rack map, temperature alerts and billing."
+      },
+      "sawindra": {
+        "title": "Sawindra Lestari: every visitor finds their door.",
+        "text": "A palm oil company site in two languages, for buyers, job seekers and neighbours."
+      },
+      "embunara": {
+        "title": "Embunara: three questions, one routine.",
+        "text": "An online skincare shop with a quiz that suggests what to buy."
+      },
+      "alat": {
+        "title": "Alat Tegap: no unit booked twice.",
+        "text": "A tool for heavy equipment rental: schedule, service reminders and invoices."
       }
     },
     "quote": "Excellent service, and fast. Everything I wanted on my business website was delivered well.",
@@ -821,7 +845,7 @@
       "/service": "Services",
       "/blog": "Insights",
       "/partnership": "Partnership",
-      "/portfolio": "Client work",
+      "/portfolio": "Our work",
       "/contact": "Contact",
       "/templates": "Templates",
       "/products": "All products",

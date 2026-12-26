@@ -95,7 +95,7 @@ export function ConceptSiteCards({ sites, projects = [] }: { sites: ClientSite[]
   );
 }
 
-/** Finished sites for made-up companies, and the address we lend to businesses without a domain. */
+/** Finished sites visitors can open, and the address we lend to businesses without a domain. */
 export function ConceptSites({ pageId, projects }: { pageId: ServiceDetailPageId; projects: PortfolioProject[] }) {
   const t = useCopy(serviceDetailCopy).concepts;
   const sites = clientSites.filter((site) => site.concept && site.service === pageId);

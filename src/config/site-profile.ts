@@ -74,6 +74,10 @@ export function isServiceDetailPageId(id: PageId): id is ServiceDetailPageId {
   return siteProfile.routing.serviceDetailPageIds.includes(id as ServiceDetailPageId);
 }
 
+/** The portfolio also shows work without a client, so a menu saved with the old name reads "Our work". */
+export const englishMenuLabel = (link: { href: string; label: string }) =>
+  link.href === '/portfolio' && link.label === 'Client work' ? 'Our work' : link.label;
+
 type MenuLink = { href: string; label: string; enabled?: boolean; children?: MenuLink[] };
 
 const isProductsLink = (link: MenuLink) =>
