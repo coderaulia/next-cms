@@ -11,6 +11,10 @@ type VideoSample = { brand: string; kind: VideoKind; seconds: number; added: str
 export const videoSamples = {
   'kopi-rentak': { brand: 'Kopi Rentak', kind: 'education', seconds: 30, added: '2026-12-23', demo: true, title: { en: 'Why is my coffee bitter?', id: 'Kopimu pahit?' } },
   'adem-ac': { brand: 'Adem AC', kind: 'education', seconds: 29, added: '2026-12-23', demo: true, title: { en: 'Set to 16°, so why is it still hot?', id: 'Sudah 16°, kok masih panas?' } },
+  'playable-websites': { brand: 'Vanaila', kind: 'promo', seconds: 38, added: '2026-12-26', demo: false, title: { en: 'Websites you can play with.', id: 'Website yang bisa dimainkan.' }, style: { en: 'Live demo', id: 'Demo langsung' } },
+  'own-shop': { brand: 'Vanaila', kind: 'education', seconds: 38, added: '2026-12-26', demo: false, title: { en: 'A busy stall that isn’t yours.', id: 'Lapak ini ramai. Tapi bukan milik Anda.' }, style: { en: '3D town', id: 'Kota 3D' } },
+  'one-team': { brand: 'Vanaila', kind: 'education', seconds: 56, added: '2026-12-26', demo: false, title: { en: 'Influencers or reviews?', id: 'Influencer atau ulasan?' }, style: { en: '70s sports poster', id: 'Poster olahraga 70-an' } },
+  'buyers-investigate': { brand: 'Vanaila', kind: 'education', seconds: 42, added: '2026-12-26', demo: false, title: { en: 'Buyers investigate first.', id: 'Pembeli menyelidiki dulu.' }, style: { en: 'Detective film', id: 'Film detektif' } },
   'marketplace-fees': { brand: 'Vanaila', kind: 'promo', seconds: 28, added: '2026-12-24', demo: false, title: { en: 'Busy shop. Where’s the profit?', id: 'Tokonya ramai. Untungnya ke mana?' }, style: { en: 'Shop receipt', id: 'Struk kasir' } },
   'spreadsheet-check': { brand: 'Vanaila', kind: 'education', seconds: 28, added: '2026-12-24', demo: false, title: { en: 'Is the total right?', id: 'Totalnya benar?' }, style: { en: 'Maths test', id: 'Kertas ulangan' } },
   'check-the-sender': { brand: 'Vanaila', kind: 'education', seconds: 41, added: '2026-12-23', demo: false, title: { en: 'Which email is the real one?', id: 'Mana email yang asli?' }, style: { en: 'Newspaper', id: 'Koran' } },
@@ -45,8 +49,8 @@ export const videosCopy = defineCopy({
     demo: 'Demo brand',
     style: (name: string) => `Style: ${name}`,
     kinds: { promo: 'Promo', education: 'Education', explainer: 'Product explainer' } satisfies Record<VideoKind, string>,
-    heading: 'One brand. Six different looks.',
-    lead: 'We made all six for Vanaila, each with its own colours, type, motion and music. They are in Indonesian.'
+    heading: 'One brand. Ten different looks.',
+    lead: 'We made all ten for Vanaila, each with its own colours, type, motion and music. They are in Indonesian.'
   },
   id: {
     play: (title: string) => `Putar video: ${title}`,
@@ -55,7 +59,7 @@ export const videosCopy = defineCopy({
     demo: 'Merek contoh',
     style: (name: string) => `Gaya: ${name}`,
     kinds: { promo: 'Promo', education: 'Edukasi', explainer: 'Penjelasan produk' } satisfies Record<VideoKind, string>,
-    heading: 'Satu brand. Enam gaya berbeda.',
+    heading: 'Satu brand. Sepuluh gaya berbeda.',
     lead: 'Semuanya kami buat untuk Vanaila. Warna, huruf, gerakan, dan musiknya berbeda di setiap video.'
   }
 });
