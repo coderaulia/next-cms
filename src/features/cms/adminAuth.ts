@@ -175,7 +175,7 @@ export async function hashAdminPassword(password: string) {
   return `v2:${salt}:${final.toString('hex')}`;
 }
 
-async function verifyPassword(password: string, passwordHash: string) {
+export async function verifyPassword(password: string, passwordHash: string) {
   if (passwordHash.startsWith('v2:')) {
     const [, salt, storedHash] = passwordHash.split(':');
     if (!salt || !storedHash) return false;

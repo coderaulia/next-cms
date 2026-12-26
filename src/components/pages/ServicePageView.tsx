@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Action, Closing, Corners, useWhatsApp, type Tone } from '@/components/brand';
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { clientSites } from '@/config/client-sites';
+import { invitationPlans, rupiah } from '@/config/invitation-plans';
 import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
 import type { LandingPage } from '@/features/cms/types';
@@ -24,14 +25,15 @@ type EstimatorCopy = { label: string; need: string; plans: string[]; features: s
 type CardCopy = { name: string; text: string; link: string; alt: string };
 
 // Same order as service.cards in messages/*.json.
-const cardLooks: Array<{ tone: Tone; href: string; price: number; image?: string; position?: string; covers?: boolean }> = [
+const cardLooks: Array<{ tone: Tone; href: string; price: number | string; image?: string; position?: string; covers?: boolean }> = [
   { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: '/portfolio/maza.jpg', position: 'center 40%' },
   { tone: 'coral', href: '/secure-online-shops', price: servicePricesMillion['service-secure-online-shops'], image: '/portfolio/Greenretech.jpg', position: 'center 55%' },
   { tone: 'violet', href: '/custom-business-tools', price: servicePricesMillion['service-custom-business-tools'] },
   { tone: 'magenta', href: '/ai-for-business', price: servicePricesMillion['service-ai-for-business'] },
   { tone: 'sky', href: '/mobile-business-app', price: servicePricesMillion['service-mobile-business-app'] },
   { tone: 'pink', href: '/official-business-email', price: servicePricesMillion['service-official-business-email'] },
-  { tone: 'plum', href: '/marketing-videos', price: servicePricesMillion['service-marketing-videos'], covers: true }
+  { tone: 'plum', href: '/marketing-videos', price: servicePricesMillion['service-marketing-videos'], covers: true },
+  { tone: 'violet', href: '/wedding-invitations', price: rupiah(invitationPlans[0].price), image: '/invitations/renda/share.jpg', position: 'center' }
 ];
 
 export function ServicePageView({ page }: ServicePageViewProps) {
@@ -73,7 +75,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
               <Link key={look.href} className="b-card" data-tone={look.tone} href={look.href}>
                 <h3 className="b-h2">{card.name}</h3>
                 <p>{card.text}</p>
-                <strong className="b-price">{t('fromPrice', { price: price(look.price, `service-${look.href.slice(1)}`) })}</strong>
+                <strong className="b-price">{t('fromPrice', { price: typeof look.price === 'string' ? look.price : price(look.price, `service-${look.href.slice(1)}`) })}</strong>
                 <span className="b-link">{card.link}</span>
                 {look.image ? <img src={look.image} alt={card.alt} style={{ objectPosition: look.position }} loading="lazy" decoding="async" /> : null}
                 {look.covers ? <VideoCovers /> : null}

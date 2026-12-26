@@ -27,7 +27,8 @@ const pictures = {
   'mobile-business-app': [sky, 'templates-static/apps/giliran-1.webp', true, 'Your business, on their home screen.', 'Bisnis Anda di layar utama mereka.'],
   'official-business-email': [pink, 'videos/check-the-sender.jpg', true, 'Email with your own business name.', 'Email dengan nama bisnis Anda sendiri.', 'videos/name-taken.jpg'],
   partnership: [coral, 'templates-static/previews/semalam.jpg', false, 'Bring a client. We build it.', 'Bawa klien. Kami yang buat.'],
-  templates: [plum, 'templates-static/previews/satu-seragam.jpg', false, 'Website and app designs, ready to use.', 'Desain website dan aplikasi, siap pakai.']
+  templates: [plum, 'templates-static/previews/satu-seragam.jpg', false, 'Website and app designs, ready to use.', 'Desain website dan aplikasi, siap pakai.'],
+  'wedding-invitations': [plum, 'invitations/screens/gate.webp', true, 'One wedding. A link for every guest.', 'Satu pernikahan. Satu tautan per tamu.', 'invitations/screens/gate.webp']
 };
 
 const card = ([bg, fg], picture, tall, words) => `<!doctype html><style>

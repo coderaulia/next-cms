@@ -26,6 +26,8 @@ function isNonLocalizedPath(pathname: string): boolean {
   return (
     pathname.startsWith('/admin') ||
     pathname.startsWith('/api') ||
+    pathname === '/inv' ||
+    pathname.startsWith('/inv/') ||
     pathname.startsWith('/_next') ||
     pathname.includes('.')
   );
@@ -166,6 +168,17 @@ export function proxy(request: NextRequest) {
     response.headers.set('X-Robots-Tag', 'noindex');
   }
 
+  // Wedding invitations: the address is the guest's own key, so it stays out of search engines, caches and the
+  // referrer that other sites receive. The page at the door needs the camera to read the guests' codes.
+  if (pathname.startsWith('/inv/')) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    response.headers.set('Cache-Control', 'private, no-store');
+    response.headers.set('Referrer-Policy', 'same-origin');
+    if (pathname.startsWith('/inv/pintu/')) {
+      response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
+    }
+  }
+
   const csrfToken = request.cookies.get(CSRF_COOKIE_NAME)?.value;
   if (!csrfToken) {
     response.cookies.set(CSRF_COOKIE_NAME, generateCsrfToken(), {
@@ -176,7 +189,7 @@ export function proxy(request: NextRequest) {
     });
   }
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin') || pathname.startsWith('/api/contact')) {
+  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin') || pathname.startsWith('/api/contact') || pathname.startsWith('/api/invitations')) {
     response.headers.set('Cache-Control', 'no-store');
   }
 

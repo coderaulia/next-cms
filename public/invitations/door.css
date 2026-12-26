@@ -1,0 +1,11 @@
+/* The guest book at the door (src/features/invitations/door.ts): large, plain, readable at arm's length. */
+*{box-sizing:border-box}body{margin:0;background:#faf6ee;color:#33241f;font:18px/1.4 system-ui,sans-serif}
+header{background:#651a2c;color:#fdf4e6;padding:18px 20px}h1{font-size:22px;margin:0}header p{margin:4px 0 0}
+main{max-width:560px;margin:auto;padding:18px 16px 60px;display:grid;gap:14px}[hidden]{display:none!important}
+button,input{font:inherit}button{min-height:48px;border-radius:10px;border:1px solid #651a2c80;background:none;color:#651a2c;padding:0 18px;cursor:pointer}.main{background:#651a2c;color:#fdf4e6;min-height:62px;font-weight:600;font-size:20px;width:100%}
+button:disabled{opacity:.4}:focus-visible{outline:3px solid #b98a4a;outline-offset:2px}
+#cam{display:grid;gap:10px}video{width:100%;aspect-ratio:1;object-fit:cover;background:#000;border-radius:14px}
+#card{border-radius:14px;padding:20px;background:#fff;border:3px solid #651a2c;display:grid;gap:12px;justify-items:start}#card.ok{border-color:#1d7a46;background:#eaf6ee}#card.no{border-color:#b3261e;background:#fdeceb}#card h2{margin:0;font-size:26px;line-height:1.2;overflow-wrap:anywhere}#card p{margin:0}#card strong{font-size:20px}#card.ok strong{color:#14613a}#card.no strong{color:#a01c15}
+.step{display:flex;gap:16px;align-items:center}.step b{font-size:34px;min-width:1.4em;text-align:center}.step button{width:56px;height:56px;border-radius:50%;font-size:26px;padding:0}
+input{width:100%;min-height:52px;border:1px solid #0005;border-radius:10px;padding:0 14px;background:#fff;color:inherit}label{margin-bottom:-8px;font-weight:600}
+ul{list-style:none;margin:0;padding:0}li button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid #0002;border-radius:0;color:inherit;padding:12px 4px;min-height:60px}li span{overflow-wrap:anywhere;min-width:0}li small{display:block;color:#6b5850;font-size:16px}li em{font-style:normal;flex:none;color:#14613a;font-weight:600}

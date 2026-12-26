@@ -15,7 +15,7 @@ import type { SeoFields } from '@/features/cms/types';
 // Pages with an Indonesian version under /id. Product pages are known by their address: some also exist in the CMS.
 const { productsIndex, productLinks } = siteProfile.navigation;
 const translatedPageIds = new Set<string>(['home', 'about', 'service', 'contact', 'partnership', ...siteProfile.routing.serviceDetailPageIds]);
-const translatedPaths = new Set<string>([productsIndex.href, '/blog', '/portfolio', '/templates', ...productLinks.map((product) => product.href)]);
+const translatedPaths = new Set<string>([productsIndex.href, '/blog', '/portfolio', '/templates', '/wedding-invitations', ...productLinks.map((product) => product.href)]);
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -106,6 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/lms', 'monthly', 0.8],
     ['/muzikplayer', 'monthly', 0.8],
     ['/vanailachat', 'weekly', 0.9],
+    ['/wedding-invitations', 'monthly', 0.8],
     ['/templates', 'monthly', 0.6],
     ['/blog', 'daily', 0.8],
     ['/portfolio', 'weekly', 0.7]

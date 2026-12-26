@@ -1,0 +1,135 @@
+import type { InvitationPlanId } from '@/config/invitation-plans';
+
+export const timeZones = { WIB: 'Asia/Jakarta', WITA: 'Asia/Makassar', WIT: 'Asia/Jayapura' } as const;
+export type Zone = keyof typeof timeZones;
+
+export type InvitationPerson = { short: string; full: string; parents: string; photo: string };
+export type InvitationEvent = {
+  title: string;
+  /** Local date and times at the place, e.g. 2027-06-12, 08:00 and 10:00 */
+  date: string;
+  from: string;
+  to: string;
+  zone: Zone;
+  place: string;
+  address: string;
+  map: string;
+};
+
+/** Everything a couple can fill in. An empty list or text leaves its section out of the invitation. */
+export type InvitationData = {
+  design: 'renda';
+  bride: InvitationPerson;
+  groom: InvitationPerson;
+  city: string;
+  photo: string;
+  /** `{tamu}` becomes the guest's name */
+  welcome: string;
+  verse: string;
+  verseSource: string;
+  events: InvitationEvent[];
+  stories: { year: string; title: string; text: string; photo: string }[];
+  questions: { question: string; answer: string }[];
+  gallery: string[];
+  dressText: string;
+  dressColors: { name: string; color: string }[];
+  dressNote: string;
+  giftText: string;
+  gifts: { bank: string; number: string; name: string }[];
+  film: string;
+  live: string;
+  notes: { title: string; text: string }[];
+  thanks: string;
+  /** Last day guests can answer. Empty means no limit. */
+  replyUntil: string;
+};
+
+/** draft: being filled in; waiting: ordered, not paid yet; live: paid and published by an admin */
+export type InvitationStatus = 'draft' | 'waiting' | 'live';
+
+export type Invitation = {
+  id: string;
+  customerId: string | null;
+  title: string;
+  status: InvitationStatus;
+  plan: InvitationPlanId;
+  onlineUntil: string;
+  doorKey: string;
+  data: InvitationData;
+  orderedAt: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type InvitationCustomer = { id: string; name: string; email: string; phone: string; blocked: boolean; createdAt: string };
+
+export type InvitationGuest = {
+  id: string;
+  invitationId: string;
+  key: string;
+  name: string;
+  seats: number;
+  groupName: string;
+  phone: string;
+  sentAt: string | null;
+  openedAt: string | null;
+  reply: string | null;
+  coming: number;
+  repliedAt: string | null;
+  wish: string;
+  wishHidden: boolean;
+  arrivedAt: string | null;
+  arrived: number;
+  createdAt: string;
+};
+
+export type InvitationSummary = Omit<Invitation, 'data'> & {
+  date: string;
+  guests: number;
+  replied: number;
+  coming: number;
+  customer: InvitationCustomer | null;
+};
+
+export type GuestInput = Pick<InvitationGuest, 'name' | 'seats' | 'groupName' | 'phone'>;
+
+export const maxSeats = 20;
+
+const person = { short: '', full: '', parents: '', photo: '' };
+
+export const emptyInvitation: InvitationData = {
+  design: 'renda',
+  bride: person,
+  groom: person,
+  city: '',
+  photo: '',
+  welcome:
+    'Dengan memohon rahmat Allah, kami mengundang {tamu} untuk hadir di hari kami memulai hidup bersama.',
+  verse:
+    '“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya.”',
+  verseSource: 'Ar-Rum 21',
+  events: [{ title: 'Akad Nikah', date: '', from: '08:00', to: '10:00', zone: 'WIB', place: '', address: '', map: '' }],
+  stories: [],
+  questions: [],
+  gallery: [],
+  dressText: '',
+  dressColors: [],
+  dressNote: '',
+  giftText: 'Kehadiran dan doa Anda adalah hadiah terindah. Apabila ingin mengirim tanda kasih:',
+  gifts: [],
+  film: '',
+  live: '',
+  notes: [],
+  thanks: 'Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.',
+  replyUntil: ''
+};
+
+/** The short code in the WhatsApp message of an order, and in the admin. */
+export const orderCode = (id: string) => id.slice(0, 8).toUpperCase();
+
+/** Every picture an invitation uses. */
+export const picturesOf = (data: InvitationData) =>
+  Array.from(
+    new Set([data.photo, data.bride.photo, data.groom.photo, ...data.stories.map((story) => story.photo), ...data.gallery].filter(Boolean))
+  );

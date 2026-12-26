@@ -68,6 +68,7 @@ export function AdminShell({ title, description, actions, children }: AdminShell
       blog: 'Posts',
       pages: 'Pages',
       portfolio: 'Portfolio',
+      invitations: 'Invitations',
       data: 'Data & Backup',
       settings: 'Settings',
       'contact-submissions': 'Contact Leads',
@@ -88,7 +89,7 @@ export function AdminShell({ title, description, actions, children }: AdminShell
     return segments.map((seg, index) => {
       accHref += `/${seg}`;
       const isLast = index === segments.length - 1;
-      const formatted = labelMap[seg] || seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      const formatted = labelMap[seg] || (/^[\da-f]{8}-[\da-f-]{27}$/.test(seg) ? 'Details' : '') || seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
       return {
         label: formatted,
         href: accHref,

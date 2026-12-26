@@ -7,11 +7,11 @@ const old = { href: '/website-development', label: 'Website Development' };
 
 describe('services added after the CMS was filled', () => {
   it('adds a missing service to the end', () => {
-    expect(withNewServices([old]).map((link) => link.href)).toEqual(['/website-development', '/ai-for-business', '/marketing-videos']);
+    expect(withNewServices([old]).map((link) => link.href)).toEqual(['/website-development', '/ai-for-business', '/marketing-videos', '/wedding-invitations']);
   });
 
   it('leaves a service alone when the CMS already lists it, even switched off', () => {
-    const links = [{ href: '/ai-for-business', label: 'Our AI', enabled: false }, { href: '/marketing-videos', label: 'Videos' }, old];
+    const links = [{ href: '/ai-for-business', label: 'Our AI', enabled: false }, { href: '/marketing-videos', label: 'Videos' }, { href: '/wedding-invitations', label: 'Invitations' }, old];
     expect(withNewServices(links)).toEqual(links);
   });
 

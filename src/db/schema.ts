@@ -12,6 +12,7 @@ import type {
   SeoFields,
   SiteSettings
 } from '@/features/cms/types';
+import type { InvitationData } from '@/features/invitations/types';
 
 export const siteSettingsTable = pgTable('site_settings', {
   id: text('id').primaryKey(),
@@ -366,3 +367,100 @@ export const page404LogTable = pgTable(
     createdAtIdx: index('page_404_log_created_at_idx').on(table.createdAt)
   })
 );
+
+/** People who make their own wedding invitation. They cannot reach anything in the admin. */
+export const invitationCustomersTable = pgTable('invitation_customers', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  phone: text('phone').notNull(),
+  passwordHash: text('password_hash').notNull(),
+  blocked: boolean('blocked').notNull().default(false),
+  resetHash: text('reset_hash'),
+  resetUntil: timestamp('reset_until', { withTimezone: true, mode: 'string' }),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+}).enableRLS();
+
+export const invitationSessionsTable = pgTable(
+  'invitation_sessions',
+  {
+    tokenHash: text('token_hash').primaryKey(),
+    customerId: text('customer_id')
+      .notNull()
+      .references(() => invitationCustomersTable.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    customerIdx: index('invitation_sessions_customer_idx').on(table.customerId)
+  })
+).enableRLS();
+
+/** Wedding invitations at /inv/<key>. `data` holds the texts and pictures (src/features/invitations/types.ts). */
+export const invitationsTable = pgTable(
+  'invitations',
+  {
+    id: text('id').primaryKey(),
+    /** Empty for an invitation made in the admin */
+    customerId: text('customer_id').references(() => invitationCustomersTable.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    status: text('status').notNull().default('draft'),
+    plan: text('plan').notNull(),
+    /** Set by the admin; empty means as long as the plan allows */
+    onlineUntil: text('online_until').notNull().default(''),
+    doorKey: text('door_key').notNull().unique(),
+    data: jsonb('data').$type<InvitationData>().notNull(),
+    orderedAt: timestamp('ordered_at', { withTimezone: true, mode: 'string' }),
+    publishedAt: timestamp('published_at', { withTimezone: true, mode: 'string' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    customerIdx: index('invitations_customer_idx').on(table.customerId)
+  })
+).enableRLS();
+
+export const invitationPhotosTable = pgTable(
+  'invitation_photos',
+  {
+    id: text('id').primaryKey(),
+    invitationId: text('invitation_id')
+      .notNull()
+      .references(() => invitationsTable.id, { onDelete: 'cascade' }),
+    url: text('url').notNull(),
+    storageKey: text('storage_key').notNull(),
+    storageProvider: text('storage_provider').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    invitationIdx: index('invitation_photos_invitation_idx').on(table.invitationId)
+  })
+).enableRLS();
+
+/** One row per link. The name and the number of seats are only here, never in the link. */
+export const invitationGuestsTable = pgTable(
+  'invitation_guests',
+  {
+    id: text('id').primaryKey(),
+    invitationId: text('invitation_id')
+      .notNull()
+      .references(() => invitationsTable.id, { onDelete: 'cascade' }),
+    key: text('key').notNull().unique(),
+    name: text('name').notNull(),
+    seats: integer('seats').notNull().default(1),
+    groupName: text('group_name').notNull().default(''),
+    phone: text('phone').notNull().default(''),
+    sentAt: timestamp('sent_at', { withTimezone: true, mode: 'string' }),
+    openedAt: timestamp('opened_at', { withTimezone: true, mode: 'string' }),
+    reply: text('reply'),
+    coming: integer('coming').notNull().default(0),
+    repliedAt: timestamp('replied_at', { withTimezone: true, mode: 'string' }),
+    wish: text('wish').notNull().default(''),
+    wishHidden: boolean('wish_hidden').notNull().default(false),
+    arrivedAt: timestamp('arrived_at', { withTimezone: true, mode: 'string' }),
+    arrived: integer('arrived').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    invitationIdx: index('invitation_guests_invitation_idx').on(table.invitationId)
+  })
+).enableRLS();

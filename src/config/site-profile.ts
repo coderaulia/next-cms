@@ -47,11 +47,12 @@ export const siteProfile = {
     // Shown in the footer and on the home page even when the CMS content predates them.
     newServices: [
       { href: '/ai-for-business', label: 'AI for business' },
-      { href: '/marketing-videos', label: 'Marketing videos' }
+      { href: '/marketing-videos', label: 'Marketing videos' },
+      { href: '/wedding-invitations', label: 'Wedding invitations' }
     ]
   },
   routing: {
-    reservedSlugs: ['admin', 'api', 'blog', 'sitemap.xml', 'robots.txt', 'portfolio', 'privacy-policy', 'terms', 'data-collection', 'products', 'atelier', 'lms', 'templates', 'muzikplayer', 'vanailachat', 'vanaila-chat'] as const,
+    reservedSlugs: ['admin', 'api', 'blog', 'sitemap.xml', 'robots.txt', 'portfolio', 'privacy-policy', 'terms', 'data-collection', 'products', 'atelier', 'lms', 'templates', 'muzikplayer', 'vanailachat', 'vanaila-chat', 'inv', 'wedding-invitations', 'my-invitations'] as const,
     serviceDetailPageIds: [
       'service-website-development',
       'service-custom-business-tools',

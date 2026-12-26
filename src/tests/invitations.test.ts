@@ -1,0 +1,162 @@
+import { NextRequest } from 'next/server';
+import { describe, expect, it } from 'vitest';
+
+import { readGuestList } from '@/features/invitations/guestList';
+import { isKey, newKey } from '@/features/invitations/keys';
+import { calendarLink, longDate, renderRenda, startsAt } from '@/features/invitations/renda';
+import { isOnline, lastDayOnline, takesReplies } from '@/features/invitations/store';
+import { emptyInvitation, type Invitation, type InvitationData } from '@/features/invitations/types';
+import { invitationProblems, normalizePhone, safeLink, sameWedding, validateRegistration, validateGuests, validateInvitation, validateReply } from '@/features/invitations/validators';
+import { proxy } from '@/proxy';
+
+const event = { title: 'Akad Nikah', date: '2027-06-12', from: '08:00', to: '10:00', zone: 'WIB' as const, place: 'Masjid', address: 'Bandung', map: '' };
+const data: InvitationData = {
+  ...emptyInvitation,
+  bride: { short: 'Alisha', full: 'Alisha Putri', parents: '', photo: '' },
+  groom: { short: 'Rayhan', full: 'Rayhan Akbar', parents: '', photo: '' },
+  events: [event]
+};
+const invitation: Invitation = { id: 'i', title: 'Alisha & Rayhan', status: 'live', customerId: null, plan: 'essential', onlineUntil: '', orderedAt: null, publishedAt: null, doorKey: newKey(), data, createdAt: '', updatedAt: '' };
+const guest = { key: newKey(), name: 'Bapak Budi', seats: 4, groupName: 'Keluarga', reply: null, coming: 0, wish: '', arrivedAt: null };
+
+describe('guest links', () => {
+  it('uses long random keys that say nothing about the guest', () => {
+    const keys = new Set(Array.from({ length: 2000 }, newKey));
+    expect(keys.size).toBe(2000);
+    for (const key of keys) expect(isKey(key)).toBe(true);
+    for (const bad of ['', 'budi', `${newKey()}a`, newKey().slice(1), `${newKey().slice(1)}/`, "' or 1=1 --"]) expect(isKey(bad)).toBe(false);
+  });
+
+  it('keeps the address out of search engines, caches and other sites', () => {
+    const response = proxy(new NextRequest(`https://example.com/inv/${guest.key}`));
+    expect(response.headers.get('X-Robots-Tag')).toContain('noindex');
+    expect(response.headers.get('Cache-Control')).toContain('no-store');
+    expect(response.headers.get('Referrer-Policy')).toBe('same-origin');
+    expect(response.headers.get('Permissions-Policy')).toContain('camera=()');
+    expect(response.headers.get('location')).toBeNull();
+    expect(proxy(new NextRequest(`https://example.com/inv/pintu/${guest.key}`)).headers.get('Permissions-Policy')).toContain('camera=(self)');
+  });
+});
+
+describe('answers', () => {
+  it('needs at least one person for yes, and none for no', () => {
+    expect(validateReply({ yes: true, coming: 2, wish: ' Selamat ' })).toEqual({ yes: true, coming: 2, wish: 'Selamat' });
+    expect(validateReply({ yes: false, coming: 3, wish: '' })?.coming).toBe(0);
+    for (const bad of [null, {}, { yes: true, coming: 0, wish: '' }, { yes: true, coming: 1.5, wish: '' }, { yes: true, coming: 21, wish: '' }, { yes: true, coming: 1, wish: 'x'.repeat(501) }]) {
+      expect(validateReply(bad)).toBeNull();
+    }
+  });
+
+  it('closes at the end of the day where the wedding is', () => {
+    const until = { ...data, replyUntil: '2027-06-01' };
+    expect(takesReplies(until, new Date('2027-06-01T16:59:00Z'))).toBe(true);
+    expect(takesReplies(until, new Date('2027-06-01T17:01:00Z'))).toBe(false);
+    const east = { ...until, events: [{ ...event, zone: 'WIT' as const }] };
+    expect(takesReplies(east, new Date('2027-06-01T15:01:00Z'))).toBe(false);
+    expect(isOnline({ ...invitation, status: 'draft' })).toBe(false);
+    expect(isOnline({ ...invitation, onlineUntil: '2027-07-01' }, new Date('2027-07-02T12:00:00Z'))).toBe(false);
+  });
+});
+
+describe('guest lists', () => {
+  it('reads lines typed by hand and rows copied from a sheet', () => {
+    expect(readGuestList('Nama, Kursi\nBapak Budi & Keluarga, 4, 0812 3456 7890, Keluarga\n\nSari').guests).toEqual([
+      { name: 'Bapak Budi & Keluarga', seats: 4, phone: '0812 3456 7890', groupName: 'Keluarga' },
+      { name: 'Sari', seats: 1, phone: '', groupName: '' }
+    ]);
+    expect(readGuestList('Budi, S.E.\t2\t\tKantor').guests[0]).toEqual({ name: 'Budi, S.E.', seats: 2, phone: '', groupName: 'Kantor' });
+    expect(readGuestList('Budi, S.E., 2').problems).toHaveLength(1);
+    expect(readGuestList('Budi, 0').problems).toHaveLength(1);
+  });
+
+  it('turns local phone numbers into WhatsApp ones', () => {
+    expect(['0812-3456 7890', '+62 812 3456 7890', '81234567890'].map(normalizePhone)).toEqual(Array(3).fill('6281234567890'));
+    expect(normalizePhone('-')).toBe('');
+    expect(validateGuests([{ name: 'A', seats: 21 }])).toBeNull();
+  });
+});
+
+describe('the invitation', () => {
+  it('refuses links and dates that are not what they say', () => {
+    expect(validateInvitation(data)).not.toBeNull();
+    for (const photo of ["https://a.b/x.jpg');}", 'javascript:alert(1)', '//evil.example/x.jpg', 'http://a.b/x.jpg']) {
+      expect(validateInvitation({ ...data, photo })).toBeNull();
+    }
+    expect(validateInvitation({ ...data, events: [{ ...event, date: '2027-02-30' }] })).toBeNull();
+    expect(invitationProblems(data)).toEqual([]);
+    expect(invitationProblems({ ...data, events: [] })).toEqual(['event']);
+    // Half a link can be saved while typing, but it is not published or put on the page.
+    const film = { ...data, film: 'javascript:alert(1)' };
+    expect(invitationProblems(film)).toEqual(['film']);
+    expect(renderRenda({ ...invitation, data: film }, guest, [])).not.toContain('javascript:');
+  });
+
+  it('writes everything people typed as text', () => {
+    const evil = '<img src=x onerror=alert(1)>"\'';
+    const page = renderRenda(
+      {
+        ...invitation,
+        data: {
+          ...data,
+          bride: { short: evil, full: evil, parents: evil, photo: '' }, city: evil, welcome: `{tamu} ${evil}`, verse: evil, verseSource: evil,
+          events: [{ ...event, title: evil, place: evil, address: evil }],
+          stories: [{ year: evil, title: evil, text: evil, photo: '' }], questions: [{ question: evil, answer: evil }],
+          dressText: evil, dressNote: evil, giftText: evil, gifts: [{ bank: evil, number: evil, name: evil }],
+          notes: [{ title: evil, text: evil }], thanks: evil
+        }
+      },
+      { ...guest, name: `$& ${evil}</script>`, wish: `</textarea>${evil}` },
+      [{ name: evil, text: evil }]
+    );
+    expect(page).not.toContain('<img src=x');
+    expect(page).not.toContain('</textarea>&lt;/textarea>');
+    expect(page.match(/<\/script>/g)).toHaveLength(3);
+    expect(page).toContain('$&amp; &lt;img');
+  });
+
+  it('leaves out empty sections and shows filled ones', () => {
+    const page = renderRenda(invitation, guest, []);
+    for (const title of ['Kisah Kami', 'Galeri', 'Hadiah', 'Film Pranikah', 'Perlu Diketahui', 'Warna Pakaian']) expect(page).not.toContain(title);
+    expect(page).toContain('Undangan ini berlaku untuk 4 orang');
+    expect(renderRenda({ ...invitation, data: { ...data, gallery: ['/a.jpg', '/b.jpg'] } }, guest, [])).toContain('Galeri');
+  });
+
+  it('gives the right moment in every time zone, also past midnight', () => {
+    expect(longDate('2027-06-12')).toBe('Sabtu, 12 Juni 2027');
+    expect(startsAt({ ...event, zone: 'WITA' })).toBe('2027-06-12T08:00:00+08:00');
+    const link = new URL(calendarLink({ ...event, zone: 'WITA', from: '19:00', to: '00:30' }, 'A & B'));
+    expect(link.searchParams.get('dates')).toBe('20270612T190000/20270613T003000');
+    expect(link.searchParams.get('ctz')).toBe('Asia/Makassar');
+  });
+});
+
+describe('customers', () => {
+  it('keeps an invitation online as long as the package says', () => {
+    const on = (date: string, plan: Invitation['plan']) => lastDayOnline({ plan, onlineUntil: '', data: { ...data, events: [{ ...event, date }] } });
+    expect(on('2027-06-12', 'mini')).toBe('2027-07-12');
+    expect(on('2027-01-31', 'mini')).toBe('2027-02-28');
+    expect(on('2027-12-05', 'celebration')).toBe('2028-12-05');
+    expect(on('2027-06-12', 'signature')).toBe('');
+  });
+
+  it('only opens links to services we know', () => {
+    expect(safeLink('https://maps.app.goo.gl/abc', 'map')).toBe('https://maps.app.goo.gl/abc');
+    expect(safeLink('https://www.google.com/maps/place/x', 'map')).not.toBe('');
+    for (const bad of ['javascript:alert(1)', 'http://youtu.be/a', 'https://youtube.com.evil.io/a', 'https://evil.io/youtube.com', 'https://youtube.com@evil.io/']) {
+      expect(safeLink(bad, 'film')).toBe('');
+    }
+    expect(safeLink('https://www.google.com/url?q=https://evil.io', 'map')).toBe('');
+  });
+
+  it('is for one wedding: names and days are fixed, the rest is not', () => {
+    expect(sameWedding(data, { ...data, welcome: 'Halo', events: [{ ...event, place: 'Gedung', from: '09:00' }] })).toBe(true);
+    expect(sameWedding(data, { ...data, events: [{ ...event, date: '2027-06-13' }] })).toBe(false);
+    expect(sameWedding(data, { ...data, bride: { ...data.bride, short: 'Sari' } })).toBe(false);
+  });
+
+  it('checks a registration', () => {
+    const good = { name: 'Sari', email: ' Sari@Contoh.id ', phone: '0812-3456-7890', password: 'rahasia123' };
+    expect(validateRegistration(good)).toMatchObject({ email: 'sari@contoh.id', phone: '6281234567890' });
+    for (const bad of [{ email: 'sari' }, { phone: '12' }, { password: 'pendek' }, { name: ' ' }]) expect(validateRegistration({ ...good, ...bad })).toBeNull();
+  });
+});

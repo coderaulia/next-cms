@@ -1,0 +1,25 @@
+.pg-invitations .ivp-hero h1 { font-size: clamp(40px, 4.7vw, 76px); }
+.pg-invitations .ivp-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; padding-top: clamp(30px, 3.4vw, 56px); }
+.pg-invitations .ivp-start { width: 100%; max-width: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; padding: clamp(20px, 2.4vw, 32px); border-radius: 24px; background: #fff; color: var(--b-ink); box-shadow: var(--b-frame); --btn: #5b2be0; --btn-fg: #fff; --muted: #54486e; scroll-margin-top: 110px; }
+.pg-invitations .ivp-start > :is(h2, .ivp-date, button, .b-note) { grid-column: 1 / -1; }
+.pg-invitations .ivp-phones { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; justify-items: center; text-decoration: none; }
+.pg-invitations .ivp-phones img, .pg-invitations .ivp-inside > img { width: 100%; max-width: 290px; height: auto; border-radius: 34px; border: 7px solid var(--b-ink); box-shadow: var(--b-frame); }
+.pg-invitations .ivp-phones img + img { margin-top: 56px; }
+.pg-invitations .ivp-phones span { grid-column: 1 / -1; }
+.pg-invitations .ivp-inside { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+.pg-invitations .ivp-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+.pg-invitations .ivp-parts dd { margin-top: 6px; }
+.pg-invitations .ivp-badge { min-height: 1.5em; font-weight: 600; }
+@media (max-width: 1240px) { .pg-invitations .ivp-plans { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1000px) {
+  .pg-invitations .ivp-hero { grid-template-columns: minmax(0, 1fr); }
+  .pg-invitations .ivp-phones { max-width: 560px; }
+}
+@media (max-width: 740px) {
+  .pg-invitations .ivp-inside, .pg-invitations .ivp-parts { grid-template-columns: minmax(0, 1fr); }
+  .pg-invitations .ivp-inside > img { max-width: 240px; margin: 0 auto; }
+  .pg-invitations .ivp-phones { gap: 14px; }
+  .pg-invitations .ivp-phones img { border-width: 5px; border-radius: 24px; }
+  .pg-invitations .ivp-phones img + img { margin-top: 32px; }
+}
+@media (max-width: 480px) { .pg-invitations .ivp-start { grid-template-columns: minmax(0, 1fr); } }

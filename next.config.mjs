@@ -10,9 +10,9 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-// Changes whenever a template file changes, so browsers fetch the new one (see src/config/template-asset.ts).
-function templatesVersion() {
-  const folder = new URL('./public/templates-static/', import.meta.url);
+// Changes whenever a file in the folder changes, so browsers fetch the new one (see src/config/template-asset.ts).
+function versionOf(path) {
+  const folder = new URL(path, import.meta.url);
   if (!existsSync(folder)) return '';
   const hash = createHash('sha256');
   const files = readdirSync(folder, { recursive: true, withFileTypes: true })
@@ -26,7 +26,10 @@ function templatesVersion() {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
-  env: { NEXT_PUBLIC_TEMPLATES_VERSION: templatesVersion() },
+  env: {
+    NEXT_PUBLIC_TEMPLATES_VERSION: versionOf('./public/templates-static/'),
+    NEXT_PUBLIC_INVITATIONS_VERSION: versionOf('./public/invitations/')
+  },
   productionBrowserSourceMaps: false,
   experimental: {
     // Limit parallel build workers. Each one holds its own database pool while prerendering, and

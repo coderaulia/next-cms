@@ -1,0 +1,23 @@
+import { NextResponse } from 'next/server';
+
+import { openInvitation, refuse } from '@/features/invitations/access';
+import { addPhoto } from '@/features/invitations/store';
+
+const maxBytes = 10 * 1024 * 1024;
+
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const asked = await openInvitation(request, (await params).id);
+  if ('error' in asked) return asked.error;
+  if (Number(request.headers.get('content-length') ?? 0) > maxBytes + 10_000) return refuse('big', 413);
+  const file = (await request.formData().catch(() => null))?.get('file');
+  if (!(file instanceof File) || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return refuse('picture', 415);
+  if (file.size > maxBytes) return refuse('big', 413);
+  try {
+    const url = await addPhoto(asked.invitation, file);
+    return url ? NextResponse.json({ url }, { status: 201 }) : refuse('photos', 409);
+  } catch (error) {
+    if (error instanceof Error && /declared type|file size/.test(error.message)) return refuse('picture', 415);
+    console.error('[invitations] photo upload failed:', error);
+    return refuse('upload', 502);
+  }
+}

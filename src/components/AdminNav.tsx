@@ -15,6 +15,7 @@ import {
   ExternalLink,
   Files,
   FileText,
+  Heart,
   Image as ImageIcon,
   Inbox,
   KeyRound,
@@ -47,7 +48,8 @@ const coreLinks: NavItem[] = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/blog', label: 'Posts', icon: FileText, permission: 'content:edit' },
   { href: '/admin/pages', label: 'Pages', icon: Files, permission: 'content:edit' },
-  { href: '/admin/portfolio', label: 'Portfolio', icon: Briefcase, permission: 'content:edit' }
+  { href: '/admin/portfolio', label: 'Portfolio', icon: Briefcase, permission: 'content:edit' },
+  { href: '/admin/invitations', label: 'Invitations', icon: Heart, permission: 'content:edit' }
 ];
 
 const siteManagementLinks: NavItem[] = [

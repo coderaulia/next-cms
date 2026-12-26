@@ -320,6 +320,12 @@
         "text": "Untuk brand yang butuh konten setiap minggu.",
         "link": "Lihat paket video",
         "alt": ""
+      },
+      {
+        "name": "Undangan pernikahan",
+        "text": "Undangan online dengan tautan terkunci untuk setiap tamu. Isi sendiri, bayar setelah cocok.",
+        "link": "Buat undangan",
+        "alt": "Amplop linen dengan renda dan segel lilin"
       }
     ],
     "stepsHeading": "Jelas dari awal sampai akhir.",
@@ -694,6 +700,7 @@
       "/custom-business-tools": "Aplikasi internal",
       "/ai-for-business": "AI untuk bisnis",
       "/marketing-videos": "Video marketing",
+      "/wedding-invitations": "Undangan pernikahan",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
     },
@@ -855,6 +862,7 @@
       "/custom-business-tools": "Aplikasi internal",
       "/ai-for-business": "AI untuk bisnis",
       "/marketing-videos": "Video marketing",
+      "/wedding-invitations": "Undangan pernikahan",
       "/mobile-business-app": "Aplikasi mobile",
       "/official-business-email": "Email bisnis"
     },

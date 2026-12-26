@@ -12,7 +12,8 @@ const names = {
   'mobile-business-app': 'mobile-business-app',
   'official-business-email': 'official-business-email',
   partnership: 'partnership',
-  templates: 'templates'
+  templates: 'templates',
+  'wedding-invitations': 'wedding-invitations'
 } as const;
 
 /** False for an empty address and for the grey placeholder. */

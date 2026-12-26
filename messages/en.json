@@ -320,6 +320,12 @@
         "text": "For brands that need something to post every week.",
         "link": "See video plans",
         "alt": ""
+      },
+      {
+        "name": "Wedding invitations",
+        "text": "An online invitation with a locked link for every guest. Fill it in yourself, pay when you like it.",
+        "link": "Make an invitation",
+        "alt": "A linen envelope with lace and a wax seal"
       }
     ],
     "stepsHeading": "No surprises on the way.",
@@ -694,6 +700,7 @@
       "/custom-business-tools": "Custom business tools",
       "/ai-for-business": "AI for business",
       "/marketing-videos": "Marketing videos",
+      "/wedding-invitations": "Wedding invitations",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email setup"
     },
@@ -855,6 +862,7 @@
       "/custom-business-tools": "Custom business tools",
       "/ai-for-business": "AI for business",
       "/marketing-videos": "Marketing videos",
+      "/wedding-invitations": "Wedding invitations",
       "/mobile-business-app": "Mobile apps",
       "/official-business-email": "Business email"
     },
