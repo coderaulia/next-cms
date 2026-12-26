@@ -13,6 +13,7 @@ import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { customPageRegistry } from '@/config/custom-pages';
 import { pricesToDollars } from '@/config/offers';
 import { isReservedPublicSlug, isServiceDetailPageId, type ServiceDetailPageId } from '@/config/site-profile';
+import { partnershipSeoId } from '@/content/partnership';
 import { localizeServicePage } from '@/content/localizeServicePage';
 import { servicePagesId } from '@/content/servicePagesId';
 import { demoVideos, ownVideos } from '@/config/videos';
@@ -62,6 +63,11 @@ export async function generateMetadata({ params }: DynamicPageProps) {
   if (!page) return { title: 'Page not found' };
   if (isServiceDetailPageId(page.id)) {
     const seo = serviceSeo(page, page.id, locale);
+    return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
+  }
+  if (page.id === 'partnership') {
+    const { title, description } = partnershipSeoId;
+    const seo = locale === 'id' ? { ...page.seo, metaTitle: title, metaDescription: description } : page.seo;
     return withLanguages(buildMetadata(settings, seo, page.title, seo.metaDescription), settings, seo, locale);
   }
   return buildMetadata(settings, page.seo, page.title, pricesToDollars(page.seo.metaDescription));

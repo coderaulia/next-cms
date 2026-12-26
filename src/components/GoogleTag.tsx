@@ -24,7 +24,7 @@ const copy = defineCopy({
   },
   id: {
     label: 'Cookie',
-    text: 'Boleh Google memasang cookie di sini? Dari situ kami tahu iklan dan halaman mana yang membawa pengunjung. Situs tetap berjalan sama kalau ka Anda menolak.',
+    text: 'Boleh Google memasang cookie di sini? Dari situ kami tahu iklan dan halaman mana yang membawa pengunjung. Situs tetap berjalan sama kalau Anda menolak.',
     yes: 'Boleh',
     no: 'Tidak',
     change: 'Ubah pilihan cookie'

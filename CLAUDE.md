@@ -90,7 +90,7 @@ src/
     env.ts            # All env var parsing lives here
     mediaStorage.ts   # File upload (local or Supabase Storage)
     requestSecurity.ts # CSRF, rate limiting, client ID
-  content/            # Page texts in English and Indonesian (product and service pages)
+  content/            # Page texts in English and Indonesian
   config/
     site-profile.ts   # Brand, navigation, routing config — customize per client
 ```
@@ -122,7 +122,7 @@ Public pages use one brand kit. Read these before changing a public page:
 
 - `src/app/brand.css` — the kit: tones (`data-tone="violet|coral|mango|sky|pink|plum|ink|magenta|lilac|paper|white"`), type, shadows, buttons, pills, hero with cut-out, bands, cards, header and footer. All classes start with `b-` and work inside `.b-site`
 - `src/components/brand/index.tsx` — `Action` (every call to action, with tracking), `HeroCut`, `Closing`, `useWhatsApp()` (builds WhatsApp links from the CMS contact settings; never hard-code the number)
-- `src/config/offers.ts` — starting prices and product links used across pages. Prices are kept in millions of rupiah; the `dollars` list gives the set price in US dollars that English pages show (it is not an exchange rate); `serviceDollars` holds the exceptions of one service, such as business email. CMS plan prices stay in rupiah and are converted with `pricesToDollars`; a price missing from the list stays in rupiah, and a plan can set its own as `IDR 2 million / $450`. Pages that exist only in English use `englishPagePrice(locale)`, so `/id` keeps rupiah. In blog posts write our own prices as `from IDR …`; only those are converted
+- `src/config/offers.ts` — starting prices and product links used across pages. Prices are kept in millions of rupiah; the `dollars` list gives the set price in US dollars that English pages show (it is not an exchange rate); `serviceDollars` holds the exceptions of one service, such as business email. CMS plan prices stay in rupiah and are converted with `pricesToDollars`; a price missing from the list stays in rupiah, and a plan can set its own as `IDR 2 million / $450`. In blog posts write our own prices as `from IDR …`; only those are converted
 - `src/config/spotlight.ts` — the five featured templates and their copy (both languages), shown by `TemplateSpotlight` on home, service, website development and portfolio, and as one card on blog posts. Each needs a preview picture and a short clip in `public/templates-static/previews/<slug>.mp4`
 - `src/config/app-designs.ts` — the mobile app designs (template group "Mobile apps") shown as phones on the mobile app page. Each needs `public/templates-static/<slug>.html`, a preview picture and three screens in `public/templates-static/apps/` (open the design with `?shot=1..3` at 390 × 844)
 - `src/services/domainCheck.ts` — the domain check on the business email and website pages (`GET /api/domain-check?name=`). It asks the official registries over RDAP and never shows who owns a domain
@@ -132,9 +132,11 @@ Public pages use one brand kit. Read these before changing a public page:
 - `src/components/pages/<name>.css` — layout of one page, classes scoped under `.pg-<name>`
 - `src/components/CustomCursor.tsx` — add `data-cursor="view"` to large picture links
 
-Home, about, service and contact are bilingual: their copy lives in `messages/en.json` and `messages/id.json`. On the English page CMS text wins where a field exists; on the Indonesian page the messages win. Other public pages are English only, except the two groups below.
+Home, about, service and contact are bilingual: their copy lives in `messages/en.json` and `messages/id.json`. On the English page CMS text wins where a field exists; on the Indonesian page the messages win. Every other public page keeps both languages in `src/content/`, so a new page needs its Indonesian version too.
 
-The product pages keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS.
+The product pages, templates, portfolio, partnership, legal pages (`legal/`) and the 404 page keep both languages side by side in `src/content/<page>.ts` (`defineCopy({ en, id })`, read with `useCopy`), so a missing translation fails the typecheck. On the service pages, English comes from the CMS plus `src/config/service-pages.ts`; the Indonesian words are in `src/content/servicePagesId.ts`, keyed by CMS section id, while the plans shown and their prices always come from the CMS. The partnership page works like home: CMS text wins in English, `src/content/partnership.ts` wins in Indonesian.
+
+Content that lives elsewhere has its Indonesian words by address: designs in `templatesId` (`src/content/templates.ts`, a test checks that none is missing) and portfolio projects in `src/content/projectsId.ts`. A project that is not in the list stays English under `/id`; when its English text changes in the CMS, change the Indonesian one too.
 
 A database keeps its own page texts, so new ones in `data/default-content.json` do not reach an existing site by themselves. The admin does that in Data & Backup → Update website texts (`src/features/cms/siteCopy.ts`): preview, backup, then write. From the command line, `npx tsx scripts/update-site-copy.ts` previews bringing a live database's page texts and menus in line with `data/default-content.json`; add `--apply` to write (it saves a backup first).
 

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { siteProfile } from '@/config/site-profile';
 import { hasIndonesianPost, isIndonesianPost } from '@/content/postsId';
+import { hasIndonesianProject } from '@/content/projectsId';
 import {
   getPublishedBlogPosts,
   getPublishedPages,
@@ -13,8 +14,8 @@ import type { SeoFields } from '@/features/cms/types';
 
 // Pages with an Indonesian version under /id. Product pages are known by their address: some also exist in the CMS.
 const { productsIndex, productLinks } = siteProfile.navigation;
-const translatedPageIds = new Set<string>(['home', 'about', 'service', 'contact', ...siteProfile.routing.serviceDetailPageIds]);
-const translatedPaths = new Set<string>([productsIndex.href, '/blog', ...productLinks.map((product) => product.href)]);
+const translatedPageIds = new Set<string>(['home', 'about', 'service', 'contact', 'partnership', ...siteProfile.routing.serviceDetailPageIds]);
+const translatedPaths = new Set<string>([productsIndex.href, '/blog', '/portfolio', '/templates', ...productLinks.map((product) => product.href)]);
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -87,12 +88,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : [];
 
   const portfolioEntries: MetadataRoute.Sitemap = settings.sitemap.includePortfolio
-    ? portfolioProjects.filter(({ seo }) => isListed(seo, `portfolio/${seo.slug}`)).map((project) => ({
-        url: `${settings.baseUrl}/portfolio/${project.seo.slug}`,
-        lastModified: toLastModified(project.updatedAt),
-        changeFrequency: 'monthly',
-        priority: project.featured ? 0.8 : 0.6
-      }))
+    ? portfolioProjects.filter(({ seo }) => isListed(seo, `portfolio/${seo.slug}`)).flatMap((project) =>
+        inEveryLanguage(settings.baseUrl, `/portfolio/${project.seo.slug}`, hasIndonesianProject(project.seo.slug), {
+          lastModified: toLastModified(project.updatedAt),
+          changeFrequency: 'monthly',
+          priority: project.featured ? 0.8 : 0.6
+        })
+      )
     : [];
 
   const staticPages: Array<[path: string, changeFrequency: Entry['changeFrequency'], priority: number]> = [

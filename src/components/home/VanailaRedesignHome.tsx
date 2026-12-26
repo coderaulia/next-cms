@@ -331,7 +331,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
         <VideoCards slugs={videos} />
       </section>
 
-      <TemplateSpotlight place="Home" first="kantor-hukum" tone="ink" locale={locale} />
+      <TemplateSpotlight place="Home" first="kantor-hukum" tone="ink" />
 
       <section className="b-sec b-stack" data-tone="lilac" id="how">
         <div className="b-head">

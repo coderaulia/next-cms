@@ -1,8 +1,12 @@
 import { PortfolioPageView } from '@/components/pages/PortfolioPageView';
-import { buildMetadata } from '@/features/cms/seo';
+import { portfolioCopy } from '@/content/portfolio';
+import { localizeProject } from '@/content/projectsId';
+import { buildMetadata, withLanguages } from '@/features/cms/seo';
 import { getPublishedPortfolioProjects, getSiteSettings } from '@/features/cms/publicApi';
+import { copyFor } from '@/i18n/pageCopy';
 
 type PortfolioListPageProps = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     q?: string;
     tag?: string;
@@ -10,27 +14,24 @@ type PortfolioListPageProps = {
   }>;
 };
 
-export async function generateMetadata() {
-  const settings = await getSiteSettings();
-  return buildMetadata(
-    settings,
-    {
-      metaTitle: 'Portfolio: Web Development and Online Shop Case Studies',
-      metaDescription:
-        'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools we created, plus our own products and templates.',
-      slug: 'portfolio',
-      canonical: '',
-      socialImage: settings.defaultOgImage,
-      noIndex: false,
-      keywords: ['portfolio case study', 'web development portfolio', 'digital agency projects']
-    },
-    'Portfolio: Web Development and Online Shop Case Studies',
-    'Portfolio case studies from Vanaila: websites, ecommerce shops and business tools we created, plus our own products and templates.'
-  );
+export async function generateMetadata({ params }: Pick<PortfolioListPageProps, 'params'>) {
+  const [{ locale }, settings] = await Promise.all([params, getSiteSettings()]);
+  const { title, description } = copyFor(portfolioCopy, locale).seo;
+  const seo = {
+    metaTitle: title,
+    metaDescription: description,
+    slug: 'portfolio',
+    canonical: '',
+    socialImage: settings.defaultOgImage,
+    noIndex: false,
+    keywords: ['portfolio case study', 'web development portfolio', 'digital agency projects']
+  };
+  return withLanguages(buildMetadata(settings, seo, title, description), settings, seo, locale);
 }
 
-export default async function PortfolioListPage({ searchParams }: PortfolioListPageProps) {
-  const [params, settings, projects] = await Promise.all([
+export default async function PortfolioListPage({ params: routeParams, searchParams }: PortfolioListPageProps) {
+  const [{ locale }, params, settings, projects] = await Promise.all([
+    routeParams,
     searchParams,
     getSiteSettings(),
     getPublishedPortfolioProjects()
@@ -43,7 +44,7 @@ export default async function PortfolioListPage({ searchParams }: PortfolioListP
 
   return (
     <PortfolioPageView
-      projects={projects}
+      projects={projects.map((project) => localizeProject(project, locale))}
       query={query}
       activeTag={activeTag}
       page={Number.isNaN(page) ? 1 : page}

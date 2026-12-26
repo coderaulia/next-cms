@@ -1,12 +1,12 @@
 'use client';
 
-import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { Action, useWhatsApp } from '@/components/brand';
 import type { TemplateMetadata } from '@/components/templates/registry';
-import { englishPagePrice, servicePricesMillion } from '@/config/offers';
+import { templatesCopy } from '@/content/templates';
 import { Link } from '@/i18n/navigation';
+import { useCopy } from '@/i18n/pageCopy';
 
 import './template-preview.css';
 
@@ -18,31 +18,31 @@ type TemplatePreviewShellProps = {
 /** Full-screen preview: a slim Vanaila bar above the live design. Needs a BrandContactProvider around it. */
 export function TemplatePreviewShell({ template, children }: TemplatePreviewShellProps) {
   const whatsApp = useWhatsApp();
+  const { all, preview: t } = useCopy(templatesCopy);
   const isApp = template.group === 'Mobile apps';
-  const price = englishPagePrice(useLocale())(servicePricesMillion[isApp ? 'service-mobile-business-app' : 'service-website-development']);
 
   return (
     <div className="b-site pg-preview">
       <header className="pv-bar" data-tone="mango">
         <Link href={isApp ? '/templates?for=mobile-apps#designs' : '/templates#designs'} className="b-link">
-          All designs
+          {all}
         </Link>
         <div className="pv-name">
           <h1>{template.name}</h1>
           <span>{template.trade}</span>
         </div>
         <div className="pv-go">
-          <strong>From {price}</strong>
+          <strong>{isApp ? t.from.app : t.from.website}</strong>
           <Action
-            href={whatsApp(`Hi Vanaila, I want the ${template.name} design for my ${isApp ? 'mobile app' : 'website'}.`)}
+            href={whatsApp(t.message(template.name, isApp))}
             track={`Template preview: ${template.name}`}
             className="b-btn b-btn--sm"
           >
-            Get this design
+            {t.cta}
           </Action>
         </div>
       </header>
-      <main className="pv-body">{children ?? <p>This preview isn&apos;t ready yet.</p>}</main>
+      <main className="pv-body">{children ?? <p>{t.notReady}</p>}</main>
     </div>
   );
 }
