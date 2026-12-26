@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation';
 import { BrandContactProvider } from '@/components/brand';
 import { TemplatePreviewShell } from '@/components/pages/TemplatePreviewShell';
 import { getTemplate, getTemplateMetadata, getAllTemplates } from '@/components/templates/registry';
+import { localizeTemplate, templatesCopy } from '@/content/templates';
 import { getSiteSettings } from '@/features/cms/publicApi';
+import { copyFor } from '@/i18n/pageCopy';
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
@@ -15,18 +17,19 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const template = getTemplateMetadata(slug);
-  if (!template) return {};
+  const { locale, slug } = await params;
+  const source = getTemplateMetadata(slug);
+  if (!source) return {};
+  const template = localizeTemplate(source, locale);
   return {
-    title: `${template.name}: ${template.trade} ${template.group === 'Mobile apps' ? 'app' : 'website'} template | Vanaila`,
+    title: copyFor(templatesCopy, locale).preview.seoTitle(template.name, template.trade, template.group === 'Mobile apps'),
     description: template.description,
     robots: { index: false },
   };
 }
 
 export default async function TemplatePreviewPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const entry = getTemplate(slug);
 
   if (!entry) notFound();
@@ -36,7 +39,7 @@ export default async function TemplatePreviewPage({ params }: Props) {
 
   return (
     <BrandContactProvider whatsappHref={settings.contact.whatsappHref || settings.social.chatHref || ''}>
-      <TemplatePreviewShell template={meta}>{Component ? <Component /> : null}</TemplatePreviewShell>
+      <TemplatePreviewShell template={localizeTemplate(meta, locale)}>{Component ? <Component /> : null}</TemplatePreviewShell>
     </BrandContactProvider>
   );
 }

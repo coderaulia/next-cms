@@ -22,4 +22,4 @@
 .pg-legal .lgl-table tr+tr td{border-top:1px solid rgba(29,19,51,.14)}
 .pg-legal .lgl-table td:first-child{font-weight:500}
 @media(max-width:740px){.pg-legal .lgl-table table{font-size:15px}.pg-legal .lgl-table :is(th,td){padding:10px 12px}}
-.pg-legal .lgl-table[aria-label='Browser storage entries'] table{min-width:560px}
+.pg-legal .lgl-table--wide table{min-width:560px}

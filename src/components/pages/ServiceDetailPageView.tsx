@@ -1,6 +1,5 @@
 'use client';
 
-import { useLocale } from 'next-intl';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { Action, Closing, Corners, HeroCut, useWhatsApp } from '@/components/brand';
@@ -47,7 +46,6 @@ function numbered(page: LandingPage, prefix: string) {
 export function ServiceDetailPageView({ pageId, page, config, trackNames, portfolioProjects = [] }: ServiceDetailPageViewProps) {
   const whatsApp = useWhatsApp();
   const t = useCopy(serviceDetailCopy);
-  const locale = useLocale();
   const section = (id: string) => page.sections.find((item) => item.id === id);
   const plans = numbered(page, 'plan-');
   const suggested = plans.find((plan) => plan.layout === 'split') ?? plans[0];
@@ -266,7 +264,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
         ) : null}
       </section>
 
-      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} locale={locale} /> : null}
+      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} /> : null}
 
       {pageId === 'service-website-development' ? <WebsiteDomain /> : null}
 

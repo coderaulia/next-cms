@@ -15,14 +15,12 @@ const names = {
   templates: 'templates'
 } as const;
 
-const englishOnly = new Set<string>(['partnership', 'templates']);
-
 /** False for an empty address and for the grey placeholder. */
 export const hasSharePicture = (url: string | undefined): url is string => Boolean(url?.trim()) && !url?.includes('placehold.co');
 
 export function sharePicture(slug: string, locale = 'en') {
   const name = names[slug as keyof typeof names] ?? names[''];
-  return `/og/${name}-${locale === 'id' && !englishOnly.has(name) ? 'id' : 'en'}.jpg`;
+  return `/og/${name}-${locale === 'id' ? 'id' : 'en'}.jpg`;
 }
 
 export const ownSharePicture = (slug: string) => Object.hasOwn(names, slug);

@@ -83,7 +83,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
         </div>
       </section>
 
-      <TemplateSpotlight place="Services" first="budi-mobil" locale={locale} />
+      <TemplateSpotlight place="Services" first="budi-mobil" />
 
       <section className="b-sec b-stack" data-tone="white">
         <h2 className="b-h2">{t('stepsHeading')}</h2>

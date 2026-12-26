@@ -59,7 +59,8 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 
 export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: BlogPageViewProps) {
   const t = useCopy(blogCopy);
-  const filter = readFilter('/blog', query, activeTag, posts.map((post) => post.tags));
+  const locale = useLocale();
+  const filter = readFilter('/blog', query, activeTag, posts.map((post) => post.tags), locale);
   const filtered = filter.tag !== 'all' || query.trim().length > 0;
   const matches = posts.filter((post) => matchesFilter(post.tags, [post.title, post.excerpt, post.author, ...post.tags].join(' '), filter));
 

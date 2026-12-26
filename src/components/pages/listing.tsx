@@ -2,8 +2,9 @@ import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import type { Tone } from '@/components/brand';
-import { englishPagePrice, productPrices } from '@/config/offers';
 import { blogCopy } from '@/content/blog';
+import { portfolioCopy } from '@/content/portfolio';
+import { projectTopic } from '@/content/projectsId';
 import type { BlogPost, PortfolioProject } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 import { copyFor, useCopy } from '@/i18n/pageCopy';
@@ -58,20 +59,21 @@ function projectMeta(project: PortfolioProject, locale: string) {
 
 export function ownProjectInfo(project: PortfolioProject, locale: string): { tone: Tone; meta: string; cta: string; href: string } {
   const href = ownProjectPage(project) ?? project.projectUrl;
-  const cta = `See ${project.title.replace(/^Vanaila /, '').replace(/ - .*$/, '')}`;
+  const t = copyFor(portfolioCopy, locale).own;
+  const cta = t.see(project.title.replace(/^Vanaila /, '').replace(/ - .*$/, ''));
   if (href.startsWith('/templates/')) {
     return {
       tone: 'pink',
-      meta: project.relatedServicePageIds.includes('service-secure-online-shops') ? 'Our online shop template' : 'Our website template',
-      cta: 'Open the live template',
+      meta: project.relatedServicePageIds.includes('service-secure-online-shops') ? t.shopTemplate : t.websiteTemplate,
+      cta: t.openTemplate,
       href
     };
   }
   if (href.startsWith('/psikotest')) {
-    return { tone: 'violet', meta: `Our product, from ${englishPagePrice(locale)(productPrices.psikotestMonthlyMillion)} a month`, cta, href };
+    return { tone: 'violet', meta: t.psikotest, cta, href };
   }
-  if (href.startsWith('/vanailachat')) return { tone: 'ink', meta: 'Our product, free to download', cta, href };
-  return { tone: 'plum', meta: 'Our own product', cta, href };
+  if (href.startsWith('/vanailachat')) return { tone: 'ink', meta: t.free, cta, href };
+  return { tone: 'plum', meta: t.product, cta, href };
 }
 
 export function readingMinutes(content: string) {
@@ -103,6 +105,7 @@ function withTones<T extends { id: string; coverImage: string }>(items: T[]) {
 
 export function ProjectGrid({ projects, columns = 2 }: { projects: PortfolioProject[]; columns?: 2 | 3 }) {
   const locale = useLocale();
+  const t = useCopy(portfolioCopy);
   return (
     <div className={`wk-grid ${columns === 3 ? 'wk-grid--3' : 'wk-grid--fill'}`}>
       {withTones(projects).map(({ item, tone }) => (
@@ -118,7 +121,7 @@ export function ProjectGrid({ projects, columns = 2 }: { projects: PortfolioProj
             <h3 className="b-h3">{titleText(item.title)}</h3>
             <p className="wk-meta">{projectMeta(item, locale)}</p>
             <p className="wk-sum">{item.summary}</p>
-            <span className="b-link">See the project</span>
+            <span className="b-link">{t.seeProject}</span>
           </div>
         </Link>
       ))}
@@ -155,17 +158,21 @@ export function PostGrid({ posts }: { posts: BlogPost[] }) {
 
 export type ListFilter = { path: '/portfolio' | '/blog'; query: string; tag: string; tagLabel: string };
 
-/** The portfolio is English only, so its controls stay English under /id. */
-function useListWords({ path }: Pick<ListFilter, 'path'>) {
-  const locale = useLocale();
-  return copyFor(blogCopy, path === '/blog' ? locale : 'en').list;
-}
+/** The address keeps the English topic; portfolio topics are shown in the visitor's language. */
+const shownTopic = (path: ListFilter['path'], tag: string, locale: string) =>
+  topicLabel(path === '/portfolio' ? projectTopic(tag, locale) : tag);
 
 /** Reads the address parameters; the topic's label comes from the content, because the address holds it in lower case. */
-export function readFilter(path: ListFilter['path'], query: string, activeTag: string, tagLists: string[][]): ListFilter {
+export function readFilter(
+  path: ListFilter['path'],
+  query: string,
+  activeTag: string,
+  tagLists: string[][],
+  locale: string
+): ListFilter {
   const tag = activeTag.trim().toLowerCase() || 'all';
   const original = tagLists.flat().find((item) => item.trim().toLowerCase() === tag);
-  return { path, query, tag, tagLabel: topicLabel(original?.trim() ?? tag) };
+  return { path, query, tag, tagLabel: shownTopic(path, original?.trim() ?? tag, locale) };
 }
 
 /** Keeps the public query parameters: ?q= search, ?tag= topic, ?page= page. */
@@ -187,11 +194,12 @@ type TopicFilterProps = { filter: ListFilter; tagLists: string[][]; allLabel: st
 
 /** The most used topics as pills; the others, if any, behind "More topics". */
 export function TopicFilter({ filter, tagLists, allLabel }: TopicFilterProps) {
-  const t = useListWords(filter);
+  const t = useCopy(blogCopy).list;
+  const locale = useLocale();
   const counts = new Map<string, { label: string; count: number }>();
   for (const tag of tagLists.flat().map((item) => item.trim()).filter(Boolean)) {
     const key = tag.toLowerCase();
-    counts.set(key, { label: counts.get(key)?.label ?? topicLabel(tag), count: (counts.get(key)?.count ?? 0) + 1 });
+    counts.set(key, { label: counts.get(key)?.label ?? shownTopic(filter.path, tag, locale), count: (counts.get(key)?.count ?? 0) + 1 });
   }
   const topics = [...counts].map(([key, value]) => ({ key, ...value })).sort((a, b) => b.count - a.count);
   const shown = topics.slice(0, 5).map(({ key, label }) => ({ key, label }));
@@ -234,7 +242,7 @@ type ListSearchProps = { filter: ListFilter; label: string; placeholder: string;
 
 /** Plain GET form, so search also works before scripts load. */
 export function ListSearch({ filter, label, placeholder, anchor }: ListSearchProps) {
-  const t = useListWords(filter);
+  const t = useCopy(blogCopy).list;
   return (
     <form className="wk-search" role="search" method="get" action={anchor} key={filter.query}>
       {filter.tag !== 'all' ? <input type="hidden" name="tag" value={filter.tag} /> : null}
@@ -249,7 +257,7 @@ export function ListSearch({ filter, label, placeholder, anchor }: ListSearchPro
 type ListPagesProps = { filter: ListFilter; page: number; total: number; anchor: string };
 
 export function ListPages({ filter, page, total, anchor }: ListPagesProps) {
-  const t = useListWords(filter);
+  const t = useCopy(blogCopy).list;
   if (total < 2) return null;
   const to = (target: number) => `${listUrl(filter, target)}${anchor}`;
   return (
@@ -279,9 +287,9 @@ export function ListPages({ filter, page, total, anchor }: ListPagesProps) {
   );
 }
 
-type NothingFoundProps = { title: string; text: string; cta: string; message: string; track: string; allHref: string; filtered: boolean; showAll?: string };
+type NothingFoundProps = { title: string; text: string; cta: string; message: string; track: string; allHref: string; filtered: boolean; showAll: string };
 
-export function NothingFound({ title, text, cta, message, track, allHref, filtered, showAll = 'Show everything' }: NothingFoundProps) {
+export function NothingFound({ title, text, cta, message, track, allHref, filtered, showAll }: NothingFoundProps) {
   return (
     <div className="b-card wk-empty" data-tone="white">
       <h3 className="b-h3">{title}</h3>

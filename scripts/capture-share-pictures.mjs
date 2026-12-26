@@ -26,8 +26,8 @@ const pictures = {
   'marketing-videos': [mango, 'videos/marketplace-fees.jpg', true, 'Videos people stop scrolling for.', 'Video yang bikin orang berhenti scroll.', 'videos/order-ready.jpg'],
   'mobile-business-app': [sky, 'templates-static/apps/giliran-1.webp', true, 'Your business, on their home screen.', 'Bisnis Anda di layar utama mereka.'],
   'official-business-email': [pink, 'videos/check-the-sender.jpg', true, 'Email with your own business name.', 'Email dengan nama bisnis Anda sendiri.', 'videos/name-taken.jpg'],
-  partnership: [coral, 'templates-static/previews/semalam.jpg', false, 'Bring a client. We build it.', null],
-  templates: [plum, 'templates-static/previews/satu-seragam.jpg', false, 'Website and app designs, ready to use.', null]
+  partnership: [coral, 'templates-static/previews/semalam.jpg', false, 'Bring a client. We build it.', 'Bawa klien. Kami yang buat.'],
+  templates: [plum, 'templates-static/previews/satu-seragam.jpg', false, 'Website and app designs, ready to use.', 'Desain website dan aplikasi, siap pakai.']
 };
 
 const card = ([bg, fg], picture, tall, words) => `<!doctype html><style>
@@ -44,7 +44,6 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [name, [colours, picture, tall, en, id, englishPicture]] of Object.entries(pictures)) {
   for (const [locale, words] of [['en', en], ['id', id]]) {
-    if (!words) continue;
     await page.setContent(card(colours, file(locale === 'en' && englishPicture ? englishPicture : picture), tall, words), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: new URL(`../public/og/${name}-${locale}.jpg`, import.meta.url).pathname, type: 'jpeg', quality: 82 });

@@ -12,7 +12,7 @@
 .b-site .pg-work-detail .wk-story > .b-two + .b-two { border-top: 1px solid var(--line); }
 .b-site .pg-work-detail .wk-story > .b-two:first-child { padding-top: 0; }
 .b-site .pg-work-detail .wk-story > .b-two:last-child { padding-bottom: 0; }
-.b-site .pg-work-detail .wk-story p { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.42; letter-spacing: -.01em; text-wrap: pretty; }
+.b-site .pg-work-detail .wk-story p { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.42; letter-spacing: -.01em; text-wrap: pretty; white-space: pre-line; }
 .b-site .pg-work-detail .wk-praise figure { display: flex; flex-direction: column; gap: 32px; }
 .b-site .pg-work-detail .wk-praise blockquote { font-family: var(--font-serif, 'Instrument Serif'), Georgia, serif; font-size: clamp(42px, 6.4vw, 96px); line-height: 1; letter-spacing: -.015em; text-wrap: balance; }
 .b-site .pg-work-detail .wk-praise figcaption { font-size: 20px; }

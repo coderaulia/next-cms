@@ -5,8 +5,9 @@ import { PortfolioProjectView } from '@/components/pages/PortfolioProjectView';
 import { projectTags } from '@/components/pages/listing';
 import { PreviewModeBanner } from '@/components/PreviewModeBanner';
 import { SeoJsonLd } from '@/components/SeoJsonLd';
+import { hasIndonesianProject, localizeProject } from '@/content/projectsId';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
-import { buildCanonical, buildMetadata } from '@/features/cms/seo';
+import { buildCanonical, buildMetadata, withLanguages } from '@/features/cms/seo';
 import { hasSharePicture } from '@/features/cms/sharePictures';
 import { breadcrumbSchema, isoDate, placeNames } from '@/features/cms/structuredData';
 import {
@@ -22,7 +23,7 @@ import { getFallbackServiceHref, getServiceLabel, isServiceDetailPageId } from '
 import type { ServiceDetailPageId } from '@/features/cms/types';
 
 type PortfolioDetailPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export async function generateStaticParams() {
@@ -33,36 +34,33 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PortfolioDetailPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const isPreview = (await draftMode()).isEnabled;
-  const [settings, project] = await Promise.all([
+  const [settings, source] = await Promise.all([
     getSiteSettings(),
     isPreview ? getPreviewPortfolioProjectBySlug(slug) : getPublishedPortfolioProjectBySlug(slug)
   ]);
-  if (!project) {
+  if (!source) {
     return {
       title: 'Not found'
     };
   }
-  return buildMetadata(
-    settings,
-    { ...project.seo, slug: `portfolio/${project.seo.slug}`, keywords: project.seo.keywords ?? project.tags },
-    project.title,
-    project.summary,
-    project.coverImage || undefined
-  );
+  const project = localizeProject(source, locale);
+  const seo = { ...project.seo, slug: `portfolio/${slug}`, keywords: project.seo.keywords ?? project.tags };
+  const metadata = buildMetadata(settings, seo, project.title, project.summary, project.coverImage || undefined);
+  return hasIndonesianProject(slug) ? withLanguages(metadata, settings, seo, locale) : metadata;
 }
 
 export default async function PortfolioDetailPage({ params }: PortfolioDetailPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const isPreview = (await draftMode()).isEnabled;
-  const [settings, project, allProjects, pages] = await Promise.all([
+  const [settings, source, allProjects, pages] = await Promise.all([
     getSiteSettings(),
     isPreview ? getPreviewPortfolioProjectBySlug(slug) : getPublishedPortfolioProjectBySlug(slug),
     isPreview ? getPreviewPortfolioProjects() : getPublishedPortfolioProjects(),
     isPreview ? getPreviewPages() : getPublishedPages()
   ]);
-  if (!project) {
+  if (!source) {
     const r = await getRedirectByFromPath(`/portfolio/${slug}`);
     if (r) {
       if (r.type === '301' || r.type === '308') permanentRedirect(r.toPath);
@@ -71,7 +69,12 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
     notFound();
   }
 
-  const canonical = buildCanonical(settings.baseUrl, `portfolio/${project.seo.slug}`, project.seo.canonical);
+  const project = localizeProject(source, locale);
+  const inIndonesian = locale === 'id' && hasIndonesianProject(slug);
+  const language = inIndonesian ? 'id' : 'en';
+  const canonical = inIndonesian
+    ? new URL(`/id/portfolio/${slug}`, settings.baseUrl).toString()
+    : buildCanonical(settings.baseUrl, `portfolio/${slug}`, project.seo.canonical);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -79,6 +82,7 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
     description: project.summary,
     image: [project.seo.socialImage, project.coverImage, settings.defaultOgImage].find(hasSharePicture),
     url: canonical,
+    inLanguage: language,
     datePublished: isoDate(project.publishedAt || project.updatedAt),
     dateModified: isoDate(project.updatedAt),
     creator: {
@@ -88,8 +92,8 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
     keywords: projectTags(project).join(', ')
   };
 
-  const breadcrumbs = breadcrumbSchema(settings, 'en', [
-    { name: placeNames('en').portfolio, path: '/portfolio' },
+  const breadcrumbs = breadcrumbSchema(settings, language, [
+    { name: placeNames(language).portfolio, path: '/portfolio' },
     { name: project.title, path: `/portfolio/${project.seo.slug}` }
   ]);
 
@@ -101,7 +105,8 @@ export default async function PortfolioDetailPage({ params }: PortfolioDetailPag
       if (aScore !== bScore) return bScore - aScore;
       return a.updatedAt < b.updatedAt ? 1 : -1;
     })
-    .slice(0, 3);
+    .slice(0, 3)
+    .map((row) => localizeProject(row, locale));
 
   const servicePages = pages.filter(
     (page): page is (typeof pages)[number] & { id: ServiceDetailPageId } => isServiceDetailPageId(page.id)

@@ -74,9 +74,6 @@ export const priceInMillions: { en: PriceWriter; id: PriceWriter } = {
   id: (amount) => (amount < 1 ? `Rp${thousands(amount)}\u00a0ribu` : `Rp${String(amount).replace('.', ',')}\u00a0juta`)
 };
 
-/** For pages that exist only in English: under /id the visitor still gets rupiah. */
-export const englishPagePrice = (locale: string): PriceWriter => (locale === 'id' ? rupiahInEnglish : priceInMillions.en);
-
 /** The same price for search engines: a plain number with its currency. */
 export function schemaPrice(amount: number, locale: string, service?: string) {
   const price = locale === 'id' ? undefined : (service && serviceDollars[service]?.[amount]) || dollars[amount];

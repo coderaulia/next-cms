@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { Action, Closing, Corners } from '@/components/brand';
 import { Link } from '@/i18n/navigation';
+import { copyFor, defineCopy } from '@/i18n/pageCopy';
 
 import './legal.css';
 
@@ -13,16 +14,31 @@ export type LegalSection = {
 type LegalPageLayoutProps = {
   title: string;
   subtitle: string;
-  effectiveDate: string;
+  locale: string;
+  /** Address of this page, without the language. */
+  path: string;
   email: string;
   sections: LegalSection[];
 };
 
-const legalPages = [
-  { href: '/privacy-policy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms of Service' },
-  { href: '/data-collection', label: 'Data Collection' }
-];
+const words = defineCopy({
+  en: {
+    pagesLabel: 'Legal pages',
+    pages: { '/privacy-policy': 'Privacy Policy', '/terms': 'Terms of Service', '/data-collection': 'Data Collection' },
+    effective: 'Effective: January 1, 2025',
+    contents: 'On this page',
+    closing: 'Questions or data requests?',
+    email: (address: string) => `Email ${address}`
+  },
+  id: {
+    pagesLabel: 'Halaman legal',
+    pages: { '/privacy-policy': 'Kebijakan Privasi', '/terms': 'Ketentuan Layanan', '/data-collection': 'Pengumpulan Data' },
+    effective: 'Berlaku sejak: 1 Januari 2025',
+    contents: 'Isi halaman ini',
+    closing: 'Ada pertanyaan atau permintaan data?',
+    email: (address) => `Email ${address}`
+  }
+});
 
 const sectionId = (heading: string) =>
   heading
@@ -31,15 +47,16 @@ const sectionId = (heading: string) =>
     .replace(/^-|-$/g, '');
 
 /** Scrolls sideways inside itself on narrow screens. */
-export function LegalTable({ label, children }: { label: string; children: ReactNode }) {
+export function LegalTable({ label, wide = false, children }: { label: string; wide?: boolean; children: ReactNode }) {
   return (
-    <div className="lgl-table" role="region" aria-label={label} tabIndex={0}>
+    <div className={`lgl-table${wide ? ' lgl-table--wide' : ''}`} role="region" aria-label={label} tabIndex={0}>
       <table>{children}</table>
     </div>
   );
 }
 
-export function LegalPageLayout({ title, subtitle, effectiveDate, email, sections }: LegalPageLayoutProps) {
+export function LegalPageLayout({ title, subtitle, locale, path, email, sections }: LegalPageLayoutProps) {
+  const t = copyFor(words, locale);
   const contents = (
     <ol className="b-plain">
       {sections.map(({ heading }) => (
@@ -56,26 +73,26 @@ export function LegalPageLayout({ title, subtitle, effectiveDate, email, section
         <div className="b-hero__top">
           <h1 className="b-h1 b-h1--mid">{title}</h1>
           <p className="b-lead">{subtitle}</p>
-          <nav className="b-pills" aria-label="Legal pages">
-            {legalPages.map(({ href, label }) => (
-              <Link key={href} className="b-pill" href={href} aria-current={label === title ? 'page' : undefined}>
+          <nav className="b-pills" aria-label={t.pagesLabel}>
+            {Object.entries(t.pages).map(([href, label]) => (
+              <Link key={href} className="b-pill" href={href} aria-current={href === path ? 'page' : undefined}>
                 {label}
               </Link>
             ))}
           </nav>
-          <p>Effective: {effectiveDate}</p>
+          <p>{t.effective}</p>
         </div>
         <Corners />
       </section>
 
       <section className="b-sec" data-tone="paper">
         <div className="lgl">
-          <nav className="lgl-side" aria-label="On this page">
-            <h2 className="b-h4">On this page</h2>
+          <nav className="lgl-side" aria-label={t.contents}>
+            <h2 className="b-h4">{t.contents}</h2>
             {contents}
           </nav>
           <details className="lgl-jump">
-            <summary>On this page</summary>
+            <summary>{t.contents}</summary>
             {contents}
           </details>
           <div className="b-prose">
@@ -89,9 +106,9 @@ export function LegalPageLayout({ title, subtitle, effectiveDate, email, section
         </div>
       </section>
 
-      <Closing tone="violet" title="Questions or data requests?">
+      <Closing tone="violet" title={t.closing}>
         <Action href={`mailto:${email}`} track="Legal closing" className="b-btn b-btn--lg">
-          Email {email}
+          {t.email(email)}
         </Action>
       </Closing>
     </main>

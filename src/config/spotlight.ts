@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/routing';
 
-import { englishPagePrice, priceInMillions, servicePricesMillion } from './offers';
+import { priceInMillions, servicePricesMillion } from './offers';
 
 /** The five designs shown on other pages to lead visitors to /templates. Slugs must exist in the template registry. */
 export const spotlightDesigns = [
@@ -57,9 +57,6 @@ export const spotlightDesigns = [
 ] as const;
 
 export type SpotlightSlug = (typeof spotlightDesigns)[number]['slug'];
-
-/** The price line on a page that is in English for everyone. */
-export const spotlightPriceIn = (locale: string) => `Landing pages from ${englishPagePrice(locale)(price)}`;
 
 /** Five seconds of the design in use, without sound. */
 export const spotlightClip = (slug: SpotlightSlug) => `/templates-static/previews/${slug}.mp4`;
