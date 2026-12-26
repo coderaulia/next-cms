@@ -79,8 +79,8 @@ export function AdminPostsTable({
                       <span className="admin-subtle text-[11px]">ID: {post.id.slice(0, 8)}</span>
                     </div>
                   </td>
-                  <td className="text-slate-600 text-sm">{post.author}</td>
-                  <td>
+                  <td data-label="Author" className="text-slate-600 text-sm">{post.author}</td>
+                  <td data-label="Categories">
                     <div className="admin-actions">
                       {post.tags.map((tag) => (
                         <span className="admin-chip admin-chip-muted text-[11px]" key={tag}>
@@ -89,10 +89,10 @@ export function AdminPostsTable({
                       ))}
                     </div>
                   </td>
-                  <td className="text-slate-600 text-sm" title={`Last updated: ${new Date(post.updatedAt).toLocaleDateString()}`}>
+                  <td data-label="Date" className="text-slate-600 text-sm" title={`Last updated: ${new Date(post.updatedAt).toLocaleDateString()}`}>
                     {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : '—'}
                   </td>
-                  <td>
+                  <td data-label="Status">
                     {(() => {
                       const publicationLabel = getBlogPostPublicationLabel(post);
                       const chipClass =
@@ -109,8 +109,8 @@ export function AdminPostsTable({
                       );
                     })()}
                   </td>
-                  <td className="text-slate-600 text-sm">{viewCounts?.[`/blog/${post.seo.slug}`]?.toLocaleString() ?? '—'}</td>
-                  <td className="text-right">
+                  <td data-label="Views" className="text-slate-600 text-sm">{viewCounts?.[`/blog/${post.seo.slug}`]?.toLocaleString() ?? '—'}</td>
+                  <td data-actions="" className="text-right">
                     <Link
                       href={`/admin/blog/${post.id}`}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"

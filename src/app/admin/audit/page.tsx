@@ -163,13 +163,13 @@ function AuditLogPanel({ user }: AuditLogPanelProps) {
                       <span>{new Date(entry.createdAt).toLocaleString()}</span>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Action">
                     <span className={`admin-chip ${getActionChipClass(entry.action)} inline-flex items-center gap-1.5 text-[11px]`}>
                       <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />
                       {entry.action}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Entity">
                     <strong className="text-slate-900 text-xs">{entry.entityType}</strong>
                     {entry.entityId ? (
                       <span className="admin-subtle text-[11px] block font-mono">
@@ -177,18 +177,18 @@ function AuditLogPanel({ user }: AuditLogPanelProps) {
                       </span>
                     ) : null}
                   </td>
-                  <td className="text-xs">
+                  <td data-label="Operator" className="text-xs">
                     <div className="flex items-center gap-1.5 text-slate-700 font-medium">
                       <User className="w-3 h-3 text-slate-400" />
                       <span>{entry.userId || 'system'}</span>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Origin IP">
                     <code className="text-[11px] font-mono bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">
                       {entry.ip}
                     </code>
                   </td>
-                  <td>
+                  <td data-label="Payload details">
                     <details className="cursor-pointer text-xs">
                       <summary className="text-blue-600 hover:text-blue-800 font-medium select-none text-[11px]">
                         Inspect JSON ({Object.keys(entry.metadata || {}).length} keys)

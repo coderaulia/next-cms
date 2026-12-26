@@ -329,7 +329,7 @@ function DefaultContentStep({ onNext }: { onNext: () => void }) {
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      <div className="admin-grid-2">
         <a
           href="/admin/pages/home"
           target="_blank"
@@ -459,7 +459,7 @@ function MediaStep({ onNext }: { onNext: () => void }) {
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      <div className="admin-grid-2">
         <a
           href="/admin/media"
           target="_blank"
@@ -589,7 +589,7 @@ function SeoStep({ onNext }: { onNext: () => void }) {
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      <div className="admin-grid-2">
         <a
           href="/admin/settings?tab=seo"
           target="_blank"
@@ -872,7 +872,7 @@ function OnboardingWizard() {
       </section>
 
       {/* 2-Column Stepper & Main Panel */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(260px, 300px) 1fr', gap: 24, alignItems: 'start' }}>
+      <div className="admin-setup-grid">
         {/* Sidebar Stepper */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {steps.map((step, index) => (

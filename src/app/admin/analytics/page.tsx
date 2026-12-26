@@ -747,14 +747,14 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                             <strong style={{ fontSize: '0.88rem', margin: 0 }}>{item.path}</strong>
                           </div>
                         </td>
-                        <td>
+                        <td data-label="Type">
                           <span className="admin-chip admin-chip-muted" style={{ fontSize: '0.7rem', textTransform: 'capitalize' }}>
                             {item.entityType.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td style={{ fontWeight: 600 }}>{item.views.toLocaleString()}</td>
-                        <td style={{ color: '#64748b' }}>{item.visitors.toLocaleString()}</td>
-                        <td>
+                        <td data-label="Views" style={{ fontWeight: 600 }}>{item.views.toLocaleString()}</td>
+                        <td data-label="Visitors" style={{ color: '#64748b' }}>{item.visitors.toLocaleString()}</td>
+                        <td data-label="Traffic Share">
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             <div style={{ flex: 1, height: 6, borderRadius: 999, background: '#e2e8f0', overflow: 'hidden' }}>
                               <div

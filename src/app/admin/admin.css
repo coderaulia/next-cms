@@ -281,6 +281,7 @@
 }
 
 .admin-main-header-title-wrap {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1130,33 +1131,37 @@
   }
 
   .admin-workspace-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .admin-filter-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-filter-bar > :first-child {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 940px) {
   .admin-kpi-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .section-grid.split,
   .admin-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 680px) {
 
   .admin-kpi-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .admin-main {
-    padding: 16px;
+    padding: 0 16px 32px;
   }
 }
 
@@ -1271,6 +1276,7 @@
 .admin-media-preview img {
   display: block;
   width: 100%;
+  max-width: 100%;
   max-height: 320px;
   object-fit: cover;
 }
@@ -1424,6 +1430,8 @@
 
 .admin-notification-trigger {
   position: relative;
+  padding: 0;
+  flex-shrink: 0;
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 9px;
@@ -2017,6 +2025,275 @@
 
 .slug-lock-btn:hover {
   background: #e8edf5;
+}
+
+/* ─── Small screens ───
+   A grid without columns grows to its widest child and pushes the page off the screen, so every row is held to the
+   width it has. Tables become cards below 900px: each cell
+   shows the column name from its data-label. */
+.admin-form-wrap,
+.admin-login form,
+.admin-card,
+.admin-inspector,
+.admin-link-editor,
+.admin-link-list,
+.admin-media-field,
+.admin-media-browser-wrap,
+.admin-media-browser,
+.admin-json-transfer-controls label {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.admin-main > *,
+.admin-form-wrap > *,
+.admin-workspace-grid > *,
+.admin-grid-2 > *,
+.admin-kpi-grid > * {
+  min-width: 0;
+}
+
+.admin-setup-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-media-input-row {
+  flex-wrap: wrap;
+}
+
+/* The buttons move below the address when the panel is narrow, such as beside the post editor. */
+.admin-media-input-row > input {
+  flex: 1 1 160px !important;
+  min-width: 0;
+}
+
+@media (max-width: 940px) {
+  .admin-setup-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .admin-main-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 -16px 16px;
+    padding: 12px 16px;
+  }
+
+  .admin-main-header > :first-child {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+
+  .admin-main-header h1 {
+    font-size: 1.25rem;
+  }
+
+  /* The title right below says the same as the last breadcrumb. */
+  .admin-main-header p,
+  .admin-breadcrumbs > :last-child {
+    display: none !important;
+  }
+
+  /* The bell stays beside the title; a button that does not fit takes the next row. */
+  .admin-main-header-actions {
+    display: contents;
+  }
+
+  .admin-main-header .v2-btn {
+    padding: 8px 11px;
+  }
+
+  /* The list opens across the screen, under the page header. */
+  .admin-notification-bell {
+    position: static;
+  }
+
+  .admin-notification-dropdown {
+    top: calc(100% + 6px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .admin-card {
+    padding: 16px;
+  }
+
+  .admin-card .admin-card {
+    padding: 12px;
+  }
+
+  .admin-inline-header,
+  .admin-editor-toolbar,
+  .admin-table-pagination {
+    flex-wrap: wrap;
+  }
+
+  .admin-inline-header > :first-child:not(:only-child, button, svg, input),
+  .admin-editor-toolbar > :first-child:not(:only-child, button, svg, input) {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .admin-editor-toolbar .admin-actions {
+    justify-content: flex-start;
+  }
+
+  /* Text under 16px makes phones zoom in when a field is tapped. */
+  .admin-page input:not([type='checkbox'], [type='radio']),
+  .admin-page select,
+  .admin-page textarea {
+    font-size: 16px;
+  }
+
+  .admin-page select {
+    min-height: 38px;
+  }
+
+  .admin-inline-header > div:has(input[type='search'], input[type='text'], input:not([type])) {
+    flex: 1 1 100%;
+  }
+
+  .admin-inline-header :has(> input) {
+    flex: 1 1 100%;
+    width: 100% !important;
+  }
+
+  .admin-inline-header input:not([type='checkbox'], [type='radio']) {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 900px) {
+  .admin-table-wrap:has(td[data-label]) {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .admin-table:has(td[data-label]),
+  .admin-table:has(td[data-label]) :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .admin-table:has(td[data-label]) thead {
+    display: none;
+  }
+
+  .admin-table:has(td[data-label]) thead:has(.admin-selection-cell) {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .admin-table:has(td[data-label]) thead tr {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .admin-table:has(td[data-label]) th {
+    display: none;
+  }
+
+  .admin-table:has(td[data-label]) th.admin-selection-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.85rem;
+  }
+
+  .admin-table:has(td[data-label]) th.admin-selection-cell::after {
+    content: 'Select all on this page';
+  }
+
+  .admin-table:has(td[data-label]) tr {
+    position: relative;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .admin-table:has(td[data-label]) tr + tr {
+    margin-top: 10px;
+  }
+
+  .admin-table:has(td[data-label]) td {
+    width: auto;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-table td[data-label] {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    justify-items: start;
+    margin-top: 8px;
+  }
+
+  .admin-table td[data-label] > * {
+    grid-column: 2;
+  }
+
+  .admin-table td[data-label]::before {
+    content: attr(data-label);
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .admin-table:has(td[data-label]) td[data-actions] {
+    margin-top: 12px;
+    text-align: right;
+  }
+
+  .admin-table td[data-actions] :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 38px;
+    min-height: 38px;
+    justify-content: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+  }
+
+  .admin-table:has(td[data-label]) td.admin-selection-cell {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+
+  .admin-table td.admin-selection-cell + td {
+    padding-right: 34px;
+  }
+
+  .admin-table td .admin-chip {
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+  }
+
+  .admin-selection-cell input {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 @tailwind variants;

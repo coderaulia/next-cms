@@ -199,15 +199,15 @@ function ContactSubmissionsManager() {
                         <span className="admin-subtle text-xs block mt-0.5">{submission.company}</span>
                       ) : null}
                     </td>
-                    <td className="text-slate-700 text-sm font-medium">
+                    <td data-label="Service" className="text-slate-700 text-sm font-medium">
                       {submission.serviceCategory || 'General Inquiry'}
                     </td>
-                    <td className="max-w-md">
+                    <td data-label="Brief" className="max-w-md">
                       <p className="admin-subtle text-xs line-clamp-3 m-0 leading-relaxed">
                         {submission.projectOverview}
                       </p>
                     </td>
-                    <td className="text-slate-600 text-xs whitespace-nowrap">
+                    <td data-label="Date" className="text-slate-600 text-xs whitespace-nowrap">
                       {new Date(submission.createdAt).toLocaleString(undefined, {
                         month: 'short',
                         day: 'numeric',
@@ -216,7 +216,7 @@ function ContactSubmissionsManager() {
                         minute: '2-digit'
                       })}
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <div className="flex flex-col gap-1.5 min-w-[130px]">
                         <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full w-fit ${statusChipClass}`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />

@@ -313,15 +313,15 @@ function RedirectsManager({ user }: RedirectsManagerProps) {
                           </code>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Type">
                         <span className="admin-chip admin-chip-muted text-[10px]">
                           {typeLabels[redirect.type] || redirect.type}
                         </span>
                       </td>
-                      <td className="text-slate-600 text-xs whitespace-nowrap">
+                      <td data-label="Updated" className="text-slate-600 text-xs whitespace-nowrap">
                         {new Date(redirect.updatedAt).toLocaleDateString()}
                       </td>
-                      <td className="text-right">
+                      <td data-actions="" className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
