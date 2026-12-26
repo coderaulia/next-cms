@@ -7,6 +7,7 @@ import { ArrowLeft, Eye } from 'lucide-react';
 import { planOf, type InvitationPlanId } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
 import { picturesOf, type Invitation, type InvitationCustomer, type InvitationData, type InvitationGuest } from '@/features/invitations/types';
+import type { LeadDetails } from '@/features/privacy/store';
 import { useCopy } from '@/i18n/pageCopy';
 
 import { call, sendPhoto } from './api';
@@ -17,8 +18,8 @@ import { Preview } from './Preview';
 
 import './workspace.css';
 
-type Loaded = { invitation: Invitation; guests: InvitationGuest[]; lastDay: string; customer: InvitationCustomer | null };
-export type AdminTools = { invitation: Invitation; customer: InvitationCustomer | null; lastDay: string; update: (body: object) => Promise<string | null> };
+type Loaded = { invitation: Invitation; guests: InvitationGuest[]; lastDay: string; customer: InvitationCustomer | null; lead: LeadDetails | null };
+export type AdminTools = { invitation: Invitation; customer: InvitationCustomer | null; lead: LeadDetails | null; lastDay: string; update: (body: object) => Promise<string | null> };
 
 const wide = '(min-width: 1080px)';
 const useWide = () =>
@@ -134,7 +135,7 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
           {saving === 'failed' ? <button type="button" className="iw-btn iw-btn--text" onClick={() => { void save(); }}>{t.retry}</button> : null}
         </p>
       </header>
-      {admin?.({ invitation, customer: start.customer, lastDay, update })}
+      {admin?.({ invitation, customer: start.customer, lead: start.lead, lastDay, update })}
       <nav className="iw-tabs">
         {(['details', 'guests', 'order'] as const).map((name) => (
           <button key={name} type="button" aria-current={tab === name ? 'page' : undefined} onClick={() => setTab(name)}>

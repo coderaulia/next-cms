@@ -42,7 +42,7 @@ export const invitationsCopy = defineCopy({
       name: 'Your name', email: 'Email', phone: 'WhatsApp number', phoneHint: 'We send the payment details here', password: 'Password', passwordHint: 'At least 8 characters',
       create: 'Create account', busy: 'One moment…', toLogin: 'I already have an account', toRegister: 'I am new here', forgot: 'Forgot your password?',
       forgotMessage: 'Hello Vanaila, I forgot the password of my invitation account. My email: ',
-      agree: ['By creating an account you agree to our', 'terms', 'and', 'privacy policy'],
+      deleteAccount: 'Delete my account', deleteText: 'This deletes your account, invitations, guest lists and photos for good. Links you sent to guests stop working, also those of a paid invitation.', deleteGo: 'Delete everything', deleteKeep: 'Keep my account', deleteWrong: 'The password is not right.',
       fields: 'Check your name, email and WhatsApp number. The password needs at least 8 characters.',
       reset: 'Choose a new password', resetGo: 'Save password', logout: 'Log out', hello: (name: string) => `Hello, ${name}`,
       create2: 'Make an invitation', none: 'You have no invitation yet.', guests: (n: number) => `${n} guest${n === 1 ? '' : 's'}`
@@ -88,7 +88,7 @@ export const invitationsCopy = defineCopy({
       name: 'Nama Anda', email: 'Email', phone: 'Nomor WhatsApp', phoneHint: 'Cara pembayaran kami kirim ke sini', password: 'Kata sandi', passwordHint: 'Minimal 8 karakter',
       create: 'Buat akun', busy: 'Sebentar…', toLogin: 'Saya sudah punya akun', toRegister: 'Saya baru di sini', forgot: 'Lupa kata sandi?',
       forgotMessage: 'Halo Vanaila, saya lupa kata sandi akun undangan saya. Email saya: ',
-      agree: ['Dengan membuat akun, Anda menyetujui', 'ketentuan', 'dan', 'kebijakan privasi'],
+      deleteAccount: 'Hapus akun saya', deleteText: 'Akun, undangan, daftar tamu, dan foto Anda dihapus selamanya. Tautan yang sudah dikirim ke tamu tidak berlaku lagi, termasuk untuk undangan yang sudah dibayar.', deleteGo: 'Hapus semuanya', deleteKeep: 'Batal', deleteWrong: 'Kata sandinya salah.',
       fields: 'Periksa nama, email, dan nomor WhatsApp Anda. Kata sandi minimal 8 karakter.',
       reset: 'Buat kata sandi baru', resetGo: 'Simpan kata sandi', logout: 'Keluar', hello: (name: string) => `Halo, ${name}`,
       create2: 'Buat undangan', none: 'Anda belum punya undangan.', guests: (n: number) => `${n} tamu`

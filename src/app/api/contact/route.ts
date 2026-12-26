@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 
 import { createContactSubmission } from '@/features/cms/contactSubmissionsStore';
 import { validateContactSubmission } from '@/features/cms/validators';
+import { consentOf } from '@/features/privacy/request';
+import { saveLead } from '@/features/privacy/store';
 import { env } from '@/services/env';
 import { notifyContactSubmission } from '@/services/contactNotifications';
 import {
@@ -42,6 +44,9 @@ export async function POST(request: Request) {
     serviceCategory: payload.serviceCategory,
     projectOverview: payload.projectOverview
   });
+
+  const offers = (body.value as { offers?: unknown }).offers === true;
+  await saveLead('contact', submission.id, offers, consentOf(request));
 
   try {
     await notifyContactSubmission(submission);

@@ -262,6 +262,11 @@ export async function deleteInvitation(id: string) {
   return rows.length > 0;
 }
 
+export async function deleteInvitationsOf(customerId: string) {
+  const rows = await getDb().select({ id: invitations.id }).from(invitations).where(eq(invitations.customerId, customerId));
+  for (const { id } of rows) await deleteInvitation(id);
+}
+
 async function removeFiles(files: { storageKey: string; storageProvider: string }[]) {
   // A file that stays behind is a small waste, not a reason to fail.
   await Promise.allSettled(files.map((file) => deleteUploadedMedia(file.storageKey, file.storageProvider)));

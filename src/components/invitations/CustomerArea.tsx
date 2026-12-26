@@ -7,6 +7,7 @@ import { Plus } from 'lucide-react';
 import { useWhatsApp } from '@/components/brand';
 import { planOf } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
+import { formConsentCopy } from '@/content/legal/formConsent';
 import { invitationsCopy, startKey } from '@/content/invitations';
 import { emptyInvitation, type Invitation, type InvitationCustomer, type InvitationData, type InvitationSummary } from '@/features/invitations/types';
 import { validateInvitation } from '@/features/invitations/validators';
@@ -70,15 +71,18 @@ export function CustomerArea() {
     );
   }
   if (selected) return <Workspace key={selected} id={selected} onBack={() => go(null)} />;
-  return <InvitationList customer={customer} open={go} onLogout={async () => { await call('/session', false, 'DELETE'); setCustomer(null); }} t={t} errors={errors} />;
+  return <InvitationList customer={customer} open={go} onLogout={async () => { await call('/session', false, 'DELETE'); setCustomer(null); }} onDeleted={() => setCustomer(null)} t={t} errors={errors} />;
 }
 
 function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (customer: InvitationCustomer) => void }) {
   const t = useCopy(invitationsCopy).account;
+  const legal = useCopy(formConsentCopy);
   const errors = useCopy(editorCopy).errors;
   const whatsApp = useWhatsApp();
   const [mode, setMode] = useState<'register' | 'login'>(() => (localStorage.getItem(startKey) || window.location.hash === '#new' ? 'register' : 'login'));
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
+  const [agree, setAgree] = useState(false);
+  const [offers, setOffers] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const set = (key: keyof typeof form) => (value: string) => setForm((old) => ({ ...old, [key]: value }));
@@ -90,7 +94,7 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
     const answer = await (resetToken
       ? call<{ customer: InvitationCustomer }>('/password', false, 'POST', { token: resetToken, password: form.password })
       : mode === 'register'
-        ? call<{ customer: InvitationCustomer }>('/account', false, 'POST', form)
+        ? call<{ customer: InvitationCustomer }>('/account', false, 'POST', { ...form, agree, offers })
         : call<{ customer: InvitationCustomer }>('/session', false, 'POST', { email: form.email, password: form.password }));
     setBusy(false);
     if (answer.ok) onDone(answer.customer);
@@ -110,9 +114,20 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
           label={t.password} type="password" max={200} required hint={register || resetToken ? t.passwordHint : undefined} minLength={register || resetToken ? 8 : undefined}
           autoComplete={register || resetToken ? 'new-password' : 'current-password'} value={form.password} onChange={set('password')}
         />
+        {register ? (
+          <>
+            <label className="b-tick">
+              <input type="checkbox" required checked={agree} onChange={(event) => setAgree(event.target.checked)} onInvalid={(event) => event.currentTarget.setCustomValidity(event.currentTarget.checked ? '' : legal.agreeFirst)} onInput={(event) => event.currentTarget.setCustomValidity('')} />
+              <span>{legal.agree[0]} <Link href="/terms" target="_blank">{legal.agree[1]}</Link> {legal.agree[2]} <Link href="/privacy-policy" target="_blank">{legal.agree[3]}</Link>{legal.agree[4]}</span>
+            </label>
+            <label className="b-tick">
+              <input type="checkbox" checked={offers} onChange={(event) => setOffers(event.target.checked)} />
+              <span>{legal.offers}</span>
+            </label>
+          </>
+        ) : null}
         {error ? <p className="iw-error" role="alert">{error}</p> : null}
         <button className="iw-btn iw-btn--big" disabled={busy}>{busy ? t.busy : resetToken ? t.resetGo : register ? t.create : t.login}</button>
-        {register ? <small>{t.agree[0]} <Link href="/terms">{t.agree[1]}</Link> {t.agree[2]} <Link href="/privacy-policy">{t.agree[3]}</Link>.</small> : null}
         {resetToken ? null : (
           <div className="iw-btns">
             <button type="button" className="iw-btn iw-btn--text" onClick={() => { setMode(register ? 'login' : 'register'); setError(''); }}>{register ? t.toLogin : t.toRegister}</button>
@@ -124,8 +139,8 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
   );
 }
 
-function InvitationList({ customer, open, onLogout, t, errors }: {
-  customer: InvitationCustomer; open: (id: string) => void; onLogout: () => void; t: (typeof invitationsCopy)['en']['account']; errors: Record<string, string>;
+function InvitationList({ customer, open, onLogout, onDeleted, t, errors }: {
+  customer: InvitationCustomer; open: (id: string) => void; onLogout: () => void; onDeleted: () => void; t: (typeof invitationsCopy)['en']['account']; errors: Record<string, string>;
 }) {
   const words = useCopy(editorCopy);
   const [list, setList] = useState<InvitationSummary[] | null>(null);
@@ -174,6 +189,37 @@ function InvitationList({ customer, open, onLogout, t, errors }: {
         ))}
       </div>
       {list ? <button type="button" className="iw-btn iw-btn--big" style={{ alignSelf: 'flex-start' }} disabled={busy} onClick={create}><Plus size={20} aria-hidden="true" /> {t.create2}</button> : null}
+      {list ? <DeleteAccount t={t} errors={errors} onDeleted={onDeleted} /> : null}
     </div>
+  );
+}
+
+function DeleteAccount({ onDeleted, t, errors }: { onDeleted: () => void; t: (typeof invitationsCopy)['en']['account']; errors: Record<string, string> }) {
+  const [asking, setAsking] = useState(false);
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const remove = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    const answer = await call('/account', false, 'DELETE', { password });
+    setBusy(false);
+    if (answer.ok) onDeleted();
+    else setError(answer.error === 'password' ? t.deleteWrong : (errors[answer.error] ?? errors.server));
+  };
+
+  if (!asking) return <button type="button" className="iw-btn iw-btn--text" style={{ alignSelf: 'flex-start' }} onClick={() => setAsking(true)}>{t.deleteAccount}</button>;
+  return (
+    <form className="iw-card iw-pad" style={{ maxWidth: 480 }} onSubmit={remove}>
+      <h2 className="b-h4">{t.deleteAccount}</h2>
+      <p>{t.deleteText}</p>
+      <Field label={t.password} type="password" max={200} required autoComplete="current-password" value={password} onChange={setPassword} />
+      {error ? <p className="iw-error" role="alert">{error}</p> : null}
+      <div className="iw-btns">
+        <button className="iw-btn iw-btn--soft iw-error" disabled={busy}>{busy ? t.busy : t.deleteGo}</button>
+        <button type="button" className="iw-btn iw-btn--text" onClick={() => { setAsking(false); setPassword(''); setError(''); }}>{t.deleteKeep}</button>
+      </div>
+    </form>
   );
 }

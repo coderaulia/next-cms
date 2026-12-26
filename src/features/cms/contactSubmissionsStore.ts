@@ -2,6 +2,7 @@ import { desc, eq } from 'drizzle-orm';
 
 import { getDb } from '@/db/client';
 import { contactSubmissionsTable } from '@/db/schema';
+import { forgetLead } from '@/features/privacy/store';
 import { env } from '@/services/env';
 
 import { nowIso } from './storeShared';
@@ -50,6 +51,13 @@ export async function createContactSubmission(
 
   await getDb().insert(contactSubmissionsTable).values(submission);
   return submission;
+}
+
+export async function deleteContactSubmission(id: string) {
+  assertDatabaseMode();
+  const rows = await getDb().delete(contactSubmissionsTable).where(eq(contactSubmissionsTable.id, id)).returning({ id: contactSubmissionsTable.id });
+  if (rows.length) await forgetLead('contact', id);
+  return rows.length > 0;
 }
 
 export async function updateContactSubmissionStatus(

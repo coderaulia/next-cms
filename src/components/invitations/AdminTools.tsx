@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { planOf, rupiah } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
+import { LeadNotes } from '@/components/admin/LeadNotes';
 import { orderCode } from '@/features/invitations/types';
 
 import { call } from './api';
@@ -12,7 +13,7 @@ import type { AdminTools as Tools } from './Workspace';
 const t = editorCopy.en;
 
 /** The admin's part of the editor: publish after payment, how long it stays online, and the customer's account. */
-export function AdminTools({ invitation, customer, lastDay, update }: Tools) {
+export function AdminTools({ invitation, customer, lead, lastDay, update }: Tools) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState(customer?.blocked ?? false);
@@ -35,6 +36,12 @@ export function AdminTools({ invitation, customer, lastDay, update }: Tools) {
     if (answer.token) setResetLink(`${window.location.origin}/id/my-invitations#reset=${answer.token}`);
     if (answer.customer) setBlocked(answer.customer.blocked);
   };
+  const remove = async () => {
+    if (!window.confirm(`Delete ${customer!.name} (${customer!.email}) with all invitations, guest lists and photos? Guest links stop working. This cannot be undone.`)) return;
+    const answer = await call(`/customers/${customer!.id}`, true, 'DELETE');
+    if (answer.ok) window.location.assign('/admin/invitations');
+    else setMessage(t.errors[answer.error] ?? 'Your admin role cannot do this.');
+  };
   const chat = (text: string) => `https://wa.me/${customer!.phone}?text=${encodeURIComponent(text)}`;
 
   return (
@@ -54,10 +61,12 @@ export function AdminTools({ invitation, customer, lastDay, update }: Tools) {
       {customer ? (
         <>
           <p><strong>{customer.name}</strong>, {customer.email}, +{customer.phone}{blocked ? ' (account blocked)' : ''}</p>
+          <LeadNotes lead={lead} />
           <div className="iw-btns">
             <a className="iw-btn iw-btn--soft" target="_blank" rel="noopener noreferrer" href={chat(live ? `Halo ${customer.name}, undangan ${invitation.title} sudah online. Silakan kirim tautan tamu dari akun Anda.` : `Halo ${customer.name}, terima kasih sudah memesan undangan ${invitation.title} (${plan.name}, ${rupiah(plan.price)}).`)}>WhatsApp customer</a>
             <button type="button" className="iw-btn iw-btn--text" onClick={() => account({ reset: true })}>New password link</button>
             <button type="button" className="iw-btn iw-btn--text" onClick={() => { if (blocked || window.confirm('Block this account? The customer is logged out and cannot log in. Published invitations stay online.')) void account({ blocked: !blocked }); }}>{blocked ? 'Unblock account' : 'Block account'}</button>
+            <button type="button" className="iw-btn iw-btn--text iw-error" onClick={remove}>Delete account</button>
           </div>
           {resetLink ? (
             <p className="iw-note">

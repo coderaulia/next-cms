@@ -15,3 +15,5 @@
 .pg-contact .co-error{color:#a3123a;font-weight:500}
 .pg-contact .co-done{outline:0;scroll-margin-top:110px;min-height:340px;justify-content:center}
 .b-site .pg-contact button:disabled{opacity:.7;cursor:progress}
+
+.pg-contact .co-small{font-size:15px;line-height:1.45}.pg-contact .co-small a{color:inherit}

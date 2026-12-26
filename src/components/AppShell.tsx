@@ -7,6 +7,7 @@ import type { SiteSettings } from '@/features/cms/types';
 
 import { BrandContactProvider } from './brand';
 import { CustomCursorProvider } from './CustomCursor';
+import { CookieQuestion } from './CookieQuestion';
 import { GoogleTag } from './GoogleTag';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -41,6 +42,7 @@ export function AppShell({ siteName, navItems, settings, nonce, children }: AppS
           <SiteHeader siteName={siteName} navItems={navItems} settings={settings} />
           {children}
           <SiteFooter siteName={siteName} settings={settings} />
+          <CookieQuestion google={usesGoogleTag(settings)} />
           {usesGoogleTag(settings) ? <GoogleTag tracking={settings.tracking} nonce={nonce} /> : null}
         </div>
       </CustomCursorProvider>

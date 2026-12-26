@@ -5,17 +5,21 @@ import { Clock, Inbox, Mail, Search, Sparkles } from 'lucide-react';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 import { AdminShell } from '@/components/AdminShell';
+import { LeadNotes } from '@/components/admin/LeadNotes';
 import type { ContactSubmission, ContactSubmissionStatus } from '@/features/cms/types';
+import type { LeadDetails } from '@/features/privacy/store';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
+type Lead = ContactSubmission & { lead?: LeadDetails | null };
+
 type ContactSubmissionsResponse = {
-  submissions: ContactSubmission[];
+  submissions: Lead[];
 };
 
 const statuses: ContactSubmissionStatus[] = ['new', 'in_review', 'closed'];
 
 function ContactSubmissionsManager() {
-  const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
+  const [submissions, setSubmissions] = useState<Lead[]>([]);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ContactSubmissionStatus>('all');
   const [loading, setLoading] = useState(true);
@@ -77,8 +81,16 @@ function ContactSubmissionsManager() {
 
     const payload = (await response.json()) as { submission: ContactSubmission };
     setSubmissions((current) =>
-      current.map((submission) => (submission.id === id ? payload.submission : submission))
+      current.map((submission) => (submission.id === id ? { ...submission, ...payload.submission } : submission))
     );
+  };
+
+  const remove = async ({ id, name }: Lead) => {
+    if (!window.confirm(`Delete the message from ${name} for good?`)) return;
+    setError('');
+    const response = await csrfFetch(`/api/admin/contact-submissions/${id}`, { method: 'DELETE' });
+    if (!response.ok) setError(response.status === 403 ? 'Your role cannot delete messages.' : 'The message could not be deleted.');
+    else setSubmissions((current) => current.filter((submission) => submission.id !== id));
   };
 
   if (loading) return <AdminLoading label="Loading contact submissions..." />;
@@ -206,6 +218,7 @@ function ContactSubmissionsManager() {
                       <p className="admin-subtle text-xs line-clamp-3 m-0 leading-relaxed">
                         {submission.projectOverview}
                       </p>
+                      <div className="mt-2"><LeadNotes lead={submission.lead} /></div>
                     </td>
                     <td data-label="Date" className="text-slate-600 text-xs whitespace-nowrap">
                       {new Date(submission.createdAt).toLocaleString(undefined, {
@@ -234,6 +247,9 @@ function ContactSubmissionsManager() {
                             </option>
                           ))}
                         </select>
+                        <button type="button" className="text-[11px] text-rose-700 underline text-left w-fit" onClick={() => remove(submission)}>
+                          Delete message
+                        </button>
                       </div>
                     </td>
                   </tr>

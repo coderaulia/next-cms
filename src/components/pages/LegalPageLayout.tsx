@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 
 import { Action, Closing, Corners } from '@/components/brand';
+import { policyVersion } from '@/features/privacy/consent';
 import { Link } from '@/i18n/navigation';
 import { copyFor, defineCopy } from '@/i18n/pageCopy';
 
@@ -24,16 +25,16 @@ type LegalPageLayoutProps = {
 const words = defineCopy({
   en: {
     pagesLabel: 'Legal pages',
-    pages: { '/privacy-policy': 'Privacy Policy', '/terms': 'Terms of Service', '/data-collection': 'Data Collection' },
-    effective: 'Effective: January 1, 2025',
+    pages: { '/privacy-policy': 'Privacy Policy', '/cookie-policy': 'Cookie Policy', '/data-collection': 'Data Collection', '/data-requests': 'Your Data', '/terms': 'Terms of Service' },
+    effective: 'In force since',
     contents: 'On this page',
     closing: 'Questions or data requests?',
     email: (address: string) => `Email ${address}`
   },
   id: {
     pagesLabel: 'Halaman legal',
-    pages: { '/privacy-policy': 'Kebijakan Privasi', '/terms': 'Ketentuan Layanan', '/data-collection': 'Pengumpulan Data' },
-    effective: 'Berlaku sejak: 1 Januari 2025',
+    pages: { '/privacy-policy': 'Kebijakan Privasi', '/cookie-policy': 'Kebijakan Cookie', '/data-collection': 'Pengumpulan Data', '/data-requests': 'Data Anda', '/terms': 'Ketentuan Layanan' },
+    effective: 'Berlaku sejak',
     contents: 'Isi halaman ini',
     closing: 'Ada pertanyaan atau permintaan data?',
     email: (address) => `Email ${address}`
@@ -52,6 +53,22 @@ export function LegalTable({ label, wide = false, children }: { label: string; w
     <div className={`lgl-table${wide ? ' lgl-table--wide' : ''}`} role="region" aria-label={label} tabIndex={0}>
       <table>{children}</table>
     </div>
+  );
+}
+
+/** A table written as rows of text; the first row is the head. */
+export function LegalRows({ label, rows: [head, ...rows], wide }: { label: string; rows: ReactNode[][]; wide?: boolean }) {
+  return (
+    <LegalTable label={label} wide={wide}>
+      <thead>
+        <tr>{head.map((cell, index) => <th key={index}>{cell}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((row, index) => (
+          <tr key={index}>{row.map((cell, column) => <td key={column}>{cell}</td>)}</tr>
+        ))}
+      </tbody>
+    </LegalTable>
   );
 }
 
@@ -80,7 +97,7 @@ export function LegalPageLayout({ title, subtitle, locale, path, email, sections
               </Link>
             ))}
           </nav>
-          <p>{t.effective}</p>
+          <p>{t.effective} {new Date(policyVersion).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
         </div>
         <Corners />
       </section>

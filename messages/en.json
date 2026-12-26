@@ -545,7 +545,9 @@
     "about": "Software for hiring, HR, sales and training, plus custom builds. Made in Bogor, Indonesia.",
     "privacyPolicy": "Privacy",
     "termsOfService": "Terms",
-    "dataCollection": "Data collection"
+    "dataCollection": "Data collection",
+    "cookiePolicy": "Cookies",
+    "dataRequests": "Your data"
   },
   "home": {
     "title": "What's slowing your business down today?",

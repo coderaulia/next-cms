@@ -15,6 +15,7 @@ import {
   type InvitationChange
 } from '@/features/invitations/store';
 import { picturesOf } from '@/features/invitations/types';
+import { leadDetails } from '@/features/privacy/store';
 import { invitationProblems, sameWedding, validateInvitation } from '@/features/invitations/validators';
 
 type Context = { params: Promise<{ id: string }> };
@@ -30,7 +31,8 @@ export async function GET(request: Request, { params }: Context) {
     invitation,
     guests: await listGuests(invitation.id),
     lastDay: lastDayOnline(invitation),
-    customer
+    customer,
+    lead: customer ? ((await leadDetails('customer', [customer.id])).get(customer.id) ?? null) : null
   });
 }
 

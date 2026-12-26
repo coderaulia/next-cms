@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { CookieSettingsButton } from '@/components/CookieQuestion';
 import { englishMenuLabel, siteProfile, withNewServices, withProductLinks } from '@/config/site-profile';
 import type { SiteSettings } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
@@ -85,6 +86,9 @@ export function SiteFooter({ siteName, settings }: SiteFooterProps) {
           <Link href="/privacy-policy">{t('privacyPolicy')}</Link>
           <Link href="/terms">{t('termsOfService')}</Link>
           <Link href="/data-collection">{t('dataCollection')}</Link>
+          <Link href="/cookie-policy">{t('cookiePolicy')}</Link>
+          <Link href="/data-requests">{t('dataRequests')}</Link>
+          <CookieSettingsButton className="" />
         </nav>
       </div>
     </footer>

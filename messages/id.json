@@ -545,7 +545,9 @@
     "about": "Software untuk rekrutmen, HR, penjualan, dan pelatihan, plus pembuatan aplikasi khusus. Dibuat di Bogor.",
     "privacyPolicy": "Privasi",
     "termsOfService": "Ketentuan",
-    "dataCollection": "Pengumpulan data"
+    "dataCollection": "Pengumpulan data",
+    "cookiePolicy": "Cookie",
+    "dataRequests": "Data Anda"
   },
   "home": {
     "title": "Apa yang menghambat bisnis Anda hari ini?",

@@ -9,7 +9,9 @@ import { hashAdminPassword as hashPassword, verifyPassword } from '@/features/cm
 import { nowIso } from '@/features/cms/storeShared';
 import { readCookieValue } from '@/services/requestSecurity';
 
-import { ensureInvitationTables, invitationsAvailable, toCustomer } from './store';
+import { forgetLead } from '@/features/privacy/store';
+
+import { deleteInvitationsOf, ensureInvitationTables, invitationsAvailable, toCustomer } from './store';
 import type { InvitationCustomer } from './types';
 import type { RegisterInput } from './validators';
 
@@ -98,6 +100,19 @@ export async function resetPassword(token: string, password: string): Promise<In
   if (!row) return null;
   await getDb().delete(sessions).where(eq(sessions.customerId, row.id));
   return toCustomer(row);
+}
+
+export async function isPasswordOf(customerId: string, password: string) {
+  const [row] = await getDb().select({ hash: customers.passwordHash }).from(customers).where(eq(customers.id, customerId)).limit(1);
+  return row ? verifyPassword(password, row.hash) : false;
+}
+
+export async function deleteCustomer(customerId: string) {
+  await ensureInvitationTables();
+  await deleteInvitationsOf(customerId);
+  const rows = await getDb().delete(customers).where(eq(customers.id, customerId)).returning({ id: customers.id });
+  await forgetLead('customer', customerId);
+  return rows.length > 0;
 }
 
 export async function blockCustomer(customerId: string, blocked: boolean) {

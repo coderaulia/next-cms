@@ -152,8 +152,11 @@ export function validateRegistration(value: unknown): RegisterInput | null {
       name: z.string().trim().min(1).max(80),
       email: z.string().trim().toLowerCase().max(200).pipe(z.email()),
       phone: z.string().max(24).transform(normalizePhone).pipe(z.string().min(8)),
-      password
+      password,
+      // Accepting the terms and the privacy policy is a step of its own, never assumed.
+      agree: z.literal(true)
     })
+    .transform(({ name, email, phone, password }) => ({ name, email, phone, password }))
     .safeParse(value);
   return result.success ? result.data : null;
 }

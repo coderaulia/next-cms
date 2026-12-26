@@ -1,35 +1,53 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-import { buildAnalyticsPayload, getTrackedPathKey, trackClientAnalyticsEvent } from '@/lib/analyticsClient';
+import { forgetAnalytics, trackClientAnalyticsEvent, trackPageView, trackTimeOnPage } from '@/lib/analyticsClient';
+import { onConsentChange } from '@/lib/consentClient';
 
+/** Our own statistics. Everything here waits until the visitor has allowed it (src/lib/analyticsClient.ts). */
 export function AnalyticsTracker() {
   const pathname = usePathname();
+  const [answers, setAnswers] = useState(0);
 
   useEffect(() => {
-    const path = pathname || '/';
-    const trackedKey = getTrackedPathKey(path);
-    if (window.sessionStorage.getItem(trackedKey)) {
-      return;
-    }
-
-    const payload = JSON.stringify(buildAnalyticsPayload(path));
-    window.sessionStorage.setItem(trackedKey, '1');
-
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon('/api/analytics/page-view', new Blob([payload], { type: 'application/json' }));
-      return;
-    }
-
-    void fetch('/api/analytics/page-view', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: payload,
-      keepalive: true
+    forgetAnalytics();
+    return onConsentChange(() => {
+      forgetAnalytics();
+      setAnswers((count) => count + 1);
     });
-  }, [pathname]);
+  }, []);
+
+  useEffect(() => {
+    const view = trackPageView(pathname || '/');
+    if (!view) return;
+
+    let seen = 0;
+    let since = document.hidden ? 0 : Date.now();
+    let scroll = 0;
+    const onScroll = () => {
+      const { scrollHeight } = document.documentElement;
+      scroll = Math.max(scroll, Math.min(100, Math.round(((window.scrollY + window.innerHeight) / scrollHeight) * 100)));
+    };
+    const report = () => {
+      if (since) seen += Date.now() - since;
+      since = 0;
+      trackTimeOnPage(view, Math.round(seen / 1000), scroll);
+    };
+    const onVisibility = () => {
+      if (document.hidden) report();
+      else since = Date.now();
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (since) report();
+    };
+  }, [pathname, answers]);
 
   useEffect(() => {
     const onDocumentClick = (event: MouseEvent) => {

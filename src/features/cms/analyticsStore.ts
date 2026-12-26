@@ -1,16 +1,33 @@
 import { randomUUID } from 'node:crypto';
 
-import { desc, gte, inArray } from 'drizzle-orm';
+import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 
 import { getDb } from '@/db/client';
 import { analyticsEventsTable } from '@/db/schema';
+import { countChoices, ensurePrivacyTables } from '@/features/privacy/store';
 import { env } from '@/services/env';
 
 import { nowIso } from './storeShared';
 
 const MAX_ANALYTICS_SUMMARY_ROWS = 20_000;
 
+/** Extra facts about a visit. Empty ones are left out. */
+export type AnalyticsDetails = {
+  /** utm_content and utm_term */
+  content?: string;
+  term?: string;
+  /** Click on an ad, as "gclid=…"; only for visitors who allow marketing */
+  click?: string;
+  language?: string;
+  timezone?: string;
+  screen?: string;
+  country?: 'ID' | 'other';
+  seconds?: number;
+  scroll?: number;
+};
+
 export type AnalyticsPageViewInput = {
+  id?: string;
   path: string;
   entityType: string;
   entityId?: string | null;
@@ -25,6 +42,7 @@ export type AnalyticsPageViewInput = {
   browser?: string | null;
   os?: string | null;
   isInternal?: boolean;
+  details?: AnalyticsDetails;
 };
 
 export type AnalyticsEventInput = {
@@ -42,6 +60,7 @@ export type AnalyticsEventInput = {
   browser?: string | null;
   os?: string | null;
   isInternal?: boolean;
+  details?: AnalyticsDetails;
 };
 
 export type AnalyticsSummary = {
@@ -58,7 +77,14 @@ export type AnalyticsSummary = {
   insights: {
     conversionRate: number;
     avgPagesPerSession: number;
+    /** Middle value of the seconds a page was in view, or null when nothing is known yet */
+    secondsOnPage: number | null;
   };
+  /** Answers to the cookie question */
+  choices: { all: number; some: number; none: number };
+  countries: Array<{ label: string; count: number }>;
+  timezones: Array<{ label: string; count: number }>;
+  languages: Array<{ label: string; count: number }>;
   topPaths: Array<{ path: string; entityType: string; entityId: string | null; views: number; visitors: number }>;
   topConversions: Array<{ eventType: string; label: string; path: string; count: number }>;
   referrers: Array<{ referrer: string; views: number }>;
@@ -97,7 +123,11 @@ function emptySummary(days: number, excludeInternal: boolean): AnalyticsSummary 
     days,
     excludeInternal,
     totals: { pageViews: 0, uniqueVisitors: 0, ctaClicks: 0, contactLeads: 0, internalViews: 0 },
-    insights: { conversionRate: 0, avgPagesPerSession: 0 },
+    insights: { conversionRate: 0, avgPagesPerSession: 0, secondsOnPage: null },
+    choices: { all: 0, some: 0, none: 0 },
+    countries: [],
+    timezones: [],
+    languages: [],
     topPaths: [],
     topConversions: [],
     referrers: [],
@@ -135,7 +165,24 @@ function isConversionEventType(value: string) {
   return value === 'cta_click' || value === 'contact_submit';
 }
 
+/** Counts visitors, not pages, so one reader of many pages weighs as much as anyone else. */
+function countVisitors(rows: (typeof analyticsEventsTable.$inferSelect)[], label: (row: (typeof rows)[number]) => string | undefined) {
+  const seen = new Map<string, Set<string>>();
+  for (const row of rows) {
+    const name = label(row);
+    if (name) seen.set(name, (seen.get(name) ?? new Set()).add(row.visitorId));
+  }
+  return [...seen]
+    .map(([name, visitors]) => ({ label: name, count: visitors.size }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+}
+
+const middle = (values: number[]) => (values.length ? values.sort((a, b) => a - b)[Math.floor(values.length / 2)] : null);
+
 async function insertAnalyticsRow(input: {
+  id?: string;
+  details?: AnalyticsDetails;
   path: string;
   entityType: string;
   entityId?: string | null;
@@ -151,8 +198,9 @@ async function insertAnalyticsRow(input: {
   os?: string | null;
   isInternal?: boolean;
 }) {
+  await ensurePrivacyTables();
   await getDb().insert(analyticsEventsTable).values({
-    id: randomUUID(),
+    id: input.id ?? randomUUID(),
     path: normalizeUrlPath(input.path),
     entityType: input.entityType || 'page',
     entityId: input.entityId?.trim() || null,
@@ -167,8 +215,9 @@ async function insertAnalyticsRow(input: {
     browser: input.browser ?? null,
     os: input.os ?? null,
     isInternal: input.isInternal ?? false,
+    details: input.details ?? null,
     createdAt: nowIso()
-  });
+  }).onConflictDoNothing();
 }
 
 export async function trackAnalyticsPageView(input: AnalyticsPageViewInput) {
@@ -208,7 +257,8 @@ export async function trackAnalyticsEvent(input: AnalyticsEventInput) {
       deviceType: input.deviceType ?? null,
       browser: input.browser ?? null,
       os: input.os ?? null,
-      isInternal: input.isInternal ?? false
+      isInternal: input.isInternal ?? false,
+      details: input.details
     });
   } catch (error) {
     if (isMissingAnalyticsSchemaError(error)) {
@@ -218,6 +268,16 @@ export async function trackAnalyticsEvent(input: AnalyticsEventInput) {
   }
 
   return true;
+}
+
+/** Only the visitor who opened the page can add to it. */
+export async function trackTimeOnPage(visitorId: string, view: string, seconds: number, scroll: number) {
+  if (!env.databaseUrl) return;
+  await ensurePrivacyTables();
+  await getDb()
+    .update(analyticsEventsTable)
+    .set({ details: sql`coalesce(${analyticsEventsTable.details}, '{}'::jsonb) || ${JSON.stringify({ seconds, scroll })}::jsonb` })
+    .where(and(eq(analyticsEventsTable.id, view), eq(analyticsEventsTable.visitorId, visitorId)));
 }
 
 export async function getViewCountsForPaths(paths: string[]): Promise<Map<string, number>> {
@@ -253,7 +313,10 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
   const cutoff = new Date(Date.now() - safeDays * 24 * 60 * 60 * 1000).toISOString();
 
   let rows;
+  let choices;
   try {
+    await ensurePrivacyTables();
+    choices = await countChoices(cutoff);
     rows = await getDb()
       .select()
       .from(analyticsEventsTable)
@@ -344,7 +407,15 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
       contactLeads: contactRows.length,
       internalViews: internalPageViews
     },
-    insights: { conversionRate, avgPagesPerSession },
+    insights: {
+      conversionRate,
+      avgPagesPerSession,
+      secondsOnPage: middle(pageViewRows.flatMap((row) => row.details?.seconds ?? []))
+    },
+    choices,
+    countries: countVisitors(pageViewRows, (row) => row.details?.country && (row.details.country === 'ID' ? 'Indonesia' : 'Other countries')),
+    timezones: countVisitors(pageViewRows, (row) => row.details?.timezone),
+    languages: countVisitors(pageViewRows, (row) => row.details?.language),
     topPaths: Array.from(pathMap.values())
       .map((entry) => ({
         path: entry.path,

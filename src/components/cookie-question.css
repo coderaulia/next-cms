@@ -1,0 +1,20 @@
+/* The cookie question: a small card in the corner, never over the whole page. */
+.b-site .g-ask { position: fixed; z-index: 90; left: 16px; bottom: 16px; max-width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 20px; gap: 12px; font-size: 16px; line-height: 1.45; box-shadow: var(--b-card-up); }
+.b-site .g-ask h2:focus { outline: none; }
+.b-site .g-ask a, .b-site .b-tick a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.g-ask__list { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.g-ask__list label { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.g-ask__list input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--b-violet, #5b2be0); }
+.g-ask__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.b-site .g-ask__btns .b-link { background: none; border: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; }
+@media (max-width: 560px) {
+  .b-site .g-ask { left: 10px; right: 10px; bottom: 10px; max-width: none; padding: 16px; gap: 10px; font-size: 15px; }
+  .g-ask__btns { gap: 8px; }
+  .g-ask__btns .b-btn { flex: 1 1 auto; }
+}
+/* "Cookie settings" among the links of the footer */
+.b-site .b-footer__end button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.b-site .b-footer__end button:hover { text-decoration: underline; text-underline-offset: 5px; }
+/* A box to tick in a form */
+.b-site .b-tick { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.45; font-weight: 400; cursor: pointer; }
+.b-site .b-tick input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--b-violet, #5b2be0); }

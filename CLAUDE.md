@@ -147,11 +147,19 @@ A database keeps its own page texts, so new ones in `data/default-content.json` 
 - `src/features/cms/structuredData.ts` — schema.org data (company, services, products, videos, posts). Company facts are in `organization` in `src/config/site-profile.ts`
 - `src/features/cms/sharePictures.ts` — the picture shown when a page is shared, `public/og/<name>-<locale>.jpg`, drawn by `node scripts/capture-share-pictures.mjs`. A picture set in the CMS wins
 - `src/content/postsId.ts` — Indonesian versions of blog posts, by the address of the English post; a post without one stays English under `/id`. A post written only in Indonesian has its canonical set to `https://vanaila.com/id/blog/<slug>` in the CMS: it shows only under `/id`, and its English address redirects there. Its links start with `/id/`. Blog page words are in `src/content/blog.ts`
-- `src/features/cms/tracking.ts` + `src/components/GoogleTag.tsx` — Google Ads and Analytics, set in Admin → Settings → Google & Bing. Without an id nothing loads and no cookie question shows. With one, consent starts as denied, and WhatsApp clicks and sent forms count as conversions. The privacy pages change their wording by themselves
+- `src/features/cms/tracking.ts` + `src/components/GoogleTag.tsx` — Google Ads and Analytics, set in Admin → Settings → Google & Bing. The script loads only after the visitor allows it (Analytics needs statistics, Ads needs marketing); WhatsApp clicks and sent forms count as conversions. The legal pages change their wording by themselves
 - `src/i18n/visitorCountry.ts` — visitors from Indonesia see `/id` first, by IP address, unless they chose a language; search engines and link previews are left out. The address ranges are in `src/config/indonesia-ips.json`; refresh them a few times a year with `node scripts/update-indonesia-ips.mjs`
 - `src/proxy.ts` sends `www.` to the main address. Each demo page in `public/templates-static/` needs `<meta name="robots" content="noindex">`, because the host serves those files without the proxy
 
 Admin styles are in `src/app/admin/admin.css` with their own `tailwind.admin.config.mjs`; public pages don't load them. Below 900px admin tables turn into cards: give each `td` a `data-label` with its column name (`data-actions` for the buttons), and none for the title cell.
+
+### Privacy and cookies
+
+- `src/features/privacy/` — what a visitor allows. `CookieQuestion` asks, `POST /api/consent` sets the cookie `vanaila_consent` and keeps the proof. Nothing may be stored or recorded for statistics or marketing without it: the server checks the cookie itself (`readTracking`, `consentOf`), and withdrawing deletes what was collected. A new cookie, tracker or use of data goes behind one of the two purposes, and into the legal pages
+- `policyVersion` in `consent.ts` — the date on the legal pages. Changing it asks every visitor again, so only when we collect or use something new
+- `lead_details` — how a contact message or an invitation customer found us (only with both permissions) and whether they ticked the box for offers. Never send offers to someone without it
+- `cleanUp()` in `store.ts` deletes old data once a day; its periods must match the ones in `src/content/legal/`. The privacy tables make themselves on first use, like those of the invitations
+- Legal pages: `/privacy-policy`, `/cookie-policy`, `/data-collection`, `/data-requests`, `/terms`, all in `src/content/legal/`, both languages. They describe what the code does: change both together
 
 ### Auth
 

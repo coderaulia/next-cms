@@ -7,6 +7,9 @@ import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
 import { priceInMillions, servicePricesMillion } from '@/config/offers';
 import type { LandingPage, SiteSettings } from '@/features/cms/types';
 import { trackClientAnalyticsEvent } from '@/lib/analyticsClient';
+import { formConsentCopy } from '@/content/legal/formConsent';
+import { Link } from '@/i18n/navigation';
+import { useCopy } from '@/i18n/pageCopy';
 import { csrfFetch } from '@/lib/clientCsrf';
 import { plainHeading } from './sectionContent';
 
@@ -46,6 +49,7 @@ const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
 export function ContactPageView({ page, settings, initialInterest, initialOverview, interestKey = '' }: ContactPageViewProps) {
   const t = useTranslations('contact');
+  const legal = useCopy(formConsentCopy);
   const locale = useLocale();
   const price = locale === 'id' ? priceInMillions.id : priceInMillions.en;
   const whatsApp = useWhatsApp();
@@ -66,6 +70,7 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
   const [company, setCompany] = useState('');
   const [emailField, setEmailField] = useState('');
   const [overview, setOverview] = useState(initialOverview ?? '');
+  const [offers, setOffers] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [needsInterest, setNeedsInterest] = useState(false);
@@ -107,7 +112,8 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
           company,
           email: emailField,
           serviceCategory: interests.join(', '),
-          projectOverview: overview
+          projectOverview: overview,
+          offers
         })
       });
       if (!res.ok) {
@@ -257,6 +263,10 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
                   onChange={(event) => setOverview(event.target.value)}
                 />
               </label>
+              <label className="b-tick">
+                <input type="checkbox" name="offers" checked={offers} onChange={(event) => setOffers(event.target.checked)} />
+                <span>{legal.offers}</span>
+              </label>
               {errorMsg ? (
                 <p className="co-error" role="alert">
                   {errorMsg}{' '}
@@ -268,6 +278,9 @@ export function ContactPageView({ page, settings, initialInterest, initialOvervi
               <button type="submit" className="b-btn b-btn--lg" disabled={status === 'saving'}>
                 {status === 'saving' ? t('submitting') : brief?.ctaLabel || t('submit')}
               </button>
+              <p className="co-small">
+                {legal.contact} <Link href="/privacy-policy">{legal.policy}</Link>.
+              </p>
             </form>
           )}
         </div>

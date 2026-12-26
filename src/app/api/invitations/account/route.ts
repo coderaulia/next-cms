@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 
-import { accountRequest, refuse } from '@/features/invitations/access';
-import { registerCustomer, startSession } from '@/features/invitations/customers';
+import { accountRequest, readBody, refuse, whoIsAsking } from '@/features/invitations/access';
+import { deleteCustomer, isPasswordOf, registerCustomer, startSession } from '@/features/invitations/customers';
 import { validateRegistration } from '@/features/invitations/validators';
+import { consentOf } from '@/features/privacy/request';
+import { saveLead } from '@/features/privacy/store';
+import { assertRateLimit } from '@/services/requestSecurity';
 
 /** Registers a customer and logs them in. */
 export async function POST(request: Request) {
@@ -12,5 +15,19 @@ export async function POST(request: Request) {
   if (!input) return refuse('fields', 400);
   const customer = await registerCustomer(input);
   if (!customer) return refuse('taken', 409);
+  await saveLead('customer', customer.id, asked.body.offers === true, consentOf(request));
   return startSession(NextResponse.json({ customer }, { status: 201 }), customer.id);
+}
+
+/** Deletes the account with its invitations, guest lists and photos. Asks for the password again. */
+export async function DELETE(request: Request) {
+  const who = await whoIsAsking(request);
+  if ('error' in who) return who.error;
+  if (who.admin) return refuse('forbidden', 403);
+  if (await assertRateLimit(request, `invitation-login:${who.customer.email}`, 10, 900_000)) return refuse('slow', 429);
+  const read = await readBody(request, 1024);
+  if ('error' in read) return read.error;
+  if (typeof read.body.password !== 'string' || !(await isPasswordOf(who.customer.id, read.body.password))) return refuse('password', 403);
+  await deleteCustomer(who.customer.id);
+  return NextResponse.json({ ok: true });
 }

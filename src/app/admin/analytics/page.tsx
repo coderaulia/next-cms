@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Calendar,
+  Clock,
+  Cookie,
   Compass,
   ExternalLink,
   Eye,
@@ -23,9 +25,10 @@ import {
 
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
+import type { AnalyticsSummary as StoredSummary } from '@/features/cms/analyticsStore';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
-type AnalyticsSummary = {
+type AnalyticsSummary = Pick<StoredSummary, 'choices' | 'countries' | 'timezones' | 'languages'> & {
   available: boolean;
   days: number;
   excludeInternal: boolean;
@@ -39,6 +42,7 @@ type AnalyticsSummary = {
   insights: {
     conversionRate: number;
     avgPagesPerSession: number;
+    secondsOnPage: number | null;
   };
   topPaths: Array<{ path: string; entityType: string; entityId: string | null; views: number; visitors: number }>;
   topConversions: Array<{ eventType: string; label: string; path: string; count: number }>;
@@ -663,6 +667,14 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
               iconBg="#fdf2f8"
               iconColor="#db2777"
             />
+            <InsightBadge
+              label="Time on a page"
+              value={data.insights.secondsOnPage === null ? '–' : `${data.insights.secondsOnPage}s`}
+              sub="half of the visits stay longer"
+              icon={Clock}
+              iconBg="#ecfeff"
+              iconColor="#0e7490"
+            />
           </section>
 
           {/* Daily trend chart */}
@@ -877,6 +889,44 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                 totalLabel="browser"
                 color="#10b981"
               />
+            </article>
+          </section>
+
+          {/* Cookie choices + where visitors are */}
+          <section className="admin-grid-2">
+            <article className="admin-card">
+              <div className="admin-inline-header" style={{ marginBottom: 4 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Cookie size={18} color="#6366f1" />
+                  <h2 style={{ margin: 0 }}>Cookie choices</h2>
+                </div>
+              </div>
+              <p className="admin-subtle" style={{ fontSize: 12, marginBottom: 12 }}>
+                Everything on this page counts only visitors who allowed statistics.
+              </p>
+              <BreakdownBars
+                items={[
+                  { label: 'Accepted all', count: data.choices.all },
+                  { label: 'Statistics or marketing only', count: data.choices.some },
+                  { label: 'Only necessary', count: data.choices.none }
+                ].filter((item) => item.count > 0)}
+                totalLabel="cookie choice"
+                color="#6366f1"
+              />
+            </article>
+
+            <article className="admin-card">
+              <div className="admin-inline-header" style={{ marginBottom: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Globe size={18} color="#0284c7" />
+                  <h2 style={{ margin: 0 }}>Where visitors are</h2>
+                </div>
+              </div>
+              <BreakdownBars items={data.countries} totalLabel="country" color="#0284c7" />
+              <h3 style={{ margin: '18px 0 10px', fontSize: 14 }}>Time zone</h3>
+              <BreakdownBars items={data.timezones} totalLabel="time zone" color="#0284c7" />
+              <h3 style={{ margin: '18px 0 10px', fontSize: 14 }}>Browser language</h3>
+              <BreakdownBars items={data.languages} totalLabel="language" color="#0284c7" />
             </article>
           </section>
 

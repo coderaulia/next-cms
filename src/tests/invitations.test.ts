@@ -155,7 +155,7 @@ describe('customers', () => {
   });
 
   it('checks a registration', () => {
-    const good = { name: 'Sari', email: ' Sari@Contoh.id ', phone: '0812-3456-7890', password: 'rahasia123' };
+    const good = { name: 'Sari', email: ' Sari@Contoh.id ', phone: '0812-3456-7890', password: 'rahasia123', agree: true };
     expect(validateRegistration(good)).toMatchObject({ email: 'sari@contoh.id', phone: '6281234567890' });
     for (const bad of [{ email: 'sari' }, { phone: '12' }, { password: 'pendek' }, { name: ' ' }]) expect(validateRegistration({ ...good, ...bad })).toBeNull();
   });

@@ -12,7 +12,9 @@ import type {
   SeoFields,
   SiteSettings
 } from '@/features/cms/types';
+import type { AnalyticsDetails } from '@/features/cms/analyticsStore';
 import type { InvitationData } from '@/features/invitations/types';
+import type { LeadSource } from '@/features/privacy/store';
 
 export const siteSettingsTable = pgTable('site_settings', {
   id: text('id').primaryKey(),
@@ -294,6 +296,7 @@ export const analyticsEventsTable = pgTable(
     browser: text('browser'),
     os: text('os'),
     isInternal: boolean('is_internal').default(false).notNull(),
+    details: jsonb('details').$type<AnalyticsDetails>(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
   },
   (table) => ({
@@ -367,6 +370,42 @@ export const page404LogTable = pgTable(
     createdAtIdx: index('page_404_log_created_at_idx').on(table.createdAt)
   })
 );
+
+/** Proof of what each visitor allowed. No IP address: the random visitor id links it to the data it covers. */
+export const consentRecordsTable = pgTable(
+  'consent_records',
+  {
+    id: text('id').primaryKey(),
+    visitorId: text('visitor_id'),
+    statistics: boolean('statistics').notNull(),
+    marketing: boolean('marketing').notNull(),
+    policyVersion: text('policy_version').notNull(),
+    locale: text('locale').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    createdAtIdx: index('consent_records_created_at_idx').on(table.createdAt)
+  })
+).enableRLS();
+
+/** For a contact message or a customer: whether they want offers, and how they found us if they allowed that. */
+export const leadDetailsTable = pgTable(
+  'lead_details',
+  {
+    leadType: text('lead_type').$type<'contact' | 'customer'>().notNull(),
+    leadId: text('lead_id').notNull(),
+    offers: boolean('offers').notNull().default(false),
+    /** The privacy policy they accepted */
+    policyVersion: text('policy_version').notNull(),
+    visitorId: text('visitor_id'),
+    source: jsonb('source').$type<LeadSource>(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.leadType, table.leadId] }),
+    visitorIdx: index('lead_details_visitor_idx').on(table.visitorId)
+  })
+).enableRLS();
 
 /** People who make their own wedding invitation. They cannot reach anything in the admin. */
 export const invitationCustomersTable = pgTable('invitation_customers', {

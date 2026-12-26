@@ -18,12 +18,10 @@ export const termsCopy = defineCopy<LegalCopy>({
         heading: 'Agreement to Terms',
         content: (
           <p>
-            By accessing or using the Vanaila Digital website (vanaila.com) or submitting a
-            project enquiry, you agree to be bound by these Terms of Service and our{' '}
-            <Link href="/privacy-policy">
-              Privacy Policy
-            </Link>
-            . If you do not agree, please do not use this website. These Terms constitute a legally
+            By using the Vanaila Digital website (vanaila.com), submitting a project enquiry or
+            creating an account, you agree to these Terms of Service. How we handle personal data is
+            described in our <Link href="/privacy-policy">Privacy Policy</Link>. If you do not agree
+            with these Terms, please do not use this website. These Terms constitute a legally
             binding agreement between you and {companyName} (&quot;Vanaila Digital&quot;,
             &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).
           </p>
@@ -59,8 +57,45 @@ export const termsCopy = defineCopy<LegalCopy>({
               received through this website.
             </p>
             <p>
-              All pricing, timelines, and deliverables discussed during consultation are
-              indicative only and subject to a formal written agreement.
+              Prices, timelines, and deliverables discussed for a project are indicative only and
+              subject to a formal written agreement. Wedding invitations have a fixed price and
+              their own rules, described below.
+            </p>
+          </>
+        )
+      },
+      {
+        heading: 'Accounts',
+        content: (
+          <ul>
+            <li>You must be at least 18 years old to create an account</li>
+            <li>Give your real name, email address and WhatsApp number, because we use them to reach you about your order</li>
+            <li>Keep your password to yourself, and tell us at once if someone else may know it</li>
+            <li>We may block an account that is used against these Terms, for example to flood the service or to mislead people</li>
+            <li>You can delete your account at any time under <Link href="/my-invitations">My invitations</Link></li>
+          </ul>
+        )
+      },
+      {
+        heading: 'Wedding Invitations',
+        content: (
+          <>
+            <ul>
+              <li>Filling in and previewing an invitation is free. The price of each package is shown before you order</li>
+              <li>We publish the invitation after we have received your payment. Payment is arranged on WhatsApp</li>
+              <li>Once published, names and dates are fixed. Contact us if one of them is wrong. You can still change the rest</li>
+              <li>The invitation stays online for the period of your package</li>
+              <li>Each guest link carries a fixed name and number of seats. Someone who receives a forwarded link can open it, so ask guests to keep theirs to themselves</li>
+              <li>A draft that is not paid for and not changed for 12 months is deleted</li>
+            </ul>
+            <p>
+              You are responsible for what you put in the invitation. Only add photos, names, telephone numbers and bank
+              details that you may use and share. Tell your guests that you use our service for the guest list. We handle
+              guest data only to run your invitation.
+            </p>
+            <p>
+              We may take an invitation offline when it breaks the law, misleads people or uses someone else&apos;s work
+              or data without permission.
             </p>
           </>
         )
@@ -73,7 +108,8 @@ export const termsCopy = defineCopy<LegalCopy>({
               All content on this website — including but not limited to text, graphics, logos,
               icons, images, audio clips, case studies, and code — is the property of{' '}
               {companyName} or its content suppliers and is protected by Indonesian and international
-              intellectual property laws.
+              intellectual property laws. What you upload yourself, such as photos and texts for an
+              invitation, stays yours. You only allow us to store and show it for the service you use.
             </p>
             <p>
               You may view, download, and print pages from this website for your personal,
@@ -92,7 +128,8 @@ export const termsCopy = defineCopy<LegalCopy>({
             Unless otherwise agreed in writing, we reserve the right to display work completed
             for clients in our portfolio and marketing materials. If you do not wish for your
             project to be featured, please notify us in writing before project commencement or
-            in your service agreement.
+            in your service agreement. This does not apply to wedding invitations: we never show
+            yours without asking you.
           </p>
         )
       },
@@ -134,12 +171,10 @@ export const termsCopy = defineCopy<LegalCopy>({
         heading: 'Privacy',
         content: (
           <p>
-            Your use of this website is also governed by our{' '}
-            <Link href="/privacy-policy">
-              Privacy Policy
-            </Link>
-            , which is incorporated into these Terms by reference. Please review it carefully. By
-            using our website, you consent to the practices described in our Privacy Policy.
+            Our <Link href="/privacy-policy">Privacy Policy</Link> describes which personal data we
+            handle and why. Using the website does not count as permission for statistics or
+            marketing: we ask for that separately, and you can{' '}
+            <Link href="/cookie-policy">change your answer</Link> at any time.
           </p>
         )
       },
@@ -201,9 +236,10 @@ export const termsCopy = defineCopy<LegalCopy>({
         heading: 'Persetujuan terhadap Ketentuan',
         content: (
           <p>
-            Dengan membuka atau memakai website Vanaila Digital (vanaila.com) atau mengirim permintaan proyek, Anda setuju
-            terikat pada Ketentuan Layanan ini dan <Link href="/privacy-policy">Kebijakan Privasi</Link> kami. Jika Anda
-            tidak setuju, mohon jangan memakai website ini. Ketentuan ini merupakan perjanjian yang mengikat secara hukum
+            Dengan memakai website Vanaila Digital (vanaila.com), mengirim permintaan proyek, atau membuat akun, Anda
+            menyetujui Ketentuan Layanan ini. Cara kami menangani data pribadi dijelaskan dalam{' '}
+            <Link href="/privacy-policy">Kebijakan Privasi</Link>. Jika Anda tidak menyetujui Ketentuan ini, mohon jangan
+            memakai website ini. Ketentuan ini merupakan perjanjian yang mengikat secara hukum
             antara Anda dan {companyName} (&quot;Vanaila Digital&quot; atau &quot;kami&quot;).
           </p>
         )
@@ -237,8 +273,45 @@ export const termsCopy = defineCopy<LegalCopy>({
               wajib menerima atau menindaklanjuti permintaan yang masuk lewat website ini.
             </p>
             <p>
-              Semua harga, jadwal, dan hasil kerja yang dibahas saat konsultasi hanya perkiraan dan bergantung pada
-              perjanjian tertulis yang resmi.
+              Harga, jadwal, dan hasil kerja yang dibahas untuk sebuah proyek hanya perkiraan dan bergantung pada
+              perjanjian tertulis yang resmi. Undangan pernikahan punya harga tetap dan aturannya sendiri, dijelaskan di
+              bawah.
+            </p>
+          </>
+        )
+      },
+      {
+        heading: 'Akun',
+        content: (
+          <ul>
+            <li>Anda harus berusia minimal 18 tahun untuk membuat akun</li>
+            <li>Isi nama, alamat email, dan nomor WhatsApp yang benar, karena kami memakainya untuk menghubungi Anda tentang pesanan</li>
+            <li>Rahasiakan kata sandi Anda, dan segera beri tahu kami jika mungkin diketahui orang lain</li>
+            <li>Kami dapat memblokir akun yang dipakai melanggar Ketentuan ini, misalnya untuk membanjiri layanan atau menyesatkan orang</li>
+            <li>Anda bisa menghapus akun kapan saja di <Link href="/my-invitations">Undangan saya</Link></li>
+          </ul>
+        )
+      },
+      {
+        heading: 'Undangan Pernikahan',
+        content: (
+          <>
+            <ul>
+              <li>Mengisi dan melihat pratinjau undangan gratis. Harga setiap paket tampil sebelum Anda memesan</li>
+              <li>Kami menerbitkan undangan setelah pembayaran Anda kami terima. Pembayaran diatur lewat WhatsApp</li>
+              <li>Setelah terbit, nama dan tanggal tidak bisa diubah. Hubungi kami jika ada yang salah. Bagian lain tetap bisa Anda ubah</li>
+              <li>Undangan online selama masa paket Anda</li>
+              <li>Setiap tautan tamu memuat nama dan jumlah kursi yang tetap. Orang yang menerima terusan tautan bisa membukanya, jadi mintalah tamu tidak membagikannya</li>
+              <li>Draf yang belum dibayar dan tidak diubah selama 12 bulan akan dihapus</li>
+            </ul>
+            <p>
+              Anda bertanggung jawab atas isi undangan. Masukkan hanya foto, nama, nomor telepon, dan rekening yang boleh
+              Anda pakai dan bagikan. Beri tahu tamu bahwa Anda memakai layanan kami untuk daftar tamu. Data tamu kami
+              tangani hanya untuk menjalankan undangan Anda.
+            </p>
+            <p>
+              Kami dapat menurunkan undangan yang melanggar hukum, menyesatkan orang, atau memakai karya atau data orang
+              lain tanpa izin.
             </p>
           </>
         )
@@ -250,7 +323,8 @@ export const termsCopy = defineCopy<LegalCopy>({
             <p>
               Semua konten di website ini, termasuk tetapi tidak terbatas pada teks, grafis, logo, ikon, gambar, klip
               audio, studi kasus, dan kode, adalah milik {companyName} atau pemasok kontennya dan dilindungi oleh hukum
-              kekayaan intelektual Indonesia dan internasional.
+              kekayaan intelektual Indonesia dan internasional. Yang Anda unggah sendiri, seperti foto dan teks undangan,
+              tetap milik Anda. Anda hanya mengizinkan kami menyimpan dan menampilkannya untuk layanan yang Anda pakai.
             </p>
             <p>
               Anda boleh melihat, mengunduh, dan mencetak halaman dari website ini untuk pemakaian pribadi dan
@@ -266,7 +340,8 @@ export const termsCopy = defineCopy<LegalCopy>({
           <p>
             Kecuali disepakati lain secara tertulis, kami berhak menampilkan pekerjaan yang selesai untuk klien di
             portofolio dan materi pemasaran kami. Jika Anda tidak ingin proyek Anda ditampilkan, beri tahu kami secara
-            tertulis sebelum proyek dimulai atau di dalam perjanjian layanan Anda.
+            tertulis sebelum proyek dimulai atau di dalam perjanjian layanan Anda. Ini tidak berlaku untuk undangan
+            pernikahan: undangan Anda tidak pernah kami tampilkan tanpa bertanya dulu.
           </p>
         )
       },
@@ -306,9 +381,9 @@ export const termsCopy = defineCopy<LegalCopy>({
         heading: 'Privasi',
         content: (
           <p>
-            Pemakaian website ini juga diatur oleh <Link href="/privacy-policy">Kebijakan Privasi</Link> kami, yang
-            menjadi bagian dari Ketentuan ini. Mohon baca dengan saksama. Dengan memakai website kami, Anda menyetujui
-            praktik yang dijelaskan dalam Kebijakan Privasi.
+            <Link href="/privacy-policy">Kebijakan Privasi</Link> kami menjelaskan data pribadi yang kami tangani dan
+            alasannya. Memakai website tidak berarti Anda mengizinkan statistik atau pemasaran: untuk itu kami meminta izin
+            tersendiri, dan jawaban Anda bisa <Link href="/cookie-policy">diubah</Link> kapan saja.
           </p>
         )
       },

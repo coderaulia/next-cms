@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, logAdminAuditEvent } from '@/features/cms/adminAuth';
-import { updateContactSubmissionStatus } from '@/features/cms/contactSubmissionsStore';
+import { deleteContactSubmission, updateContactSubmissionStatus } from '@/features/cms/contactSubmissionsStore';
 import { validateContactSubmissionStatus, validationFailed } from '@/features/cms/validators';
 
 export async function PATCH(
@@ -33,7 +33,6 @@ export async function PATCH(
       userId: session.user.id,
       metadata: {
         status: submission.status,
-        email: submission.email,
         serviceCategory: submission.serviceCategory
       }
     });
@@ -42,4 +41,20 @@ export async function PATCH(
   }
 
   return NextResponse.json({ submission });
+}
+
+/** For someone who asks us to delete their message. The log keeps that it happened, not whose it was. */
+export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
+  const auth = await assertAdminPermission(request, 'content:delete');
+  if ('error' in auth) return auth.error;
+  const { id } = await context.params;
+  if (!(await deleteContactSubmission(id))) return NextResponse.json({ error: 'Submission not found.' }, { status: 404 });
+  await logAdminAuditEvent(request, {
+    action: 'contact_submission.delete',
+    entityType: 'contact_submission',
+    entityId: id,
+    userId: auth.session.user.id,
+    metadata: {}
+  }).catch(() => undefined);
+  return NextResponse.json({ ok: true });
 }

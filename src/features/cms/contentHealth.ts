@@ -17,7 +17,7 @@ import * as contentStore from './contentStore';
 const RESERVED_PAGE_SLUGS = new Set(['admin', 'api', 'blog', 'portfolio']);
 
 // Routes that exist as hardcoded app directories rather than CMS pages.
-const STATIC_APP_ROUTES = ['/products', '/templates', '/privacy-policy', '/data-collection'];
+const STATIC_APP_ROUTES = ['/products', '/templates', '/privacy-policy', '/terms', '/data-collection', '/cookie-policy', '/data-requests'];
 
 type LinkReference = {
   href: string;
