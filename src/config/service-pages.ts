@@ -70,7 +70,7 @@ const startingPrice = {
 };
 const noDomain = {
   question: 'I don’t have a domain yet. Can you still build it?',
-  answer: 'Yes. Your site can start at vanaila.com/w/your-business, free for the first year. When you have a domain, we move the site and the old address sends people to the new one.'
+  answer: 'Yes. Your site can start at vanaila.com/w/your-business. The first year is included in your project fee. When you have a domain, we move the site and the old address sends people to the new one.'
 };
 
 const extras = {

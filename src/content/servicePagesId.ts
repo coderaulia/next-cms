@@ -39,7 +39,7 @@ const startingPrice = {
 const noDomain = {
   question: 'Saya belum punya domain. Tetap bisa dibuatkan?',
   answer:
-    'Bisa. Website Anda bisa tayang dulu di vanaila.com/w/nama-bisnis, gratis di tahun pertama. Saat domain Anda siap, kami pindahkan, dan alamat lamanya mengarah ke yang baru.'
+    'Bisa. Website Anda bisa tayang dulu di vanaila.com/w/nama-bisnis. Tahun pertama sudah termasuk biaya proyek. Saat domain Anda siap, kami pindahkan, dan alamat lamanya mengarah ke yang baru.'
 };
 
 const extras = {
