@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { planOf } from '@/config/invitation-plans';
 import { openInvitation, refuse } from '@/features/invitations/access';
+import { isPicture } from '@/features/invitations/picture';
 import { addPhoto } from '@/features/invitations/store';
 import { readFormWithLimit } from '@/services/requestSecurity';
 
@@ -14,6 +15,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const file = form.get('file');
   if (!(file instanceof File) || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return refuse('picture', 415);
   if (file.size > maxBytes) return refuse('big', 413);
+  if (!(await isPicture(file))) return refuse('picture', 415);
   try {
     const url = await addPhoto(asked.invitation, file);
     return url ? NextResponse.json({ url }, { status: 201 }) : refuse('photos', 409);
