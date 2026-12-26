@@ -2,6 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+import { clientSiteAt, clientSiteFile, type ClientSite } from '@/config/client-sites';
 import { routing } from '@/i18n/routing';
 import { CSRF_COOKIE_NAME } from '@/services/securityConstants';
 
@@ -53,6 +54,35 @@ const contentSecurityPolicyBase = [
   'upgrade-insecure-requests'
 ];
 
+// "sandbox" without allow-same-origin: a client's page cannot reach the cookies or the admin of this site.
+const clientSiteSecurityPolicy = [
+  'sandbox allow-scripts allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox',
+  "default-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: https:",
+  "media-src 'self'",
+  "font-src https://fonts.gstatic.com data:"
+].join('; ');
+
+/** Websites we host for businesses without a domain, at /w/<slug>. */
+function clientSite(request: NextRequest, site: ClientSite) {
+  if (site.movedTo) return NextResponse.redirect(site.movedTo, 308);
+  const response = NextResponse.rewrite(new URL(clientSiteFile(site.slug), request.url));
+  response.headers.set('Content-Security-Policy', clientSiteSecurityPolicy);
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+  if (site.concept) response.headers.set('X-Robots-Tag', 'noindex');
+  if (process.env.NODE_ENV === 'production') {
+    response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  }
+  return response;
+}
+
 function generateNonce() {
   try {
     return crypto.randomUUID();
@@ -88,6 +118,9 @@ export function proxy(request: NextRequest) {
   const mainAddress = withoutWww(request);
   if (mainAddress) return mainAddress;
 
+  const hosted = clientSiteAt(pathname);
+  if (hosted) return clientSite(request, hosted);
+
   const isPublicPage = !isNonLocalizedPath(pathname);
   const nonce = generateNonce();
   const csp = contentSecurityPolicyBase
@@ -112,6 +145,9 @@ export function proxy(request: NextRequest) {
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   response.headers.set('Cross-Origin-Resource-Policy', 'same-site');
+
+  // Pages under /w count as another site, so they may only load files that allow it.
+  if (pathname.startsWith('/sites/')) response.headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
 
   // The live templates show made-up businesses. Their page under /templates is what people should find.
   if (pathname.startsWith('/templates-static/') && pathname.endsWith('.html')) {

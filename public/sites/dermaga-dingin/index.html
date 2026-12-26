@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dermaga Dingin: papan kerja gudang beku</title>
+<meta name="description" content="Peta ruang beku, pengambilan barang dari yang paling lama, peringatan suhu, dan tagihan penitip dalam satu layar.">
+<meta name="theme-color" content="#0A2A4A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A2A4A'/%3E%3Cpath d='M5 16q8-9 17 0l5-5v10l-5-5q-9 9-17 0z' fill='%23BFE3FA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A2A4A;--ice:#E8F2F9;--line:#c3d5e3;--mute:#48617a;--amber:#FFB31F;--bad:#C22B2B;--k0:#CFE6F7;--k1:#8FC1E6;--k2:#3F87BF;--k3:#12446F}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.5 Onest,Arial,sans-serif;color:var(--navy);background:var(--ice)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h1{font-size:clamp(27px,2.5vw,38px);font-weight:600;letter-spacing:-.035em;line-height:1.12}h2{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.btn{border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;padding:12px 20px;line-height:1.3}.btn:hover{background:#174a7c}.btn.b{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn.b:hover{background:var(--k0)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.app aside{background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:26px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:20px;letter-spacing:-.03em;padding:0 8px;line-height:1.1}.logo svg{width:44px;flex:none}
+nav{display:grid;gap:4px}nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;color:#cfe0ef;text-align:left;border-radius:8px;padding:12px 12px;font-weight:500}nav button:hover{background:#133a63}nav button[aria-current]{background:#fff;color:var(--navy)}nav i{font-style:normal;background:var(--amber);color:var(--navy);border-radius:99px;padding:0 9px;font-weight:600;font-size:15px}
+.app aside p{margin-top:auto;padding:0 10px;color:#a9c4dc;font-size:16px}
+main{padding:clamp(20px,2.6vw,40px);display:grid;gap:22px;align-content:start}
+.alarm{background:var(--bad);color:#fff;border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.alarm[hidden]{display:none}.alarm button{background:#fff;color:var(--bad);border:0;border-radius:8px;font-weight:600;padding:9px 16px}
+.row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:end}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px}.leg span{display:flex;align-items:center;gap:8px}.leg i{width:20px;height:20px;border-radius:4px;background:var(--c)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.rooms{display:grid;gap:18px}
+.room{background:#fff;border-radius:12px;padding:16px 18px 0;overflow:hidden}
+.room header{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;align-items:baseline}.room header b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}.room header b.bad{color:var(--bad)}
+/* rak: tiang dan papan */
+.rack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 7px;padding:0 7px;border-inline:7px solid var(--navy);margin-inline:-4px}
+.rack button{border:0;background:none;padding:7px 0 0;height:78px;display:flex;align-items:end;border-bottom:6px solid var(--navy);min-width:0}
+.rack span{display:grid;place-items:center;width:100%;height:100%;border-radius:5px 5px 0 0;background:var(--c);color:var(--t);transition:transform .25s,background .3s}.rack svg{width:66%;max-width:58px}.rack button:hover span{transform:translateY(-4px)}
+.rack .kos span{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:transparent;height:44%}
+.rack .ambil span{box-shadow:0 0 0 4px var(--amber);transform:translateY(-4px)}.rack [aria-pressed=true] span{box-shadow:0 0 0 4px #1c7ed6}
+.rack button:focus-visible{outline-offset:-1px}.room .kaki{height:12px;border-inline:7px solid var(--navy);margin-inline:-4px}
+.side{background:#fff;border-radius:12px;padding:20px;display:grid;gap:14px;position:sticky;top:16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}dt{color:var(--mute)}dd{text-align:right;font-weight:600}
+label{display:grid;gap:5px;font-weight:600}input,select{width:100%;border:1.5px solid #7d95ab;border-radius:8px;padding:11px 12px;background:#fff;font-weight:400}
+.panel{background:#fff;border-radius:12px;padding:clamp(18px,2vw,28px)}
+.pick{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}.pick form{display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:38px 86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.steps li>i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-weight:600}.steps li>b{font-size:21px;font-weight:600;letter-spacing:-.02em}.steps li>span:last-child{font-weight:600;text-align:right}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mute)}td.n,th.n{text-align:right}td.n{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:1.5px solid var(--navy);border-radius:8px;background:none;padding:9px 16px;font-weight:500}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.chart{position:relative;margin-top:16px}.chart svg{width:100%;height:clamp(230px,27vw,340px);display:block}.chart .y,.chart .x{position:absolute;color:var(--mute);font-size:15px;line-height:1}.tip{position:absolute;background:var(--navy);color:#fff;border-radius:7px;padding:7px 11px;pointer-events:none;transform:translate(-50%,-125%);white-space:nowrap;font-size:16px}.tip[hidden]{display:none}
+.log li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.log b{font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--mute)}
+@media(max-width:1180px){.map,.pick{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.app aside{padding:14px 0 0;gap:12px}.logo{padding:0 18px}.app aside p{display:none}nav{grid-template-columns:1fr 1fr;padding:0 12px 12px}main{padding:20px 16px 40px}.rack{gap:0 4px;padding:0 4px}.rack button{height:58px}.room{padding-inline:12px}.rack svg{width:78%}
+.steps li{grid-template-columns:34px 1fr auto}.steps li>span:nth-of-type(1){grid-column:2/-1;order:4;margin-top:-10px}
+table.c thead{display:none}table.c tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}table.c td{border:0;padding:0}table.c td.h{display:none}table.c td:last-child{grid-column:1/-1;text-align:left;padding-top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="logo"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 15Q15 0 30 15l12-10v20L30 15Q15 30 2 15z" fill="#BFE3FA"/><circle cx="11" cy="13" r="2" fill="#0A2A4A"/><path d="M19 8l5 14M26 8l-9 14M15 15h14" stroke="#0A2A4A" stroke-width="1.8"/></svg>Dermaga<br>Dingin</div><nav id="nav" aria-label="Menu"></nav><p>Gudang beku ikan dan udang, Muara Baru</p></aside>
+<main><div class="alarm" id="alarm" role="alert" hidden></div><div id="isi" style="display:grid;gap:22px"></div></main>
+</div>
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),kg=n=>n.toLocaleString('id-ID')+' kg',tgl=h=>new Date(Date.now()-h*864e5).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+const J={udang:['Udang vaname','<path d="M36 12Q30 5 21 6 8 8 8 21q0 12 12 15l5-6Q18 29 18 22q0-6 7-6h8q5 0 3-4zM20 36l1 5 6-3M25 30l6 3M12 14l8 5M9 24l9-1M14 32l6-5M34 9Q40 2 45 5M29 16l-1 6M33 16l1 6M28 10h.1"/>'],tuna:['Tuna sirip kuning','<path d="M4 20q14-16 30 0l10-9v18l-10-9q-16 16-30 0zM18 12l4-7 5 8M12 18h.1"/>'],cumi:['Cumi','<path d="M24 3q12 10 6 22H18Q12 13 24 3zM18 25l-4 12M22 25l-1 13M26 25l1 13M30 25l4 12M21 20h.1M27 20h.1"/>'],kakap:['Kakap merah','<path d="M4 21q10-15 26-6l12-7-3 13 3 12-12-6q-16 8-26-6zM14 13q6-9 14-1M12 19h.1"/>']};
+const ik=j=>`<svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${J[j][1]}</svg>`;
+const P=['CV Laut Biru Raya','UD Nelayan Jaya','Restoran Pesisir','PT Samudra Boga'],T=85,R=['A','B','C'];
+/* Isi rak: jenis, penitip, umur (hari), berat */
+const S={};const jn=Object.keys(J);let z=7;const acak=n=>(z=(z*73+41)%997)%n;
+R.forEach((r,ri)=>{for(let l=3;l>0;l--)for(let k=1;k<=8;k++){const id=`${r}${l}-${k}`;S[id]=acak(9)<2?null:{j:jn[(acak(5)+ri)%4],p:acak(4),u:1+acak(acak(3)?52:96),b:300+acak(9)*50}}});
+let lay='peta',pil='A1-1',ord={j:'tuna',b:900,p:2},room='B',buka=false,keluar=[];
+const kelas=u=>u>=60?3:u>=30?2:u>=14?1:0,warna=u=>`--c:var(--k${kelas(u)});--t:${kelas(u)>1?'#fff':'var(--navy)'}`;
+const ambil=()=>{let s=ord.b;const o=[];for(const [id,x] of Object.entries(S).filter(e=>e[1]&&e[1].j===ord.j).sort((a,b)=>b[1].u-a[1].u)){if(s<=0)break;const n=Math.min(s,x.b);o.push([id,x,n]);s-=n}return{o,s}};
+const suhu=r=>Array.from({length:49},(_,i)=>{const d={A:-19.4,B:-18.9,C:-20.6}[r],n=Math.sin(i*1.7+r.charCodeAt())*.35+Math.sin(i*.45)*.4;return +(d+n+(buka&&r==='B'&&i>41?(i-41)*1.05:0)).toFixed(1)});
+const kini=r=>suhu(r)[48],ko=n=>String(n).replace('.',',').replace('-','−')+' °C';
+const nav=()=>{const lama=Object.values(S).filter(x=>x&&x.u>=60).length;$('#nav').innerHTML=[['peta','Peta gudang',lama],['pesan','Pesanan keluar'],['suhu','Suhu ruang',buka?1:0],['tagih','Tagihan']].map(([k,t,n])=>`<button type="button" data-lay="${k}" ${k===lay?'aria-current="page"':''}>${t}${n?`<i>${n}</i>`:''}</button>`).join('');
+ $('#alarm').hidden=!buka;$('#alarm').innerHTML=`<span>Ruang B sudah ${ko(kini('B'))}. Batasnya −18 °C. Pintu mungkin terbuka.</span><button type="button" data-tutup>Pintu sudah ditutup</button>`};
+const rak=(r,tanda=[])=>`<section class="room"><header><h2>Ruang ${r}</h2><b class="${kini(r)>-18?'bad':''}">${ko(kini(r))}</b></header><div class="rack">${Object.keys(S).filter(i=>i[0]===r).map(i=>{const x=S[i];return `<button type="button" data-rak="${i}" class="${x?'':'kos'} ${tanda.includes(i)?'ambil':''}" aria-pressed="${!tanda.length&&i===pil}" aria-label="${i}, ${x?`${J[x.j][0]}, ${x.b} kg, ${x.u} hari`:'kosong'}" style="${x?warna(x.u):''}"><span>${x?ik(x.j):''}</span></button>`}).join('')}</div><div class="kaki"></div></section>`;
+const leg=`<div class="leg">${['Di bawah 14 hari','14 sampai 29','30 sampai 59','60 hari lebih'].map((t,i)=>`<span><i style="--c:var(--k${i})"></i>${t}</span>`).join('')}</div>`;
+const V={
+ peta(){const x=S[pil],isi=Object.values(S).filter(Boolean),b=isi.reduce((a,y)=>a+y.b,0);return `<div class="row"><h1>${kg(b)} tersimpan, ${isi.filter(y=>y.u>=60).length} palet sudah lewat 60 hari</h1>${leg}</div><div class="map"><div class="rooms">${R.map(r=>rak(r)).join('')}</div><div class="side" aria-live="polite"><h2>Rak ${pil}</h2>${x?`<dl><dt>Isi</dt><dd>${J[x.j][0]}</dd><dt>Berat</dt><dd>${kg(x.b)}</dd><dt>Penitip</dt><dd>${P[x.p]}</dd><dt>Masuk</dt><dd>${tgl(x.u)}</dd><dt>Umur</dt><dd>${x.u} hari</dd><dt>Sewa sampai hari ini</dt><dd>${rp(x.b*x.u*T)}</dd></dl><button type="button" class="btn" data-dari="${pil}">Keluarkan jenis ini</button>`:`<p>Kosong. Pilih isi untuk ditaruh di sini.</p><form data-f="masuk" style="display:grid;gap:14px"><label>Jenis<select name="j">${jn.map(j=>`<option value="${j}">${J[j][0]}</option>`).join('')}</select></label><label>Berat (kg)<input name="b" type="number" min="50" max="800" step="10" value="400" required></label><label>Penitip<select name="p">${P.map((p,i)=>`<option value="${i}">${p}</option>`).join('')}</select></label><button class="btn">Simpan di ${pil}</button></form>`}</div></div>`},
+ pesan(){const {o,s}=ambil(),r=[...new Set(o.map(x=>x[0][0]))];return `<h1>Yang paling lama keluar lebih dulu</h1><div class="pick"><form class="panel" data-f="pesan"><label>Pemesan<select name="p">${P.map((p,i)=>`<option value="${i}" ${i==ord.p?'selected':''}>${p}</option>`).join('')}</select></label><label>Jenis<select name="j">${jn.map(j=>`<option value="${j}" ${j===ord.j?'selected':''}>${J[j][0]}</option>`).join('')}</select></label><label>Berat (kg)<input name="b" type="number" min="50" step="50" value="${ord.b}" required></label></form><div class="panel" aria-live="polite"><h2>Urutan ambil untuk petugas</h2><ol class="steps">${o.map(([id,x,n],i)=>`<li><i>${i+1}</i><b>${id}</b><span>${J[x.j][0]}, masuk ${tgl(x.u)}, ${x.u} hari</span><span>${kg(n)}${n<x.b?`<br><small style="font-weight:400;font-size:15px">sisa ${x.b-n}</small>`:''}</span></li>`).join('')}</ol>${s>0?`<p style="margin-top:16px;color:var(--bad);font-weight:600">Stok kurang ${kg(s)}. Kurangi pesanan atau pilih jenis lain.</p>`:''}<button type="button" class="btn" style="margin-top:20px" data-keluar ${s>0||!o.length?'disabled':''}>Tandai sudah keluar</button></div></div><div class="rooms">${r.map(x=>rak(x,o.map(y=>y[0]))).join('')}</div>${keluar.length?`<div class="panel"><h2>Keluar hari ini</h2><ul class="log">${keluar.map(k=>`<li><b>${k[0]}</b><span>${k[1]}</span></li>`).join('')}</ul></div>`:''}`},
+ suhu(){return `<div class="row"><h1>Suhu 24 jam terakhir</h1><div class="tabs">${R.map(r=>`<button type="button" data-room="${r}" aria-pressed="${r===room}">Ruang ${r}, ${ko(kini(r))}</button>`).join('')}</div></div><div class="panel"><div class="chart" id="chart"></div></div><div class="pick"><div class="panel" style="display:grid;gap:14px"><h2>Coba peringatannya</h2><p>Bayangkan pintu Ruang B lupa ditutup.</p><button type="button" class="btn" data-buka ${buka?'disabled':''}>Buka pintu Ruang B</button></div><div class="panel"><h2>Catatan</h2><ul class="log">${buka?`<li><b>14.32</b><span>Ruang B melewati −18 °C. Pesan WhatsApp dikirim ke kepala gudang.</span></li><li><b>14.42</b><span>Belum ada jawaban. Teknisi ikut dihubungi.</span></li>`:''}<li><b>06.00</b><span>Laporan suhu semalam tersimpan. Semua ruang di bawah batas.</span></li></ul></div></div>`},
+ tagih(){const t=P.map((p,i)=>{const x=Object.values(S).filter(y=>y&&y.p===i);return[p,x.length,x.reduce((a,y)=>a+y.b,0),x.reduce((a,y)=>a+y.b*Math.min(y.u,30)*T,0)]});return `<div class="row"><h1>Tagihan 30 hari terakhir</h1><p class="note">${rp(T)} per kg per hari, dihitung sejak barang masuk</p></div><div class="panel"><table class="c"><thead><tr><th>Penitip</th><th class="n">Palet</th><th class="n">Berat</th><th class="n">Jumlah</th><th></th></tr></thead><tbody>${t.map((x,i)=>`<tr><td><b>${x[0]}</b></td><td class="n h">${x[1]}</td><td class="n h">${kg(x[2])}</td><td class="n">${rp(x[3])}</td><td class="n"><button type="button" class="btn b" data-tagih="${i}" data-n="${rp(x[3])}">Kirim tagihan</button></td></tr>`).join('')}</tbody></table></div>`}};
+function grafik(){const c=$('#chart');if(!c)return;const d=suhu(room),W=1000,H=300,y=v=>(-10-v)/14*H,x=i=>i/48*W,jam=i=>{const m=(14*60+40+i*30)%1440;return String(m/60|0).padStart(2,'0')+'.'+String(m%60).padStart(2,'0')};
+ c.innerHTML=`<div style="position:relative"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Suhu Ruang ${room}, sekarang ${ko(d[48])}"><path d="M0 0H${W}V${y(-18)}H0z" fill="#fbe9e7"/>${[-14,-22].map(v=>`<path d="M0 ${y(v)}H${W}" stroke="#dbe6ef" vector-effect="non-scaling-stroke"/>`).join('')}<path d="M0 ${y(-18)}H${W}" stroke="#C22B2B" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M${d.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="#1F6FB2" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+ <span class="y" style="left:0;top:calc(${y(-18)/H*100}% - 22px);color:#a02020;font-weight:600">Batas −18 °C</span>${[-14,-22].map(v=>`<span class="y" style="left:0;top:calc(${y(v)/H*100}% - 20px)">${String(v).replace('-','−')} °C</span>`).join('')}</div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:15px;color:var(--mute)"><span>Kemarin 14.40</span><span>02.40</span><span>Sekarang</span></div><div class="tip" hidden></div>`;
+ const s=c.querySelector('svg'),t=c.querySelector('.tip');s.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(48,Math.round((e.clientX-b.left)/b.width*48)));t.hidden=false;t.textContent=`${jam(i)}  ${ko(d[i])}`;t.style.left=Math.max(70,Math.min(b.width-70,x(i)/W*b.width))+'px';t.style.top=Math.max(48,y(d[i])/H*b.height)+'px'};s.onpointerleave=()=>t.hidden=true}
+function gambar(){nav();$('#isi').innerHTML=V[lay]();grafik()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let fokus='';
+ if(d.lay){lay=d.lay;fokus=`[data-lay=${lay}]`}else if(d.rak){pil=d.rak;lay='peta';fokus=`[data-rak="${pil}"]`}else if(d.dari){ord.j=S[d.dari].j;lay='pesan'}else if(d.room){room=d.room;fokus=`[data-room=${room}]`}else if('buka'in d){buka=true;room='B'}else if('tutup'in d)buka=false;
+ else if('keluar'in d){const {o}=ambil();o.forEach(([id,x,n])=>{x.b-=n;if(x.b<=0)S[id]=null});keluar.unshift([new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),`${kg(ord.b)} ${J[ord.j][0].toLowerCase()} untuk ${P[ord.p]}, dari ${o.map(x=>x[0]).join(', ')}`])}
+ else if(d.tagih)return contoh(`Tagihan untuk ${P[d.tagih]}\nSewa ruang beku 30 hari terakhir: ${d.n}`);else return;gambar();if(fokus)$(fokus)?.focus()});
+document.addEventListener('change',e=>{const f=e.target.closest('[data-f=pesan]');if(!f)return;const n=e.target.name;ord={p:+f.p.value,j:f.j.value,b:Math.max(50,+f.b.value||50)};gambar();$(`[data-f=pesan] [name=${n}]`).focus()});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.f)return;e.preventDefault();if(f.dataset.f==='masuk'){S[pil]={j:f.j.value,p:+f.p.value,u:0,b:+f.b.value};gambar()}});
+pil=Object.keys(S).filter(i=>S[i]).sort((a,b)=>S[b].u-S[a].u)[0];gambar();
+</script>
+<script src="/sites/contoh.js" data-layanan="/custom-business-tools"></script>
+</body>
+</html>

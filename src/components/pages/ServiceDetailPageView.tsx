@@ -18,8 +18,9 @@ import { useCopy } from '@/i18n/pageCopy';
 
 import { AppGallery, HeroPhones } from './AppMockups';
 import { EmailDomain, WebsiteDomain } from './DomainCheck';
+import { ConceptSites } from './ConceptSites';
 import { HeroTemplate } from './HeroTemplate';
-import { isOwnProject, ownProjectPage } from './listing';
+import { isConceptProject, isOwnProject, ownProjectPage } from './listing';
 import { plainHeading } from './sectionContent';
 import { OwnVideos, VideoCards } from './VideoSamples';
 import './service-detail.css';
@@ -98,6 +99,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
     .filter((project) => project.relatedServicePageIds?.some((id) => id === pageId) || project.projectUrl === serviceHref)
     // Vanaila's own products are not client work, and nothing is shown twice.
     .filter((project) => !isOwnProject(project) || ownProjectPage(project)?.startsWith('/templates'))
+    .filter((project) => !isConceptProject(project))
     .filter((project) => !config.related.some((item) => item.href.endsWith(`/${project.seo.slug}`)))
     .sort((a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder)
     .slice(0, 4);
@@ -259,6 +261,8 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
       {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} locale={locale} /> : null}
 
       {pageId === 'service-website-development' ? <WebsiteDomain /> : null}
+
+      <ConceptSites pageId={pageId} projects={portfolioProjects} />
 
       {steps.length > 0 ? (
         <section className="b-sec b-stack" data-tone={config.stepsTone}>

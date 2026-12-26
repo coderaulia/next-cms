@@ -33,8 +33,9 @@ type ActionProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
 /** Every call-to-action link: picks internal or external handling and reports the click. */
 export function Action({ href, track, className = 'b-btn', children, ...rest }: ActionProps) {
   const tracking = track ? { 'data-analytics-event': 'cta_click', 'data-analytics-label': track } : {};
-  if (/^(https?:|mailto:|tel:|#)/.test(href)) {
-    const external = href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  // Sites under /w are whole pages of their own, without a language prefix.
+  if (/^(https?:|mailto:|tel:|#|\/w\/)/.test(href)) {
+    const external = /^(http|\/w\/)/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
     return (
       <a href={href} className={className} {...external} {...tracking} {...rest}>
         {children}

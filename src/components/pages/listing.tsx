@@ -43,6 +43,17 @@ export function isOwnProject(project: PortfolioProject) {
   return ownProjectPage(project) !== null;
 }
 
+/** Work for a company we made up, to show what we can build. It links to the site under /w. */
+export function isConceptProject(project: PortfolioProject) {
+  return project.projectUrl.startsWith('/w/');
+}
+
+function projectMeta(project: PortfolioProject, locale: string) {
+  if (isConceptProject(project)) return `Concept project, ${project.industry.toLowerCase()}`;
+  if (isOwnProject(project)) return ownProjectInfo(project, locale).meta;
+  return [project.serviceType, project.industry].filter(Boolean).join(', ');
+}
+
 export function ownProjectInfo(project: PortfolioProject, locale: string): { tone: Tone; meta: string; cta: string; href: string } {
   const href = ownProjectPage(project) ?? project.projectUrl;
   const cta = `See ${project.title.replace(/^Vanaila /, '').replace(/ - .*$/, '')}`;
@@ -88,10 +99,10 @@ function withTones<T extends { id: string; coverImage: string }>(items: T[]) {
   return items.map((item) => ({ item, tone: hasRealCover(item.coverImage) ? null : cardTones[plain.indexOf(item) % cardTones.length] }));
 }
 
-export function ProjectGrid({ projects }: { projects: PortfolioProject[] }) {
+export function ProjectGrid({ projects, columns = 2 }: { projects: PortfolioProject[]; columns?: 2 | 3 }) {
   const locale = useLocale();
   return (
-    <div className="wk-grid wk-grid--fill">
+    <div className={`wk-grid ${columns === 3 ? 'wk-grid--3' : 'wk-grid--fill'}`}>
       {withTones(projects).map(({ item, tone }) => (
         <Link
           key={item.id}
@@ -103,9 +114,7 @@ export function ProjectGrid({ projects }: { projects: PortfolioProject[] }) {
           {tone ? null : <img src={item.coverImage} alt="" loading="lazy" decoding="async" />}
           <div className="wk-text">
             <h3 className="b-h3">{titleText(item.title)}</h3>
-            <p className="wk-meta">
-              {isOwnProject(item) ? ownProjectInfo(item, locale).meta : [item.serviceType, item.industry].filter(Boolean).join(', ')}
-            </p>
+            <p className="wk-meta">{projectMeta(item, locale)}</p>
             <p className="wk-sum">{item.summary}</p>
             <span className="b-link">See the project</span>
           </div>

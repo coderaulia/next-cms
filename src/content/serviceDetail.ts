@@ -124,6 +124,29 @@ export const serviceDetailCopy = defineCopy({
       ask: 'Ask for this domain',
       askOther: 'Ask us about this name'
     },
+    concepts: {
+      heading: 'No domain yet? Go live anyway.',
+      lead: 'Your site can start at vanaila.com/w/your-business. When your own domain is ready we move the site there, and the old address sends people to the new one.',
+      label: 'Your business name',
+      points: ['Free for the first year, for sites we build', 'Business email needs your own domain'],
+      shopPoint: 'Taking automatic payments? We suggest your own domain from the start',
+      message: (address: string) => `Hi Vanaila, I don’t have a domain yet. I want my site at ${address}.`,
+      ask: 'Ask for this address',
+      examples: 'See two that are live this way',
+      toolsHeading: 'Try a finished tool first.',
+      toolsLead: 'Two working tools. Click anything: nothing you type leaves your browser.',
+      note: 'We made up these companies to show our work. The pages are in Indonesian.',
+      open: 'Open it',
+      study: 'Why we built it this way',
+      about: {
+        'tilu-rupa': 'A creative agency in Bandung, with prices and a brief builder',
+        'sawindra-lestari': 'A palm oil company, with jobs, reports and complaints',
+        sandangkala: 'A clothing shop with a size finder and stock per size',
+        embunara: 'A skincare shop with a quiz that suggests a routine',
+        'dermaga-dingin': 'Cold storage: what to pick first, room temperature, billing',
+        'alat-tegap': 'Heavy equipment rental: bookings, service hours, invoices'
+      } as Record<string, string>
+    },
     apps: {
       heading: 'Six apps you can tap right now.',
       lead: 'Each one is a working sample with its own look. Open it on your phone and try it.',
@@ -253,6 +276,29 @@ export const serviceDetailCopy = defineCopy({
       message: (domain) => `Halo Vanaila, saya mau website dengan domain ${domain}.`,
       ask: 'Minta domain ini',
       askOther: 'Tanya soal nama ini'
+    },
+    concepts: {
+      heading: 'Belum punya domain? Tetap bisa online.',
+      lead: 'Website Anda bisa tayang dulu di vanaila.com/w/nama-bisnis. Saat domain Anda siap, kami pindahkan, dan alamat lamanya otomatis mengarah ke yang baru.',
+      label: 'Nama bisnis Anda',
+      points: ['Gratis di tahun pertama, untuk website yang kami buat', 'Email bisnis tetap perlu domain sendiri'],
+      shopPoint: 'Mau pembayaran otomatis? Sebaiknya pakai domain sendiri sejak awal',
+      message: (address) => `Halo Vanaila, saya belum punya domain. Saya mau website di ${address}.`,
+      ask: 'Minta alamat ini',
+      examples: 'Lihat dua contoh yang sudah tayang',
+      toolsHeading: 'Coba dulu aplikasi yang sudah jadi.',
+      toolsLead: 'Dua aplikasi yang bisa dipakai. Klik apa saja: yang Anda ketik tidak dikirim ke mana pun.',
+      note: 'Perusahaannya fiktif, kami buat untuk menunjukkan hasil kerja kami.',
+      open: 'Buka',
+      study: 'Alasan kami merancangnya begini',
+      about: {
+        'tilu-rupa': 'Agensi kreatif di Bandung, lengkap dengan harga dan penyusun brief',
+        'sawindra-lestari': 'Perusahaan sawit, dengan lowongan, laporan, dan pengaduan',
+        sandangkala: 'Toko baju dengan pencari ukuran dan stok per ukuran',
+        embunara: 'Toko skincare dengan kuis yang menyarankan rutinitas',
+        'dermaga-dingin': 'Gudang beku: mana yang diambil dulu, suhu ruang, tagihan',
+        'alat-tegap': 'Sewa alat berat: jadwal, jam servis, tagihan'
+      }
     },
     apps: {
       heading: 'Enam aplikasi yang bisa Anda coba sekarang.',

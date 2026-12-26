@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alat Tegap: jadwal sewa alat berat</title>
+<meta name="description" content="Jadwal tiap unit, jam operasi, pengingat servis, dan tagihan sewa alat berat di satu papan.">
+<meta name="theme-color" content="#FFC61A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFC61A'/%3E%3Cpath d='M5 25L16 6l11 19h-7l-4-8-4 8z' fill='%23191B1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--x:clamp(16px,2.6vw,44px);--kun:#FFC61A;--asp:#191B1F;--abu:#EDEBE6;--grs:#cfccc4;--mute:#5a5953;--mrh:#C9341C;--biru:#1F5FA8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.45 Saira,Arial,sans-serif;font-stretch:95%;color:var(--asp);background:var(--abu)}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(34px,4vw,62px);font-weight:700;font-stretch:78%;letter-spacing:-.015em;line-height:.98}h2{font-size:clamp(25px,2.2vw,34px);font-weight:700;font-stretch:80%;line-height:1.05}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+.btn{border:0;background:var(--asp);color:#fff;font-weight:600;padding:13px 22px;line-height:1.25}.btn:hover{background:#3b3f47}.btn.g{background:none;box-shadow:inset 0 0 0 2px var(--asp);color:var(--asp)}.btn.g:hover{background:var(--asp);color:#fff}
+.top{background:var(--kun);padding:0 var(--x)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 34px;padding:14px 0}.logo{display:flex;gap:11px;align-items:center;font-weight:700;font-stretch:112%;font-size:22px;letter-spacing:-.03em;margin-right:auto}.logo svg{width:32px;height:28px}
+nav{display:flex;gap:4px 24px;flex-wrap:wrap}nav button{background:none;border:0;border-bottom:4px solid transparent;padding:8px 0 5px;font-weight:600}nav button:hover,nav button[aria-current]{border-color:var(--asp)}
+.pil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 40px;align-items:end;min-height:clamp(240px,24vw,370px)}
+.pil>div:first-child{padding:16px 0 28px;display:grid;gap:14px;justify-items:start;align-self:center}.pil p{font-size:19px;max-width:32em}
+.pil>svg{width:100%;height:clamp(210px,24vw,370px);display:block}
+.fakta{display:flex;flex-wrap:wrap;gap:6px 34px}.fakta div{display:grid}.fakta dt{font-size:16px}.fakta dd{font-size:25px;font-weight:700;font-stretch:85%;line-height:1.1}
+main{padding:clamp(20px,2.6vw,40px) var(--x) 60px;display:grid;gap:26px}
+.row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:end}.row p{color:var(--mute);max-width:34em}
+/* papan jadwal */
+.papan{background:#fff;overflow-x:auto;position:relative}
+.kal{display:grid;grid-template-columns:232px repeat(14,minmax(56px,1fr));min-width:1040px}
+.kal>*{border-bottom:1px solid var(--grs)}
+.hd{text-align:center;padding:9px 0;font-weight:600;line-height:1.2;border-left:1px solid var(--grs)}.hd small{display:block;font-size:15px;font-weight:400}.hd.mg{color:var(--mrh)}.hd.kini{background:var(--asp);color:#fff}
+.un{position:sticky;left:0;z-index:3;background:#fff;border:0;border-bottom:1px solid var(--grs);text-align:left;padding:8px 12px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;line-height:1.2;height:74px;box-shadow:1px 0 0 var(--grs)}.un svg{width:64px;height:44px}.un b{font-weight:600;display:block}.un[aria-pressed=true]{background:var(--kun)}.un:hover:not([aria-pressed=true]){background:#f6f4ef}
+.sel{background:none;border:0;border-left:1px solid var(--grs);border-bottom:1px solid var(--grs);padding:0;height:74px}.sel:hover{background:#fff0be}.sel.p{background:var(--kun)}.sel:focus-visible{outline-offset:-3px}
+.bk{align-self:center;height:52px;margin:0 3px;border:0;background:var(--c);color:#fff;text-align:left;padding:0 11px;line-height:1.2;overflow:hidden;z-index:1;font-weight:600;white-space:nowrap;text-overflow:ellipsis;min-width:0}.bk span{display:block;font-weight:400;font-size:15px;overflow:hidden;text-overflow:ellipsis}.bk.sv{padding:0;text-align:center;text-overflow:clip;background:#fff;color:var(--mrh);box-shadow:inset 0 0 0 2.5px var(--mrh)}.bk.bentrok{outline:4px solid var(--mrh);outline-offset:1px}
+.pesan{background:#fff;padding:clamp(16px,2vw,28px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px 18px;align-items:end}.pesan h2,.pesan .msg{grid-column:1/-1}.msg{font-weight:600;font-size:18px}.msg.no{color:var(--mrh)}.msg.ok{color:#1d6b38}
+label{display:grid;gap:5px;font-weight:600}input,select{width:100%;border:2px solid var(--asp);border-radius:0;padding:10px 12px;background:#fff;font-weight:400;min-height:48px}
+/* servis */
+.srv{display:grid;gap:3px}.srv li{background:#fff;display:grid;grid-template-columns:96px minmax(0,1.1fr) minmax(0,2fr) 180px;gap:10px 26px;align-items:center;padding:14px 22px}.srv svg{width:96px;height:62px}.srv b{font-weight:600;font-size:20px;line-height:1.2;display:block}
+.ukur{height:22px;background:var(--abu);position:relative}.ukur i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c)}.srv small{font-size:16px;display:block;margin-top:5px}.srv .btn{justify-self:end}
+/* tagihan */
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}.inv form,.kertas{background:#fff;padding:clamp(18px,2.2vw,34px)}.inv form{display:grid;gap:16px}.kertas{border-top:12px solid var(--kun)}.kertas dl{display:grid;grid-template-columns:1fr auto;gap:0 20px;margin:20px 0}.kertas dt,.kertas dd{padding:11px 0;border-bottom:1px solid var(--grs)}.kertas dd{text-align:right;font-variant-numeric:tabular-nums}.kertas .t{font-weight:700;font-size:25px;font-stretch:85%;border:0}
+@media(max-width:1000px){.pesan{grid-template-columns:1fr 1fr}.inv{grid-template-columns:minmax(0,1fr)}.srv li{grid-template-columns:80px 1fr}.srv svg{width:80px}.srv li>div:nth-of-type(2){grid-column:1/-1}.srv .btn{grid-column:1/-1;justify-self:start}}
+@media(max-width:700px){.pil{grid-template-columns:minmax(0,1fr)}.pil>div:first-child{padding-bottom:0}nav{width:100%;justify-content:space-between;gap:4px 14px}.kal{grid-template-columns:116px repeat(14,58px);min-width:0;width:max-content}.un{grid-template-columns:1fr;gap:2px;padding:5px 9px;font-size:16px}.un svg{width:50px;height:30px}.un em{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.un em{font-style:normal;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><div class="logo"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M0 28L16 0l16 28H22l-6-12-6 12z" fill="#191B1F"/></svg>Alat Tegap</div><nav id="nav" aria-label="Menu"></nav></div><div class="pil" id="pil"></div></div>
+<main id="isi"></main>
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+/* Gambar alat, kanvas 300 x 200, tanah di y=190 */
+const A='#191B1F',K='#F2A900',W='#fff',kaca='#BFD9E6';
+const rantai=(x,w)=>`<rect x="${x}" y="152" width="${w}" height="38" rx="19" fill="${A}"/>${Array.from({length:Math.floor((w-20)/22)},(_,i)=>`<circle cx="${x+20+i*22}" cy="171" r="7.5" fill="#6d7178"/>`).join('')}`,roda=(x,r)=>`<circle cx="${x}" cy="${190-r}" r="${r}" fill="${A}"/><circle cx="${x}" cy="${190-r}" r="${r*.45}" fill="#d9d6cd"/>`;
+const G={
+ eks:`<path d="M118 108L78 30l-14 3 34 84zM78 24L20 78l8 11 60-46z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M14 74l22 10 6 40q-26 14-38-10l14-4z" fill="${A}"/><path d="M108 58L70 40" stroke="#6d7178" stroke-width="7"/><path d="M104 100h158q12 0 12 14v32H104z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M120 52h50l10 48v24h-60z" fill="${A}"/><path d="M128 60h36l8 40h-44z" fill="${kaca}"/><path d="M200 112h58M200 124h58" stroke="${A}" stroke-width="5"/><path d="M236 82h12v18h-12z" fill="${A}"/>${rantai(92,176)}`,
+ dozer:`<path d="M20 98q-14 46 4 92h14V98z" fill="${A}"/><path d="M36 150h70v14H36z" fill="#6d7178"/><path d="M84 100h176v52H84z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M148 34h90v68h-90z" fill="${A}"/><path d="M158 46h32v46h-32zM198 46h30v46h-30z" fill="${kaca}"/><path d="M138 28h110v10H138z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M106 60h10v40h-10z" fill="${A}"/><path d="M96 114h40M96 126h40M96 138h40" stroke="${A}" stroke-width="5"/>${rantai(74,198)}`,
+ crane:`<path d="M212 104L30 14l-6 10 176 98z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M28 22v84" stroke="${A}" stroke-width="3"/><path d="M20 104h16v12q10 14-8 18-14 0-12-10" fill="none" stroke="${A}" stroke-width="6"/><path d="M160 88h60v40h-60z" fill="${A}"/><path d="M168 96h28v22h-28z" fill="${kaca}"/><path d="M42 122h238v36H42z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M42 104h44v36H42z" fill="${A}"/><path d="M50 111h26v18H50z" fill="${kaca}"/>${[78,112,210,244].map(x=>roda(x,17)).join('')}<path d="M144 158v28h-14v4h34v-4h-10v-28zM272 156v30h-8v4h28v-4h-10v-30z" fill="${A}"/>`,
+ loader:`<path d="M6 118l54 6-6 54q-52 4-48-60z" fill="${A}"/><path d="M50 150l74-62 12 12-74 66z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M108 104h164l8 46H108z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M134 36h66v70h-66z" fill="${A}"/><path d="M143 46h48v50h-48z" fill="${kaca}"/><path d="M128 30h80v9h-80z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M222 116h42M222 128h42" stroke="${A}" stroke-width="5"/>${roda(128,33)}${roda(236,33)}`,
+ roller:`<circle cx="66" cy="146" r="44" fill="${A}"/><circle cx="66" cy="146" r="30" fill="#8b8f96"/><path d="M66 138h74v16H66z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M134 100h132q12 0 12 14v32H134z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M130 34h84v8h-84z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M138 42h6v60h-6zM198 42h6v60h-6z" fill="${A}"/><path d="M156 78h12v24h-12zM156 96h34v8h-34z" fill="${A}"/>${roda(236,40)}`,
+ fork:`<path d="M66 20h12v162H66zM88 20h8v162h-8z" fill="${A}"/><path d="M4 176h74v8H4z" fill="#6d7178"/><path d="M12 118h50v56H12z" fill="#c8955a"/><path d="M12 142h50M37 118v56" stroke="#8d6233" stroke-width="3"/><path d="M98 104h132q22 2 24 60H98z" fill="${K}" stroke="${A}" stroke-width="3"/><path d="M116 34h100v8H116z" fill="${A}"/><path d="M116 40l-10 66h7l11-66zM206 40h7l6 66h-7z" fill="${A}"/><path d="M168 74h12v32h-12zM144 98h34v8h-34z" fill="${A}"/>${roda(128,24)}${roda(222,24)}`};
+const g=k=>`<svg viewBox="0 0 300 194" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${G[k]}</svg>`;
+const U=[{k:'eks',n:'Ekskavator 20 ton',id:'EX-04',h:275000,j:4862,s:5000},{k:'eks',n:'Ekskavator 8 ton',id:'EX-07',h:190000,j:2214,s:2250},{k:'dozer',n:'Buldoser',id:'BD-02',h:360000,j:7105,s:7500},{k:'crane',n:'Mobile crane 25 ton',id:'CR-01',h:420000,j:3420,s:3500},{k:'loader',n:'Wheel loader',id:'WL-03',h:245000,j:5506,s:5500},{k:'roller',n:'Vibro roller',id:'VR-05',h:180000,j:1630,s:1750},{k:'fork',n:'Forklift 5 ton',id:'FL-06',h:110000,j:940,s:1000}];
+/* Sewa: unit, hari mulai, lama, pemesan, lokasi */
+const C=['#1F5FA8','#2F6B4F','#6A3FA0','#8A4B14'],B=[{u:0,a:0,l:5,p:'PT Karya Jalan',t:'Cikarang',c:0},{u:0,a:8,l:4,p:'CV Bina Tanah',t:'Karawang',c:1},{u:1,a:2,l:3,p:'CV Bina Tanah',t:'Karawang',c:1},{u:2,a:1,l:7,p:'PT Karya Jalan',t:'Cikarang',c:0},{u:3,a:0,l:2,p:'Proyek Gudang Sentosa',t:'Bekasi',c:2},{u:3,a:6,l:3,p:'PT Karya Jalan',t:'Cikarang',c:0},{u:4,a:0,l:1,sv:1},{u:4,a:4,l:6,p:'Tambak Makmur',t:'Subang',c:3},{u:5,a:3,l:5,p:'PT Karya Jalan',t:'Cikarang',c:0},{u:6,a:0,l:9,p:'Proyek Gudang Sentosa',t:'Bekasi',c:2}];
+const hari=i=>new Date(Date.now()+i*864e5),tg=(i,o={day:'numeric',month:'short'})=>hari(i).toLocaleDateString('id-ID',o),bebas=(u,a,l)=>B.find(b=>b.u===u&&a<b.a+b.l&&a+l>b.a);
+let lay='jadwal',u=0,mulai=5,lama=3,kab='',ok=false,salah=null,iv=0,jam=42;
+const kosong=u=>{for(let i=0;i<14;i++)if(!bebas(u,i,1))return i;return 14};
+function atas(){const x=U[u],k=kosong(u),b=bebas(u,0,1);$('#nav').innerHTML=[['jadwal','Jadwal'],['servis','Servis'],['tagih','Tagihan']].map(([a,t])=>`<button type="button" data-lay="${a}" ${a===lay?'aria-current="page"':''}>${t}</button>`).join('');
+ $('#pil').innerHTML=`<div><h1>${x.n}</h1><p>${b?b.sv?'Sedang diservis hari ini.':`Dipakai ${b.p} di ${b.t} sampai ${tg(b.a+b.l-1)}.`:'Ada di pool dan siap berangkat.'}</p><dl class="fakta"><div><dt>Nomor unit</dt><dd>${x.id}</dd></div><div><dt>Jam operasi</dt><dd>${x.j.toLocaleString('id-ID')}</dd></div><div><dt>Per jam</dt><dd>${rp(x.h)}</dd></div><div><dt>Kosong mulai</dt><dd>${k?tg(k):'Hari ini'}</dd></div></dl></div>${g(x.k)}`}
+const V={
+ jadwal(){let h=`<span class="un" style="height:auto;display:block;padding-top:16px"><b>Unit</b></span>`;for(let i=0;i<14;i++)h+=`<span class="hd ${i?'':'kini'} ${hari(i).getDay()?'':'mg'}"><small>${tg(i,{weekday:'short'})}</small>${tg(i,{day:'numeric'})}</span>`;
+  U.forEach((x,r)=>{const y=r+2;h+=`<button type="button" class="un" style="grid-area:${y}/1" data-u="${r}" aria-pressed="${r===u}">${g(x.k)}<span><b>${x.id}</b><em>${x.n}</em></span></button>`;for(let i=0;i<14;i++)h+=`<button type="button" class="sel ${r===u&&i>=mulai&&i<mulai+lama&&!ok?'p':''}" style="grid-area:${y}/${i+2}" data-sel="${r},${i}" aria-label="${x.id}, ${tg(i)}" ${bebas(r,i,1)?'tabindex="-1"':''}></button>`});
+  B.forEach((b,i)=>{h+=`<button type="button" class="bk ${b.sv?'sv':''} ${b===salah?'bentrok':''}" style="--c:${C[b.c]||''};grid-area:${b.u+2}/${b.a+2}/auto/span ${Math.min(b.l,14-b.a)}" data-b="${i}" aria-label="${b.sv?'Servis':b.p+', '+b.t}, ${tg(b.a)}, ${b.l} hari">${b.sv?'Servis':`${b.p}<span>${b.t}</span>`}</button>`});
+  return `<div class="row"><h2>Dua minggu ke depan</h2><p>Klik kotak kosong untuk memilih tanggal mulai. Unit yang sudah dipesan tidak bisa dipesan lagi.</p></div><div class="papan" tabindex="0" role="region" aria-label="Papan jadwal"><div class="kal">${h}</div></div><form class="pesan" id="fp"><h2>Pesan ${U[u].id}</h2><label>Mulai<select name="m">${Array.from({length:14},(_,i)=>`<option value="${i}" ${i===mulai?'selected':''}>${tg(i,{weekday:'long',day:'numeric',month:'short'})}</option>`).join('')}</select></label><label>Lama (hari)<input name="l" type="number" min="1" max="14" value="${lama}"></label><label>Pemesan<input name="p" required placeholder="PT Karya Jalan"></label><label>Lokasi proyek<input name="t" required placeholder="Cikarang"></label><button class="btn">Kunci jadwal</button><p class="msg ${kab?ok?'ok':'no':''}" role="status">${kab||`Perkiraan ${rp(U[u].h*8*lama)} untuk 8 jam kerja per hari.`}</p></form>`},
+ servis(){return `<div class="row"><h2>Servis dihitung dari jam operasi</h2><p>Jam dicatat operator tiap sore dari ponselnya. Pengingat muncul saat sisa jamnya di bawah 50.</p></div><ul class="srv">${U.map((x,i)=>{const s=x.s-x.j,p=Math.max(0,Math.min(100,(1-s/250)*100));return `<li>${g(x.k)}<div><b>${x.n}</b>${x.id}</div><div><div class="ukur" style="--p:${p}%;--c:${s<=0?'var(--mrh)':s<50?'var(--kun)':'#7c8088'}"><i></i></div><small>${s<=0?`<b style="color:var(--mrh);font-size:16px">Lewat ${-s} jam. Jangan dikirim dulu.</b>`:`${x.j.toLocaleString('id-ID')} jam, servis di ${x.s.toLocaleString('id-ID')}. Sisa ${s} jam.`}</small></div>${s<50?`<button type="button" class="btn" data-servis="${i}">Sudah diservis</button>`:`<button type="button" class="btn g" data-jam="${i}">Tambah 8 jam</button>`}</li>`}).join('')}</ul>`},
+ tagih(){const s=B.map((b,i)=>[b,i]).filter(x=>!x[0].sv),b=B[iv],x=U[b.u],min=b.l*8,n=Math.max(jam,min),sewa=n*x.h,mob=3500000,ppn=(sewa+mob)*.11;return `<div class="row"><h2>Tagihan dari jam yang tercatat</h2><p>Minimal 8 jam per hari sewa. Kalau alat bekerja lebih lama, jam lebihnya ikut terhitung.</p></div><div class="inv"><form id="fi"><label>Sewa<select name="i">${s.map(([y,i])=>`<option value="${i}" ${i===iv?'selected':''}>${y.p}, ${U[y.u].id}</option>`).join('')}</select></label><label>Jam di alat saat berangkat<input value="${x.j.toLocaleString('id-ID')}" readonly></label><label>Jam terpakai<input name="j" type="number" min="1" max="400" value="${jam}"></label></form><div class="kertas" aria-live="polite"><h2>${b.p}</h2><p>${x.n} ${x.id}, ${b.t}, ${tg(b.a)} sampai ${tg(b.a+b.l-1)}</p><dl><dt>${n} jam × ${rp(x.h)}${jam<min?`<br><span style="color:var(--mute)">minimal ${min} jam untuk ${b.l} hari</span>`:''}</dt><dd>${rp(sewa)}</dd><dt>Antar dan jemput alat</dt><dd>${rp(mob)}</dd><dt>PPN</dt><dd>${rp(ppn)}</dd><dt class="t">Total</dt><dd class="t">${rp(sewa+mob+ppn)}</dd></dl><button type="button" class="btn" data-kirim="${rp(sewa+mob+ppn)}">Kirim ke pelanggan</button></div></div>`}};
+function gambar(){if(lay==='tagih')u=B[iv].u;const p=$('.papan')?.scrollLeft||0;atas();$('#isi').innerHTML=V[lay]();if($('.papan'))$('.papan').scrollLeft=p}
+const lanjut=(s)=>{gambar();s&&$(s)?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.lay){lay=d.lay;kab='';salah=null;lanjut(`[data-lay=${lay}]`)}else if(d.u){u=+d.u;kab='';salah=null;ok=false;mulai=Math.min(13,kosong(u));lanjut(`[data-u="${u}"]`)}else if(d.sel){[u,mulai]=d.sel.split(',').map(Number);kab='';salah=null;ok=false;lanjut(`[data-sel="${d.sel}"]`)}
+ else if(d.b){const x=B[d.b];u=x.u;ok=false;salah=x;kab=x.sv?`${U[u].id} sedang diservis ${tg(x.a)}.`:`${U[u].id} sudah dipesan ${x.p} untuk ${x.t}, ${tg(x.a)} sampai ${tg(x.a+x.l-1)}.`;lanjut(`[data-b="${d.b}"]`)}
+ else if(d.servis){const x=U[d.servis];while(x.s-x.j<=50)x.s+=250;gambar()}else if(d.jam){u=+d.jam;U[u].j+=8;gambar();($(`[data-jam="${u}"]`)||$(`[data-servis="${u}"]`)).focus()}
+ else if(d.kirim)contoh(`Tagihan untuk ${B[iv].p}\n${U[B[iv].u].n} ${U[B[iv].u].id}\nTotal: ${d.kirim}`)});
+document.addEventListener('change',e=>{const f=e.target.form;if(!f)return;if(f.id==='fi'){iv=+f.i.value;jam=Math.max(1,+f.j.value||1);const n=e.target.name;lanjut(`#fi [name=${n}]`)}else if(f.id==='fp'&&'ml'.includes(e.target.name)){const n=e.target.name,s=[f.p.value,f.t.value];mulai=+f.m.value;lama=Math.max(1,Math.min(14,+f.l.value||1));kab='';salah=null;ok=false;gambar();const g=$('#fp');[g.p.value,g.t.value]=s;g[n].focus()}});
+document.addEventListener('submit',e=>{const f=e.target;if(!['fp','fi'].includes(f.id))return;e.preventDefault();if(f.id==='fi')return;const p=f.p.value.trim(),t=f.t.value.trim();lama=+f.l.value;mulai=+f.m.value;salah=bebas(u,mulai,lama);
+ if(salah){ok=false;const ganti=U.findIndex((x,i)=>i!==u&&x.k===U[u].k&&!bebas(i,mulai,lama));kab=`Bentrok dengan ${salah.sv?'jadwal servis':salah.p} (${tg(salah.a)} sampai ${tg(salah.a+salah.l-1)}).${ganti>=0?` ${U[ganti].n} ${U[ganti].id} kosong di tanggal itu.`:' Pilih tanggal lain.'}`}
+ else{B.push({u,a:mulai,l:lama,p,t,c:B.length%4});ok=true;kab=`Terkunci. ${U[u].id} untuk ${p}, ${tg(mulai)} sampai ${tg(mulai+lama-1)}.`}gambar();if(!ok){$('#fp').p.value=p;$('#fp').t.value=t}});
+gambar();
+</script>
+<script src="/sites/contoh.js" data-layanan="/custom-business-tools"></script>
+</body>
+</html>

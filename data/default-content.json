@@ -3575,6 +3575,246 @@
           "website development"
         ]
       }
+    },
+    {
+      "id": "portfolio-concept-tilu-rupa",
+      "title": "Tilu Rupa",
+      "summary": "A one-page site for a creative agency in Bandung, where visitors see the work, the prices and a ready-made brief.",
+      "challenge": "Small agencies often keep their work on Instagram. People who like it still have to ask the same two questions in chat: what do you do, and what does it cost?",
+      "solution": "We put the answers on one page. Visitors filter the work by type, read the price of each service, and complete one sentence that becomes their brief. The three shapes of the logo rearrange into a cup, a house, a fish and a mountain, so the page shows what the agency does before it says it.",
+      "outcome": "Filter the work by type and open a project. Then complete the brief and see the message the agency would receive.",
+      "clientName": "Concept project",
+      "serviceType": "Website Development",
+      "industry": "Creative agency",
+      "projectUrl": "/w/tilu-rupa",
+      "relatedServicePageIds": [
+        "service-website-development"
+      ],
+      "coverImage": "/portfolio/tilu-rupa.jpg",
+      "gallery": [
+        "/portfolio/tilu-rupa.jpg",
+        "/portfolio/tilu-rupa-2.jpg",
+        "/portfolio/tilu-rupa-3.jpg"
+      ],
+      "tags": [
+        "Concept project",
+        "Agency",
+        "Landing page"
+      ],
+      "featured": false,
+      "status": "published",
+      "sortOrder": 20,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "updatedAt": "2026-12-26T03:00:00.000Z",
+      "seo": {
+        "metaTitle": "Creative Agency Website Concept | Tilu Rupa",
+        "metaDescription": "Concept website for a creative agency in Bandung: work you can filter, open prices, and a brief that writes itself. Built by Vanaila to click through.",
+        "slug": "tilu-rupa",
+        "canonical": "",
+        "socialImage": "/portfolio/tilu-rupa.jpg",
+        "noIndex": false,
+        "keywords": []
+      }
+    },
+    {
+      "id": "portfolio-concept-sawindra-lestari",
+      "title": "Sawindra Lestari",
+      "summary": "A company site in two languages that takes buyers, job seekers and neighbours straight to what they came for.",
+      "challenge": "A palm oil company has very different visitors. A buyer needs specifications, an applicant needs open positions, and a neighbour needs somewhere to complain. A PDF company profile serves none of them well.",
+      "solution": "The page opens with a drawing of the whole route, from estate to port, and says who answers for each stage. Below it, visitors choose who they are and get their own room: products and quotes, open positions, or a complaint form that shows how a complaint is followed up. Everything is in Indonesian and English.",
+      "outcome": "Follow the fruit from estate to port, switch to English, filter the open positions, or fill in a complaint.",
+      "clientName": "Concept project",
+      "serviceType": "Website Development",
+      "industry": "Palm oil",
+      "projectUrl": "/w/sawindra-lestari",
+      "relatedServicePageIds": [
+        "service-website-development"
+      ],
+      "coverImage": "/portfolio/sawindra-lestari.jpg",
+      "gallery": [
+        "/portfolio/sawindra-lestari.jpg",
+        "/portfolio/sawindra-lestari-2.jpg",
+        "/portfolio/sawindra-lestari-3.jpg"
+      ],
+      "tags": [
+        "Concept project",
+        "Company Profile",
+        "Agriculture"
+      ],
+      "featured": false,
+      "status": "published",
+      "sortOrder": 21,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "updatedAt": "2026-12-26T03:00:00.000Z",
+      "seo": {
+        "metaTitle": "Palm Oil Company Website Concept | Sawindra Lestari",
+        "metaDescription": "Concept website for a palm oil company, in Indonesian and English: products, jobs, reports and a complaint channel. Built by Vanaila to click through.",
+        "slug": "sawindra-lestari",
+        "canonical": "",
+        "socialImage": "/portfolio/sawindra-lestari.jpg",
+        "noIndex": false,
+        "keywords": []
+      }
+    },
+    {
+      "id": "portfolio-concept-sandangkala",
+      "title": "Sandangkala",
+      "summary": "A clothing shop sorted by the time of day, with a size finder and the stock of every size.",
+      "challenge": "Clothing brands that sell through chat answer “is M still available?” all day. When buyers guess their size, parcels come back.",
+      "solution": "The shop asks what time you will wear it, and the colours of the page follow the hour. A size finder turns height and weight into a size, then marks that size on every product. Sizes that are sold out cannot be chosen, so nobody pays for something that is gone.",
+      "outcome": "Move the clock from morning to night, find your size, then put something in the cart and check out. Nothing is charged.",
+      "clientName": "Concept project",
+      "serviceType": "Online Shop",
+      "industry": "Clothing",
+      "projectUrl": "/w/sandangkala",
+      "relatedServicePageIds": [
+        "service-secure-online-shops"
+      ],
+      "coverImage": "/portfolio/sandangkala.jpg",
+      "gallery": [
+        "/portfolio/sandangkala.jpg",
+        "/portfolio/sandangkala-2.jpg",
+        "/portfolio/sandangkala-3.jpg"
+      ],
+      "tags": [
+        "Concept project",
+        "Online Shop",
+        "Fashion"
+      ],
+      "featured": false,
+      "status": "published",
+      "sortOrder": 22,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "updatedAt": "2026-12-26T03:00:00.000Z",
+      "seo": {
+        "metaTitle": "Clothing Online Shop Concept | Sandangkala",
+        "metaDescription": "Concept online shop for a clothing brand: size finder, stock per size, cart and checkout. Built by Vanaila to click through.",
+        "slug": "sandangkala",
+        "canonical": "",
+        "socialImage": "/portfolio/sandangkala.jpg",
+        "noIndex": false,
+        "keywords": []
+      }
+    },
+    {
+      "id": "portfolio-concept-embunara",
+      "title": "Embunara",
+      "summary": "A skincare shop that asks three questions, then suggests a routine and explains every ingredient.",
+      "challenge": "Someone new to a skincare brand sees eight bottles and does not know where to begin. Many ask in chat, or buy too much and stop.",
+      "solution": "Three questions stand next to the shelf. As you answer, the bottles you need light up and the others fade. The routine is split into morning and night, and each product lists its ingredients in plain words, with the amount. The page also says when to see a doctor.",
+      "outcome": "Answer the three questions and watch the shelf change. Read what is in a serum, then add the whole routine to the cart.",
+      "clientName": "Concept project",
+      "serviceType": "Online Shop",
+      "industry": "Skincare",
+      "projectUrl": "/w/embunara",
+      "relatedServicePageIds": [
+        "service-secure-online-shops"
+      ],
+      "coverImage": "/portfolio/embunara.jpg",
+      "gallery": [
+        "/portfolio/embunara.jpg",
+        "/portfolio/embunara-2.jpg",
+        "/portfolio/embunara-3.jpg"
+      ],
+      "tags": [
+        "Concept project",
+        "Online Shop",
+        "Beauty"
+      ],
+      "featured": false,
+      "status": "published",
+      "sortOrder": 23,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "updatedAt": "2026-12-26T03:00:00.000Z",
+      "seo": {
+        "metaTitle": "Skincare Online Shop Concept | Embunara",
+        "metaDescription": "Concept online shop for a skincare brand: a skin quiz, a suggested routine and ingredients in plain words. Built by Vanaila to click through.",
+        "slug": "embunara",
+        "canonical": "",
+        "socialImage": "/portfolio/embunara.jpg",
+        "noIndex": false,
+        "keywords": []
+      }
+    },
+    {
+      "id": "portfolio-concept-dermaga-dingin",
+      "title": "Dermaga Dingin",
+      "summary": "A tool for a seafood cold store: a map of every rack, oldest stock first, temperature alerts and billing.",
+      "challenge": "When stock is kept on paper, fish at the back of a cold room can wait for months while newer pallets leave first. A door left open may only be noticed the next morning.",
+      "solution": "The map shows every rack, darker the longer something has been there. An order becomes a picking list that starts with the oldest pallet and marks it on the map. The tool also watches the temperature, warns the right person when a room gets too warm, and works out what each customer owes from weight and days.",
+      "outcome": "Create an order and see which racks it takes from. Then open the door of Room B and watch the alert arrive.",
+      "clientName": "Concept project",
+      "serviceType": "Custom Business Tool",
+      "industry": "Cold storage",
+      "projectUrl": "/w/dermaga-dingin",
+      "relatedServicePageIds": [
+        "service-custom-business-tools"
+      ],
+      "coverImage": "/portfolio/dermaga-dingin.jpg",
+      "gallery": [
+        "/portfolio/dermaga-dingin.jpg",
+        "/portfolio/dermaga-dingin-2.jpg",
+        "/portfolio/dermaga-dingin-3.jpg"
+      ],
+      "tags": [
+        "Concept project",
+        "Warehouse",
+        "Custom App"
+      ],
+      "featured": false,
+      "status": "published",
+      "sortOrder": 24,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "updatedAt": "2026-12-26T03:00:00.000Z",
+      "seo": {
+        "metaTitle": "Cold Storage Tool Concept | Dermaga Dingin",
+        "metaDescription": "Concept tool for a seafood cold store: rack map, oldest stock first, temperature alerts and billing. Built by Vanaila to click through.",
+        "slug": "dermaga-dingin",
+        "canonical": "",
+        "socialImage": "/portfolio/dermaga-dingin.jpg",
+        "noIndex": false,
+        "keywords": []
+      }
+    },
+    {
+      "id": "portfolio-concept-alat-tegap",
+      "title": "Alat Tegap",
+      "summary": "A tool for renting out heavy equipment: one schedule, service reminders and invoices from recorded hours.",
+      "challenge": "A shared spreadsheet lets two people promise the same excavator to two projects. Service depends on hours worked, and those are written down somewhere else.",
+      "solution": "Every unit has a row on a two-week board. The tool refuses a booking that overlaps another one, and suggests a similar unit that is free. Operators record the hours each day, which drives both the service reminder and the invoice, with the minimum hours already applied.",
+      "outcome": "Try to book a unit that is already taken and read what the tool suggests. Then add hours to a machine until its service is due.",
+      "clientName": "Concept project",
+      "serviceType": "Custom Business Tool",
+      "industry": "Equipment rental",
+      "projectUrl": "/w/alat-tegap",
+      "relatedServicePageIds": [
+        "service-custom-business-tools"
+      ],
+      "coverImage": "/portfolio/alat-tegap.jpg",
+      "gallery": [
+        "/portfolio/alat-tegap.jpg",
+        "/portfolio/alat-tegap-2.jpg",
+        "/portfolio/alat-tegap-3.jpg"
+      ],
+      "tags": [
+        "Concept project",
+        "Scheduling",
+        "Custom App"
+      ],
+      "featured": false,
+      "status": "published",
+      "sortOrder": 25,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "updatedAt": "2026-12-26T03:00:00.000Z",
+      "seo": {
+        "metaTitle": "Equipment Rental Tool Concept | Alat Tegap",
+        "metaDescription": "Concept tool for heavy equipment rental: booking board, service reminders and invoices from recorded hours. Built by Vanaila to click through.",
+        "slug": "alat-tegap",
+        "canonical": "",
+        "socialImage": "/portfolio/alat-tegap.jpg",
+        "noIndex": false,
+        "keywords": []
+      }
     }
   ],
   "categories": [

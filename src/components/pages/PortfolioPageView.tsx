@@ -10,6 +10,7 @@ import { Link } from '@/i18n/navigation';
 import { AnswerPicker, WhatsAppAction, type AnswerOption } from './AskOnWhatsApp';
 import {
   hasRealCover,
+  isConceptProject,
   isOwnProject,
   ListPages,
   ListSearch,
@@ -94,11 +95,12 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
     if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
     return a.updatedAt < b.updatedAt ? 1 : -1;
   });
-  const client = sorted.filter((project) => !isOwnProject(project));
+  const client = sorted.filter((project) => !isOwnProject(project) && !isConceptProject(project));
+  const concepts = sorted.filter(isConceptProject);
   const own = sorted.filter(isOwnProject);
   const lead = client.find((project) => hasRealCover(project.coverImage)) ?? null;
 
-  // A search or topic looks through everything, our own products included.
+  // A search or topic looks through everything, our own products and concept projects included.
   const matches = filtered
     ? sorted.filter((project) =>
         matchesFilter(
@@ -196,6 +198,18 @@ export function PortfolioPageView({ projects, query, activeTag, page, pageSize =
           <AnswerPicker question="What do you need built?" heading="h2" options={needs(englishPagePrice(locale))} cta="Ask for a quote" track="Client work picker" />
         </div>
       </section>
+
+      {concepts.length > 0 ? (
+        <section className="b-sec b-stack" data-tone="white" id="concepts">
+          <div className="b-head">
+            <h2 className="b-h2">Concept projects you can click through.</h2>
+            <p className="b-lead wk-lead">
+              The companies are made up. The websites, shops and tools work, so you can try them before you ask us for yours.
+            </p>
+          </div>
+          <ProjectGrid projects={concepts} columns={3} />
+        </section>
+      ) : null}
 
       <TemplateSpotlight place="Client work" first="putar" />
 

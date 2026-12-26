@@ -7,7 +7,7 @@ import type { PortfolioProject, ServiceDetailPageId } from '@/features/cms/types
 import { Link } from '@/i18n/navigation';
 
 import { AnswerPicker, WhatsAppAction } from './AskOnWhatsApp';
-import { hasRealCover, isOwnProject, ownProjectInfo, ProjectGrid, titleText } from './listing';
+import { hasRealCover, isConceptProject, isOwnProject, ownProjectInfo, ProjectGrid, titleText } from './listing';
 import './work-detail.css';
 
 type PortfolioProjectViewProps = {
@@ -135,6 +135,7 @@ const clientQuotes: Record<string, { text: string; name: string; role: string }>
 export function PortfolioProjectView({ project, related, relatedServiceLink = null }: PortfolioProjectViewProps) {
   const locale = useLocale();
   const own = isOwnProject(project) ? ownProjectInfo(project, locale) : null;
+  const concept = isConceptProject(project);
   const wanted = project.relatedServicePageIds?.[0];
   const serviceId = wanted && serviceCopy[wanted] ? wanted : 'service-website-development';
   const copy = serviceCopy[serviceId];
@@ -146,14 +147,14 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
 
   const facts = [
     // Our own products have no client.
-    ['Client', own ? '' : project.clientName],
+    concept ? ['Concept project', 'The company is made up'] : ['Client', own ? '' : project.clientName],
     ['Service', project.serviceType],
     ['Industry', project.industry]
   ].filter(([, value]) => value);
   const story = [
     ['The problem', project.challenge],
     ['What we built', project.solution],
-    [own ? 'The result' : 'What changed', project.outcome]
+    [concept ? 'What you can try' : own ? 'The result' : 'What changed', project.outcome]
   ].filter(([, value]) => value);
 
   const mainAction = (place: string, large = false) => {
@@ -179,9 +180,9 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
       ))}
     </dl>
   );
-  const liveSite = /^https?:/.test(project.projectUrl) ? (
+  const liveSite = concept || /^https?:/.test(project.projectUrl) ? (
     <Action className="b-link" href={project.projectUrl} track={`Project live site: ${project.title}`}>
-      Visit the live site
+      {concept ? 'Open the finished site' : 'Visit the live site'}
     </Action>
   ) : null;
 
@@ -194,7 +195,7 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
       >
         <div className="b-hero__top">
           <nav className="b-crumb" aria-label="Breadcrumb">
-            <Link href="/portfolio">Client work</Link>
+            {concept ? <Link href="/portfolio#concepts">Concept projects</Link> : <Link href="/portfolio">Client work</Link>}
             <span aria-current="page">{project.title}</span>
           </nav>
           <h1 className={`b-h1 wk-h1${project.title.length > 28 ? ' wk-h1--long' : ''}`}>{titleText(project.title)}</h1>
@@ -208,7 +209,13 @@ export function PortfolioProjectView({ project, related, relatedServiceLink = nu
                 {mainAction('hero')}
                 {liveSite}
               </div>
-              <img className="b-screen" src={project.coverImage} alt={`${project.title} project`} fetchPriority="high" />
+              <img
+                className="b-screen"
+                src={project.coverImage}
+                alt={`${project.title} project`}
+                style={concept ? { objectPosition: 'left top' } : undefined}
+                fetchPriority="high"
+              />
             </div>
             <HeroCut />
           </>

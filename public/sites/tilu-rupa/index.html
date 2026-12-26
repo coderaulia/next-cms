@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilu Rupa: studio merek di Bandung</title>
+<meta name="description" content="Studio merek di Bandung untuk logo, kemasan, dan kampanye. Lihat karya, harga awal, dan susun brief dalam satu kalimat.">
+<meta name="theme-color" content="#E93D1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E93D1F'/%3E%3Cpath d='M6 26V6l20 20z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--x:clamp(20px,4.6vw,76px);--red:#E93D1F;--ink:#17110F;--pink:#FFBBCB;--sage:#BCD3BE;--line:#d9d3d1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 "Instrument Sans",Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,.f{font-family:Unbounded,Arial,sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(35px,4.7vw,78px)}h2{font-size:clamp(30px,3.7vw,58px)}h3{font-size:clamp(20px,1.6vw,25px);line-height:1.2}
+a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;font-weight:600;padding:16px 26px;line-height:1.25;text-decoration:none}
+.btn:hover{background:#3a2a25}
+header{display:flex;align-items:center;gap:10px 30px;padding:20px var(--x);background:var(--red);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-size:19px;text-decoration:none;margin-right:auto}
+.logo svg{height:26px;width:86px}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:600;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+/* papan bentuk */
+.top{background:var(--red);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px clamp(24px,4vw,72px);padding:clamp(16px,2.4vw,40px) var(--x) 0}
+.say{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-bottom:clamp(36px,5vw,84px);align-self:end}
+.say p{font-size:clamp(19px,1.45vw,23px);line-height:1.45;max-width:31em;font-weight:500}
+.board{display:flex;flex-direction:column}
+.board svg{width:100%;height:auto;display:block}
+.piece{transition:transform .9s cubic-bezier(.6,-.1,.2,1.12),fill .6s;transition-delay:calc(var(--i)*22ms)}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:clamp(20px,3vw,48px);border:2px solid var(--ink)}
+.pick button{background:none;border:0;padding:14px 8px;font-weight:600;line-height:1.2}
+.pick button+button{border-left:2px solid var(--ink)}
+.pick button:hover{background:rgba(23,17,15,.12)}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}.pick button:focus-visible{outline-offset:-6px;outline-color:#fff}
+/* karya */
+section{padding:clamp(64px,7.4vw,124px) var(--x)}
+.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px 40px;margin-bottom:clamp(26px,3vw,46px)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 24px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;font-weight:600;font-size:19px}
+.tabs button[aria-pressed=true]{border-color:var(--red)}.tabs button:hover{border-color:var(--ink)}
+.works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(14px,1.6vw,26px)}
+.work{grid-column:span 4;display:flex;flex-direction:column;gap:14px;background:none;border:0;padding:0;text-align:left}
+.work:nth-child(4n+1),.work:nth-child(4n){grid-column:span 8}
+.works.few .work.work{grid-column:span 6}
+.work .art{overflow:hidden;height:clamp(270px,31vw,500px);width:100%;display:block}
+.work .art svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.work:hover svg{transform:scale(1.035)}
+.work b{font:700 clamp(20px,1.6vw,25px)/1.2 Unbounded,Arial,sans-serif;letter-spacing:-.045em}
+.work span.t{display:block;line-height:1.45;color:#574b47;max-width:36em}
+.open{position:relative}
+dialog.w{border:0;padding:0;width:min(1080px,calc(100vw - 32px));max-height:90vh;background:#fff;color:var(--ink)}
+dialog.w::backdrop{background:rgba(23,17,15,.72)}
+.w .in{display:grid;grid-template-columns:1fr 1fr}
+.w .art{min-height:460px}.w .art svg{width:100%;height:100%;display:block}
+.w .tx{padding:clamp(24px,3vw,46px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.w dt{font-weight:600}.w dd{margin-bottom:14px}
+/* harga */
+.price{background:var(--sage)}
+.rows{border-top:2px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.5fr) auto;gap:8px 32px;align-items:center;padding:clamp(20px,2.2vw,34px) 0;border-bottom:2px solid var(--ink)}
+.rows svg{width:64px;height:64px}
+.rows strong{font:700 clamp(20px,1.9vw,30px)/1.1 Unbounded,Arial,sans-serif;letter-spacing:-.045em;text-align:right;white-space:nowrap}
+.rows small{display:block;font:400 17px/1.4 "Instrument Sans",Arial,sans-serif;letter-spacing:0}
+/* brief */
+.brief{background:var(--pink)}
+.line{font:500 clamp(23px,3.1vw,48px)/1.62 Unbounded,Arial,sans-serif;letter-spacing:-.045em;margin:clamp(22px,2.6vw,40px) 0;max-width:24em}
+.line select{field-sizing:content;appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:4px solid var(--red);border-radius:0;font:inherit;letter-spacing:inherit;padding:0 1.05em 0 .1em;max-width:100%;line-height:1.25;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 5h16L10 15z' fill='%23E93D1F'/%3E%3C/svg%3E") no-repeat right .12em center/.62em}
+.line option{font:500 18px "Instrument Sans",Arial,sans-serif;color:#17110F}
+.send{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+.send p{font-size:20px;max-width:28em}
+footer{background:var(--ink);color:#fff;padding:clamp(44px,5vw,80px) var(--x);display:flex;flex-wrap:wrap;gap:26px 60px;justify-content:space-between;align-items:end}
+footer .f{font-size:clamp(28px,3.4vw,54px);max-width:13em}
+footer p{color:#d8cdca}
+@media(max-width:900px){
+.top{grid-template-columns:minmax(0,1fr);padding-top:20px}.say{padding-bottom:0;gap:18px}.board svg{margin-top:-8px}
+.pick{margin-bottom:28px}.pick{grid-template-columns:1fr 1fr}.pick button:nth-child(3){border-left:0}.pick button:nth-child(n+3){border-top:2px solid var(--ink)}
+.work.work.work,.works.few .work.work{grid-column:1/-1}.work .art{height:auto;aspect-ratio:8/5}
+.rows>div{grid-template-columns:64px 1fr}.rows svg{width:50px;height:50px}.rows p,.rows strong{grid-column:2;text-align:left}
+.w .in{grid-template-columns:1fr}.w .art{min-height:0;aspect-ratio:8/5}}
+@media(max-width:560px){nav{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo f" href="#atas"><svg viewBox="0 0 86 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M30 0h26v26H30z" fill="#17110F"/><path d="M60 26V0l26 26z" fill="#FFBBCB"/></svg>Tilu Rupa</a>
+  <nav aria-label="Menu"><a href="#karya">Karya</a><a href="#harga">Harga</a><a href="#brief">Susun brief</a></nav>
+</header>
+<main id="atas">
+<div class="top">
+  <div class="say">
+    <h1>Merek yang kuat cukup tiga bentuk.</h1>
+    <p>Tilu rupa artinya tiga bentuk dalam bahasa Sunda. Kami studio merek di Bandung yang membuat logo, kemasan, dan kampanye dari ide sesederhana lingkaran, kotak, dan segitiga.</p>
+    <a class="btn" href="#brief">Susun brief Anda</a>
+  </div>
+  <div class="board">
+    <svg viewBox="0 0 640 500" role="img" id="papan" aria-label=""></svg>
+    <div class="pick" role="group" aria-label="Susun dua belas bentuk menjadi" id="pick"></div>
+  </div>
+</div>
+
+<section id="karya">
+  <div class="bar"><h2>Karya kami</h2><div class="tabs" role="group" aria-label="Jenis karya" id="tabs"></div></div>
+  <div class="works" id="works"></div>
+</section>
+
+<section class="price" id="harga">
+  <div class="bar"><h2>Harganya kami tulis di sini</h2><p style="max-width:26em">Harga awal untuk satu merek. Setelah membaca brief Anda, kami kirim angka pastinya.</p></div>
+  <div class="rows">
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#E93D1F"/></svg><h3>Logo dan identitas</h3><p>Logo utama, versi kecil, warna, huruf, dan buku panduan yang benar-benar dibaca.</p><strong>Rp8 juta<small>4 minggu</small></strong></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0h64v64H0z" fill="#17110F"/></svg><h3>Kemasan</h3><p>Desain hingga tiga varian, contoh cetak, dan file siap kirim ke percetakan.</p><strong>Rp12 juta<small>5 minggu</small></strong></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M0 64V0l64 64z" fill="#fff"/></svg><h3>Kampanye</h3><p>Satu ide besar, poster, materi media sosial, dan panduan untuk tim lapangan.</p><strong>Rp18 juta<small>6 minggu</small></strong></div>
+  </div>
+</section>
+
+<section class="brief" id="brief">
+  <h2>Brief Anda, satu kalimat</h2>
+  <p class="line">Kami punya <select id="u" aria-label="Jenis usaha"><option>kedai kopi</option><option>penginapan</option><option>produk makanan</option><option>klinik</option><option>acara</option></select> dan butuh <select id="b" aria-label="Kebutuhan"><option value="0">logo</option><option value="1">kemasan</option><option value="2">kampanye</option></select>, siap dipakai <span style="white-space:nowrap"><select id="k" aria-label="Waktu"><option value="8">dalam dua bulan</option><option value="4">bulan depan</option><option value="99">kapan saja</option></select>.</span></p>
+  <div class="send"><button class="btn" type="button" id="kirim">Kirim brief ini</button><p id="hasil" aria-live="polite"></p></div>
+</section>
+</main>
+<footer><p class="f">Mampir, kopinya dari klien kami.</p><p>Studio Tilu Rupa, Bandung<br>Senin sampai Jumat, 09.00–17.00</p></footer>
+<dialog class="w" id="w" aria-labelledby="wj"></dialog>
+
+<script>
+const $=s=>document.querySelector(s),R='#E93D1F',I='#17110F',P='#FFBBCB',S='#BCD3BE',W='#fff';
+/* Dua belas bentuk yang sama, empat gambar. Tiap bentuk: x, y, lebar, tinggi, putaran, warna. Urutan: 4 lingkaran, 4 kotak, 4 segitiga siku (siku di kiri bawah). */
+const gambar=[
+ ['Kedai kopi','Cangkir kopi dengan uap',[[452,300,130,130,0,W],[452,300,66,66,0,R],[250,96,44,44,0,P],[338,60,30,30,0,W],[305,300,270,190,0,W],[310,434,420,26,0,I],[305,236,226,34,0,I],[300,140,34,34,45,I],[193,369,58,64,0,R],[417,369,-58,64,0,R],[222,150,40,40,0,W],[372,118,-46,46,0,P]]],
+ ['Penginapan','Rumah dengan pohon dan matahari',[[520,104,120,120,0,P],[112,270,130,130,0,S],[152,212,84,84,0,S],[352,322,40,40,0,P],[320,345,250,180,0,W],[352,381,70,108,0,I],[254,336,56,56,0,I],[112,376,22,118,0,I],[250,190,-150,130,0,I],[398,190,150,130,0,I],[70,440,-150,46,0,S],[540,412,170,96,0,P]]],
+ ['Perikanan','Ikan dan gelembung',[[270,250,270,270,0,W],[196,212,56,56,0,I],[190,208,20,20,0,W],[70,150,40,40,0,P],[290,250,58,58,45,P],[358,206,44,44,45,P],[358,294,44,44,45,P],[92,86,24,24,45,W],[480,190,-150,122,0,I],[480,311,-150,-122,0,I],[290,100,110,70,0,I],[290,400,110,-70,0,I]]],
+ ['Wisata alam','Gunung, matahari, dan awan',[[470,120,140,140,0,P],[120,130,84,84,0,W],[172,112,110,110,0,W],[228,136,70,70,0,W],[320,436,560,56,0,S],[430,388,40,40,0,W],[492,382,52,52,0,I],[372,394,28,28,0,P],[205,288,-210,240,0,I],[407,288,194,240,0,I],[470,340,-120,136,0,W],[582,340,108,136,0,W]]]
+];
+const jenis=i=>i<4?'<circle r=".5"/>':i<8?'<path d="M-.5-.5h1v1h-1z"/>':'<path d="M-.5.5v-1l1 1z"/>';
+$('#papan').innerHTML=gambar[0][2].map((_,i)=>`<g class="piece" style="--i:${i}">${jenis(i)}</g>`).join('');
+function susun(n){const g=gambar[n];$('#papan').setAttribute('aria-label',g[1]);document.querySelectorAll('.piece').forEach((el,i)=>{const [x,y,w,h,r,c]=g[2][i];el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${w},${h})`;el.style.fill=c});document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+$('#pick').innerHTML=gambar.map(g=>`<button type="button">${g[0]}</button>`).join('');
+let putar;document.querySelectorAll('#pick button').forEach((b,i)=>b.onclick=()=>{clearInterval(putar);susun(i)});
+susun(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let n=0;putar=setInterval(()=>{n=(n+1)%4;susun(n)},3800)}
+
+const svg=(bg,isi)=>`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${bg}" d="M-400-400h1600v1300H-400z"/>${isi}</svg>`;
+const T=(x,y,z,c,t,a='middle',o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" font-family="Unbounded,Arial" font-weight="700" letter-spacing="${-z*.045}" ${o}>${t}</text>`;
+const bungkus=(x,c,d,a,b)=>`<g transform="translate(${x} 60)"><path d="M0 20h190v350q0 12-12 12H12q-12 0-12-12z" fill="${c}"/><path d="M0 0h190v26H0z" fill="${d}"/><circle cx="95" cy="150" r="58" fill="${d}"/><path d="M37 208v-58l58 58zM153 208v-58l-58 58z" fill="${a}"/>${T(95,272,25,b,'Lereng')}<path d="M40 296h110v3H40zM60 312h70v3H60z" fill="${b}"/></g>`;
+const karya=[
+ {n:'Kopi Lereng',j:'Kemasan',t:'Tiga kemasan yang menyambung menjadi satu punggung gunung di rak.',m:'Tiga jenis biji terlihat sama di rak toko, jadi pembeli sering salah ambil.',s:'Satu warna untuk tiap ketinggian kebun. Berdiri berdampingan, ketiganya membentuk satu gunung.',a:svg(P,bungkus(92,I,R,W,W)+bungkus(305,R,W,I,W)+bungkus(518,W,I,R,I)+'<path d="M-400 442h1600v400H-400z" fill="#e79cad"/>')},
+ {n:'Gigi Seri',j:'Logo',t:'Klinik gigi anak yang logonya bisa tersenyum.',m:'Anak-anak takut masuk, dan papan namanya mirip apotek.',s:'Dua kotak menjadi gigi, setengah lingkaran menjadi senyum. Ekspresinya berganti di tiap ruangan.',a:svg(S,`<circle cx="400" cy="225" r="150" fill="${W}"/><circle cx="345" cy="190" r="17" fill="${I}"/><circle cx="455" cy="190" r="17" fill="${I}"/><path d="M310 240h180a90 90 0 0 1-180 0z" fill="${R}"/><path d="M368 240h30v34h-30zM402 240h30v34h-30z" fill="${W}"/>${T(400,446,44,I,'Gigi Seri')}`)},
+ {n:'Festival Layangan',j:'Kampanye',t:'Poster yang bisa dilipat dan diterbangkan.',m:'Festival tahun kelima, tapi anak muda mengira ini acara lama.',s:'Setiap poster punya garis lipat. Pengunjung datang membawa layangan dari poster kota mereka.',a:svg(I,`<g transform="translate(455 215) rotate(12)"><path d="M0-160L0 0H-120z" fill="${R}"/><path d="M0-160L0 0H120z" fill="${P}"/><path d="M0 170L0 0H-120z" fill="${W}"/><path d="M0 170L0 0H120z" fill="${S}"/><path d="M0 170q40 60-10 110t10 130" stroke="${W}" stroke-width="4" fill="none"/><path d="M-10 270l-34-18v36zM-10 270l34-18v36z" fill="${R}"/></g>${T(180,330,34,W,'Turun','start')}${T(180,370,34,W,'ke','start')}${T(180,410,34,W,'langit','start')}`)},
+ {n:'Tepi Sawah',j:'Logo',t:'Penginapan delapan kamar dengan satu tanda untuk tiap kamar.',m:'Kamar hanya bernomor, dan tamu lupa menginap di mana.',s:'Tiap kamar mendapat susunan bentuknya sendiri, dari kunci sampai kartu pos.',a:svg(R,[0,1,2,3,4,5,6,7].map(i=>{const x=172+(i%4)*118,y=92+Math.floor(i/4)*118,c=[W,I,P,S][(i*3)%4],d=[I,W,I,R][(i*3)%4];return `<g transform="translate(${x} ${y}) scale(.83)"><path d="M0 0h125v125H0z" fill="${c}"/>${['<circle cx="62" cy="62" r="40"/>','<path d="M20 105V20l85 85z"/>','<path d="M20 20h40v85H20zM68 60h38v45H68z"/>','<path d="M20 62a42 42 0 0 1 85 0z"/><path d="M20 72h85v30H20z"/>','<path d="M20 105V20l42 42z"/><path d="M105 105V20L62 62z"/>','<circle cx="42" cy="42" r="22"/><circle cx="83" cy="83" r="22"/>','<path d="M20 20h85L20 105z"/>','<path d="M62 20l42 42-42 42-42-42z"/>'][i].replace(/<(path|circle)/g,`<$1 fill="${d}"`)}</g>`}).join('')+T(172,382,36,W,'Tepi Sawah','start'))},
+ {n:'Sambal Teh Euis',j:'Kemasan',t:'Tutup toples yang menunjukkan tingkat pedasnya.',m:'Pembeli baru takut salah pilih level pedas.',s:'Jumlah segitiga di label sama dengan jumlah cabainya. Tidak perlu membaca tulisan kecil.',a:svg('#fff1f3',[0,1,2].map(i=>`<g transform="translate(${150+i*180} 130)"><path d="M10 0h120v40H10z" fill="${[S,P,I][i]}"/><rect y="40" width="140" height="230" rx="18" fill="${R}"/><path d="M0 100h140v120H0z" fill="${W}"/>${Array.from({length:i+1},(_,k)=>`<path d="M${70-(i+1)*19+k*38+3} 158v-34l32 34z" fill="${R}"/>`).join('')}${T(70,196,19,I,'Teh Euis')}</g>`).join('')+'<path d="M-400 400h1600v500H-400z" fill="#ffd3dc"/>')},
+ {n:'Pasar Minggu Pagi',j:'Kampanye',t:'Papan harga yang jadi poster kota.',m:'Pasar tani mingguan sepi setelah jam delapan.',s:'Harga hari itu ditempel besar-besar di halte. Orang datang karena tahu tomatnya berapa.',a:svg('#f7d64a',`<circle cx="265" cy="300" r="130" fill="${R}"/><path d="M265 172l-56-40 56 13 56-13z" fill="#2c6b45"/>${T(622,150,104,I,'Rp9','end')}${T(622,226,66,I,'ribu','end')}${T(622,466,27,I,'sampai jam 8','end')}`)}
+];
+const tabs=['Semua','Logo','Kemasan','Kampanye'];
+function tampil(j){const d=karya.filter(k=>j==='Semua'||k.j===j);$('#works').className='works'+(d.length<4?' few':'');$('#works').innerHTML=d.map(k=>`<button type="button" class="work" data-n="${k.n}"><span class="art">${k.a}</span><span><b>${k.n}</b><span class="t">${k.t}</span></span></button>`).join('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===j))}
+$('#tabs').innerHTML=tabs.map(t=>`<button type="button">${t}</button>`).join('');$('#tabs').onclick=e=>e.target.closest('button')&&tampil(e.target.textContent);tampil('Semua');
+$('#works').onclick=e=>{const b=e.target.closest('.work');if(!b)return;const k=karya.find(x=>x.n===b.dataset.n);$('#w').innerHTML=`<div class="in"><div class="art">${k.a}</div><div class="tx"><h2 id="wj" style="font-size:clamp(26px,2.6vw,40px)">${k.n}</h2><dl><dt>Masalahnya</dt><dd>${k.m}</dd><dt>Idenya</dt><dd>${k.s}</dd></dl><form method="dialog"><button class="btn">Tutup</button></form></div></div>`;$('#w').showModal()};
+$('#w').onclick=e=>{if(e.target===$('#w'))$('#w').close()};
+
+const harga=[['Rp8 juta',4],['Rp12 juta',5],['Rp18 juta',6]];
+const teks=s=>s.options[s.selectedIndex].text;
+function hitung(){const h=harga[$('#b').value],cukup=+$('#k').value>=h[1];$('#hasil').textContent=`Mulai ${h[0]}, sekitar ${h[1]} minggu.${cukup?'':' Bulan depan terlalu cepat untuk ini, jadi kami usulkan tahap pertama dulu.'}`}
+['u','b','k'].forEach(i=>$('#'+i).onchange=hitung);hitung();
+$('#kirim').onclick=()=>contoh(`Halo Tilu Rupa, kami punya ${teks($('#u'))} dan butuh ${teks($('#b'))}, siap dipakai ${teks($('#k'))}.`);
+</script>
+<script src="/sites/contoh.js" data-layanan="/website-development"></script>
+</body>
+</html>

@@ -36,6 +36,12 @@ const startingPrice = {
   answer:
     'Itu harga awal paketnya. Kami pelajari dulu kebutuhan Anda, lalu mengirim satu harga pasti sebelum pekerjaan dimulai. Setelah itu, Anda yang memutuskan.'
 };
+const noDomain = {
+  question: 'Saya belum punya domain. Tetap bisa dibuatkan?',
+  answer:
+    'Bisa. Website Anda bisa tayang dulu di vanaila.com/w/nama-bisnis, gratis di tahun pertama. Saat domain Anda siap, kami pindahkan, dan alamat lamanya mengarah ke yang baru.'
+};
+
 const extras = {
   question: 'Bagaimana kalau kebutuhan saya tidak ada di daftar?',
   answer: 'Sampaikan di pesan pertama. Fitur tambahan kami hitung terpisah, jadi Anda bebas memakainya atau tidak.'
@@ -82,7 +88,8 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
         question: 'Bisakah mulai dari satu halaman dulu?',
         answer: 'Bisa. Mulai dari landing page. Saat Anda butuh lebih banyak halaman, kami hitung langkah berikutnya.'
       },
-      { question: 'Setelah selesai, siapa pemiliknya?', answer: 'Anda, termasuk kodenya.' }
+      { question: 'Setelah selesai, siapa pemiliknya?', answer: 'Anda, termasuk kodenya.' },
+      noDomain
     ],
     sections: {
       hero: {
@@ -208,6 +215,7 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
         question: 'Apakah chatbot ada biaya bulanan?',
         answer: 'Ada. Penyedia AI menagih sesuai pemakaian, langsung ke akun Anda. Batas bulanannya kami atur bersama di awal.'
       },
+      noDomain,
       extras
     ],
     sections: {

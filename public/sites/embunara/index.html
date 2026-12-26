@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embunara: perawatan kulit yang bisa Anda baca isinya</title>
+<meta name="description" content="Jawab tiga pertanyaan, lihat rutinitas yang cocok untuk kulit Anda, dan baca kegunaan setiap bahannya sebelum membeli.">
+<meta name="theme-color" content="#BFE8E2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 9 10 13 10 18a10 10 0 0 1-20 0c0-5 3-9 10-18z' fill='%23431336'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--x:clamp(20px,4.6vw,80px);--ink:#431336;--aqua:#BFE8E2;--pale:#E6F6F3;--rose:#FF9DAE;--mute:#6d4a63;--line:#c9b7c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;font:400 18px/1.55 Gantari,Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2{font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}h1{font-size:clamp(42px,5.3vw,88px)}h2{font-size:clamp(34px,4vw,66px)}h3{font-size:clamp(20px,1.6vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;padding:16px 28px;line-height:1.2;text-decoration:none}.btn:hover{background:#642451}
+.link{background:none;border:0;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-align:left}
+.top{background:var(--aqua);position:relative;overflow:hidden}
+.dew{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:20px var(--x);position:relative}
+.logo{font-size:27px;font-weight:600;letter-spacing:-.05em;text-decoration:none;margin-right:auto;display:flex;gap:9px;align-items:center}.logo svg{width:20px;height:28px}
+nav{display:flex;gap:26px}nav a,nav button{background:none;border:0;padding:8px 0;font-weight:600;text-decoration:none}nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:6px}
+.ask{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(32px,5vw,96px);padding:clamp(18px,2.6vw,44px) var(--x) clamp(26px,3vw,48px);align-items:start}
+.ask p{font-size:clamp(19px,1.5vw,23px);margin-top:20px;max-width:27em;line-height:1.5}
+.quiz{display:grid;gap:22px}
+legend{font-size:clamp(20px,1.6vw,24px);font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;cursor:pointer}.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.72);font-weight:500;line-height:1.3}.opt label:hover span{background:#fff}.opt :checked+span{background:var(--ink);color:#fff}.opt :focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+/* rak */
+.shelf{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,18px);padding:10px var(--x) 0;align-items:end}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:78px;background:var(--rose)}
+.shelf button{position:relative;z-index:1;background:none;border:0;padding:0 0 14px;display:grid;justify-items:center;gap:26px;font-weight:600;line-height:1.2;font-size:17px;min-height:60px}
+.shelf svg{height:clamp(170px,20vw,300px);width:100%;overflow:visible;transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .5s,filter .5s;transform-origin:50% 100%;opacity:.42;filter:saturate(.25);transform:scale(.8)}
+.shelf .on svg{opacity:1;filter:none;transform:none}.shelf button:hover svg{opacity:1;filter:none}
+.shelf span{min-height:42px;display:grid;align-content:center;text-align:center}
+section{padding:clamp(60px,6.8vw,116px) var(--x)}
+/* rutinitas */
+.rut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:clamp(26px,3vw,48px)}
+.day{border-radius:28px;padding:clamp(22px,2.6vw,42px);background:#FFE6B8}.day.n{background:var(--ink);color:#fff}
+.day li{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:16px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);align-items:center}.day h3{margin-bottom:16px;font-size:clamp(24px,2vw,31px)}.day li svg{width:46px;height:70px}.day b{font-weight:600;font-size:20px}.day li p{line-height:1.45}
+.deal{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;margin-top:30px}.deal strong{font-size:clamp(28px,2.6vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1.1}.deal s{color:var(--mute);margin-left:10px;font-size:20px;letter-spacing:0;font-weight:400}.deal p{flex-basis:100%;color:var(--mute);max-width:44em}
+/* isi */
+.isi{background:var(--pale)}
+.lab{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:30px clamp(30px,5vw,90px);margin-top:clamp(26px,3vw,48px);align-items:start}
+.bot{background:var(--aqua);border-radius:28px;padding:34px 20px 24px;display:grid;justify-items:center;gap:18px;text-align:center}.bot svg{height:clamp(220px,25vw,360px);width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tabs button{border:0;border-radius:99px;background:#fff;padding:10px 18px;font-weight:500}.tabs button:hover{background:var(--aqua)}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bahan li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 74px;gap:4px 24px;padding:17px 0;border-bottom:1px solid var(--line);align-items:baseline}.bahan b{font-weight:600;font-size:20px}.bahan span{text-align:right;font-weight:600}
+.warn{background:#fff;border-radius:18px;padding:18px 22px;margin-top:22px}
+footer{background:var(--rose);padding:clamp(40px,4.6vw,72px) var(--x) clamp(100px,9vw,130px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 60px;align-items:end}footer h2{max-width:11em}
+.cart{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:17px 28px;font-weight:600;box-shadow:0 14px 30px -10px rgba(67,19,54,.6);white-space:nowrap}.cart[hidden]{display:none}.cart:focus-visible{outline-color:var(--rose)}
+dialog{border:0;border-radius:28px;padding:0;color:var(--ink);width:min(560px,calc(100vw - 28px));max-height:92vh}dialog::backdrop{background:rgba(67,19,54,.6)}dialog .in{padding:clamp(22px,4vw,38px);display:grid;gap:16px}
+dialog li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}dialog li button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:none;line-height:1}
+dialog form{display:grid;gap:14px}dialog form label{display:grid;gap:5px;font-weight:600}dialog input,dialog textarea,dialog select{width:100%;border:1px solid #8f7088;border-radius:14px;padding:12px 14px;font-weight:400;background:#fff}.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:600}
+@media(max-width:900px){.ask,.rut,.lab,footer{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(4,1fr);gap:18px 6px;padding-bottom:0}.shelf svg{height:min(38vw,230px)}.shelf button{font-size:16px;gap:10px;padding-bottom:10px}.shelf::after{height:62px}.bahan li{grid-template-columns:1fr auto}.bahan p{grid-column:1/-1;order:3}.bot svg{height:220px}}
+@media(max-width:520px){nav{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top" id="atas">
+  <svg class="dew" id="dew" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800"></svg>
+  <header><a class="logo" href="#atas"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0c7 10 10 14 10 18a10 10 0 0 1-20 0C0 14 3 10 10 0z" fill="#431336"/><path d="M5 18a5 5 0 0 0 5 5" stroke="#BFE8E2" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Embunara</a><nav aria-label="Menu"><a href="#rutin">Rutinitas</a><a href="#isi">Isi produk</a></nav></header>
+  <main class="ask">
+    <div><h1>Kulit Anda butuh sedikit saja.</h1><p>Jawab tiga pertanyaan. Botol yang Anda perlukan akan menyala di rak, sisanya tidak usah dibeli.</p></div>
+    <form class="quiz" id="quiz"></form>
+  </main>
+  <div class="shelf" id="shelf"></div>
+</div>
+
+<section id="rutin"><h2 id="rj" aria-live="polite"></h2><div class="rut" id="rut"></div><div class="deal"><strong id="harga"></strong><button type="button" class="btn" id="paket">Masukkan satu paket</button><p>Coba dulu di belakang telinga selama satu hari. Rutinitas ini bukan pengganti saran dokter kulit, terutama kalau kulit Anda perih atau meradang.</p></div></section>
+
+<section class="isi" id="isi"><h2>Baca isinya dulu</h2><div class="tabs" id="tabs" role="group" aria-label="Pilih produk"></div><div class="lab"><div class="bot" id="bot"></div><div><ul class="bahan" id="bahan"></ul><p class="warn" id="warn"></p></div></div></section>
+<footer><h2>Embun hilang jam delapan. Rutinitasnya jangan.</h2><p>Setiap produk bisa dikembalikan dalam 30 hari, walau sudah dibuka. Kami lebih suka Anda jujur daripada Anda menyimpan yang tidak cocok.</p></footer>
+<button type="button" class="cart" id="cart" hidden></button>
+<dialog id="k" aria-label="Keranjang"></dialog>
+
+<script>
+const $=s=>document.querySelector(s),rp=n=>'Rp'+n.toLocaleString('id-ID');
+/* Botol: bentuk, warna cairan, warna tutup */
+let no=0;const botol=(b,c,t)=>{const id='g'+no++,k=`url(#${id})`,def=`<defs><linearGradient id="${id}"><stop stop-color="${c}"/><stop offset=".22" stop-color="color-mix(in srgb,${c} 45%,#fff)"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="color-mix(in srgb,${c} 74%,#431336)"/></linearGradient></defs>`,lb=(x,y,w)=>`<path d="M${x} ${y}h${w}v3h-${w}zM${x} ${y+9}h${w*.6}v3h-${w*.6}z" fill="#431336" opacity=".75"/><path transform="translate(${x} ${y-26}) scale(.7)" d="M10 0c7 10 10 14 10 18a10 10 0 0 1-20 0C0 14 3 10 10 0z" fill="#431336"/>`;
+ const s={pompa:`<path d="M52 44h16v26H52z" fill="${t}"/><path d="M30 26h44q6 0 6 6v14H44v-8H30z" fill="${t}"/><rect x="40" y="62" width="40" height="18" rx="4" fill="${t}"/><rect x="22" y="78" width="76" height="180" rx="16" fill="${k}"/>${lb(36,176,48)}`,
+ pipet:`<path d="M48 40q0-26 12-26t12 26v14H48z" fill="${t}"/><rect x="43" y="52" width="34" height="34" rx="5" fill="${t}"/><path d="M50 84h20v14q26 4 26 28v116q0 16-16 16H40q-16 0-16-16V126q0-24 26-28z" fill="${k}"/><path d="M57 98h6v96l-3 8-3-8z" fill="#fff" opacity=".55"/>${lb(38,196,44)}`,
+ tube:`<path d="M26 46h68l-7 176H33z" fill="${k}"/><path d="M24 30h72v18H24z" fill="color-mix(in srgb,${c} 80%,#431336)"/><rect x="34" y="220" width="52" height="38" rx="5" fill="${t}"/>${lb(42,128,36)}`,
+ guci:`<rect x="14" y="142" width="92" height="36" rx="8" fill="${t}"/><path d="M12 176h96v64q0 18-18 18H30q-18 0-18-18z" fill="${k}"/>${lb(34,228,50)}`,
+ botol:`<rect x="42" y="42" width="36" height="42" rx="5" fill="${t}"/><path d="M44 82h32q22 8 22 34v124q0 18-18 18H40q-18 0-18-18V116q0-26 22-34z" fill="${k}"/>${lb(36,182,48)}`}[b];
+ return `<svg viewBox="0 0 120 262" aria-hidden="true">${def}${s}</svg>`};
+const air=['Air','Pelarut untuk semua bahan lain','70%+'],gli=p=>['Gliserin','Menahan air supaya tidak cepat menguap',p];
+const B=[
+ {n:'Sabun Embun',h:89000,g:['pompa','#7CCFC4','#431336'],m:'Mengangkat minyak dan debu tanpa membuat kulit kencang.',w:'pm',b:[air,['Coco-glucoside','Sabun lembut dari kelapa dan gula','8%'],gli('5%'),['Panthenol','Menenangkan setelah dibilas','1%']],p:'Bilas dengan air biasa, bukan air panas.'},
+ {n:'Air Daun',h:99000,g:['botol','#BFD96A','#fff'],m:'Lapisan air pertama, supaya produk berikutnya mudah merata.',w:'pm',b:[air,gli('6%'),['Ekstrak teh hijau','Antioksidan yang ringan','2%'],['Natrium hialuronat','Mengikat air di permukaan kulit','0,2%']],p:'Tuang ke telapak tangan. Kapas tidak perlu.'},
+ {n:'Serum Bersih',h:149000,g:['pipet','#FF9DAE','#431336'],m:'Membersihkan pori yang tersumbat, penyebab umum jerawat.',w:'m',b:[air,['Asam salisilat','Larut dalam minyak, jadi bisa masuk ke pori','1%'],['Niasinamida','Membantu mengurangi minyak','2%'],['Panthenol','Menjaga kulit tetap nyaman','1%']],p:'Mulai dua malam seminggu. Tanyakan ke dokter dulu kalau Anda hamil atau menyusui.'},
+ {n:'Serum Tenang',h:149000,g:['pipet','#8DBE8A','#fff'],m:'Untuk kulit yang mudah merah dan terasa panas.',w:'pm',b:[air,['Ekstrak pegagan','Menenangkan kulit yang kemerahan','5%'],['Panthenol','Membantu lapisan pelindung kulit','3%'],gli('4%')],p:'Hentikan dulu semua scrub selama kulit masih merah.'},
+ {n:'Serum Terang',h:149000,g:['pipet','#F7B548','#431336'],m:'Meratakan warna kulit yang kusam secara perlahan.',w:'p',b:[air,['Niasinamida','Membantu meratakan warna kulit','5%'],['Turunan vitamin C','Antioksidan yang lebih stabil','3%'],gli('4%')],p:'Hasilnya baru terlihat setelah beberapa minggu, dan hanya kalau tabir surya dipakai.'},
+ {n:'Gel Ringan',h:129000,g:['guci','#A9D8EE','#fff'],m:'Pelembap berbahan air, tidak meninggalkan kilap.',w:'pm',b:[air,gli('5%'),['Natrium hialuronat','Mengikat air di permukaan kulit','0,3%'],['Squalane','Minyak ringan yang mirip minyak kulit','2%']],p:'Seukuran biji jagung sudah cukup untuk satu wajah.'},
+ {n:'Krim Pekat',h:139000,g:['guci','#FFD9C2','#431336'],m:'Mengunci air untuk kulit yang terasa tertarik.',w:'pm',b:[air,['Shea butter','Melapisi kulit supaya air tidak hilang','8%'],['Ceramide','Bahan yang juga ada di lapisan pelindung kulit','1%'],gli('7%')],p:'Hangatkan dulu di jari, lalu tepuk pelan.'},
+ {n:'Tabir Pagi',h:119000,g:['tube','#FFE27A','#431336'],m:'Tabir surya SPF 30. Langkah yang paling tidak boleh dilewat.',w:'p',b:[air,['Seng oksida','Memantulkan dan menyerap sinar UV','12%'],['Filter UV organik','Menyerap sinar UVA','6%'],gli('3%')],p:'Dua ruas jari untuk wajah dan leher. Ulangi tiap dua jam di luar ruangan.'}];
+const Q=[['Dua jam setelah cuci muka, kulit Anda terasa','kulit',['Kencang dan kering','Biasa saja','Berminyak di dahi dan hidung','Berminyak semua']],['Yang paling mengganggu','ganggu',['Jerawat','Kemerahan','Kusam','Tidak ada']],['Berapa langkah yang sanggup Anda lakukan tiap hari?','langkah',['2 langkah','3 langkah','5 langkah']]];
+const mulai=[2,2,2];
+$('#quiz').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend><div class="opt">${q[2].map((o,j)=>`<label><input type="radio" name="${q[1]}" value="${j}" ${j===mulai[i]?'checked':''}><span>${o}</span></label>`).join('')}</div></fieldset>`).join('');
+$('#shelf').innerHTML=B.map((b,i)=>`<button type="button" data-lihat="${i}">${botol(...b.g)}<span>${b.n}</span></button>`).join('');
+$('#tabs').innerHTML=B.map((b,i)=>`<button type="button" data-isi="${i}">${b.n}</button>`).join('');
+{let d='';for(let i=0;i<46;i++){const x=(i*397)%1440,y=(i*241)%700,r=4+(i*7)%17;d+=`<g transform="translate(${x} ${y})"><ellipse rx="${r}" ry="${r*1.12}" fill="#fff" opacity=".34"/><ellipse cx="${r*.2}" cy="${r*.3}" rx="${r*.7}" ry="${r*.72}" fill="#8fd3ca" opacity=".55"/><circle cx="${-r*.35}" cy="${-r*.45}" r="${r*.2}" fill="#fff"/></g>`}$('#dew').innerHTML=d}
+let R=[],isi={};
+function hitung(){const f=$('#quiz'),k=+f.kulit.value,g=+f.ganggu.value,l=+f.langkah.value;const lembap=k===0?6:k===1&&g===1?6:5,serum=[2,3,4,-1][g];R=[0,7];if(l>0)R.push(lembap);if(l>1){R.push(1);R.push(serum<0?3:serum)}R.sort((a,b)=>a-b);
+ document.querySelectorAll('#shelf button').forEach((b,i)=>b.classList.toggle('on',R.includes(i)));
+ $('#rj').textContent=`${R.length} botol untuk Anda, ${8-R.length} yang tidak perlu`;
+ const daftar=w=>R.filter(i=>B[i].w.includes(w)).map(i=>`<li>${botol(...B[i].g)}<div><b>${B[i].n}</b><p>${B[i].m}</p></div></li>`).join('');
+ const susul=l<2&&g<3?`<p style="padding-top:16px">Nanti kalau sudah terbiasa, tambahkan ${B[serum].n}.</p>`:'';
+ $('#rut').innerHTML=`<div class="day"><h3>Pagi</h3><ol>${daftar('p')}</ol></div><div class="day n"><h3>Malam</h3><ol>${daftar('m')}</ol>${susul}</div>`;
+ const h=R.reduce((a,i)=>a+B[i].h,0);$('#harga').innerHTML=`${rp(h-Math.round(h*.1/1000)*1000)}<s>${rp(h)}</s>`}
+$('#quiz').onchange=hitung;hitung();
+function buka(i){const b=B[i];document.querySelectorAll('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));$('#bot').innerHTML=`${botol(...b.g)}<h3>${b.n}</h3><p>${b.m}</p><button type="button" class="btn" data-beli="${i}">Beli, ${rp(b.h)}</button>`;$('#bahan').innerHTML=b.b.map(x=>`<li><b>${x[0]}</b><p>${x[1]}</p><span>${x[2]}</span></li>`).join('');$('#warn').textContent=b.p}
+buka(4);
+const jumlah=()=>Object.values(isi).reduce((a,b)=>a+b,0),paket=()=>R.every(i=>isi[i]),total=()=>{const h=Object.entries(isi).reduce((a,[i,q])=>a+q*B[i].h,0);return paket()?h-Math.round(R.reduce((a,i)=>a+B[i].h,0)*.1/1000)*1000:h};
+function segar(){const n=jumlah();$('#cart').hidden=!n;$('#cart').textContent=`Keranjang: ${n} botol, ${rp(total())}`}
+function keranjang(){$('#k').innerHTML=`<div class="in"><h2 style="font-size:40px">Keranjang</h2><ul>${Object.entries(isi).map(([i,q])=>`<li><b>${B[i].n}</b><span>${q} × ${rp(B[i].h)}</span><button type="button" data-buang="${i}" aria-label="Kurangi ${B[i].n}">−</button></li>`).join('')}</ul>${paket()?'<p>Rutinitas lengkap, potongan 10% sudah dihitung.</p>':''}<p class="tot"><span>Total</span><span>${rp(total())}</span></p><form><label>Nama<input name="nama" required autocomplete="name"></label><label>Alamat kirim<textarea name="alamat" rows="2" required autocomplete="street-address"></textarea></label><label>Pembayaran<select name="bayar"><option>QRIS</option><option>Transfer bank</option></select></label><button class="btn">Pesan sekarang</button></form><button type="button" class="link" data-tutup>Lanjut melihat-lihat</button></div>`;if(!$('#k').open)$('#k').showModal();
+ $('#k form').onsubmit=e=>{e.preventDefault();const f=e.target;$('#k').close();contoh(`Pesanan ${f.nama.value}\n${Object.entries(isi).map(([i,q])=>`${q} × ${B[i].n}`).join('\n')}\nKirim ke: ${f.alamat.value}\nBayar: ${f.bayar.value}\nTotal: ${rp(total())}`)}}
+$('#paket').onclick=()=>{R.forEach(i=>isi[i]=isi[i]||1);segar();keranjang()};$('#cart').onclick=keranjang;
+document.addEventListener('click',e=>{if(e.target===$('#k'))return $('#k').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.lihat){buka(+d.lihat);$('#isi').scrollIntoView()}else if(d.isi)buka(+d.isi);else if(d.beli){isi[d.beli]=(isi[d.beli]||0)+1;segar();keranjang()}else if(d.buang){--isi[d.buang]||delete isi[d.buang];segar();jumlah()?keranjang():$('#k').close()}else if('tutup'in d)$('#k').close()});
+</script>
+<script src="/sites/contoh.js" data-layanan="/secure-online-shops"></script>
+</body>
+</html>

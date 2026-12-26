@@ -68,6 +68,11 @@ const startingPrice = {
   question: 'Is the starting price the final price?',
   answer: 'It is where the plan begins. We read what you need, then send one fixed quote before any work starts. You decide after that.'
 };
+const noDomain = {
+  question: 'I don’t have a domain yet. Can you still build it?',
+  answer: 'Yes. Your site can start at vanaila.com/w/your-business, free for the first year. When you have a domain, we move the site and the old address sends people to the new one.'
+};
+
 const extras = {
   question: 'What if I need something that is not on the list?',
   answer: 'Tell us in the first message. We quote extra features separately, so you can keep them or drop them.'
@@ -129,7 +134,8 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         question: 'Can I start with one page and grow later?',
         answer: 'Yes. Start with a landing page. When you need more pages, we quote the next step.'
       },
-      { question: 'Who owns it when it is done?', answer: 'You do, including the code.' }
+      { question: 'Who owns it when it is done?', answer: 'You do, including the code.' },
+      noDomain
     ]
   },
   'service-secure-online-shops': {
@@ -210,6 +216,7 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         question: 'Does the chatbot cost extra each month?',
         answer: 'Yes. The AI provider charges for what you use, straight to your own account. We set a monthly limit with you first.'
       },
+      noDomain,
       extras
     ]
   },

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawindra Lestari: kelapa sawit dari kebun sampai pelabuhan</title>
+<meta name="description" content="Perusahaan kelapa sawit di Riau. Ikuti perjalanan buah dari kebun ke pelabuhan, lihat spesifikasi produk, lowongan, dan saluran pengaduan warga.">
+<meta name="theme-color" content="#D5E5E1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230C443F'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23F0A92E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--x:clamp(20px,5vw,88px);--deep:#0C443F;--ink:#12241F;--mist:#D5E5E1;--oil:#F0A92E;--fruit:#C8431A;--line:#bfd0cb;--mute:#4a5f59}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.6 "Schibsted Grotesk",Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(38px,4.9vw,80px);max-width:14em}h2{font-size:clamp(31px,3.6vw,56px)}h3{font-size:clamp(21px,1.7vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--fruit);outline-offset:3px}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--deep);color:#fff;font-weight:600;padding:15px 26px;line-height:1.25;text-decoration:none}.btn:hover{background:#0a322f}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:18px var(--x);background:var(--mist)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:21px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}.logo svg{width:38px;height:38px}
+nav{display:flex;gap:28px}nav a{text-decoration:none;font-weight:500;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lang{display:flex;border:1px solid var(--deep);border-radius:99px;overflow:hidden}.lang button{border:0;background:none;padding:7px 14px;font-weight:600;font-size:16px}.lang button[aria-pressed=true]{background:var(--deep);color:#fff}.lang button:focus-visible{outline-offset:-4px}
+/* perjalanan buah */
+.top{background:var(--mist);padding-top:clamp(20px,3vw,48px);overflow:hidden}
+.top>h1,.top>p{margin-left:var(--x);margin-right:var(--x)}.top>p{font-size:clamp(19px,1.5vw,23px);max-width:34em;margin-top:18px;line-height:1.5}
+.view{height:clamp(300px,36vw,560px);position:relative;overflow:hidden;margin-top:clamp(8px,1.4vw,22px)}
+.view svg{position:absolute;left:0;bottom:0;height:100%;width:auto;display:block;transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
+.stops{background:var(--deep);color:#fff;padding:0 var(--x) clamp(30px,3.6vw,56px)}
+.stops ol{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #3d6f69}
+.stops ol button{width:100%;background:none;border:0;border-top:5px solid transparent;color:#fff;padding:20px 12px 20px 0;text-align:left;font-weight:600;font-size:clamp(18px,1.4vw,21px)}
+.stops ol button:hover{border-color:#5d8f88}.stops ol button[aria-pressed=true]{border-color:var(--oil);color:var(--oil)}.stops :focus-visible{outline-color:var(--oil);outline-offset:-3px}
+.tell{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(32px,6vw,110px);padding-top:clamp(24px,2.6vw,40px);min-height:150px}
+.tell p{font-size:clamp(20px,1.75vw,28px);line-height:1.42;letter-spacing:-.012em}.tell dl{display:grid;gap:4px;align-content:start}.tell dt{color:#a9cbc5}.tell dd{font-weight:600;font-size:20px}
+/* tiga pintu */
+section{padding:clamp(64px,7.4vw,124px) var(--x)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(26px,3vw,46px);gap:0}
+.doors button{border:0;background:#edf3f1;padding:clamp(18px,2vw,32px);text-align:left;border-radius:22px 22px 0 0;font-size:clamp(20px,1.8vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.doors button:hover{background:#e0ebe8}.doors button[aria-selected=true]{background:var(--mist)}
+.doors small{display:block;font-size:17px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:6px;line-height:1.4}
+.room{background:var(--mist);padding:clamp(24px,3.8vw,64px);border-radius:0 0 22px 22px}
+.room[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px clamp(32px,5vw,88px);align-items:start}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:15px 14px 15px 0;border-bottom:1px solid #a9c1bb;vertical-align:top}th{font-weight:600}
+form,.card{background:#fff;border-radius:18px;padding:clamp(20px,2.2vw,34px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600}input,select,textarea{width:100%;border:1px solid #7f9790;border-radius:10px;background:#fff;padding:13px 14px;font-weight:400}textarea{min-height:104px;resize:vertical}
+form .btn{justify-self:start}
+.jobs li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:18px 0;border-bottom:1px solid #a9c1bb}.jobs li>span{color:var(--mute)}
+.link{background:none;border:0;padding:8px 0;font-weight:600;color:var(--fruit);text-decoration:underline;text-underline-offset:5px;text-align:left}.link:hover{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}.chips button{border:1px solid var(--deep);border-radius:99px;background:none;padding:8px 18px;font-weight:500}.chips button[aria-pressed=true]{background:var(--deep);color:#fff}
+.steps{display:grid;gap:0;margin-top:6px}.steps li{position:relative;padding:0 0 20px 34px}.steps li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;border:2px solid var(--deep);background:#fff}.steps li.ok::before{background:var(--deep)}.steps li:not(:last-child)::after{content:"";position:absolute;left:8px;top:25px;bottom:-3px;width:2px;background:var(--deep)}.steps span{display:block;color:var(--mute)}
+/* laporan */
+.docs{background:var(--oil)}
+.docs .two{align-items:start}.docs li{border-top:1px solid var(--ink)}.docs li:last-child{border-bottom:1px solid var(--ink)}
+.docs li button{width:100%;display:flex;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 0;text-align:left;font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25}.docs li button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.docs li span{font-size:18px;font-weight:400;letter-spacing:0;white-space:nowrap}
+footer{background:var(--ink);color:#fff;padding:clamp(44px,5vw,80px) var(--x);display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px 48px}footer strong{display:block;font-weight:600;margin-bottom:6px}footer p{color:#bcd0ca}footer .big{color:#fff;font-size:clamp(24px,2.4vw,38px);line-height:1.2;letter-spacing:-.03em;max-width:15em}
+@media(max-width:900px){.two,.tell{grid-template-columns:minmax(0,1fr)}.doors{grid-template-columns:1fr}.doors button{border-radius:0;border-bottom:1px solid #c5d6d1}.doors button:first-child{border-radius:18px 18px 0 0}.doors button[aria-selected=true]{background:var(--deep);color:#fff}.doors button[aria-selected=true] small{color:#c3dad5}
+.stops ol{display:flex;overflow-x:auto;gap:22px;margin:0 calc(var(--x)*-1);padding:0 var(--x)}.stops ol button{white-space:nowrap;padding-right:0}footer{grid-template-columns:1fr}.view{height:300px}}
+@media(max-width:620px){nav{order:3;width:100%;justify-content:space-between}.jobs li{grid-template-columns:1fr}.docs li button{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#atas"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0C443F"/><g fill="#D5E5E1"><path d="M20 23C16 13 9 13 5 17c6-1 10 1 15 6z"/><path d="M20 23c4-10 11-10 15-6-6-1-10 1-15 6z"/><path d="M20 23c-6-8-4-14 0-17 4 3 6 9 0 17z"/></g><circle cx="20" cy="26" r="5" fill="#F0A92E"/></svg>Sawindra Lestari</a>
+  <nav aria-label="Menu"><a href="#pintu" data-t="n1"></a><a href="#laporan" data-t="n2"></a><a href="#kantor" data-t="n3"></a></nav>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="id" lang="id">ID</button><button type="button" data-l="en" lang="en">EN</button></div>
+</header>
+<main id="atas">
+<div class="top">
+  <h1 data-t="h1"></h1><p data-t="lead"></p>
+  <div class="view" id="view" aria-hidden="true"></div>
+  <div class="stops"><ol id="stops"></ol><div class="tell" aria-live="polite"><p id="tell"></p><dl id="fact"></dl></div></div>
+</div>
+<section id="pintu">
+  <h2 data-t="h2"></h2>
+  <div class="doors" role="tablist" id="doors"></div>
+  <div class="room" role="tabpanel" id="r0"></div><div class="room" role="tabpanel" id="r1" hidden></div><div class="room" role="tabpanel" id="r2" hidden></div>
+</section>
+<section class="docs" id="laporan"><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><h2 data-t="h3"></h2><ul id="docs"></ul></div></section>
+</main>
+<footer id="kantor"><p class="big" data-t="foot"></p><div><strong data-t="f1"></strong><p>Pekanbaru, Riau</p></div><div><strong data-t="f2"></strong><p>Riau</p></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),D=document.documentElement;
+/* Panorama 3000 x 560: kebun, panen, pabrik, tangki, pelabuhan */
+const daun=(a,l,c)=>`<path transform="rotate(${a})" fill="${c}" d="M0 0Q${l*.45}${-l*.34} ${l} ${l*.2}Q${l*.5}${-l*.1} 0 0z"/>`;
+const sawit=(x,y,s,c1,c2,b)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0q3-60-1-104h20q-3 50 1 104z" fill="${b||'#4b3a2c'}"/><g transform="translate(0 -106)">${[-14,-46,-82].map(a=>daun(a,104,c1)).join('')}<g transform="scale(-1 1)">${[-14,-46,-82].map(a=>daun(a,104,c1)).join('')}</g>${[8,-28,-64].map(a=>daun(a,92,c2)).join('')}<g transform="scale(-1 1)">${[8,-28,-64].map(a=>daun(a,92,c2)).join('')}</g><circle cx="-9" cy="8" r="10" fill="#C8431A"/><circle cx="9" cy="9" r="10" fill="#D9591F"/><circle cx="0" cy="14" r="8" fill="#F0A92E"/></g></g>`;
+let kebun='';for(let i=0;i<19;i++)kebun+=sawit(-20+i*78+(i%2)*14,392-(i%3)*6,.62,'#5f9484','#6ea594','#6f7f74');
+for(let i=0;i<13;i++)kebun+=sawit(20+i*104+(i%3)*12,452,.98,'#2c7263','#3f8a78');
+for(const x of [70,250,415,610])kebun+=sawit(x,530,1.6,'#0f5148','#1b685c');
+const tangki=(x,w,h)=>`<g transform="translate(${x} 466)"><path d="M0 0v${-h}q${w/2}-26 ${w} 0V0z" fill="#f4f7f5"/><path d="M${w*.62} 0v${-h-9}q${w*.2} 2 ${w*.38} 9V0z" fill="#dbe5e1"/><path d="M0 ${-h*.36}h${w}v12H0z" fill="#F0A92E"/><path d="M${w*.2} 0v${-h}M${w*.2+14} 0v${-h}" stroke="#9fb5ae" stroke-width="3"/></g>`;
+$('#view').innerHTML=`<svg viewBox="0 0 3000 560"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D5E5E1"/><stop offset="1" stop-color="#f7e6c4"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h3000v560H0z"/><circle cx="1010" cy="190" r="66" fill="#fff3d2"/>
+<path fill="#b9d3cc" d="M0 300q260-120 560-30t620-20 600 20 560-30 660 40v300H0z"/><path fill="#97bdb3" d="M0 352q340-80 700-12t700-6 640 10 960-20v260H0z"/>
+<path fill="#7fae9f" d="M0 396h2380v170H0z"/>${kebun}
+<path fill="#1b685c" d="M0 520h700q200 0 330-34h1380v80H0z"/>
+<path fill="#c9a26a" d="M690 560q180-74 420-84h1290v26H1130q-210 6-330 58z"/>
+<!-- truk TBS --><g transform="translate(1010 404)"><path d="M0 16h150v56H0z" fill="#e8eeec"/><path d="M2 18q20-28 40-10 18-24 36-4 20-22 36 0 18-10 32 14z" fill="#C8431A"/><g fill="#F0A92E"><circle cx="30" cy="8" r="6"/><circle cx="70" cy="6" r="6"/><circle cx="112" cy="9" r="6"/></g><path d="M156 24h38l22 26v22h-60z" fill="#0C443F"/><path d="M166 32h24l13 17h-37z" fill="#D5E5E1"/><g fill="#12241F"><circle cx="34" cy="76" r="17"/><circle cx="74" cy="76" r="17"/><circle cx="186" cy="76" r="17"/></g><g fill="#D5E5E1"><circle cx="34" cy="76" r="6"/><circle cx="74" cy="76" r="6"/><circle cx="186" cy="76" r="6"/></g></g>
+<!-- pabrik --><g transform="translate(1390 466)"><path d="M300 0V-280h34V0zM352 0V-240h26V0z" fill="#c4d2cd"/><path d="M300-280h34v26h-34zM352-240h26v22h-26z" fill="#C8431A"/><g fill="#fff" opacity=".85"><circle cx="322" cy="-312" r="22"/><circle cx="350" cy="-334" r="30"/><circle cx="392" cy="-352" r="38"/></g><path d="M0 0v-150l70-44v44l70-44v44l70-44v44l70-44V0z" fill="#0C443F"/><path d="M280 0v-126h230V0z" fill="#14594f"/><g fill="#F0A92E"><path d="M24-104h40v32H24zM94-104h40v32H94zM164-104h40v32h-40zM304-96h36v26h-36zM358-96h36v26h-36zM412-96h36v26h-36z"/></g><path d="M110 0v-54h64V0z" fill="#12241F"/><path d="M-120-14L0-92" stroke="#c4d2cd" stroke-width="14"/></g>
+${tangki(1980,120,150)}${tangki(2116,120,150)}${tangki(2252,92,104)}<path d="M1880 440h470" stroke="#9fb5ae" stroke-width="9"/>
+<!-- laut dan kapal --><path fill="#2f7f86" d="M2380 486h620v80h-620z"/><path fill="#c4d2cd" d="M2360 466h180v24h-180z"/><path fill="#8ea39c" d="M2390 488h14v72h-14zM2450 488h14v72h-14zM2510 488h14v72h-14z"/>
+<g transform="translate(2560 408)"><path d="M0 40h390l-34 72H34z" fill="#C8431A"/><path d="M0 40h390l-9 18H9z" fill="#12241F"/><path d="M290-26h74v66h-74z" fill="#fff"/><path d="M302-12h52v14h-52z" fill="#0C443F"/><path d="M318-60h26v34h-26z" fill="#F0A92E"/><path d="M30 26h240v14H30z" fill="#e8eeec"/><path d="M70 26v-18M130 26v-18M190 26v-18" stroke="#e8eeec" stroke-width="8"/></g>
+<path d="M2540 450q60-60 90-30" stroke="#12241F" stroke-width="6" fill="none"/><path fill="#5ea3a8" d="M2420 524h90v5h-90zM2640 540h130v5h-130zM2860 526h90v5h-90z"/></svg>`;
+const pusat=[330,1110,1650,2160,2740];
+const K={
+id:{n1:'Untuk Anda',n2:'Laporan',n3:'Kantor',h1:'Dari kebun sampai pelabuhan, semuanya terlihat.',lead:'Kami menanam dan mengolah kelapa sawit di Riau. Ikuti perjalanan buahnya, dan lihat siapa yang bertanggung jawab di tiap tahap.',
+ h2:'Anda datang sebagai siapa?',h3:'Dokumen yang boleh dibaca siapa saja',foot:'Kebun yang baik terbuka untuk ditanya.',f1:'Kantor pusat',f2:'Kebun dan pabrik',
+ stops:[['Kebun','Tiga kebun ditanam di lahan yang batasnya bisa dilihat di peta. Lahan baru dibuka tanpa membakar.','Penanggung jawab','Manajer kebun'],['Panen','Pemanen memilih tandan yang sudah matang, lalu truk membawanya ke pabrik pada hari yang sama.','Target sampai pabrik','Kurang dari 24 jam'],['Pabrik','Buah direbus, dipisahkan, dan diperas. Cangkang dan seratnya menjadi bahan bakar ketel.','Air limbah','Diolah sebelum dilepas'],['Tangki','Minyak disimpan di tangki terpisah menurut mutunya. Contoh dari tiap tangki diuji sebelum dikirim.','Hasil uji','Ikut dalam tiap pengiriman'],['Pelabuhan','Kapal memuat minyak dari dermaga. Pembeli menerima asal kebun, tanggal olah, dan hasil uji dalam satu dokumen.','Muatan terkecil','500 ton']],
+ doors:[['Pembeli','Produk, spesifikasi, penawaran'],['Pencari kerja','Lowongan yang masih dibuka'],['Warga sekitar','Pengaduan dan tindak lanjutnya']],
+ prod:'Produk kami',cols:['Produk','Asam lemak bebas','Kadar air dan kotoran'],rows:[['Minyak sawit mentah (CPO)','maks. 5%','maks. 0,5%'],['Inti sawit','maks. 5%','maks. 13%'],['Cangkang sawit','—','maks. 20%']],offer:'Minta penawaran',p1:'Produk',p2:'Jumlah (ton)',p3:'Pelabuhan tujuan',send:'Kirim permintaan',ask:(a,b,c)=>`Permintaan penawaran: ${a}, ${b} ton, tujuan ${c}.`,
+ job:'Lowongan',all:'Semua lokasi',jobs:[['Asisten kebun','Kebun Utara'],['Operator ketel uap','Pabrik'],['Analis laboratorium','Pabrik'],['Staf hubungan masyarakat','Pekanbaru'],['Perawat klinik','Kebun Selatan']],apply:'Lamar',applied:j=>`Lamaran untuk posisi ${j}.`,jobNote:'Kami tidak memungut biaya apa pun dari pelamar.',
+ com:'Sampaikan pengaduan',c1:'Tentang apa?',c1o:['Air atau sungai','Asap atau debu','Jalan dan truk','Batas lahan','Lainnya'],c2:'Desa atau lokasi',c3:'Ceritakan yang terjadi',cs:'Kirim pengaduan',cm:(a,b,c)=>`Pengaduan: ${a}\nLokasi: ${b}\n${c}`,track:'Contoh tindak lanjut',tl:[['Diterima','Nomor PG-0142 dikirim lewat SMS',1],['Diperiksa di lokasi','Petugas datang bersama ketua RT',1],['Diperbaiki','Truk memakai jalan kebun setelah pukul 18.00',1],['Ditutup oleh pelapor','Menunggu konfirmasi warga',0]],
+ docs:[['Laporan tahunan','PDF'],['Kebijakan tanpa bakar','PDF'],['Peta batas kebun','PDF'],['Hasil uji air sungai','Tiap 3 bulan']],doc:d=>`Permintaan dokumen: ${d}.`},
+en:{n1:'For you',n2:'Reports',n3:'Offices',h1:'From estate to port, in plain sight.',lead:'We grow and process palm oil in Riau. Follow the fruit on its way, and see who answers for each stage.',
+ h2:'What brings you here?',h3:'Documents anyone may read',foot:'A good estate is open to questions.',f1:'Head office',f2:'Estates and mill',
+ stops:[['Estate','Three estates, planted on land whose boundaries are on the map. New land is cleared without fire.','Who answers','Estate manager'],['Harvest','Harvesters pick the ripe bunches, and trucks take them to the mill the same day.','Target to reach the mill','Under 24 hours'],['Mill','The fruit is steamed, separated and pressed. Shells and fibre fuel the boiler.','Waste water','Treated before release'],['Tanks','Oil is stored in separate tanks by grade. A sample from each tank is tested before shipping.','Test results','Included in every shipment'],['Port','Ships load from the jetty. Buyers get the estate, processing date and test results in one document.','Smallest shipment','500 tonnes']],
+ doors:[['Buyers','Products, specifications, quotes'],['Job seekers','Positions open now'],['Neighbours','Complaints and what we did']],
+ prod:'Our products',cols:['Product','Free fatty acid','Moisture and dirt'],rows:[['Crude palm oil (CPO)','max. 5%','max. 0.5%'],['Palm kernel','max. 5%','max. 13%'],['Palm kernel shell','—','max. 20%']],offer:'Ask for a quote',p1:'Product',p2:'Amount (tonnes)',p3:'Destination port',send:'Send request',ask:(a,b,c)=>`Quote request: ${a}, ${b} tonnes, to ${c}.`,
+ job:'Open positions',all:'All locations',jobs:[['Estate assistant','North Estate'],['Boiler operator','Mill'],['Laboratory analyst','Mill'],['Community relations officer','Pekanbaru'],['Clinic nurse','South Estate']],apply:'Apply',applied:j=>`Application for: ${j}.`,jobNote:'We never charge applicants a fee.',
+ com:'Make a complaint',c1:'What is it about?',c1o:['Water or river','Smoke or dust','Roads and trucks','Land boundary','Something else'],c2:'Village or location',c3:'Tell us what happened',cs:'Send complaint',cm:(a,b,c)=>`Complaint: ${a}\nLocation: ${b}\n${c}`,track:'How one was handled (example)',tl:[['Received','Number PG-0142 sent by SMS',1],['Checked on site','Our officer came with the neighbourhood head',1],['Fixed','Trucks use the estate road after 6 pm',1],['Closed by the person who reported it','Waiting for their confirmation',0]],
+ docs:[['Annual report','PDF'],['No-burning policy','PDF'],['Estate boundary map','PDF'],['River water tests','Every 3 months']],doc:d=>`Document request: ${d}.`}};
+let L='id',stop=0,door=0,loc='';
+const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+function geser(){const v=$('#view'),g=v.firstElementChild,s=v.clientHeight/560,x=Math.max(0,Math.min(3000*s-v.clientWidth,pusat[stop]*s-v.clientWidth/2));g.style.transform=`translateX(${-x}px)`}
+function pilihStop(i){stop=i;const s=K[L].stops[i];document.querySelectorAll('#stops button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#tell').textContent=s[1];$('#fact').innerHTML=`<dt>${s[2]}</dt><dd>${s[3]}</dd>`;geser()}
+function pilihPintu(i){door=i;document.querySelectorAll('#doors button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));[0,1,2].forEach(j=>$('#r'+j).hidden=j!==i)}
+function lowongan(){const k=K[L];$('#jobs').innerHTML=k.jobs.filter(j=>!loc||j[1]===loc).map(j=>`<li><h3>${j[0]}</h3><span>${j[1]}</span><button type="button" class="link" data-j="${j[0]}" aria-label="${k.apply}: ${j[0]}">${k.apply}</button></li>`).join('');document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===loc))}
+function tulis(){const k=K[L];D.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=k[e.dataset.t]);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('#stops').innerHTML=k.stops.map((s,i)=>`<li><button type="button" data-i="${i}">${s[0]}</button></li>`).join('');
+ $('#doors').innerHTML=k.doors.map((d,i)=>`<button type="button" role="tab" aria-controls="r${i}" data-i="${i}">${d[0]}<small>${d[1]}</small></button>`).join('');
+ $('#r0').innerHTML=`<div class="two"><div><h3>${k.prod}</h3><table><thead><tr>${k.cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div><form data-f="0"><h3>${k.offer}</h3><label>${k.p1}<select>${opt(k.rows.map(r=>r[0]))}</select></label><label>${k.p2}<input type="number" min="500" step="100" value="500" required></label><label>${k.p3}<input required placeholder="Dumai"></label><button class="btn">${k.send}</button></form></div>`;
+ loc='';$('#r1').innerHTML=`<h3>${k.job}</h3><div class="chips"><button type="button" data-k="">${k.all}</button>${[...new Set(k.jobs.map(j=>j[1]))].map(x=>`<button type="button" data-k="${x}">${x}</button>`).join('')}</div><ul class="jobs" id="jobs"></ul><p style="margin-top:22px">${k.jobNote}</p>`;
+ $('#r2').innerHTML=`<div class="two"><form data-f="2"><h3>${k.com}</h3><label>${k.c1}<select>${opt(k.c1o)}</select></label><label>${k.c2}<input required></label><label>${k.c3}<textarea required></textarea></label><button class="btn">${k.cs}</button></form><div><h3 style="margin-bottom:20px">${k.track}</h3><ol class="steps">${k.tl.map(t=>`<li class="${t[2]?'ok':''}"><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ol></div></div>`;
+ $('#docs').innerHTML=k.docs.map(d=>`<li><button type="button" data-d="${d[0]}">${d[0]}<span>${d[1]}</span></button></li>`).join('');lowongan();pilihStop(stop);pilihPintu(door)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=K[L];if(b.dataset.l){L=b.dataset.l;tulis()}else if(b.closest('#stops'))pilihStop(+b.dataset.i);else if(b.closest('#doors'))pilihPintu(+b.dataset.i);else if(b.closest('.chips')){loc=b.dataset.k;lowongan()}else if(b.dataset.j)contoh(k.applied(b.dataset.j));else if(b.dataset.d)contoh(k.doc(b.dataset.d))});
+document.addEventListener('submit',e=>{if(!e.target.dataset.f)return;e.preventDefault();const v=[...e.target.querySelectorAll('select,input,textarea')].map(x=>x.value);contoh(e.target.dataset.f==='0'?K[L].ask(...v):K[L].cm(...v))});
+addEventListener('resize',geser);tulis();
+</script>
+<script src="/sites/contoh.js" data-layanan="/website-development"></script>
+</body>
+</html>
