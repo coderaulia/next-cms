@@ -12,7 +12,7 @@ import { nowIso } from '@/features/cms/storeShared';
 import { env } from '@/services/env';
 import { deleteUploadedMedia, saveUploadedMedia } from '@/services/mediaStorage';
 
-import { isKey, newKey } from './keys';
+import { isKey, newKey, newPhotoName } from './keys';
 import {
   picturesOf,
   timeZones,
@@ -284,8 +284,8 @@ export async function addPhoto(invitation: Invitation, file: File): Promise<stri
   }
   const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type] ?? 'jpg';
   // The name of the file says nothing: guests see this address.
-  const stored = await saveUploadedMedia(file, { storageKey: `media/invitations/${newKey()}.${extension}` });
-  // Files kept on this server get an address without the domain, which also works while testing.
+  const stored = await saveUploadedMedia(file, { storageKey: `media/invitations/${newPhotoName()}.${extension}`, shownBySite: true });
+  // Files this website shows itself get an address without the domain, which also works while testing.
   const site = env.siteUrl.replace(/\/+$/, '');
   const url = stored.url.startsWith(`${site}/`) ? stored.url.slice(site.length) : stored.url;
   await getDb().insert(photos).values({

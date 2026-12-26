@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, normalize, relative, resolve } from 'node:path';
 
-import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { createClient } from '@supabase/supabase-js';
 
 import { env } from '@/services/env';
@@ -17,6 +17,8 @@ type StoredMedia = {
 type SaveUploadedMediaOptions = {
   storageKey?: string | null;
   upsert?: boolean;
+  /** The website has a route that shows this file, so an R2 bucket without a public address will do. */
+  shownBySite?: boolean;
 };
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
@@ -117,10 +119,13 @@ function isSupabaseStorageEnabled() {
   return Boolean(env.supabaseUrl && env.supabaseServiceRoleKey && env.supabaseStorageBucket);
 }
 
-function isR2Enabled() {
-  return Boolean(
-    env.r2AccountId && env.r2AccessKeyId && env.r2SecretAccessKey && env.r2Bucket && env.r2PublicUrl
-  );
+function hasR2Bucket() {
+  return Boolean(env.r2AccountId && env.r2AccessKeyId && env.r2SecretAccessKey && env.r2Bucket);
+}
+
+/** Without a public address the bucket is private, and only holds files that the website shows itself. */
+function isR2Enabled(shownBySite = false) {
+  return hasR2Bucket() && (shownBySite || Boolean(env.r2PublicUrl));
 }
 
 function getSupabaseStorageClient() {
@@ -141,7 +146,7 @@ function getSupabaseStorageClient() {
 }
 
 function getR2Client() {
-  if (!isR2Enabled()) {
+  if (!hasR2Bucket()) {
     throw new Error('R2 storage is not configured.');
   }
 
@@ -187,7 +192,7 @@ export async function saveUploadedMedia(file: File, options: SaveUploadedMediaOp
   }
 
   // R2 takes priority, then Supabase, then local
-  if (isR2Enabled()) {
+  if (isR2Enabled(options.shownBySite)) {
     const client = getR2Client();
     await client.send(
       new PutObjectCommand({
@@ -202,7 +207,7 @@ export async function saveUploadedMedia(file: File, options: SaveUploadedMediaOp
     return {
       storageProvider: 'r2',
       storageKey,
-      url: `${env.r2PublicUrl.replace(/\/+$/, '')}/${storageKey}`,
+      url: `${(env.r2PublicUrl || env.siteUrl).replace(/\/+$/, '')}/${storageKey}`,
       sizeBytes: buffer.length
     } as StoredMedia;
   }
@@ -248,13 +253,27 @@ export async function saveUploadedMedia(file: File, options: SaveUploadedMediaOp
   } as StoredMedia;
 }
 
+/** A file from the R2 bucket, or null when it is not there. */
+export async function readStoredMedia(storageKey: string): Promise<ReadableStream | null> {
+  if (!hasR2Bucket()) return null;
+  try {
+    const { Body } = await getR2Client().send(
+      new GetObjectCommand({ Bucket: env.r2Bucket, Key: normalizeStorageKey(storageKey) })
+    );
+    return Body ? Body.transformToWebStream() : null;
+  } catch (error) {
+    if (error instanceof Error && error.name === 'NoSuchKey') return null;
+    throw error;
+  }
+}
+
 export async function deleteUploadedMedia(storageKey: string, storageProvider: string) {
   if (!storageKey) return;
 
   const normalized = normalizeStorageKey(storageKey);
 
   if (storageProvider === 'r2') {
-    if (!isR2Enabled()) return;
+    if (!hasR2Bucket()) return;
     const client = getR2Client();
     try {
       await client.send(new DeleteObjectCommand({ Bucket: env.r2Bucket, Key: normalized }));

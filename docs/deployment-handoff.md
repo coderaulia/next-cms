@@ -36,6 +36,8 @@ Cloudflare R2 media storage (option B — takes priority over Supabase if all fi
 - `R2_BUCKET`
 - `R2_PUBLIC_URL` — custom domain or `https://pub-xxx.r2.dev` URL for the bucket
 
+Only wedding invitation photos in R2 (the rest stays in Supabase): set the first four and leave `R2_PUBLIC_URL` empty. The bucket stays private; the website shows the photos at `/media/invitations/<file>`.
+
 Storage quota (applies to all providers):
 - `CMS_STORAGE_QUOTA_MB` — total media storage cap in MB, default `1000` (1 GB). Set to `900` for Supabase free tier safety margin, `10000` for R2 free tier.
 

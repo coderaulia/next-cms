@@ -77,6 +77,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
             <p>We do not sell personal data. These companies handle some of it for us, only to provide their service:</p>
             <ul>
               <li><strong>Supabase:</strong> our database and the storage of pictures</li>
+              <li><strong>Cloudflare:</strong> the storage of photos in wedding invitations</li>
               <li><strong>Hostinger:</strong> the server the website runs on</li>
               {google ? <li><strong>Google:</strong> Analytics and Ads, only if you allow them, under <a href="https://policies.google.com/technologies/partner-sites">Google&apos;s own terms</a></li> : null}
               <li><strong>Services that alert our team</strong> to a new message, if we use one</li>
@@ -249,6 +250,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
             <p>Kami tidak menjual data pribadi. Perusahaan berikut menangani sebagian data untuk kami, hanya untuk menyediakan layanannya:</p>
             <ul>
               <li><strong>Supabase:</strong> database kami dan penyimpanan gambar</li>
+              <li><strong>Cloudflare:</strong> penyimpanan foto undangan pernikahan</li>
               <li><strong>Hostinger:</strong> server tempat website berjalan</li>
               {google ? <li><strong>Google:</strong> Analytics dan Ads, hanya jika Anda mengizinkan, menurut <a href="https://policies.google.com/technologies/partner-sites?hl=id">ketentuan Google sendiri</a></li> : null}
               <li><strong>Layanan pemberi tahu tim kami</strong> saat ada pesan baru, jika kami memakainya</li>

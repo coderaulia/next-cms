@@ -7,3 +7,8 @@ import { randomBytes } from 'node:crypto';
 export const newKey = () => randomBytes(18).toString('base64url');
 
 export const isKey = (value: string) => /^[A-Za-z0-9_-]{24}$/.test(value);
+
+/** The name of a photo's file. Small letters and digits only: the media storage changes other characters. */
+export const newPhotoName = () => randomBytes(16).toString('hex');
+
+export const isPhotoName = (value: string) => /^[0-9a-f]{32}$/.test(value);

@@ -162,7 +162,7 @@ A central home for every image and file on the site.
 > **Tip:** You don't need to open the media library to add images to a page. Every image field in the page/post/portfolio editor has a built-in upload button and library picker.
 
 **Where files are stored** (first matching provider wins):
-1. **Cloudflare R2** — set all `R2_*` environment variables
+1. **Cloudflare R2** — set all `R2_*` environment variables (without `R2_PUBLIC_URL`, only wedding invitation photos go there)
 2. **Supabase Storage** — set all `SUPABASE_*` environment variables
 3. **Local disk** — fallback only; not suitable for production hosting on containers or serverless
 

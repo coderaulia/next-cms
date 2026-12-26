@@ -179,6 +179,9 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // Photos of invitations are kept in shared caches, which must not hold someone's cookie.
+  if (pathname.startsWith('/media/invitations/')) return response;
+
   const csrfToken = request.cookies.get(CSRF_COOKIE_NAME)?.value;
   if (!csrfToken) {
     response.cookies.set(CSRF_COOKIE_NAME, generateCsrfToken(), {
