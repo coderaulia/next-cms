@@ -12,6 +12,8 @@ export default defineConfig({
     }
   },
   test: {
+    // Its files import "next/server", which only resolves through Vite.
+    server: { deps: { inline: ['next-intl'] } },
     environment: 'jsdom',
     globals: true,
     testTimeout: 15000,

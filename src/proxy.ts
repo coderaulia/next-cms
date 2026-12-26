@@ -1,12 +1,24 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 
 import { clientSiteAt, clientSiteFile, type ClientSite } from '@/config/client-sites';
 import { routing } from '@/i18n/routing';
+import { visitsFromIndonesia } from '@/i18n/visitorCountry';
 import { CSRF_COOKIE_NAME } from '@/services/securityConstants';
 
 const intlMiddleware = createMiddleware(routing);
+
+/**
+ * Picks the language: the address (/id), then the visitor's own choice (cookie), then the country, then the browser.
+ * The country counts as a browser set to Indonesian, so next-intl keeps doing the routing.
+ */
+function localized(request: NextRequest) {
+  if (!visitsFromIndonesia(request.headers)) return intlMiddleware(request);
+  const headers = new Headers(request.headers);
+  headers.set('accept-language', 'id');
+  return intlMiddleware(new NextRequest(request, { headers }));
+}
 
 // Routes that must NOT be locale-routed: admin UI, API, Next internals, and
 // any file with an extension (sitemap.xml, robots.txt, feed.xml, favicon.ico).
@@ -134,7 +146,7 @@ export function proxy(request: NextRequest) {
 
   // Public pages go through next-intl routing; everything else passes through.
   // Security headers + CSRF below are applied to whichever response we return.
-  const response = isPublicPage ? intlMiddleware(request) : NextResponse.next();
+  const response = isPublicPage ? localized(request) : NextResponse.next();
 
   response.headers.set('Content-Security-Policy', csp);
   response.headers.set('x-nonce', nonce);

@@ -76,7 +76,8 @@ export default async function PrivacyPolicyPage() {
               <p>
                 <strong>Technical data</strong> — Our web server receives standard HTTP request
                 data including your IP address, browser type, operating system, and timestamp. This
-                data is used only for security monitoring and is not linked to your identity.
+                data is used only for security monitoring and to show Indonesian first to visitors
+                from Indonesia. It is not linked to your identity.
               </p>
             </>
           )
