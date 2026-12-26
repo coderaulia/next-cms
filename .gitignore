@@ -12,10 +12,14 @@ node_modules/
 .next/
 out/
 
-# env
-.env
-.env.local
-.env.*.local
+# env and keys: only the example file belongs here
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
 
 # logs
 npm-debug.log*
@@ -23,7 +27,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# database copies
+*.dump
+*.sqlite
+*.sqlite3
+
 # misc
+*.tsbuildinfo
 .DS_Store
 coverage/
 dist/
