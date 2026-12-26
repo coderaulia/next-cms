@@ -215,7 +215,6 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
         question: 'Apakah chatbot ada biaya bulanan?',
         answer: 'Ada. Penyedia AI menagih sesuai pemakaian, langsung ke akun Anda. Batas bulanannya kami atur bersama di awal.'
       },
-      noDomain,
       extras
     ],
     sections: {

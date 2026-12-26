@@ -24,7 +24,7 @@ export function siteSlug(name: string) {
     .replace(/^-+|-+$/g, '');
 }
 
-function FreeAddress({ shop }: { shop: boolean }) {
+function FreeAddress() {
   const whatsApp = useWhatsApp();
   const t = useCopy(serviceDetailCopy).concepts;
   const [name, setName] = useState('');
@@ -50,7 +50,7 @@ function FreeAddress({ shop }: { shop: boolean }) {
         </label>
         <output className="b-well cs-address">{address}</output>
         <ul className="cs-points">
-          {[...t.points, ...(shop ? [t.shopPoint] : [])].map((point) => (
+          {t.points.map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
@@ -100,19 +100,20 @@ export function ConceptSites({ pageId, projects }: { pageId: ServiceDetailPageId
   const t = useCopy(serviceDetailCopy).concepts;
   const sites = clientSites.filter((site) => site.concept && site.service === pageId);
   if (sites.length === 0) return null;
-  const tools = pageId === 'service-custom-business-tools';
+  // Only plain websites can live at vanaila.com/w: shops and tools need a server of their own.
+  const hosted = pageId === 'service-website-development';
   return (
-    <section className="b-sec b-stack" data-tone={tools ? 'sky' : 'lilac'} id="concepts">
-      {tools ? (
-        <div className="b-head">
-          <h2 className="b-h2--big">{t.toolsHeading}</h2>
-          <p className="b-lead">{t.toolsLead}</p>
-        </div>
+    <section className="b-sec b-stack" data-tone={hosted ? 'lilac' : 'sky'} id="concepts">
+      {hosted ? (
+        <FreeAddress />
       ) : (
-        <FreeAddress shop={pageId === 'service-secure-online-shops'} />
+        <div className="b-head">
+          <h2 className="b-h2--big">{t.tryHeading}</h2>
+          <p className="b-lead">{t.tryLead}</p>
+        </div>
       )}
       <div className="cs-examples">
-        {tools ? null : <h3 className="b-h3">{t.examples}</h3>}
+        {hosted ? <h3 className="b-h3">{t.examples}</h3> : null}
         <ConceptSiteCards sites={sites} projects={projects} />
         <p className="b-note">{t.note}</p>
       </div>

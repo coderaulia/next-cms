@@ -216,7 +216,6 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
         question: 'Does the chatbot cost extra each month?',
         answer: 'Yes. The AI provider charges for what you use, straight to your own account. We set a monthly limit with you first.'
       },
-      noDomain,
       extras
     ]
   },
