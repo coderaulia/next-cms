@@ -1,6 +1,6 @@
 import { serializeJsonForScript } from '@/services/requestSecurity';
 
-import { esc, invitationAsset } from './renda';
+import { esc, invitationAsset } from './page';
 
 /** The guest book for the people at the door: scan a guest's code, or find the name in the list. */
 export function renderDoor(title: string, door: string) {

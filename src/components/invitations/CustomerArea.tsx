@@ -6,6 +6,7 @@ import { Plus } from 'lucide-react';
 
 import { useWhatsApp } from '@/components/brand';
 import { planOf } from '@/config/invitation-plans';
+import { isInvitationDesign } from '@/config/invitation-designs';
 import { editorCopy } from '@/content/invitationEditor';
 import { invitationsCopy, startKey } from '@/content/invitations';
 import { emptyInvitation, type Invitation, type InvitationCustomer, type InvitationData, type InvitationSummary } from '@/features/invitations/types';
@@ -22,9 +23,10 @@ import './workspace.css';
 /** A new invitation, with the names and date from the public page if they were filled in there. */
 function firstData(): { data: InvitationData; started: boolean } {
   try {
-    const { bride = '', groom = '', date = '' } = JSON.parse(localStorage.getItem(startKey) ?? '{}');
+    const { bride = '', groom = '', date = '', design } = JSON.parse(localStorage.getItem(startKey) ?? '{}');
     const data = validateInvitation({
       ...emptyInvitation,
+      design: isInvitationDesign(design) ? design : emptyInvitation.design,
       bride: { ...emptyInvitation.bride, short: bride },
       groom: { ...emptyInvitation.groom, short: groom },
       events: [{ ...emptyInvitation.events[0], date }]

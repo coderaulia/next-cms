@@ -164,3 +164,15 @@ html:has(.iw), html:has(.iw) body { overflow-x: clip; overflow-y: visible; }
   .iw-pad { padding: 18px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .iw-head > svg { transition: none; } }
+
+/* Choosing the design */
+.iw fieldset.iw-designs { border: 1px solid var(--iw-line); padding: 18px; gap: 14px; }
+.iw-designs legend { float: left; width: 100%; padding: 0; font-weight: 600; font-size: 18px; }
+.iw-designs > div { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.iw-designs label { position: relative; display: grid; gap: 8px; justify-items: center; cursor: pointer; font-weight: 500; }
+.iw-designs input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.iw-designs img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; display: block; border-radius: 14px; box-shadow: 0 0 0 1px var(--iw-line); }
+.iw-designs input:checked + img { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--iw-main); }
+.iw-designs input:focus-visible + img { outline: 3px solid var(--iw-main); outline-offset: 8px; }
+.iw-designs input:checked ~ span { color: var(--iw-main); font-weight: 600; }
+@media (max-width: 520px) { .iw-designs > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }

@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs';
+
 import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 
 import { readGuestList } from '@/features/invitations/guestList';
 import { isKey, newKey } from '@/features/invitations/keys';
-import { calendarLink, longDate, renderRenda, startsAt } from '@/features/invitations/renda';
+import { invitationDesignIds, invitationDesigns } from '@/config/invitation-designs';
+import { calendarLink, longDate, startsAt } from '@/features/invitations/page';
+import { renderInvitation } from '@/features/invitations/render';
 import { isOnline, lastDayOnline, takesReplies } from '@/features/invitations/store';
 import { emptyInvitation, type Invitation, type InvitationData } from '@/features/invitations/types';
 import { invitationProblems, normalizePhone, safeLink, sameWedding, validateRegistration, validateGuests, validateInvitation, validateReply } from '@/features/invitations/validators';
@@ -88,16 +92,16 @@ describe('the invitation', () => {
     // Half a link can be saved while typing, but it is not published or put on the page.
     const film = { ...data, film: 'javascript:alert(1)' };
     expect(invitationProblems(film)).toEqual(['film']);
-    expect(renderRenda({ ...invitation, data: film }, guest, [])).not.toContain('javascript:');
+    expect(renderInvitation({ ...invitation, data: film }, guest, [])).not.toContain('javascript:');
   });
 
-  it('writes everything people typed as text', () => {
+  it.each(invitationDesignIds)('writes everything people typed as text in %s', (design) => {
     const evil = '<img src=x onerror=alert(1)>"\'';
-    const page = renderRenda(
+    const page = renderInvitation(
       {
         ...invitation,
         data: {
-          ...data,
+          ...data, design,
           bride: { short: evil, full: evil, parents: evil, photo: '' }, city: evil, welcome: `{tamu} ${evil}`, verse: evil, verseSource: evil,
           events: [{ ...event, title: evil, place: evil, address: evil }],
           stories: [{ year: evil, title: evil, text: evil, photo: '' }], questions: [{ question: evil, answer: evil }],
@@ -110,15 +114,41 @@ describe('the invitation', () => {
     );
     expect(page).not.toContain('<img src=x');
     expect(page).not.toContain('</textarea>&lt;/textarea>');
-    expect(page.match(/<\/script>/g)).toHaveLength(3);
+    // The settings, the two shared files and those of the design itself; nothing a guest or couple added.
+    expect(page.match(/<\/script>/g)).toHaveLength(design === 'renda' ? 3 : 5);
     expect(page).toContain('$&amp; &lt;img');
   });
 
   it('leaves out empty sections and shows filled ones', () => {
-    const page = renderRenda(invitation, guest, []);
+    const page = renderInvitation(invitation, guest, []);
     for (const title of ['Kisah Kami', 'Galeri', 'Hadiah', 'Film Pranikah', 'Perlu Diketahui', 'Warna Pakaian']) expect(page).not.toContain(title);
     expect(page).toContain('Undangan ini berlaku untuk 4 orang');
-    expect(renderRenda({ ...invitation, data: { ...data, gallery: ['/a.jpg', '/b.jpg'] } }, guest, [])).toContain('Galeri');
+    expect(renderInvitation({ ...invitation, data: { ...data, gallery: ['/a.jpg', '/b.jpg'] } }, guest, [])).toContain('Galeri');
+  });
+
+  it.each(['melati', 'truntum', 'temu'] as const)('shows guests of %s no empty photo frames, and the couple where photos go', (design) => {
+    const plain = { ...invitation, data: { ...data, design } };
+    const own = renderInvitation(plain, guest, []);
+    for (const empty of ['Foto Anda', 'data-part="gallery"', 'data-part="photo"', 'data-part="dress"', 'data-part="gifts"', 'data-part="stories"']) expect(own).not.toContain(empty);
+    expect(own).toContain('Undangan ini berlaku untuk 4 orang');
+    const editing = renderInvitation(plain, guest, [], 'open');
+    expect(editing).toContain('Foto Anda');
+    expect(editing).toContain('data-part="gallery"');
+    const full = renderInvitation({ ...invitation, data: { ...data, design, photo: '/a.jpg', gallery: ['/b.jpg'], dressText: 'Batik' } }, guest, []);
+    expect(full).toContain('data-part="dress"');
+    // The gallery is the last part before the thanks.
+    expect([...full.matchAll(/data-part="(\w+)"/g)].map((part) => part[1]).slice(-3).filter((part) => part !== 'by')).toEqual(expect.arrayContaining(['gallery', 'end']));
+  });
+
+  it('has the files of every design', () => {
+    expect(invitationDesigns.map(({ id }) => id).sort()).toEqual([...invitationDesignIds].sort());
+    for (const { id } of invitationDesigns) {
+      expect(validateInvitation({ ...data, design: id })).not.toBeNull();
+      const page = renderInvitation({ ...invitation, data: { ...data, design: id } }, guest, [], 'open');
+      const files = [...page.matchAll(/\/invitations\/[\w/.-]+\.\w+/g)].map(([file]) => file);
+      for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
+    }
+    expect(validateInvitation({ ...data, design: 'lain' })).toBeNull();
   });
 
   it('gives the right moment in every time zone, also past midnight', () => {

@@ -1,4 +1,4 @@
-// Behaviour of a wedding invitation page (src/features/invitations/renda.ts writes the page).
+// Behaviour of a wedding invitation page (src/features/invitations/page.ts writes the page).
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const inv = JSON.parse($('#inv').textContent);
@@ -51,7 +51,7 @@
   const editing = document.body.classList.contains('open');
   if (!still && !editing) {
     const seen = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -7% 0px' });
-    $$('main section > *:not(.edge)').forEach((e) => { e.classList.add('rv'); seen.observe(e); });
+    $$('main section > *:not(.edge, .still)').forEach((e) => { e.classList.add('rv'); seen.observe(e); });
   }
   const starts = new Date(inv.starts);
   const tick = () => {
@@ -60,11 +60,13 @@
   };
   tick(); setInterval(tick, 1000);
 
-  $('[data-open]').addEventListener('click', () => {
+  $('[data-open]').addEventListener('click', (e) => {
     document.body.classList.add('opening'); music(true);
+    // Opened by dragging: a browser only allows sound once the finger is lifted.
+    if (!e.isTrusted) addEventListener('pointerup', () => { if (!playing) music(true); }, { once: true });
     // Counted here and not when the page loads, because WhatsApp also loads the page to draw its link card.
     if (!inv.preview) send('dibuka').catch(() => {});
-    setTimeout(() => { document.body.classList.add('open'); scrollTo(0, 0); }, still ? 0 : 2700);
+    setTimeout(() => { document.body.classList.add('open'); scrollTo(0, 0); document.dispatchEvent(new Event('inv:open')); }, still ? 0 : inv.opening);
   }, { once: true });
   $$('[data-flip]').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {

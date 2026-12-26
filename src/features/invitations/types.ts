@@ -1,3 +1,4 @@
+import type { InvitationDesign } from '@/config/invitation-designs';
 import type { InvitationPlanId } from '@/config/invitation-plans';
 
 export const timeZones = { WIB: 'Asia/Jakarta', WITA: 'Asia/Makassar', WIT: 'Asia/Jayapura' } as const;
@@ -18,7 +19,7 @@ export type InvitationEvent = {
 
 /** Everything a couple can fill in. An empty list or text leaves its section out of the invitation. */
 export type InvitationData = {
-  design: 'renda';
+  design: InvitationDesign;
   bride: InvitationPerson;
   groom: InvitationPerson;
   city: string;
