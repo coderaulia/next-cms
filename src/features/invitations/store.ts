@@ -4,6 +4,7 @@ import { accountLimits, defaultPlan, planOf } from '@/config/invitation-plans';
 import { getDb } from '@/db/client';
 import {
   invitationAlbumTable as album,
+  invitationCodesTable as codes,
   invitationCustomersTable as customers,
   invitationGuestsTable as guests,
   invitationPhotosTable as photos,
@@ -178,6 +179,32 @@ async function makeExtraTables() {
   });
 }
 
+/** The unique amounts came later still. Also in line with src/db/schema.ts. */
+let codesTable: Promise<void> | null = null;
+function ensureCodesTable() {
+  codesTable ??= makeCodesTable().catch((error) => {
+    codesTable = null;
+    throw error;
+  });
+  return codesTable;
+}
+
+async function makeCodesTable() {
+  await ensureInvitationTables();
+  await getDb().transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(724504)`);
+    const found = await tx.execute<{ name: string | null }>(sql`select to_regclass('public.invitation_codes')::text as name`);
+    if (found.rows[0]?.name) return;
+    await tx.execute(sql`
+      create table public.invitation_codes (
+        invitation_id text primary key not null constraint invitation_codes_invitation_id_invitations_id_fk
+          references public.invitations(id) on delete cascade,
+        digits integer not null constraint invitation_codes_digits_unique unique
+      )`);
+    await tx.execute(sql`alter table public.invitation_codes enable row level security`);
+  });
+}
+
 // Postgres answers "2027-06-12 08:00:00+00", which Safari cannot read.
 const iso = (value: string) => new Date(value).toISOString();
 const isoOrNull = (value: string | null) => (value ? iso(value) : null);
@@ -221,20 +248,22 @@ async function orNothing<T>(work: Promise<T>, nothing: T): Promise<T> {
 
 /** All invitations for the admin, or those of one customer. */
 export async function listInvitations(customerId?: string): Promise<InvitationSummary[]> {
-  await ensureInvitationTables();
+  await ensureCodesTable();
   const rows = await getDb()
     .select({
       invitation: invitations,
       customer: customers,
+      digits: sql<number>`coalesce(${codes.digits}, 0)::int`,
       guests: sql<number>`count(${guests.id})::int`,
       replied: sql<number>`count(${guests.repliedAt})::int`,
       coming: sql<number>`coalesce(sum(${guests.coming}), 0)::int`
     })
     .from(invitations)
     .leftJoin(customers, eq(customers.id, invitations.customerId))
+    .leftJoin(codes, eq(codes.invitationId, invitations.id))
     .leftJoin(guests, eq(guests.invitationId, invitations.id))
     .where(customerId ? eq(invitations.customerId, customerId) : undefined)
-    .groupBy(invitations.id, customers.id)
+    .groupBy(invitations.id, customers.id, codes.invitationId)
     .orderBy(desc(invitations.createdAt));
   return rows.map(({ invitation, customer, ...counts }) => {
     const { data, ...rest } = toInvitation(invitation);
@@ -271,6 +300,36 @@ export async function getInvitation(id: string): Promise<Invitation | null> {
   await ensureInvitationTables();
   const [row] = await getDb().select().from(invitations).where(eq(invitations.id, id)).limit(1);
   return row ? toInvitation(row) : null;
+}
+
+/**
+ * The 1 to 999 rupiah on top of the price that tell one order's transfer from another's. An order that waits for its
+ * payment gets them once and keeps them. No two orders share them; when all are taken, those of the invitation
+ * published longest ago (at least 60 days) are used again. 0 means none: the customer then pays the plain price.
+ */
+export async function paymentDigits({ id, status }: Pick<Invitation, 'id' | 'status'>): Promise<number> {
+  await ensureCodesTable();
+  const read = async (db: Pick<ReturnType<typeof getDb>, 'select'>) =>
+    (await db.select({ digits: codes.digits }).from(codes).where(eq(codes.invitationId, id)).limit(1))[0]?.digits;
+  const known = await read(getDb());
+  if (known || status !== 'waiting') return known ?? 0;
+  return getDb().transaction(async (tx) => {
+    // One at a time, so two orders in the same second cannot pick the same number.
+    await tx.execute(sql`select pg_advisory_xact_lock(724505)`);
+    const mine = await read(tx);
+    if (mine) return mine;
+    const free = await tx.execute<{ digits: number }>(sql`
+      select n as digits from generate_series(1, 999) n
+      where not exists (select 1 from public.invitation_codes c where c.digits = n) order by random() limit 1`);
+    const digits = free.rows[0]?.digits ?? (await tx.execute<{ digits: number }>(sql`
+      delete from public.invitation_codes where invitation_id = (
+        select c.invitation_id from public.invitation_codes c join public.invitations i on i.id = c.invitation_id
+        where i.status = 'live' and i.published_at < now() - interval '60 days' order by i.published_at limit 1
+      ) returning digits`)).rows[0]?.digits;
+    if (!digits) return 0;
+    await tx.insert(codes).values({ invitationId: id, digits });
+    return digits;
+  });
 }
 
 export async function listGuests(invitationId: string): Promise<InvitationGuest[]> {

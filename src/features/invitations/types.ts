@@ -100,6 +100,8 @@ export type InvitationGuest = {
 
 export type InvitationSummary = Omit<Invitation, 'data'> & {
   date: string;
+  /** On top of the price, see `paymentDigits`; 0 before ordering */
+  digits: number;
   guests: number;
   replied: number;
   coming: number;

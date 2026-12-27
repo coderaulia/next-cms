@@ -22,10 +22,16 @@ export function AdminTools({ invitation, data, customer, lead, lastDay, update }
   const [blocked, setBlocked] = useState(customer?.blocked ?? false);
   const [resetLink, setResetLink] = useState('');
   const [accounts, setAccounts] = useState<PaymentAccount[]>([]);
+  const [digits, setDigits] = useState(0);
   useEffect(() => {
-    void call<{ payment: { accounts: PaymentAccount[] } }>(`/${invitation.id}/payment`, true).then((answer) => { if (answer.ok) setAccounts(answer.payment.accounts); });
+    void call<{ payment: { accounts: PaymentAccount[] }; digits: number }>(`/${invitation.id}/payment`, true).then((answer) => {
+      if (!answer.ok) return;
+      setAccounts(answer.payment.accounts);
+      setDigits(answer.digits);
+    });
   }, [invitation.id]);
   const plan = planOf(invitation.plan);
+  const amount = rupiah(plan.price + digits);
   const live = invitation.status === 'live';
   const problems = invitationProblems(data).map((problem) => t.order.problems[problem]);
   const ended = live && lastDay !== '' && lastDay < new Date().toISOString().slice(0, 10);
@@ -38,7 +44,7 @@ export function AdminTools({ invitation, data, customer, lead, lastDay, update }
   };
   const publish = () => {
     const missing = problems.length ? `\n\nNot complete yet:\n${problems.map((problem) => `- ${problem}`).join('\n')}\nGuests will see it like this.` : '';
-    if (window.confirm(`Publish now? Guests can open it right away. Price: ${rupiah(plan.price)} for ${plan.name}. You can also publish before it is paid.${missing}`)) void run({ status: 'live', override: problems.length > 0 });
+    if (window.confirm(`Publish now? Guests can open it right away. Price: ${amount} for ${plan.name}. You can also publish before it is paid.${missing}`)) void run({ status: 'live', override: problems.length > 0 });
   };
   const account = async (body: object) => {
     const answer = await call<{ token?: string; customer?: { blocked: boolean } }>(`/customers/${customer!.id}`, true, 'POST', body);
@@ -60,7 +66,7 @@ export function AdminTools({ invitation, data, customer, lead, lastDay, update }
         {live
           ? <button type="button" className="iw-btn iw-btn--soft" disabled={busy} onClick={() => { if (window.confirm('Take this invitation offline? Guests can no longer open it.')) void run({ status: 'draft' }); }}>Take offline</button>
           : <button type="button" className="iw-btn iw-btn--big" disabled={busy} onClick={publish}>{problems.length ? 'Publish anyway' : 'Publish'}</button>}
-        <span>Order <strong>{orderCode(invitation.id)}</strong>, {plan.name}, {rupiah(plan.price)}</span>
+        <span>Order <strong>{orderCode(invitation.id)}</strong>, {plan.name}, <strong>{amount}</strong>{digits ? ' (exact amount to look for in your bank statement)' : ''}</span>
       </div>
       {problems.length ? (
         <div className="iw-note">
@@ -80,7 +86,7 @@ export function AdminTools({ invitation, data, customer, lead, lastDay, update }
           <p><strong>{customer.name}</strong>, {customer.email}, +{customer.phone}{blocked ? ' (account blocked)' : ''}</p>
           <LeadNotes lead={lead} />
           <div className="iw-btns">
-            <a className="iw-btn iw-btn--soft" target="_blank" rel="noopener noreferrer" href={chat(live ? `Halo ${customer.name}, undangan ${invitation.title} sudah online. Silakan kirim tautan tamu dari akun Anda.` : `Halo ${customer.name}, terima kasih sudah memesan undangan ${invitation.title} (${plan.name}, ${rupiah(plan.price)}).${accounts.length ? `\n\nPembayaran bisa ditransfer ke:\n${accounts.map((account) => `${account.bank} ${account.number} a.n. ${account.name}`).join('\n')}\n\nKode pesanan: ${orderCode(invitation.id)}\nSetelah transfer, mohon kirim buktinya di sini.` : ''}`)}>WhatsApp customer</a>
+            <a className="iw-btn iw-btn--soft" target="_blank" rel="noopener noreferrer" href={chat(live ? `Halo ${customer.name}, undangan ${invitation.title} sudah online. Silakan kirim tautan tamu dari akun Anda.` : `Halo ${customer.name}, terima kasih sudah memesan undangan ${invitation.title} (${plan.name}, ${amount}).${accounts.length ? `\n\nMohon transfer tepat ${amount}${digits ? ' (tiga angka terakhir adalah kode unik)' : ''} ke:\n${accounts.map((account) => `${account.bank} ${account.number} a.n. ${account.name}`).join('\n')}\n\nKode pesanan: ${orderCode(invitation.id)}\nSetelah transfer, mohon kirim buktinya di sini.` : ''}`)}>WhatsApp customer</a>
             <button type="button" className="iw-btn iw-btn--text" onClick={() => account({ reset: true })}>New password link</button>
             <button type="button" className="iw-btn iw-btn--text" onClick={() => { if (blocked || window.confirm('Block this account? The customer is logged out and cannot log in. Published invitations stay online.')) void account({ blocked: !blocked }); }}>{blocked ? 'Unblock account' : 'Block account'}</button>
             <button type="button" className="iw-btn iw-btn--text iw-error" onClick={remove}>Delete account</button>

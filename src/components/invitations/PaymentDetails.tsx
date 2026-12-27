@@ -16,13 +16,18 @@ export function PaymentDetails({ invitation, plan, t, locale }: { invitation: In
   const whatsApp = useWhatsApp();
   // undefined while loading; null when it failed: then WhatsApp is the way, as without accounts
   const [payment, setPayment] = useState<PaymentSettings | null | undefined>(undefined);
+  const [digits, setDigits] = useState(0);
   const [copied, setCopied] = useState('');
   const code = orderCode(invitation.id);
-  const price = rupiah(plan.price);
+  const price = rupiah(plan.price + digits);
 
   useEffect(() => {
     let gone = false;
-    void call<{ payment: PaymentSettings }>(`/${invitation.id}/payment`, false).then((answer) => { if (!gone) setPayment(answer.ok ? answer.payment : null); });
+    void call<{ payment: PaymentSettings; digits: number }>(`/${invitation.id}/payment`, false).then((answer) => {
+      if (gone) return;
+      if (answer.ok) setDigits(answer.digits);
+      setPayment(answer.ok ? answer.payment : null);
+    });
     return () => { gone = true; };
   }, [invitation.id]);
 
@@ -51,7 +56,7 @@ export function PaymentDetails({ invitation, plan, t, locale }: { invitation: In
           <p>{pays ? words.payText : words.waitingText}</p>
           {pays ? (
             <ul className="iw-pay">
-              <li><span><small>{words.amount} ({plan.name})</small><strong>{price}</strong></span>{copyButton(String(plan.price), 'amount', words.amount)}</li>
+              <li><span><small>{words.amount} ({plan.name})</small><strong>{digits ? <>{price.slice(0, -3)}<mark>{price.slice(-3)}</mark></> : price}</strong>{digits ? <small>{words.digits(rupiah(plan.price), rupiah(digits))}</small> : null}</span>{copyButton(String(plan.price + digits), 'amount', words.amount)}</li>
               {accounts.map((account, index) => (
                 <li key={index}>
                   <span><small>{account.bank}</small><strong>{account.number}</strong><small>{words.holder} {account.name}</small></span>

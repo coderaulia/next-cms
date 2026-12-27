@@ -39,7 +39,7 @@ const TABLES = [
   'invitation_guests',
   'invitation_photos',
   'invitation_sessions',
-  'invitation_songs',
+  'invitation_songs', 'invitation_codes',
   'invitations',
   'lead_details',
   'media_assets',

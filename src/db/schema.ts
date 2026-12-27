@@ -458,6 +458,14 @@ export const invitationsTable = pgTable(
   })
 ).enableRLS();
 
+/** The last three digits of the amount to pay: one order each, so a transfer can be matched to its order */
+export const invitationCodesTable = pgTable('invitation_codes', {
+  invitationId: text('invitation_id')
+    .primaryKey()
+    .references(() => invitationsTable.id, { onDelete: 'cascade' }),
+  digits: integer('digits').notNull().unique()
+}).enableRLS();
+
 export const invitationPhotosTable = pgTable(
   'invitation_photos',
   {
