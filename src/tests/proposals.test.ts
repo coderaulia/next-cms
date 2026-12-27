@@ -8,6 +8,7 @@ import type { LandingPage, ServiceDetailPageId } from '@/features/cms/types';
 import { validateContactSubmissionStatus, validateManualLead } from '@/features/cms/validators';
 import { buildProposal, serviceOptions } from '@/features/proposals/build';
 import { payments, priceSection, readPrice, sendRefusal, splitFor, validUntil } from '@/features/proposals/proposal';
+import { studioLink } from '@/features/proposals/studio';
 import type { ProposalData, ProposalLocale } from '@/features/proposals/types';
 import { validateNewProposal, validateProposalData, validateProposalSettings } from '@/features/proposals/validators';
 
@@ -135,5 +136,15 @@ describe('leads', () => {
     const covered = new Set(Object.values(serviceCategories).map((item) => item?.service).filter(Boolean));
     expect(covered.size).toBe(serviceDetailPageIds.length);
     for (const status of Object.keys(leadStatuses)) expect(validateContactSubmissionStatus(status)).toBe(status);
+  });
+});
+
+describe('opening a proposal in Studio', () => {
+  it('sends the texts and the written price after the #, never to a server', () => {
+    const data = { ...make('service-website-development', 'plan-1', 'id'), about: 'Kami “Vanaila” 👋' };
+    const url = new URL(studioLink({ id: 'b2f7c1d0-1111-4222-8333-444455556666', refNo: 'VNL-1', locale: 'id', data }, { name: 'Vanaila', email: 'halo@vanaila.com' }));
+    expect(url.origin + url.pathname + url.search).toBe('https://studio.vanaila.com/app/documents');
+    const sent = JSON.parse(Buffer.from(url.hash.replace('#import=', ''), 'base64url').toString('utf8'));
+    expect(sent).toMatchObject({ v: 1, type: 'proposal', data: { senderName: 'Vanaila', senderEmail: 'halo@vanaila.com', locale: 'id', refNo: 'VNL-1', about: 'Kami “Vanaila” 👋', investment: priceSection(data, 'id') } });
   });
 });

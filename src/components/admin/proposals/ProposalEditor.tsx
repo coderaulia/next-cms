@@ -8,6 +8,7 @@ import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import { nextStatuses, proposalText, sendRefusal, splitFor } from '@/features/proposals/proposal';
+import { studioLink, type Sender } from '@/features/proposals/studio';
 import type { Proposal, ProposalData, ProposalRules, ProposalSettings, ProposalStatus } from '@/features/proposals/types';
 
 import { callAdmin } from './api';
@@ -43,6 +44,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sender, setSender] = useState<Sender | null>(null);
   const [splitKey, setSplitKey] = useState(0);
 
   const show = (next: Proposal) => {
@@ -50,7 +52,11 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
     setData(next.data);
   };
   useEffect(() => {
-    void callAdmin<{ proposal: Proposal }>(`proposals/${id}`).then((answer) => (answer.ok ? show(answer.proposal) : setError(answer.error)));
+    void callAdmin<{ proposal: Proposal; sender: Sender }>(`proposals/${id}`).then((answer) => {
+      if (!answer.ok) return setError(answer.error);
+      setSender(answer.sender);
+      show(answer.proposal);
+    });
     void callAdmin<{ settings: ProposalSettings }>('proposals/settings').then((answer) => answer.ok && setRules(answer.settings.rules));
   }, [id]);
 
@@ -107,6 +113,12 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
       setError('Your browser does not allow copying here.');
     }
   };
+  const openStudio = () => {
+    if (!sender) return;
+    // Before saving: browsers block a new tab that opens after waiting.
+    window.open(studioLink({ ...proposal, data }, sender), '_blank', 'noopener');
+    if (changed && !locked) void run(save);
+  };
   const remove = async () => {
     if (!window.confirm(`Delete ${proposal.refNo} for good?`)) return;
     await run(async () => {
@@ -134,6 +146,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
           {proposal.leadId ? <Link href="/admin/contact-submissions" className="text-xs text-blue-700 hover:underline">Contact Leads</Link> : null}
           <span className="flex-1" />
           <AdminActionButton onClick={copy}>Copy text</AdminActionButton>
+          <AdminActionButton disabled={busy} onClick={openStudio}>Design and PDF in Studio</AdminActionButton>
           {mayEdit ? (
             <>
               {proposal.status === 'draft' ? <AdminActionButton disabled={busy || !changed} onClick={() => run(save)}>{changed ? 'Save' : 'Saved'}</AdminActionButton> : null}

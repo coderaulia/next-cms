@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { getSettings } from '@/features/cms/contentStore';
 import { logProposal, openProposals, readInput, refuse } from '@/features/proposals/access';
 import { sendRefusal } from '@/features/proposals/proposal';
 import { deleteProposal, getProposal, setProposalStatus, updateProposal } from '@/features/proposals/store';
@@ -11,8 +12,8 @@ const gone = () => refuse('This proposal no longer exists.', 404);
 export async function GET(request: Request, { params }: Context) {
   const auth = await openProposals(request, 'content:read');
   if ('error' in auth) return auth.error;
-  const proposal = await getProposal((await params).id);
-  return proposal ? NextResponse.json({ proposal }) : gone();
+  const [proposal, { general, contact }] = await Promise.all([getProposal((await params).id), getSettings()]);
+  return proposal ? NextResponse.json({ proposal, sender: { name: general.siteName, email: contact.emailValue } }) : gone();
 }
 
 export async function PUT(request: Request, { params }: Context) {
