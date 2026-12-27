@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { readGuestList } from '@/features/invitations/guestList';
 import { isKey, newKey } from '@/features/invitations/keys';
+import { fillMessage, greetings, inLanguage, messageFor, readyMessage } from '@/content/invitationEditor';
 import { invitationDesignIds, invitationDesigns } from '@/config/invitation-designs';
 import { calendarLink, longDate, startsAt } from '@/features/invitations/page';
 import { renderInvitation } from '@/features/invitations/render';
@@ -205,5 +206,27 @@ describe('customers', () => {
     const good = { name: 'Sari', email: ' Sari@Contoh.id ', phone: '0812-3456-7890', password: 'rahasia123', agree: true };
     expect(validateRegistration(good)).toMatchObject({ email: 'sari@contoh.id', phone: '6281234567890' });
     for (const bad of [{ email: 'sari' }, { phone: '12' }, { password: 'pendek' }, { name: ' ' }]) expect(validateRegistration({ ...good, ...bad })).toBeNull();
+  });
+});
+
+describe('the WhatsApp message', () => {
+  const event = { title: 'Akad Nikah', date: '2027-03-27', from: '08:00', to: '10:00', zone: 'WIB' as const, place: 'Aroem Resto', address: 'Bekasi', map: '' };
+  const wedding = { ...emptyInvitation, bride: { ...emptyInvitation.bride, short: 'Tantry' }, groom: { ...emptyInvitation.groom, short: 'Aul' }, events: [event, { ...event, title: 'Resepsi', from: '11:00', to: '14:00' }] };
+
+  it('fills in the guest, the link and every event with date, time and place', () => {
+    const text = fillMessage(messageFor(wedding), wedding, 'Andi & Pasangan $&', 'https://x.id/inv/k');
+    for (const part of ['*Andi & Pasangan $&*', 'https://x.id/inv/k', '*Tantry & Aul*', '*Akad Nikah*\nHari, tanggal: Sabtu, 27 Maret 2027\nWaktu: 08.00 sampai 10.00 WIB\nTempat: Aroem Resto\nBekasi', '*Resepsi*', 'Assalamu’alaikum', 'Wassalamu’alaikum']) {
+      expect(text).toContain(part);
+    }
+    expect(text).not.toMatch(/[{}]/);
+    expect(fillMessage('{tanggal}, {waktu}, {tempat} {lain}', wedding, 'A', 'L')).toBe('Sabtu, 27 Maret 2027, 08.00 sampai 10.00 WIB, Aroem Resto, Bekasi {lain}');
+  });
+
+  it('follows the greeting and the language, and keeps what the couple wrote', () => {
+    const general = { ...wedding, welcome: greetings.id.general.welcome };
+    expect(messageFor(general)).toBe(readyMessage('id', 'general'));
+    expect(messageFor(inLanguage(general, 'en'))).toBe(readyMessage('en', 'general'));
+    expect(inLanguage({ ...wedding, message: readyMessage('id', 'christian') }, 'en').message).toBe(readyMessage('en', 'christian'));
+    expect(messageFor(inLanguage({ ...wedding, message: 'Halo {tamu} {link}' }, 'en'))).toBe('Halo {tamu} {link}');
   });
 });
