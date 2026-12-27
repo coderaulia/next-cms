@@ -31,7 +31,8 @@ The sidebar gives you access to everything:
 - **Portfolio** — case studies
 - **Media Library** — all uploaded images and files
 - **Categories** — organize posts
-- **Contact Leads** — form submissions from visitors
+- **Contact Leads** — form submissions from visitors, and leads you add yourself from WhatsApp or a call. "Create proposal" starts a proposal for that lead
+- **Documents** — proposals for clients. Replace the marked blanks, set the final price, then use **Mark as sent**, **Accepted** or **Declined**; the lead follows by itself. Your standard texts and payment terms are under **Templates and terms**
 - **Analytics** — traffic, conversions, referrers
 - **Audit Log** — history of every change made
 - **Team** — manage admin users

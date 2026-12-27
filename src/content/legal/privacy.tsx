@@ -26,7 +26,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
         content: (
           <>
             <ul>
-              <li><strong>What you send us:</strong> name, email, company and message in the contact form, or what you write on WhatsApp or by email</li>
+              <li><strong>What you send us:</strong> name, email, company and message in the contact form, or what you write on WhatsApp or by email, with your number</li>
               <li><strong>Your account:</strong> name, email, WhatsApp number and password, if you make a wedding invitation</li>
               <li><strong>Your invitation:</strong> names, parents, photos, dates, places, texts, gift accounts and a song, if you upload one</li>
               <li><strong>Wedding guests:</strong> what the couple enters about them, their answers, and the photos they choose to send from the photobooth</li>
@@ -108,6 +108,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
             rows={[
               ['Data', 'Kept for'],
               ['Contact messages', 'Up to 3 years after our last contact'],
+              ['Proposals we write for you', 'As long as your message, and deleted together with it'],
               ['Accounts, invitations and guest lists', 'Until you delete them'],
               ['Songs and guests’ photos', 'Until they are deleted, at the latest with the invitation'],
               ['Drafts that are never paid for', '12 months after the last change'],
@@ -203,7 +204,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
         content: (
           <>
             <ul>
-              <li><strong>Yang Anda kirim:</strong> nama, email, perusahaan, dan pesan di formulir kontak, atau yang Anda tulis lewat WhatsApp atau email</li>
+              <li><strong>Yang Anda kirim:</strong> nama, email, perusahaan, dan pesan di formulir kontak, atau yang Anda tulis lewat WhatsApp atau email, beserta nomor Anda</li>
               <li><strong>Akun Anda:</strong> nama, email, nomor WhatsApp, dan kata sandi, jika Anda membuat undangan pernikahan</li>
               <li><strong>Undangan Anda:</strong> nama, orang tua, foto, tanggal, tempat, teks, rekening hadiah, dan lagu jika Anda mengunggahnya</li>
               <li><strong>Tamu undangan:</strong> yang diisi mempelai tentang mereka, jawaban mereka, dan foto yang mereka pilih untuk dikirim dari photobooth</li>
@@ -285,6 +286,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
             rows={[
               ['Data', 'Disimpan selama'],
               ['Pesan kontak', 'Paling lama 3 tahun setelah kontak terakhir'],
+              ['Proposal yang kami tulis untuk Anda', 'Selama pesan Anda disimpan, dan dihapus bersamanya'],
               ['Akun, undangan, dan daftar tamu', 'Sampai Anda menghapusnya'],
               ['Lagu dan foto kiriman tamu', 'Sampai dihapus, paling lambat bersama undangannya'],
               ['Draf yang tidak pernah dibayar', '12 bulan setelah perubahan terakhir'],
