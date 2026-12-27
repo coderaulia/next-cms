@@ -13,7 +13,11 @@ const names = {
   'official-business-email': 'official-business-email',
   partnership: 'partnership',
   templates: 'templates',
-  'wedding-invitations': 'wedding-invitations'
+  'wedding-invitations': 'wedding-invitations',
+  guides: 'guides',
+  'guides/website-or-online-shop': 'guide-website-or-online-shop',
+  'guides/from-spreadsheet-to-business-tool': 'guide-from-spreadsheet-to-business-tool',
+  'guides/using-ai-safely': 'guide-using-ai-safely'
 } as const;
 
 /** False for an empty address and for the grey placeholder. */

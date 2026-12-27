@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 
 import { CookieSettingsButton } from '@/components/CookieQuestion';
-import { englishMenuLabel, siteProfile, withNewServices, withProductLinks } from '@/config/site-profile';
+import { englishMenuLabel, siteProfile, withGuides, withNewServices, withProductLinks } from '@/config/site-profile';
 import type { SiteSettings } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 
@@ -39,7 +39,7 @@ export function SiteFooter({ siteName, settings }: SiteFooterProps) {
     { title: t('services'), links: services },
     {
       title: t('company'),
-      links: enabled(settings.navigation.footerNavigatorLinks, fallbackNavigator).filter(
+      links: enabled(withGuides(settings.navigation.footerNavigatorLinks), fallbackNavigator).filter(
         (link) => link.href !== '/' && !isProduct(link)
       )
     }

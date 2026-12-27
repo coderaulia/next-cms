@@ -14,6 +14,7 @@ export const siteProfile = {
     founder: { name: 'Aulia', url: '/about#founder' }
   },
   navigation: {
+    guidesIndex: { href: '/guides', label: 'Free guides' },
     productsIndex: { href: '/products', label: 'All Products' },
     productLinks: [
       { href: '/psikotest', label: 'Psikotest' },
@@ -52,7 +53,7 @@ export const siteProfile = {
     ]
   },
   routing: {
-    reservedSlugs: ['admin', 'api', 'blog', 'sitemap.xml', 'robots.txt', 'portfolio', 'privacy-policy', 'terms', 'data-collection', 'cookie-policy', 'data-requests', 'products', 'atelier', 'lms', 'templates', 'muzikplayer', 'vanailachat', 'vanaila-chat', 'inv', 'wedding-invitations', 'my-invitations'] as const,
+    reservedSlugs: ['admin', 'api', 'blog', 'sitemap.xml', 'robots.txt', 'portfolio', 'privacy-policy', 'terms', 'data-collection', 'cookie-policy', 'data-requests', 'products', 'atelier', 'lms', 'templates', 'muzikplayer', 'vanailachat', 'vanaila-chat', 'inv', 'guides', 'wedding-invitations', 'my-invitations'] as const,
     serviceDetailPageIds: [
       'service-website-development',
       'service-custom-business-tools',
@@ -115,6 +116,12 @@ export function withProductsMenu<T extends MenuLink>(links: readonly T[]): MenuL
 export function withNewServices<T extends MenuLink>(links: readonly T[]): MenuLink[] {
   const known = new Set(links.map((link) => link.href));
   return [...links, ...siteProfile.navigation.newServices.filter((service) => !known.has(service.href))];
+}
+
+/** The guides came later than most saved menus, so the footer adds them. Links the CMS already lists are left untouched. */
+export function withGuides<T extends MenuLink>(links: readonly T[]): MenuLink[] {
+  const { guidesIndex } = siteProfile.navigation;
+  return links.some(({ href }) => href === guidesIndex.href) ? [...links] : [...links, guidesIndex];
 }
 
 export function withProductLinks<T extends MenuLink>(links: readonly T[]): MenuLink[] {

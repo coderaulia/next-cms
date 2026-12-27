@@ -32,6 +32,8 @@ type ServiceDetailPageViewProps = {
   /** Names in analytics, by section id: the same in every language. */
   trackNames: Record<string, string>;
   portfolioProjects?: PortfolioProject[];
+  /** The free guide about this service. Its text stays on the server. */
+  guide?: { slug: string; title: string };
 };
 
 type Choice = { label: string; plan: string };
@@ -43,7 +45,7 @@ function numbered(page: LandingPage, prefix: string) {
   return page.sections.filter((section) => section.id.startsWith(prefix) && section.id !== `${prefix}intro` && section.heading);
 }
 
-export function ServiceDetailPageView({ pageId, page, config, trackNames, portfolioProjects = [] }: ServiceDetailPageViewProps) {
+export function ServiceDetailPageView({ pageId, page, config, trackNames, portfolioProjects = [], guide }: ServiceDetailPageViewProps) {
   const whatsApp = useWhatsApp();
   const t = useCopy(serviceDetailCopy);
   const section = (id: string) => page.sections.find((item) => item.id === id);
@@ -248,6 +250,17 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
             <Action href={config.relatedAll.href} track={`Service related: ${trackNames.page}`} className="b-link">
               {config.relatedAll.label}
             </Action>
+          </div>
+        ) : null}
+        {guide ? (
+          <div className="sv-work">
+            <h3 className="b-h4">{t.guide.intro}</h3>
+            <div className="b-rows">
+              <Link className="b-row" href={`/guides/${guide.slug}`}>
+                <span>{guide.title}</span>
+                <span>{t.guide.read}</span>
+              </Link>
+            </div>
           </div>
         ) : null}
         {projects.length > 0 ? (

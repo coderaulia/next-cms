@@ -3,11 +3,13 @@ import type { CSSProperties } from 'react';
 
 import { Closing, Corners } from '@/components/brand';
 import { blogCopy } from '@/content/blog';
+import { guides, guidesCopy } from '@/content/guides';
 import type { BlogPost } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 import { useCopy } from '@/i18n/pageCopy';
 
 import { AnswerPicker, WhatsAppAction } from './AskOnWhatsApp';
+import { GuideCards } from './GuideCards';
 import {
   hasRealCover,
   ListPages,
@@ -59,6 +61,7 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 
 export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: BlogPageViewProps) {
   const t = useCopy(blogCopy);
+  const g = useCopy(guidesCopy);
   const locale = useLocale();
   const filter = readFilter('/blog', query, activeTag, posts.map((post) => post.tags), locale);
   const filtered = filter.tag !== 'all' || query.trim().length > 0;
@@ -118,6 +121,14 @@ export function BlogPageView({ posts, query, activeTag, page, pageSize = 6 }: Bl
           </div>
           <AnswerPicker question={t.ask.question} heading="h3" options={t.ask.options} cta={t.list.send} track="Insights question" />
         </div>
+      </section>
+
+      <section className="b-sec b-stack" data-tone="lilac">
+        <div className="b-col">
+          <h2 className="b-h2">{g.band.title}</h2>
+          <p className="b-lead">{g.band.text}</p>
+        </div>
+        <GuideCards guides={guides} heading="h3" />
       </section>
 
       <Closing tone="mango" title={t.listClosing.title}>
