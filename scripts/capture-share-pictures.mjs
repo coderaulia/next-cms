@@ -1,5 +1,6 @@
 // Draws the pictures shown when a page is shared: public/og/<name>-<locale>.jpg, 1200 × 630.
-// The names match src/features/cms/sharePictures.ts. Run: node scripts/capture-share-pictures.mjs
+// The names match src/features/cms/sharePictures.ts. Run: node scripts/capture-share-pictures.mjs [name ...]
+// The guides show their covers, so make those first with scripts/make-guide-pdfs.tsx.
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
@@ -28,24 +29,31 @@ const pictures = {
   'official-business-email': [pink, 'videos/check-the-sender.jpg', true, 'Email with your own business name.', 'Email dengan nama bisnis Anda sendiri.', 'videos/name-taken.jpg'],
   partnership: [coral, 'templates-static/previews/semalam.jpg', false, 'Bring a client. We build it.', 'Bawa klien. Kami yang buat.'],
   templates: [plum, 'templates-static/previews/satu-seragam.jpg', false, 'Website and app designs, ready to use.', 'Desain website dan aplikasi, siap pakai.'],
-  'wedding-invitations': [plum, 'invitations/screens/gate.webp', true, 'One wedding. A link for every guest.', 'Satu pernikahan. Satu tautan per tamu.', 'invitations/screens/gate.webp']
+  'wedding-invitations': [plum, 'invitations/screens/gate.webp', true, 'One wedding. A link for every guest.', 'Satu pernikahan. Satu tautan per tamu.', 'invitations/screens/gate.webp'],
+  guides: [violet, 'downloads/vanaila-website-or-online-shop-id.jpg', true, 'Free guides for small businesses.', 'Panduan gratis untuk bisnis kecil.', 'downloads/vanaila-website-or-online-shop-en.jpg'],
+  ...Object.fromEntries([
+    ['website-or-online-shop', plum, 'A website or an online shop?', 'Website atau toko online?'],
+    ['from-spreadsheet-to-business-tool', violet, 'From spreadsheet to business tool.', 'Dari spreadsheet ke aplikasi sendiri.'],
+    ['using-ai-safely', mango, 'Using AI safely in a small business.', 'Memakai AI dengan aman di bisnis kecil.']
+  ].map(([slug, tone, en, id]) => [`guide-${slug}`, [tone, `downloads/vanaila-${slug}-id.jpg`, true, en, id, `downloads/vanaila-${slug}-en.jpg`]]))
 };
 
-const card = ([bg, fg], picture, tall, words) => `<!doctype html><style>
+const card = ([bg, fg], picture, tall, words, cover) => `<!doctype html><style>
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:${bg};color:${fg};font-family:'Inter Tight','Inter Display',Inter,Arial,sans-serif;overflow:hidden;position:relative}
 .l{position:absolute;left:64px;top:52px;height:84px;padding:15px 22px;background:#fff;border-radius:22px}
 h1{position:absolute;left:64px;bottom:60px;width:${tall ? 640 : 560}px;font-size:68px;line-height:1.02;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
 .p{position:absolute;object-fit:cover;object-position:left top;box-shadow:0 30px 60px -20px rgba(29,19,51,.6)}
 .w{right:-90px;top:110px;width:600px;height:410px;border-radius:24px}
-.t{right:70px;top:48px;width:300px;height:534px;border-radius:30px}</style>
-<img class="l" src="${logo}"><h1>${words}</h1><img class="p ${tall ? 't' : 'w'}" src="${picture}">`;
+.t{right:70px;top:48px;width:300px;height:534px;border-radius:30px}.g{right:70px;top:48px;height:534px;border-radius:16px}</style>
+<img class="l" src="${logo}"><h1>${words}</h1><img class="p ${cover ? 'g' : tall ? 't' : 'w'}" src="${picture}">`;
 
 mkdirSync(new URL('../public/og/', import.meta.url), { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [name, [colours, picture, tall, en, id, englishPicture]] of Object.entries(pictures)) {
+  if (process.argv.length > 2 && !process.argv.includes(name)) continue;
   for (const [locale, words] of [['en', en], ['id', id]]) {
-    await page.setContent(card(colours, file(locale === 'en' && englishPicture ? englishPicture : picture), tall, words), { waitUntil: 'load' });
+    await page.setContent(card(colours, file(locale === 'en' && englishPicture ? englishPicture : picture), tall, words, picture.startsWith('downloads/')), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: new URL(`../public/og/${name}-${locale}.jpg`, import.meta.url).pathname, type: 'jpeg', quality: 82 });
   }

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { siteProfile } from '@/config/site-profile';
+import { guides } from '@/content/guides';
 import { hasIndonesianPost, isIndonesianPost } from '@/content/postsId';
 import { hasIndonesianProject } from '@/content/projectsId';
 import {
@@ -15,7 +16,7 @@ import type { SeoFields } from '@/features/cms/types';
 // Pages with an Indonesian version under /id. Product pages are known by their address: some also exist in the CMS.
 const { productsIndex, productLinks } = siteProfile.navigation;
 const translatedPageIds = new Set<string>(['home', 'about', 'service', 'contact', 'partnership', ...siteProfile.routing.serviceDetailPageIds]);
-const translatedPaths = new Set<string>([productsIndex.href, '/blog', '/portfolio', '/templates', '/wedding-invitations', ...productLinks.map((product) => product.href)]);
+const translatedPaths = new Set<string>([productsIndex.href, '/blog', '/portfolio', '/templates', '/wedding-invitations', '/guides', ...guides.map(({ slug }) => `/guides/${slug}`), ...productLinks.map((product) => product.href)]);
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -109,15 +110,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/wedding-invitations', 'monthly', 0.8],
     ['/templates', 'monthly', 0.6],
     ['/blog', 'daily', 0.8],
-    ['/portfolio', 'weekly', 0.7]
+    ['/portfolio', 'weekly', 0.7],
+    ['/guides', 'monthly', 0.7]
   ];
   const staticEntries = staticPages.flatMap(([path, changeFrequency, priority]) =>
     inEveryLanguage(settings.baseUrl, path, translatedPaths.has(path), { changeFrequency, priority })
   );
 
+  const guideEntries = guides.flatMap(({ slug, updated }) =>
+    inEveryLanguage(settings.baseUrl, `/guides/${slug}`, true, { lastModified: toLastModified(updated), changeFrequency: 'monthly', priority: 0.7 })
+  );
+
   // Product pages can exist in the CMS as well as in the fixed list: keep the first of each address.
   const seen = new Set<string>();
-  return [...pageEntries, ...staticEntries, ...blogEntries, ...portfolioEntries].filter(
+  return [...pageEntries, ...staticEntries, ...guideEntries, ...blogEntries, ...portfolioEntries].filter(
     ({ url }) => !seen.has(url) && seen.add(url)
   );
 }

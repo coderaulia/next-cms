@@ -16,6 +16,7 @@ export const serviceDetailCopy = defineCopy({
     question: (noun: string) => `Hi Vanaila, I have a question about: ${noun}.`,
     customerQuote: 'Excellent service, and fast. Everything I wanted on my business website was delivered well.',
     moreWork: 'More work like this',
+    guide: { intro: 'Not sure yet? Read our free guide first.', read: 'Read the guide' },
     plan: {
       custom: 'Custom quote',
       priced: 'Priced for you',
@@ -170,6 +171,7 @@ export const serviceDetailCopy = defineCopy({
     customerQuote:
       'Pelayanan sangat bagus dan cepat, apa yang saya mau di website usaha saya bisa di\u2011deliver dengan baik.',
     moreWork: 'Hasil kerja serupa',
+    guide: { intro: 'Masih ragu? Baca dulu panduan gratis kami.', read: 'Baca panduannya' },
     plan: {
       custom: 'Sesuai kebutuhan',
       priced: 'Harga khusus',

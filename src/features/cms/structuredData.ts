@@ -1,6 +1,8 @@
 import { schemaPrice, servicePricesMillion } from '@/config/offers';
 import { siteProfile, type ServiceDetailPageId } from '@/config/site-profile';
 import { videoCover, videoFile, videoSamples, videosCopy, type VideoSlug } from '@/config/videos';
+import { guideFiles } from '@/content/guides';
+import type { Guide } from '@/content/guides/types';
 import { copyFor } from '@/i18n/pageCopy';
 
 import { hasSharePicture, sharePicture } from './sharePictures';
@@ -12,8 +14,8 @@ type Crumb = { name: string; path: string };
 
 const context = 'https://schema.org';
 const places = {
-  en: { home: 'Home', services: 'Services', products: 'Products', blog: 'Insights', portfolio: 'Our work' },
-  id: { home: 'Beranda', services: 'Layanan', products: 'Produk', blog: 'Artikel', portfolio: 'Hasil kerja' }
+  en: { home: 'Home', services: 'Services', products: 'Products', blog: 'Insights', guides: 'Guides', portfolio: 'Our work' },
+  id: { home: 'Beranda', services: 'Layanan', products: 'Produk', blog: 'Artikel', guides: 'Panduan', portfolio: 'Hasil kerja' }
 };
 
 export const placeNames = (locale: string) => copyFor(places, locale);
@@ -195,6 +197,33 @@ export function postSchemas(settings: SiteSettings, locale: string, post: BlogPo
     breadcrumbSchema(settings, translated ? locale : 'en', [
       { name: placeNames(translated ? locale : 'en').blog, path: '/blog' },
       { name: post.title, path: `/blog/${post.seo.slug}` }
+    ])
+  ];
+}
+
+export function guideSchemas(settings: SiteSettings, locale: string, guide: Guide): Schema[] {
+  const { title, lead } = copyFor(guide.copy, locale);
+  const path = `/guides/${guide.slug}`;
+  const organization = { '@id': organizationId(settings), '@type': 'Organization', name: settings.general.siteName, url: settings.general.baseUrl };
+  return [
+    {
+      '@context': context,
+      '@type': 'Article',
+      headline: title,
+      description: lead,
+      image: absolute(settings, sharePicture(path.slice(1), locale)),
+      inLanguage: locale === 'id' ? 'id' : 'en',
+      isAccessibleForFree: true,
+      author: organization,
+      publisher: { ...organization, logo: settings.organizationLogo ? { '@type': 'ImageObject', url: settings.organizationLogo } : undefined },
+      mainEntityOfPage: absolute(settings, localized(path, locale)),
+      datePublished: `${guide.published}T00:00:00+07:00`,
+      dateModified: `${guide.updated}T00:00:00+07:00`,
+      encoding: { '@type': 'MediaObject', contentUrl: absolute(settings, guideFiles(guide.slug, locale).pdf), encodingFormat: 'application/pdf' }
+    },
+    breadcrumbSchema(settings, locale, [
+      { name: placeNames(locale).guides, path: '/guides' },
+      { name: title, path }
     ])
   ];
 }

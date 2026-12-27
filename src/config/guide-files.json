@@ -1,0 +1,38 @@
+{
+  "website-or-online-shop": {
+    "en": {
+      "hash": "47f7d05000",
+      "pages": 5,
+      "kb": 147
+    },
+    "id": {
+      "hash": "e216c09835",
+      "pages": 5,
+      "kb": 146
+    }
+  },
+  "from-spreadsheet-to-business-tool": {
+    "en": {
+      "hash": "a01f4e639b",
+      "pages": 5,
+      "kb": 147
+    },
+    "id": {
+      "hash": "bd11bef1e2",
+      "pages": 5,
+      "kb": 146
+    }
+  },
+  "using-ai-safely": {
+    "en": {
+      "hash": "cbb51d8c94",
+      "pages": 5,
+      "kb": 147
+    },
+    "id": {
+      "hash": "50ba073bb9",
+      "pages": 5,
+      "kb": 145
+    }
+  }
+}

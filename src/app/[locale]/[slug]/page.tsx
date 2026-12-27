@@ -13,10 +13,12 @@ import { SeoJsonLd } from '@/components/SeoJsonLd';
 import { customPageRegistry } from '@/config/custom-pages';
 import { pricesToDollars } from '@/config/offers';
 import { isReservedPublicSlug, isServiceDetailPageId, type ServiceDetailPageId } from '@/config/site-profile';
+import { guideForService } from '@/content/guides';
 import { partnershipSeoId } from '@/content/partnership';
 import { localizeServicePage } from '@/content/localizeServicePage';
 import { servicePagesId } from '@/content/servicePagesId';
 import { demoVideos, ownVideos } from '@/config/videos';
+import { copyFor } from '@/i18n/pageCopy';
 import { getRedirectByFromPath } from '@/features/cms/contentStore';
 import { buildMetadata, withLanguages } from '@/features/cms/seo';
 import { serviceSchemas, videoSchemas } from '@/features/cms/structuredData';
@@ -136,6 +138,7 @@ export default async function DynamicLandingPage({ params }: DynamicPageProps) {
       }),
       ...(page.id === 'service-marketing-videos' ? videoSchemas(settings, locale, [...demoVideos, ...ownVideos]) : [])
     ];
+    const guide = guideForService(page.id);
     return (
       <>
         {previewBanner}
@@ -144,6 +147,7 @@ export default async function DynamicLandingPage({ params }: DynamicPageProps) {
           {...localizeServicePage({ ...page, id: page.id }, locale)}
           pageId={page.id}
           portfolioProjects={portfolioProjects}
+          guide={guide && { slug: guide.slug, title: copyFor(guide.copy, locale).title }}
         />
       </>
     );
