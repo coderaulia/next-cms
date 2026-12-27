@@ -1,6 +1,6 @@
 import type { LegalCopy } from '@/content/legal/types';
 import { getSiteSettings } from '@/features/cms/publicApi';
-import { usesGoogleTag } from '@/features/cms/tracking';
+import { usesGoogleTag, usesMetaPixel } from '@/features/cms/tracking';
 import { copyFor, type PageCopy } from '@/i18n/pageCopy';
 
 import { LegalPageLayout } from './LegalPageLayout';
@@ -15,7 +15,8 @@ export async function LegalPage({ copy, locale, path }: LegalPageProps) {
     companyName: settings.contact?.companyName || 'PT Vanaila Digital Vision',
     email: settings.contact?.emailValue || 'care@vanaila.com',
     address: settings.contact?.addressLine1 || 'Bogor, Indonesia',
-    google: usesGoogleTag(settings)
+    google: usesGoogleTag(settings),
+    meta: usesMetaPixel(settings)
   };
 
   return (

@@ -11,7 +11,7 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
     seo: { title: 'Data Collection | Vanaila', description: 'Exactly which data vanaila.com collects, when, why, who can see it, and how long it is kept.' },
     title: 'Data Collection',
     subtitle: () => 'Exactly what we collect, when, why, and how long we keep it. Nothing here is sold.',
-    sections: ({ google }) => [
+    sections: ({ google, meta }) => [
       {
         heading: 'At a glance',
         content: (
@@ -150,6 +150,7 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
             <p>
               We only send you news and offers if you ticked the box for it. That is a separate choice from cookies.
               {google ? ' Google Ads receives the page you visit and whether you opened WhatsApp or sent a form, never what you wrote.' : ''}
+              {meta ? ' Meta (Facebook and Instagram) receives the pages you visit, your IP address and browser, and whether you opened WhatsApp, sent a form or created an account, never what you wrote.' : ''}
             </p>
           </>
         )
@@ -193,7 +194,7 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
     seo: { title: 'Pengumpulan Data | Vanaila', description: 'Data apa yang dikumpulkan vanaila.com, kapan, mengapa, siapa yang bisa melihatnya, dan berapa lama disimpan.' },
     title: 'Pengumpulan Data',
     subtitle: () => 'Apa saja yang kami kumpulkan, kapan, mengapa, dan berapa lama disimpan. Tidak ada yang dijual.',
-    sections: ({ google }) => [
+    sections: ({ google, meta }) => [
       {
         heading: 'Ringkasan',
         content: (
@@ -332,6 +333,7 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
             <p>
               Kabar dan penawaran hanya kami kirim jika Anda mencentang kotaknya. Itu pilihan yang terpisah dari cookie.
               {google ? ' Google Ads menerima halaman yang Anda buka dan apakah Anda membuka WhatsApp atau mengirim formulir, bukan isi tulisan Anda.' : ''}
+              {meta ? ' Meta (Facebook dan Instagram) menerima halaman yang Anda buka, alamat IP dan browser Anda, dan apakah Anda membuka WhatsApp, mengirim formulir, atau membuat akun, bukan isi tulisan Anda.' : ''}
             </p>
           </>
         )

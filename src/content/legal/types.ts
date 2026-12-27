@@ -6,6 +6,8 @@ export type LegalFacts = {
   address: string;
   /** True when Google's tag is on: the texts change with it. */
   google: boolean;
+  /** True when the Meta Pixel is on. */
+  meta: boolean;
 };
 
 export type LegalCopy = {

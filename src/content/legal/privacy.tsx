@@ -10,7 +10,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
     seo: { title: 'Privacy Policy | Vanaila', description: 'How Vanaila collects, uses, shares and protects your personal data, and the choices you have.' },
     title: 'Privacy Policy',
     subtitle: (companyName) => `How ${companyName} handles your personal data: why we need it, who helps us, how long we keep it, and what you can decide.`,
-    sections: ({ companyName, email, address, google }) => [
+    sections: ({ companyName, email, address, google, meta }) => [
       {
         heading: 'Who we are',
         content: (
@@ -81,6 +81,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
               <li><strong>Cloudflare:</strong> the storage of photos and songs in wedding invitations, including the photos guests send</li>
               <li><strong>Hostinger:</strong> the server the website runs on</li>
               {google ? <li><strong>Google:</strong> Analytics and Ads, only if you allow them, under <a href="https://policies.google.com/technologies/partner-sites">Google&apos;s own terms</a></li> : null}
+              {meta ? <li><strong>Meta:</strong> the Meta Pixel, only if you allow marketing. It measures our ads on Facebook and Instagram, and Meta also uses this data itself, under <a href="https://www.facebook.com/privacy/policy">its own privacy policy</a></li> : null}
               <li><strong>Services that alert our team</strong> to a new message, if we use one</li>
             </ul>
             <p>
@@ -197,7 +198,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
     seo: { title: 'Kebijakan Privasi | Vanaila', description: 'Cara Vanaila mengumpulkan, memakai, membagikan, dan melindungi data pribadi Anda, serta pilihan yang Anda miliki.' },
     title: 'Kebijakan Privasi',
     subtitle: (companyName) => `Cara ${companyName} menangani data pribadi Anda: mengapa diperlukan, siapa yang membantu kami, berapa lama disimpan, dan apa yang bisa Anda tentukan.`,
-    sections: ({ companyName, email, address, google }) => [
+    sections: ({ companyName, email, address, google, meta }) => [
       {
         heading: 'Siapa kami',
         content: (
@@ -269,6 +270,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
               <li><strong>Cloudflare:</strong> penyimpanan foto dan lagu undangan pernikahan, termasuk foto kiriman tamu</li>
               <li><strong>Hostinger:</strong> server tempat website berjalan</li>
               {google ? <li><strong>Google:</strong> Analytics dan Ads, hanya jika Anda mengizinkan, menurut <a href="https://policies.google.com/technologies/partner-sites?hl=id">ketentuan Google sendiri</a></li> : null}
+              {meta ? <li><strong>Meta:</strong> Meta Pixel, hanya jika Anda mengizinkan pemasaran. Gunanya mengukur iklan kami di Facebook dan Instagram, dan Meta juga memakai data ini sendiri menurut <a href="https://www.facebook.com/privacy/policy">kebijakan privasinya</a></li> : null}
               <li><strong>Layanan pemberi tahu tim kami</strong> saat ada pesan baru, jika kami memakainya</li>
             </ul>
             <p>

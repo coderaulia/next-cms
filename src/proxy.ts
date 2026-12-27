@@ -34,10 +34,10 @@ function isNonLocalizedPath(pathname: string): boolean {
   );
 }
 
-// Google's tag (Ads and Analytics) needs these on public pages. It only loads when the owner has filled in an id.
-const googleScripts =
-  'https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com';
-const googleFrames = 'https://www.googletagmanager.com https://td.doubleclick.net';
+// Google's tag (Ads and Analytics) and the Meta Pixel need these on public pages. They only load when the owner has filled in an id.
+const tagScripts =
+  'https://connect.facebook.net https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com';
+const tagFrames = 'https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com';
 
 /** The site has one address: "www." goes to the bare domain, unless the site itself is set up on "www.". */
 function withoutWww(request: NextRequest) {
@@ -154,8 +154,8 @@ export function proxy(request: NextRequest) {
   const csp = contentSecurityPolicyBase
     .map((rule) => {
       if (!isPublicPage) return rule;
-      if (rule.startsWith('script-src ')) return `${rule} ${googleScripts}`;
-      return rule.startsWith('frame-src ') ? `${rule} ${googleFrames}` : rule;
+      if (rule.startsWith('script-src ')) return `${rule} ${tagScripts}`;
+      return rule.startsWith('frame-src ') ? `${rule} ${tagFrames}` : rule;
     })
     .join('; ')
     .replace(/REPLACE_ME_NONCE/g, nonce)

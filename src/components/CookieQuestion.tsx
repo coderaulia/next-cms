@@ -13,7 +13,7 @@ import './cookie-question.css';
 const purposes = ['statistics', 'marketing'] as const;
 
 /** Asks what we may measure. Both answers are one press away and look the same, so saying no is as easy as yes. */
-export function CookieQuestion({ google }: { google: boolean }) {
+export function CookieQuestion({ google, meta }: { google: boolean; meta: boolean }) {
   const t = useCopy(cookieQuestionCopy);
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -59,7 +59,7 @@ export function CookieQuestion({ google }: { google: boolean }) {
           {purposes.map((purpose) => (
             <label key={purpose}>
               <input type="checkbox" checked={choice[purpose]} onChange={(event) => setChoice({ ...choice, [purpose]: event.target.checked })} />
-              <span><strong>{t[purpose][0]}</strong> {t[purpose][1]} {google ? t.google[purpose] : ''}</span>
+              <span><strong>{t[purpose][0]}</strong> {t[purpose][1]} {google ? t.google[purpose] : ''} {meta && purpose === 'marketing' ? t.meta : ''}</span>
             </label>
           ))}
         </div>

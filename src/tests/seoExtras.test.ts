@@ -8,7 +8,7 @@ import { hasIndonesianPost, localizePosts } from '@/content/postsId';
 import { getDefaultContent } from '@/features/cms/defaultContent';
 import { buildMetadata, withLanguages } from '@/features/cms/seo';
 import { organizationSchema, postSchemas, productSchemas, serviceSchemas } from '@/features/cms/structuredData';
-import { asTrackingSettings, cleanTrackingValue, usesGoogleTag } from '@/features/cms/tracking';
+import { asTrackingSettings, cleanTrackingValue, usesGoogleTag, usesMetaPixel } from '@/features/cms/tracking';
 import type { BlogPost, SiteSettings } from '@/features/cms/types';
 import { validateSiteSettings } from '@/features/cms/validators';
 
@@ -32,6 +32,14 @@ describe('Google and Bing ids', () => {
   it('refuses anything else, so nothing odd reaches the page', () => {
     expect(cleanTrackingValue('googleAdsId', 'AW-1"><script>')).toBe('');
     expect(cleanTrackingValue('googleAnalyticsId', 'UA-123456-1')).toBe('');
+    expect(cleanTrackingValue('metaPixelId', 'vanaila')).toBe('');
+  });
+
+  it('takes the Meta Pixel id as a number or from the whole code', () => {
+    expect(cleanTrackingValue('metaPixelId', ' 123456789012345 ')).toBe('123456789012345');
+    expect(cleanTrackingValue('metaPixelId', "fbq('init', '123456789012345');\nfbq('track', 'PageView');")).toBe('123456789012345');
+    expect(usesMetaPixel({ tracking: asTrackingSettings({ metaPixelId: '123456789012345' }) })).toBe(true);
+    expect(usesMetaPixel({ tracking: asTrackingSettings({}) })).toBe(false);
   });
 
   it('keeps the ids when settings are saved, and loads nothing without one', () => {

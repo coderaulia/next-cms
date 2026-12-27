@@ -7,7 +7,7 @@
  * The day the privacy pages last changed. Every visitor is asked again after it changes, so change it when we start
  * to collect something else or use data for something new, not for a corrected typo.
  */
-export const policyVersion = '2026-12-27';
+export const policyVersion = '2026-12-28';
 
 export const consentCookie = 'vanaila_consent';
 export const consentDays = 365;
@@ -15,7 +15,7 @@ export const consentDays = 365;
 export type Consent = {
   /** Pages viewed, clicks, device, language and time on a page. */
   statistics: boolean;
-  /** Which ad or link someone came from, linked to their own message or order; and Google Ads. */
+  /** Which ad or link someone came from, linked to their own message or order; Google Ads and the Meta Pixel. */
   marketing: boolean;
   /** Random, and only given to someone who allows something. */
   visitorId: string | null;

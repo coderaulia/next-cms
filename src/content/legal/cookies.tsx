@@ -10,7 +10,7 @@ export const cookiePolicyCopy = defineCopy<LegalCopy>({
     seo: { title: 'Cookie Policy | Vanaila', description: 'Which cookies vanaila.com uses, what each one is for, and how to change your choice at any time.' },
     title: 'Cookie Policy',
     subtitle: () => 'Cookies are small pieces of text a website keeps in your browser. This page lists every one we use, and lets you change your choice.',
-    sections: ({ google }) => [
+    sections: ({ google, meta }) => [
       {
         heading: 'Your choice',
         content: (
@@ -78,14 +78,24 @@ export const cookiePolicyCopy = defineCopy<LegalCopy>({
               we keep that with your message or account when you later write to us or register. We use it to decide where
               to advertise.
             </p>
-            {google ? (
+            {google || meta ? (
               <LegalRows
                 label="Marketing cookies"
                 wide
                 rows={[
                   ['Name', 'What it is for', 'Kept for'],
-                  ['_gcl_*', 'Google Ads: shows whether a click on our ad led to a WhatsApp chat or a form', 'Up to 90 days, set by Google'],
-                  ['Cookies on Google’s own addresses', 'Lets Google show our ads to people who visited us', 'Set by Google']
+                  ...(google
+                    ? [
+                        ['_gcl_*', 'Google Ads: shows whether a click on our ad led to a WhatsApp chat or a form', 'Up to 90 days, set by Google'],
+                        ['Cookies on Google’s own addresses', 'Lets Google show our ads to people who visited us', 'Set by Google']
+                      ]
+                    : []),
+                  ...(meta
+                    ? [
+                        ['_fbp, _fbc', 'Meta Pixel: shows whether our ad on Facebook or Instagram led to a WhatsApp chat, a form or an account', 'Up to 90 days, set by Meta'],
+                        ['Cookies on Meta’s own addresses', 'Lets Meta recognise its users and show our ads to people who visited us', 'Set by Meta']
+                      ]
+                    : [])
                 ]}
               />
             ) : (
@@ -119,7 +129,7 @@ export const cookiePolicyCopy = defineCopy<LegalCopy>({
     seo: { title: 'Kebijakan Cookie | Vanaila', description: 'Cookie yang dipakai vanaila.com, kegunaannya masing-masing, dan cara mengubah pilihan Anda kapan saja.' },
     title: 'Kebijakan Cookie',
     subtitle: () => 'Cookie adalah teks kecil yang disimpan website di browser Anda. Halaman ini memuat semua cookie yang kami pakai, dan tempat mengubah pilihan Anda.',
-    sections: ({ google }) => [
+    sections: ({ google, meta }) => [
       {
         heading: 'Pilihan Anda',
         content: (
@@ -187,14 +197,24 @@ export const cookiePolicyCopy = defineCopy<LegalCopy>({
               Anda ke sini, dan menyimpannya bersama pesan atau akun Anda ketika Anda kemudian menulis kepada kami atau
               mendaftar. Kami memakainya untuk memutuskan di mana kami beriklan.
             </p>
-            {google ? (
+            {google || meta ? (
               <LegalRows
                 label="Cookie pemasaran"
                 wide
                 rows={[
                   ['Nama', 'Kegunaan', 'Disimpan selama'],
-                  ['_gcl_*', 'Google Ads: menunjukkan apakah klik pada iklan kami menghasilkan chat WhatsApp atau formulir', 'Paling lama 90 hari, diatur Google'],
-                  ['Cookie di alamat milik Google', 'Memungkinkan Google menampilkan iklan kami kepada orang yang pernah berkunjung', 'Diatur Google']
+                  ...(google
+                    ? [
+                        ['_gcl_*', 'Google Ads: menunjukkan apakah klik pada iklan kami menghasilkan chat WhatsApp atau formulir', 'Paling lama 90 hari, diatur Google'],
+                        ['Cookie di alamat milik Google', 'Memungkinkan Google menampilkan iklan kami kepada orang yang pernah berkunjung', 'Diatur Google']
+                      ]
+                    : []),
+                  ...(meta
+                    ? [
+                        ['_fbp, _fbc', 'Meta Pixel: menunjukkan apakah iklan kami di Facebook atau Instagram menghasilkan chat WhatsApp, formulir, atau akun', 'Paling lama 90 hari, diatur Meta'],
+                        ['Cookie di alamat milik Meta', 'Memungkinkan Meta mengenali penggunanya dan menampilkan iklan kami kepada orang yang pernah berkunjung', 'Diatur Meta']
+                      ]
+                    : [])
                 ]}
               />
             ) : (

@@ -6,6 +6,7 @@ import type { TrackingSettings } from '@/features/cms/types';
 import type { Consent } from '@/features/privacy/consent';
 import { CONTACT_SENT_EVENT } from '@/lib/analyticsClient';
 import { currentConsent, onConsentChange } from '@/lib/consentClient';
+import { opensWhatsApp, removeCookies } from '@/lib/tagClient';
 
 type GoogleWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
@@ -35,14 +36,7 @@ function startGoogle(ids: string[], nonce: string | undefined, { statistics, mar
   document.head.append(script);
 }
 
-/** Google sets its cookies on the whole domain, so they have to be removed there too. */
-function removeGoogleCookies() {
-  const domains = ['', `; domain=${window.location.hostname}`, `; domain=.${window.location.hostname}`];
-  for (const name of document.cookie.split('; ').map((part) => part.split('=')[0])) {
-    if (!/^_(ga|gid|gat|gcl|gac)/.test(name)) continue;
-    for (const domain of domains) document.cookie = `${name}=; path=/; max-age=0${domain}`;
-  }
-}
+const removeGoogleCookies = () => removeCookies(/^_(ga|gid|gat|gcl|gac)/);
 
 type GoogleTagProps = { tracking: TrackingSettings; nonce?: string };
 
@@ -76,8 +70,7 @@ export function GoogleTag({ tracking, nonce }: GoogleTagProps) {
       if (googleAdsId && label) gtag?.('event', 'conversion', { send_to: `${googleAdsId}/${label}` });
     };
     const onClick = (event: MouseEvent) => {
-      const link = event.target instanceof Element ? event.target.closest('a') : null;
-      if (link && /(^|\.)(wa\.me|whatsapp\.com)$/.test(link.hostname)) report('whatsapp', googleAdsWhatsappLabel);
+      if (opensWhatsApp(event)) report('whatsapp', googleAdsWhatsappLabel);
     };
     const onForm = () => report('form', googleAdsFormLabel);
 
