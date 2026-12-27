@@ -10,11 +10,13 @@ import type {
   PortfolioProject,
   PortfolioStatus,
   SeoFields,
+  ServiceDetailPageId,
   SiteSettings
 } from '@/features/cms/types';
 import type { AnalyticsDetails } from '@/features/cms/analyticsStore';
 import type { InvitationData } from '@/features/invitations/types';
 import type { LeadSource } from '@/features/privacy/store';
+import type { ProposalData, ProposalLocale, ProposalStatus } from '@/features/proposals/types';
 
 export const siteSettingsTable = pgTable('site_settings', {
   id: text('id').primaryKey(),
@@ -189,11 +191,41 @@ export const contactSubmissionsTable = pgTable('contact_submissions', {
   name: text('name').notNull(),
   company: text('company').notNull(),
   email: text('email').notNull(),
+  /** Added later: see ensureLeadPhone in contactSubmissionsStore.ts */
+  phone: text('phone').notNull().default(''),
   serviceCategory: text('service_category').notNull(),
   projectOverview: text('project_overview').notNull(),
   status: text('status').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
 });
+
+/** Proposals for clients. The ones for a lead go when the lead is deleted. */
+export const proposalsTable = pgTable(
+  'proposals',
+  {
+    id: text('id').primaryKey(),
+    refNo: text('ref_no').notNull().unique(),
+    leadId: text('lead_id').references(() => contactSubmissionsTable.id, { onDelete: 'cascade' }),
+    service: text('service').$type<ServiceDetailPageId>().notNull(),
+    plan: text('plan').notNull(),
+    locale: text('locale').$type<ProposalLocale>().notNull(),
+    status: text('status').$type<ProposalStatus>().notNull().default('draft'),
+    data: jsonb('data').$type<ProposalData>().notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true, mode: 'string' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    leadIdx: index('proposals_lead_idx').on(table.leadId)
+  })
+).enableRLS();
+
+/** Our own words and terms for documents (`proposals`), and the last number given out per year (`number:P-2027`). */
+export const documentSettingsTable = pgTable('document_settings', {
+  id: text('id').primaryKey(),
+  data: jsonb('data').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull()
+}).enableRLS();
 
 export const adminUsersTable = pgTable(
   'admin_users',

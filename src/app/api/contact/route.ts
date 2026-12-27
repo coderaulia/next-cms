@@ -41,6 +41,7 @@ export async function POST(request: Request) {
     name: payload.name,
     company: payload.company,
     email: payload.email,
+    phone: '',
     serviceCategory: payload.serviceCategory,
     projectOverview: payload.projectOverview
   });

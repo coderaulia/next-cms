@@ -72,6 +72,8 @@ export function AdminShell({ title, description, actions, children }: AdminShell
       data: 'Data & Backup',
       settings: 'Settings',
       'contact-submissions': 'Contact Leads',
+      documents: 'Documents',
+      templates: 'Templates and terms',
       categories: 'Categories',
       media: 'Media Library',
       team: 'Team',

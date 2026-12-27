@@ -1,30 +1,45 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Clock, Inbox, Mail, Search, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { Clock, FileSignature, Inbox, Mail, MessageCircle, Search, Sparkles } from 'lucide-react';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 import { AdminShell } from '@/components/AdminShell';
+import { AdminActionButton } from '@/components/admin/AdminActionButton';
+import { AddLead } from '@/components/admin/AddLead';
 import { LeadNotes } from '@/components/admin/LeadNotes';
+import { ProposalStatusChip } from '@/components/admin/proposals/ProposalStatusChip';
+import { leadStatuses } from '@/features/cms/leads';
+import type { LeadProposal } from '@/features/proposals/store';
 import type { ContactSubmission, ContactSubmissionStatus } from '@/features/cms/types';
 import type { LeadDetails } from '@/features/privacy/store';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
-type Lead = ContactSubmission & { lead?: LeadDetails | null };
+type Lead = ContactSubmission & { lead?: LeadDetails | null; proposals?: LeadProposal[] };
 
 type ContactSubmissionsResponse = {
   submissions: Lead[];
 };
 
-const statuses: ContactSubmissionStatus[] = ['new', 'in_review', 'closed'];
+const statuses = Object.keys(leadStatuses) as ContactSubmissionStatus[];
+const statusLooks: Record<ContactSubmissionStatus, string> = {
+  new: 'bg-blue-50 text-blue-700 border border-blue-200',
+  in_review: 'bg-amber-50 text-amber-700 border border-amber-200',
+  proposal_sent: 'bg-violet-50 text-violet-700 border border-violet-200',
+  won: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  lost: 'bg-rose-50 text-rose-700 border border-rose-200',
+  closed: 'bg-slate-100 text-slate-600 border border-slate-200'
+};
 
-function ContactSubmissionsManager() {
+function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
   const [submissions, setSubmissions] = useState<Lead[]>([]);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ContactSubmissionStatus>('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [savingId, setSavingId] = useState('');
+  const [adding, setAdding] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -50,7 +65,7 @@ function ContactSubmissionsManager() {
     return submissions.filter((submission) => {
       if (statusFilter !== 'all' && submission.status !== statusFilter) return false;
       if (!needle) return true;
-      const haystack = `${submission.name} ${submission.company} ${submission.email} ${submission.serviceCategory} ${submission.projectOverview}`.toLowerCase();
+      const haystack = `${submission.name} ${submission.company} ${submission.email} ${submission.phone} ${submission.serviceCategory} ${submission.projectOverview}`.toLowerCase();
       return haystack.includes(needle);
     });
   }, [query, statusFilter, submissions]);
@@ -85,8 +100,9 @@ function ContactSubmissionsManager() {
     );
   };
 
-  const remove = async ({ id, name }: Lead) => {
-    if (!window.confirm(`Delete the message from ${name} for good?`)) return;
+  const remove = async ({ id, name, proposals }: Lead) => {
+    const too = proposals?.length ? ` Its proposals go too: ${proposals.map(({ refNo }) => refNo).join(', ')}.` : '';
+    if (!window.confirm(`Delete the lead ${name} for good?${too}`)) return;
     setError('');
     const response = await csrfFetch(`/api/admin/contact-submissions/${id}`, { method: 'DELETE' });
     if (!response.ok) setError(response.status === 403 ? 'Your role cannot delete messages.' : 'The message could not be deleted.');
@@ -144,7 +160,7 @@ function ContactSubmissionsManager() {
         <div className="admin-inline-header flex-wrap gap-3 mb-4">
           <div>
             <h2 className="m-0 text-lg font-bold text-slate-900">Lead inbox</h2>
-            <p className="admin-subtle text-xs mt-0.5">Filter, review, and reply to inbound project inquiries.</p>
+            <p className="admin-subtle text-xs mt-0.5">From the contact form, or added by you from WhatsApp or a call.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
@@ -164,12 +180,23 @@ function ContactSubmissionsManager() {
               <option value="all">All statuses</option>
               {statuses.map((status) => (
                 <option key={status} value={status}>
-                  {status === 'in_review' ? 'In review' : status.charAt(0).toUpperCase() + status.slice(1)}
+                  {leadStatuses[status]}
                 </option>
               ))}
             </select>
+            {mayEdit ? <AdminActionButton variant="primary" size="sm" aria-expanded={adding} onClick={() => setAdding(!adding)}>Add lead</AdminActionButton> : null}
           </div>
         </div>
+
+        {adding ? (
+          <AddLead
+            onCancel={() => setAdding(false)}
+            onAdded={(submission) => {
+              setSubmissions((current) => [submission, ...current]);
+              setAdding(false);
+            }}
+          />
+        ) : null}
 
         {error ? <p className="error text-sm text-rose-700 bg-rose-50 border border-rose-200 p-2.5 rounded-lg mb-3">{error}</p> : null}
 
@@ -186,26 +213,27 @@ function ContactSubmissionsManager() {
             </thead>
             <tbody>
               {filtered.map((submission) => {
-                const statusChipClass =
-                  submission.status === 'new'
-                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                    : submission.status === 'in_review'
-                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+                const statusChipClass = statusLooks[submission.status];
 
                 return (
                   <tr key={submission.id}>
                     <td>
                       <strong className="text-slate-900">{submission.name}</strong>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <a
+                      <div className="flex flex-col items-start gap-0.5 mt-0.5">
+                        {submission.phone ? (
+                          <a href={`https://wa.me/${submission.phone}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-emerald-700 hover:underline font-medium">
+                            <MessageCircle className="w-3 h-3" />
+                            <span>+{submission.phone}</span>
+                          </a>
+                        ) : null}
+                        {submission.email ? <a
                           href={`mailto:${encodeURIComponent(submission.email)}?subject=Re:%20Consultation%20Inquiry%20-%20Vanaila`}
                           className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 hover:underline font-medium"
                           title="Click to email lead directly"
                         >
                           <Mail className="w-3 h-3" />
                           <span>{submission.email}</span>
-                        </a>
+                        </a> : null}
                       </div>
                       {submission.company ? (
                         <span className="admin-subtle text-xs block mt-0.5">{submission.company}</span>
@@ -219,6 +247,18 @@ function ContactSubmissionsManager() {
                         {submission.projectOverview}
                       </p>
                       <div className="mt-2"><LeadNotes lead={submission.lead} /></div>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                        {submission.proposals?.map(({ id, refNo, status }) => (
+                          <Link key={id} href={`/admin/documents/${id}`} className="inline-flex items-center gap-1.5 font-medium text-blue-700 hover:underline">
+                            {refNo} <ProposalStatusChip status={status} />
+                          </Link>
+                        ))}
+                        {mayEdit ? (
+                          <Link href={`/admin/documents/new?lead=${submission.id}`} className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
+                            <FileSignature className="w-3 h-3" /> Create proposal
+                          </Link>
+                        ) : null}
+                      </div>
                     </td>
                     <td data-label="Date" className="text-slate-600 text-xs whitespace-nowrap">
                       {new Date(submission.createdAt).toLocaleString(undefined, {
@@ -233,7 +273,7 @@ function ContactSubmissionsManager() {
                       <div className="flex flex-col gap-1.5 min-w-[130px]">
                         <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full w-fit ${statusChipClass}`}>
                           <span className="w-1.5 h-1.5 rounded-full bg-current opacity-75" />
-                          {submission.status === 'in_review' ? 'in review' : submission.status}
+                          {leadStatuses[submission.status]}
                         </span>
                         <select
                           value={submission.status}
@@ -243,12 +283,12 @@ function ContactSubmissionsManager() {
                         >
                           {statuses.map((status) => (
                             <option key={status} value={status}>
-                              Mark as {status === 'in_review' ? 'in review' : status}
+                              Mark as {leadStatuses[status].toLowerCase()}
                             </option>
                           ))}
                         </select>
                         <button type="button" className="text-[11px] text-rose-700 underline text-left w-fit" onClick={() => remove(submission)}>
-                          Delete message
+                          Delete lead
                         </button>
                       </div>
                     </td>
@@ -273,7 +313,7 @@ function ContactSubmissionsManager() {
 export default function AdminContactSubmissionsPage() {
   return (
     <AdminShell title="Contact Leads" description="Review and triage incoming consultation requests.">
-      {() => <ContactSubmissionsManager />}
+      {(user) => <ContactSubmissionsManager mayEdit={user.permissions.includes('content:edit')} />}
     </AdminShell>
   );
 }

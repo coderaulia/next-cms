@@ -251,13 +251,16 @@ export type MediaAsset = {
   updatedAt: string;
 };
 
-export type ContactSubmissionStatus = 'new' | 'in_review' | 'closed';
+export type ContactSubmissionStatus = 'new' | 'in_review' | 'proposal_sent' | 'won' | 'lost' | 'closed';
 
 export type ContactSubmission = {
   id: string;
   name: string;
   company: string;
+  /** Empty for a lead added by hand with only a WhatsApp number. */
   email: string;
+  /** Digits only, such as 62812…; the contact form does not ask for it. */
+  phone: string;
   serviceCategory: string;
   projectOverview: string;
   status: ContactSubmissionStatus;

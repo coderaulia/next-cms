@@ -14,6 +14,7 @@ import type {
   PortfolioStatus,
   SiteSettings
 } from './types';
+import { leadStatuses, phoneDigits, serviceCategories } from './leads';
 import { isServiceDetailPageId } from './servicePages';
 import { asPaymentSettings } from './payment';
 import { asTrackingSettings } from './tracking';
@@ -48,7 +49,6 @@ export function validationFailed(route: string, payload: unknown) {
 }
 const HOME_THEMES: HomeThemeToken[] = ['light', 'blue-soft', 'mist'];
 const CTA_STYLES: CtaStyleToken[] = ['primary', 'secondary', 'ghost'];
-const CONTACT_SUBMISSION_STATUSES: ContactSubmissionStatus[] = ['new', 'in_review', 'closed'];
 const PORTFOLIO_STATUSES: PortfolioStatus[] = ['draft', 'published'];
 const contactSubmissionMaxLengths = {
   name: 120,
@@ -57,22 +57,13 @@ const contactSubmissionMaxLengths = {
   projectOverview: 5000
 } as const;
 
-const VALID_SERVICE_CATEGORIES = new Set([
-  'Website Development',
-  'Custom Web App Development',
-  'AI for Business',
-  'Marketing Videos',
-  'Mobile App Development (React Native)',
-  'High-Conversion Landing Page',
-  'Online Shop / E-Commerce',
-  'Professional Business Email',
-  'Partnership / Referral',
-]);
+/** Without the characters that would add fields to the mail the admin writes back. */
+const isLeadEmail = (email: string) => /^[^\s@?&%#,;:<>"()\\/]+@[^\s@?&%#,;:<>"()\\/]+\.[^\s@?&%#,;:<>"()\\/]+$/.test(email);
 
 function validateServiceCategory(raw: string): string | null {
   const tokens = raw.split(',').map((s) => s.trim()).filter(Boolean);
   if (tokens.length === 0) return null;
-  if (!tokens.every((t) => VALID_SERVICE_CATEGORIES.has(t))) return null;
+  if (!tokens.every((t) => Object.hasOwn(serviceCategories, t))) return null;
   return tokens.join(', ');
 }
 const HOME_BLOCK_TYPES: HomeBlockType[] = [
@@ -126,7 +117,7 @@ const isCtaStyle = (value: string): value is CtaStyleToken =>
   CTA_STYLES.includes(value as CtaStyleToken);
 
 const isContactSubmissionStatus = (value: string): value is ContactSubmissionStatus =>
-  CONTACT_SUBMISSION_STATUSES.includes(value as ContactSubmissionStatus);
+  Object.hasOwn(leadStatuses, value);
 
 const isPortfolioStatus = (value: string): value is PortfolioStatus =>
   PORTFOLIO_STATUSES.includes(value as PortfolioStatus);
@@ -571,8 +562,7 @@ export function validateContactSubmission(payload: unknown): ContactSubmission |
   const serviceCategory = validateServiceCategory(asString(payload.serviceCategory));
   const projectOverview = asString(payload.projectOverview).trim();
 
-  // Without the characters that would add fields to the mail the admin writes back.
-  const emailOk = /^[^\s@?&%#,;:<>"()\\/]+@[^\s@?&%#,;:<>"()\\/]+\.[^\s@?&%#,;:<>"()\\/]+$/.test(email);
+  const emailOk = isLeadEmail(email);
   const lengthsOk =
     name.length <= contactSubmissionMaxLengths.name &&
     company.length <= contactSubmissionMaxLengths.company &&
@@ -588,11 +578,27 @@ export function validateContactSubmission(payload: unknown): ContactSubmission |
     name,
     company,
     email,
+    phone: '',
     serviceCategory,
     projectOverview,
     status: asContactSubmissionStatus(payload.status, 'new'),
     createdAt: asString(payload.createdAt) || new Date().toISOString()
   };
+}
+
+/** A lead from WhatsApp or a call, added in the admin: a phone number or an email is enough, and a message is optional. */
+export function validateManualLead(input: unknown): Omit<ContactSubmission, 'id' | 'status' | 'createdAt'> | null {
+  const payload = isObject(input) ? input : {};
+  const text = (key: keyof typeof contactSubmissionMaxLengths) => asString(payload[key]).trim();
+  const [name, company, email, projectOverview] = [text('name'), text('company'), text('email').toLowerCase(), text('projectOverview')];
+  const typedPhone = asString(payload.phone).trim();
+  const phone = phoneDigits(typedPhone);
+  const serviceCategory = validateServiceCategory(asString(payload.serviceCategory));
+  const lengthsOk = Object.entries({ name, company, email, projectOverview }).every(
+    ([key, value]) => value.length <= contactSubmissionMaxLengths[key as keyof typeof contactSubmissionMaxLengths]
+  );
+  if (!name || !serviceCategory || !lengthsOk || (typedPhone && !phone) || (email ? !isLeadEmail(email) : !phone)) return null;
+  return { name, company, email, phone, serviceCategory, projectOverview };
 }
 
 export function validateContactSubmissionStatus(value: unknown): ContactSubmissionStatus | null {
