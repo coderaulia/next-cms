@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adiwara: executive search for boards and leadership teams in Indonesia</title>
+<meta name="description" content="Adiwara is a retained executive search firm for boards and leadership teams in Indonesia. Post a position or arrange a confidential conversation.">
+<meta name="theme-color" content="#101B2D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<!-- Replace before client use: WhatsApp number (const WA), email, address, positions (const POSISI), package ranges per seat (const KURSI), fee percentage (25%), off-limits and guarantee terms, practice areas, schedule and FAQs. -->
+<style>
+:root{--bg:#F2F3F5;--ink:#101B2D;--mut:#4A5468;--line:#D3D7DE;--field:#6E788A;--b:#1F4FD8;--x:clamp(16px,4vw,56px);--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;font:400 17px/1.6 'Instrument Sans',system-ui,Arial,sans-serif;color:var(--ink);background:#fff;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,3.7vw,54px)}h2{font-size:clamp(29px,2.9vw,42px)}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;text-align:center;line-height:1.25}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.pri{background:var(--b);border-color:var(--b);color:#fff}.btn.pri:hover{background:#173FB0;border-color:#173FB0}
+.txt{background:none;border:0;padding:0 4px;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{display:flex;align-items:center;gap:10px 30px;flex-wrap:wrap;padding:12px var(--x);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.01em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+nav{display:flex;gap:30px}nav a{text-decoration:none;font-size:16px;display:flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline}
+.menu{display:none}
+#atas{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);gap:28px clamp(24px,3vw,56px);padding:36px var(--x) 40px;align-items:start;max-width:1500px;margin:0 auto}
+.intro{display:flex;flex-direction:column;min-width:0}
+.intro h1{max-width:17em}
+.lead{margin-top:14px;font-size:18px;color:var(--mut);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.plan{margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.cap{font-size:16px;font-weight:600}
+.meja{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.meja text{font:500 13.5px 'Instrument Sans',system-ui,sans-serif;fill:var(--mut);letter-spacing:.01em;transition:transform .4s ease}
+.kursi{cursor:pointer;outline:none}
+.kursi .mv,.kursi .ld{transition:transform .4s ease,opacity .4s ease}
+.kursi .c>*{fill:#fff;stroke:#5A6478;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .3s}
+.kursi .c .ar{fill:none}
+@media(hover:hover){.kursi[aria-checked=false]:hover .c>*:not(.ar){fill:#DCE3F6}.kursi[aria-checked=false]:hover text{fill:var(--ink);text-decoration:underline}}
+.kursi .ring{fill:transparent;stroke:none}
+.kursi .ld{stroke:var(--b);stroke-width:1.2;opacity:0;vector-effect:non-scaling-stroke}
+#fok{fill:none;stroke:var(--b);stroke-width:2.5;pointer-events:none;display:none}
+.kursi[aria-checked=true] .mv{transform:translateY(var(--tarik))}
+.kursi[aria-checked=true] .c>*{fill:var(--b);stroke:var(--b)}
+.kursi[aria-checked=true] .c .ar{fill:none}
+.kursi[aria-checked=true] text{fill:var(--b);font-weight:600;transform:translate(var(--lx),var(--ly))}
+.kursi[aria-checked=true] .ld{opacity:1}
+.brief{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ink);padding:22px clamp(18px,2vw,30px) 24px;min-width:0}
+.brief h2{font-size:28px}
+.kur{color:var(--mut);font-size:16px}
+.steps{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;margin:14px 0 18px}
+.steps li{border-top:2px solid var(--line);padding-top:6px;font-size:15px;color:var(--mut)}
+.steps li.done{border-color:var(--ink);color:var(--ink)}
+.steps li[aria-current]{border-color:var(--b);color:var(--ink);font-weight:600}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.f1{display:grid;gap:4px;margin-bottom:12px;min-width:0}
+label,legend{font-weight:600;font-size:15px}legend{padding:0;margin-bottom:4px}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;min-width:0;min-height:48px;border:1px solid var(--field);background:#fff;padding:8px 12px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+select{-webkit-appearance:none;appearance:none;cursor:pointer}
+select:not(#_){background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23101B2D' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px!important}
+[aria-invalid=true]{border:2px solid var(--ink)!important;background-color:var(--bg)!important}
+.err{font-size:15px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+.err:empty{display:none}.err:before{content:"!";flex:none;width:18px;height:18px;background:var(--ink);color:#fff;font-size:14px;line-height:18px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+.hint{font-size:15px;color:var(--mut);line-height:1.45}
+.res-in{margin-bottom:6px}
+.switch{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:46px;height:26px;margin:0;border:1px solid var(--field);background:linear-gradient(var(--field),var(--field)) 3px 3px/18px 18px no-repeat #fff;flex:none;cursor:pointer}
+.switch input:checked{background:linear-gradient(#fff,#fff) 23px 3px/18px 18px no-repeat var(--b);border-color:var(--b)}
+.pub{border-left:2px solid var(--ink);padding:2px 0 2px 12px;margin:4px 0 16px;font-size:15px;color:var(--mut)}
+.pub b{display:block;color:var(--ink);font-size:17px;font-weight:600}
+.warn{border:2px solid var(--ink);padding:10px 12px;margin:0 0 14px;font-size:15px;font-weight:600}
+#batal{margin-left:-4px}
+.acts{display:flex;gap:10px;margin-top:6px}.acts .pri{flex:1}
+.demo{font-size:15px;color:var(--mut);margin-top:12px;line-height:1.45}
+.done h2{margin-bottom:10px}.done ol{margin:14px 0;counter-reset:n}
+.done li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.done li:before{content:counter(n);font-weight:600}
+.done .btn{width:100%;margin-bottom:8px}.done .row{display:flex;justify-content:space-between;flex-wrap:wrap}
+section{padding:clamp(56px,6.4vw,96px) var(--x)}
+.wrap{max-width:1388px;margin:0 auto}
+.sh{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.sh p{color:var(--mut);max-width:38em;margin-top:12px}
+.tint{background:var(--bg)}
+.filters{display:flex;gap:12px;flex-wrap:wrap}.filters label{display:grid;gap:4px}.filters select{min-width:200px}
+.count{font-size:15px;color:var(--mut);margin-bottom:8px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;min-height:44px}
+.thead,.row-b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.5fr) minmax(0,.75fr) minmax(0,1.3fr) minmax(0,.9fr);gap:4px 20px}
+.thead{font-size:15px;color:var(--mut);padding:0 8px 8px}
+.list{border-top:1px solid var(--ink)}
+.list li{border-bottom:1px solid var(--line)}
+.row-b{width:100%;text-align:left;background:none;border:0;padding:18px 8px;align-items:center;line-height:1.4}
+.row-b:hover{background:var(--bg)}
+.row-b .r{font-family:var(--serif);font-size:21px;line-height:1.25}
+.row-b .c{color:var(--mut)}.kt{display:none}
+.tag{display:inline-block;font:600 14px/1.5 'Instrument Sans',sans-serif;border:1px solid var(--b);color:var(--b);padding:0 6px;margin-right:8px;vertical-align:3px}
+.stage i{display:block;height:2px;margin-top:6px;max-width:120px;background:linear-gradient(90deg,var(--ink) var(--p),var(--line) var(--p))}
+.own{display:flex;gap:18px;padding:0 8px 8px}
+.empty{padding:36px 8px}.empty div{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:28px clamp(32px,6vw,96px);align-items:start}
+.split>div>p{color:var(--mut);margin-top:12px}
+.rows{border-top:1px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows dd{color:var(--mut)}.rows dt{font-weight:600}
+.gantt{border-top:1px solid var(--ink)}
+.g{display:grid;grid-template-columns:minmax(0,360px) repeat(10,minmax(0,1fr)) minmax(0,2.2fr);border-bottom:1px solid var(--line);align-items:stretch}
+.g>div:first-child{padding:14px 20px 14px 0;grid-column:1;grid-row:1}
+.g h3{margin-bottom:2px}.g p{font-size:16px;color:var(--mut);line-height:1.45}
+.g .bar{grid-row:1;align-self:center;height:14px;background:var(--ink);position:relative;z-index:1}
+.g .bar.after{background:none;border:1px solid var(--ink)}
+.g .wk{display:none;font-size:15px;color:var(--b);font-weight:600}
+.g .col{grid-row:1;border-left:1px solid var(--line)}
+.ghead{font-size:15px;color:var(--mut)}.ghead span{padding:8px 0 8px 6px;border-left:1px solid var(--line)}
+.fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(32px,6vw,96px)}
+.fee p+p{margin-top:14px}.fee h2{margin-bottom:20px}
+.calc{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ink);padding:clamp(20px,3vw,36px);align-self:start}
+.calc output{display:block;font-family:var(--serif);font-size:clamp(30px,3.2vw,42px);line-height:1.2;margin:2px 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 12px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--p,20%),var(--line) var(--p,20%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:28px;margin-top:-13px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:12px;height:28px;background:var(--ink);border:0;border-radius:0}
+.parts{margin-top:18px;border-top:1px solid var(--line)}
+.parts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.parts dd{font-weight:600;white-space:nowrap}
+.cand p+p{margin-top:12px}.cand .btn{margin-top:20px}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--ink)}
+summary{cursor:pointer;font-size:19px;font-weight:600;padding:18px 40px 18px 0;list-style:none;position:relative;line-height:1.35}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400}
+details[open] summary:after{content:"\2212"}
+details p{padding:0 0 20px;color:var(--mut);max-width:40em}
+#kontak{background:var(--ink);color:#fff}
+#kontak .split>div>p{color:#fff;margin:0}
+#kontak .btn{border-color:#fff;margin-top:24px}#kontak .btn:hover{background:#fff;color:var(--ink)}
+#kontak :focus-visible,footer :focus-visible{outline-color:#fff}
+#kontak address{font-style:normal}#kontak address a{display:inline-flex;min-height:44px;align-items:center}
+footer{background:var(--ink);color:#C3CAD8;padding:22px var(--x) 32px;font-size:15px;border-top:1px solid #34425C}
+dialog{width:min(640px,calc(100% - 20px));max-height:calc(100dvh - 20px);border:0;border-top:2px solid var(--ink);padding:0;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(16,27,45,.65)}
+.dl{padding:20px clamp(18px,4vw,32px) 28px}
+.dtop{display:flex;justify-content:space-between;gap:16px;align-items:start}.dtop h2{font-size:29px}
+.facts{margin:16px 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts dt{color:var(--mut)}
+.two-act{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.two-act button{flex:1 1 200px}
+.two-act button[aria-pressed=true]{background:var(--ink);color:#fff}
+#out{margin-top:20px}.msg{white-space:pre-wrap;background:var(--bg);padding:14px;font-size:16px;margin:10px 0 14px}#out .btn{width:100%}
+@media(max-width:1150px) and (min-width:601px){.meja text{font-size:18px}}
+@media(max-width:1150px) and (min-width:921px){.hero{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-width:980px){
+ nav{display:none;order:3;width:100%;flex-direction:column;gap:0}nav.open{display:flex}
+ nav a{border-top:1px solid var(--line)}
+ .menu{display:inline-flex;min-height:44px;padding:0 12px}
+ header{gap:8px;padding:8px var(--x)}header .btn{min-height:44px;padding:0 12px;font-size:15px}.logo{font-size:25px}
+}
+@media(max-width:920px){
+ .hero,.fee,.split{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:24px}.brief{width:100%;max-width:640px;justify-self:center}
+ .thead{display:none}
+ .row-b{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 2px}.row-b .r,.row-b .c{grid-column:1/-1}.row-b .k,.stage i{display:none!important}.kt{display:inline}
+ .row-b .r{font-size:19px}.row-b .p,.row-b .stage{font-size:15px}.row-b .c{font-size:14px}.row-b .stage{text-align:right;color:var(--mut)}
+ .own{padding:0 2px 4px}
+ .g.ghead{display:none}
+ .g{display:block;border:0;border-left:1px solid var(--ink);padding:0 0 24px 18px;position:relative}
+ .g:before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;background:var(--ink)}
+ .g>div:first-child{padding:0}.g .bar,.g .col{display:none}.g .wk{display:block}
+ .gantt{border:0}
+}
+@media(max-width:600px){
+ .hero{gap:18px;padding-top:16px;padding-bottom:28px}
+ h1{font-size:29px}.lead{font-size:16px;margin-top:10px;line-height:1.5}
+ .plan{order:1;margin-top:12px;padding-top:8px}.cta{order:2;margin-top:8px}.cta .btn{flex:1 1 100%}
+ .meja{max-width:330px;max-height:330px;margin:4px auto 0}.meja text{font-size:15px}
+ .brief{border-inline:0;margin:0 calc(-1 * var(--x));width:calc(100% + 2 * var(--x));max-width:none;padding-inline:var(--x)}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .filters{width:100%;gap:10px}.filters label{flex:1 1 0;min-width:0}.filters select{min-width:0}
+ .rows>div,.facts div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:359px){header{flex-wrap:nowrap;gap:6px;padding-inline:10px}header .logo{font-size:20px}header .btn{padding:0 8px;font-size:14px;white-space:nowrap}}
+@media(min-width:921px){#pick{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#atas">Adiwara</a>
+ <button class="btn menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav" aria-label="Main"><a href="#posisi">Open positions</a><a href="#practice">Practice areas</a><a href="#cara">Approach</a><a href="#biaya">Fees</a><a href="#kontak">Contact</a></nav>
+ <button class="btn" id="buka">Post a position</button>
+</header>
+<main>
+<div id="atas"><div class="hero">
+ <div class="intro">
+  <h1>Executive search for boards and leadership teams in Indonesia</h1>
+  <p class="lead">We are retained to appoint directors and functional heads, discreetly and against a written brief.</p>
+  <div class="cta"><button class="btn pri" id="pick">Post a position</button><a class="btn" href="#kontak">Confidential conversation</a></div>
+  <div class="plan">
+   <p class="cap" id="cap">Select the seat to be filled</p>
+   <svg class="meja" id="meja" role="radiogroup" aria-labelledby="cap"></svg>
+  </div>
+ </div>
+ <div class="brief" id="brief">
+  <form id="form" novalidate>
+   <h2 id="ft" tabindex="-1">Post a position</h2><p class="kur" id="kur" aria-live="polite"></p><button type="button" class="txt" id="batal" hidden>Cancel edit</button>
+   <ol class="steps" id="steps" aria-label="Form progress"><li>1. Position</li><li>2. Requirements</li><li>3. Company</li></ol>
+   <fieldset data-s="0"><legend class="sr">Position</legend>
+    <div class="f1"><label for="title">Position title</label><input id="title" maxlength="80" autocomplete="off"></div>
+    <div class="f1"><label for="boss">Reports to</label><input id="boss" maxlength="80" autocomplete="off" aria-describedby="h-boss"><p class="hint" id="h-boss">Shown publicly. Do not name the company.</p></div>
+    <div class="f1"><label for="city">Location</label><input id="city" list="kota" maxlength="40" placeholder="e.g. Surabaya"><datalist id="kota"><option>Jakarta</option><option>Tangerang</option><option>Bekasi</option><option>Bandung</option><option>Semarang</option><option>Surabaya</option><option>Medan</option><option>Makassar</option><option>Balikpapan</option></datalist></div>
+   </fieldset>
+   <fieldset data-s="1" hidden><legend class="sr">Requirements</legend>
+    <fieldset class="f1"><legend>Outcomes expected in the first year</legend><p class="hint" style="margin-bottom:6px">Shown publicly. Do not name the company.</p>
+     <input id="r1" class="res-in" aria-label="First outcome (required)" maxlength="140"><input id="r2" class="res-in" aria-label="Second outcome (optional)" placeholder="Second outcome, optional" maxlength="140"><input id="r3" aria-label="Third outcome (optional)" placeholder="Third outcome, optional" maxlength="140"></fieldset>
+    <div class="two">
+     <div class="f1"><label for="lo">Package from (IDR million a year)</label><input id="lo" type="text" inputmode="numeric" maxlength="9" autocomplete="off"></div>
+     <div class="f1"><label for="hi">Package to (IDR million a year)</label><input id="hi" type="text" inputmode="numeric" maxlength="9" autocomplete="off"></div>
+    </div>
+    <p class="hint" id="range" style="margin:-4px 0 12px"></p>
+    <div class="f1"><label for="month">Target start date</label><select id="month"></select></div>
+   </fieldset>
+   <fieldset data-s="2" hidden><legend class="sr">Company</legend>
+    <div class="two">
+     <div class="f1"><label for="co">Company name</label><input id="co" maxlength="80" autocomplete="organization"></div>
+     <div class="f1"><label for="ind">Sector</label><select id="ind"><option value="">Select a sector</option><option>financial services</option><option>consumer goods</option><option>retail</option><option>industrial</option><option>energy</option><option>logistics</option><option>healthcare</option><option>technology</option><option>property</option><option>agribusiness</option><option>education</option></select></div>
+     <div class="f1"><label for="name">Your name</label><input id="name" maxlength="80" autocomplete="name"></div>
+     <div class="f1"><label for="contact">WhatsApp or email</label><input id="contact" maxlength="80"></div>
+    </div>
+    <label class="switch"><input type="checkbox" id="secret" role="switch" checked> Keep the company name confidential</label>
+    <p class="pub">The public listing will read:<b id="preview"></b></p>
+    <p class="warn" id="leak" role="alert" tabindex="-1" hidden></p>
+   </fieldset>
+   <div class="acts"><button type="button" class="btn" id="back" hidden>Back</button><button type="submit" class="btn pri" id="next">Continue to requirements</button></div>
+   <p class="demo">Demonstration only: positions you publish appear on this device while the page is open.</p>
+  </form>
+  <div class="done" id="done" hidden>
+   <h2 id="dt" tabindex="-1">Position published</h2>
+   <p id="dp"></p>
+   <ol><li>A partner will contact you within one working day.</li><li>We meet for about 45 minutes to test the brief.</li><li>Once the engagement letter is signed, work on the market map begins.</li></ol>
+   <a class="btn pri" id="dwa" target="_blank" rel="noopener">Send the brief on WhatsApp</a>
+   <a class="btn" href="#posisi">View in open positions</a>
+   <div class="row"><button class="txt" id="edit">Edit this position</button><button class="txt" id="again">Post another position</button></div>
+   <p class="demo">Demonstration only: positions appear on this device while the page is open.</p>
+  </div>
+ </div>
+</div></div>
+
+<section id="posisi"><div class="wrap">
+ <div class="sh"><div><h2>Open positions</h2><p>Some clients ask us not to name them. The client's name is disclosed only once the client has approved a candidate and the candidate has agreed to hold it in confidence.</p></div>
+  <div class="filters"><label>Function<select id="ff"></select></label><label>Location<select id="fc"></select></label></div></div>
+ <p class="count"><span id="count" role="status"></span><button class="txt" id="undo" hidden>Restore the removed position</button></p>
+ <div class="thead" aria-hidden="true"><span>Position</span><span>Company</span><span>Location</span><span>Annual package</span><span>Search stage</span></div>
+ <ul class="list" id="list"></ul>
+</div></section>
+
+<section id="practice" class="tint"><div class="wrap split">
+ <div><h2>Practice areas</h2><p>The appointments we are most often retained for in each.</p></div>
+ <dl class="rows">
+  <div><dt>Financial services</dt><dd>President Director, Chief Risk Officer, Chief Financial Officer, Compliance Director</dd></div>
+  <div><dt>Consumer and retail</dt><dd>Chief Executive Officer, Chief Marketing Officer, Chief Commercial Officer, Head of Supply Chain</dd></div>
+  <div><dt>Industrial and energy</dt><dd>Chief Operating Officer, Plant Director, Project Director, Head of Health, Safety and Environment</dd></div>
+  <div><dt>Healthcare</dt><dd>Hospital Director, Medical Director, Chief Human Resources Officer, Head of Regulatory Affairs</dd></div>
+  <div><dt>Technology</dt><dd>Chief Technology Officer, Chief Product Officer, Head of Information Security, Country Manager</dd></div>
+  <div><dt>Family business</dt><dd>First non-family Chief Executive, Chief Financial Officer, Independent Commissioner</dd></div>
+ </dl>
+</div></section>
+
+<section id="cara"><div class="wrap">
+ <div class="sh"><div><h2>How we work</h2><p>A retained mandate typically takes about ten weeks to reach an offer. Several stages run in parallel, and at each you receive something in writing.</p></div></div>
+ <div class="gantt" id="gantt"></div>
+</div></section>
+
+<section id="confidential" class="tint"><div class="wrap split">
+ <div><h2>Confidentiality and off-limits</h2><p>These commitments are written into every engagement letter.</p></div>
+ <dl class="rows">
+  <div><dt>The client</dt><dd>A confidential mandate is described by sector and location only. The incumbent need not know that a search is under way.</dd></div>
+  <div><dt>The candidate</dt><dd>No profile is sent to a client without the candidate's agreement. References are taken only with their consent, and never from a current employer unless they ask us to.</dd></div>
+  <div><dt>Off-limits</dt><dd>For 12 months after a mandate closes we do not approach anyone in the part of your organisation we worked for. We do not approach a person we placed with you for as long as they remain with you.</dd></div>
+  <div><dt>Conflicts</dt><dd>Where an existing commitment would restrict the market we can search for you, we say so before you engage us.</dd></div>
+ </dl>
+</div></section>
+
+<section id="biaya"><div class="wrap fee">
+ <div><h2>Fees</h2>
+  <p>We work on a retained basis. The fee is a percentage of the appointee's guaranteed first-year compensation: base salary, religious holiday allowance (THR) and any guaranteed bonus. The example here uses 25%.</p>
+  <p>It is paid in three instalments as the search advances. If you end the mandate, later instalments are not invoiced; those already paid are not refunded.</p>
+  <p>Replacement guarantee: if the appointee resigns, or is dismissed for performance, within the first six months, we search again without a further fee. It does not apply where the role is abolished.</p></div>
+ <div class="calc">
+  <label for="pkg">Annual package of the appointee</label><output id="pkgv" for="pkg"></output>
+  <input type="range" id="pkg" min="360" max="3000" step="60" value="900">
+  <p>Search fee at 25%</p><output id="feev" for="pkg"></output>
+  <dl class="parts"><div><dt>On engagement</dt><dd class="pt"></dd></div><div><dt>On delivery of the shortlist</dt><dd class="pt"></dd></div><div><dt>On acceptance of the offer</dt><dd class="pt"></dd></div></dl>
+  <p class="hint" style="margin-top:12px">Illustration only, excluding VAT. The agreed percentage is stated in the engagement letter.</p>
+ </div>
+</div></section>
+
+<section id="tanya"><div class="wrap split">
+ <div class="cand"><h2>For candidates</h2>
+  <p>You are never charged, at any stage. Anyone asking you for money in our name is not us.</p>
+  <p>Your CV is read by the consultants handling the mandate. It is not sent to a client until you have agreed to that particular introduction, and we delete it when you ask.</p>
+  <a class="btn" href="#posisi">See open positions</a></div>
+ <div>
+  <h2 style="margin-bottom:20px">Questions</h2>
+  <details><summary>How confidential is a search?</summary><p>If you choose confidentiality, the public listing gives only the sector and location. The client's name is disclosed only once the client has approved a candidate and the candidate has agreed to hold it in confidence.</p></details>
+  <details><summary>Do candidates pay anything?</summary><p>No. The fee is paid entirely by the client.</p></details>
+  <details><summary>How long until the seat is filled?</summary><p>An offer is usually made around week ten. Notice periods follow: commonly 30 days, and up to three months at board level. Set your target start date with this in mind.</p></details>
+  <details><summary>What if no one is suitable?</summary><p>We return to you with the evidence from the market map, whether the constraint is the package, the location or the requirements. Once the brief is revised, one further round of search is carried out without an additional instalment.</p></details>
+ </div>
+</div></section>
+
+<section id="kontak"><div class="wrap split">
+ <div><h2>A confidential conversation</h2></div>
+ <div><p style="max-width:34em">If the role is not yet defined, start with the problem it should solve. The first conversation is not charged and places you under no obligation.</p>
+  <address style="margin-top:20px"><p>Jalan Contoh No. 12, 8th floor<br>South Jakarta</p><p>Monday to Friday, 09.00 to 17.00 WIB</p><a href="mailto:hello@adiwara.example">hello@adiwara.example</a></address>
+  <a class="btn" id="kwa" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+</div></section>
+</main>
+<footer>Adiwara. Positions, companies and figures are examples. Template by Vanaila Digital</footer>
+
+<dialog id="dlg" aria-labelledby="dh"><div class="dl">
+ <div class="dtop"><h2 id="dh"></h2><button class="btn" id="dx">Close</button></div>
+ <dl class="facts" id="facts"></dl>
+ <p id="dnote"></p>
+ <div class="two-act"><button class="btn" data-m="0" aria-pressed="false">Express interest</button><button class="btn" data-m="1" aria-pressed="false">Recommend someone</button></div>
+ <form id="af" novalidate hidden></form>
+ <div id="out" hidden><p>Check the message, then send it from your own WhatsApp.</p><p class="msg" id="omsg"></p><a class="btn pri" id="owa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+</div></dialog>
+
+<script>
+const WA='6281200000000',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const el=(t,p,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;if(p)p.append(e);return e};
+const fmtN=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:2});
+const uang=j=>'IDR '+(j>=1000?fmtN(j/1000)+' billion':fmtN(j)+' million');
+/* menerima 1200, 1,200 dan 1.200; "1,5" ditolak, tidak ditebak */
+const angka=v=>/^(\d+|\d{1,3}([.,\s]\d{3})+)$/.test(v.trim())?+v.replace(/\D/g,''):NaN,MAKS=50000;
+const tempat=p=>p.desc.endsWith(', '+p.kota)?p.desc:p.desc+', '+p.kota;
+const kisar=(a,b)=>{if(a===b)return uang(a);const x=uang(a),y=uang(b),u=x.split(' ')[2];return u===y.split(' ')[2]?x.slice(0,-u.length-1)+' to '+y.slice(4):x+' to '+y};
+/* [label di denah, jabatan, melapor kepada, contoh hasil, paket bawah, paket atas] ; urutan searah jarum jam */
+const KURSI=[['CEO','Chief Executive Officer','Board of Commissioners','e.g. Revenue growth with margins maintained',1800,2800],
+['CFO','Chief Financial Officer','Chief Executive Officer','e.g. Monthly close within seven working days',1200,1800],
+['COO','Chief Operating Officer','Chief Executive Officer','e.g. On-time delivery above 95%',1100,1700],
+['CHRO','Chief Human Resources Officer','Chief Executive Officer','e.g. A named successor for every senior manager',700,1100],
+['General Counsel','General Counsel','Chief Executive Officer','e.g. All operating licences current and monitored',700,1100],
+['CTO','Chief Technology Officer','Chief Executive Officer','e.g. The legacy order system retired',1100,1800],
+['CMO','Chief Marketing Officer','Chief Executive Officer','e.g. The main brand established in three new cities',900,1400],
+['CCO','Chief Commercial Officer','Chief Executive Officer','e.g. Distribution outside Java rebuilt',800,1300]];
+const FUNGSI=['General management','Finance','Operations','People','Legal','Technology','Marketing','Commercial'];
+
+/* ---------- denah meja ---------- */
+const sv=$('#meja'),hp=matchMedia('(max-width:600px)');
+let sel=1;
+function gambar(){
+ const P=hp.matches,s=P?.8:1,[x,y,w,h]=P?[138,56,84,204]:[150,150,400,120];
+ /* [tepi x, tepi y, sudut, label x, label y, rata, geser label x, y] */
+ const L=P?[[180,y,180,180,16,'middle',0,-6],[x+w,90,-90,262,95,'start',8,0],[x+w,158,-90,262,163,'start',8,0],[x+w,226,-90,262,231,'start',8,0],[180,y+h,0,180,307,'middle',0,6],[x,226,90,98,231,'end',-8,0],[x,158,90,98,163,'end',-8,0],[x,90,90,98,95,'end',-8,0]]
+  :[[x,210,90,106,215,'end',-34,0],[230,y,180,230,104,'middle',0,-34],[350,y,180,350,104,'middle',0,-34],[470,y,180,470,104,'middle',0,-34],[x+w,210,-90,594,215,'start',34,0],[470,y+h,0,470,323,'middle',0,34],[350,y+h,0,350,323,'middle',0,34],[230,y+h,0,230,323,'middle',0,34]];
+ sv.setAttribute('viewBox',P?'40 -6 280 320':'34 52 660 316');
+ sv.style.setProperty('--tarik',(P?10:18)+'px');
+ let chairs='';
+ L.forEach(([ex,ey,a,lx,ly,an,dx,dy],i)=>{const r=a*Math.PI/180,ox=Math.round(-Math.sin(r)),oy=Math.round(Math.cos(r)),cx=ex+ox*13*s,cy=ey+oy*13*s,
+  two=!P&&i===4,w0=an==='middle'?96:62,x0=an==='middle'?lx-48:an==='end'?lx-w0:lx,
+  X=Math.min(cx-24,x0),Y=Math.min(cy-(P?24:28),ly-17),X2=Math.max(cx+24,x0+w0),Y2=Math.max(cy+(P?24:28),ly+(two?20:7));
+  chairs+=`<g class="kursi" role="radio" data-i="${i}" aria-label="${KURSI[i][1]}" aria-checked="false" tabindex="-1">
+<rect class="ring" x="${X}" y="${Y}" width="${X2-X}" height="${Y2-Y}"/>
+<g transform="translate(${cx} ${cy}) rotate(${a}) scale(${s})"><g class="mv c"><rect x="-19" y="-15" width="38" height="31" rx="3"/><path d="M-21 19Q0 24 21 19V23Q0 29 -21 23Z"/><path class="ar" d="M-23 -5V14M23 -5V14"/></g></g>
+${P?'':`<line class="ld" x1="${ex+ox*60}" y1="${ey+oy*60}" x2="${ex+ox*(ox?74:70)}" y2="${ey+oy*(ox?74:70)}"/>`}
+<text x="${lx}" y="${two?ly-7:ly}" text-anchor="${an}" style="--lx:${dx}px;--ly:${dy}px">${two?`<tspan x="${lx}">General</tspan><tspan x="${lx}" dy="17">Counsel</tspan>`:KURSI[i][0]}</text></g>`});
+ const mx=x+w/2,my=y+h/2;
+ sv.innerHTML=`${chairs}<g aria-hidden="true" style="pointer-events:none" fill="none" stroke-width="1.2">
+<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#DFE3EA" stroke="#101B2D" vector-effect="non-scaling-stroke"/>
+<rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="1" stroke="#AAB2C0" vector-effect="non-scaling-stroke"/>
+<path d="${P?`M${mx} ${y+26}V${y+h-26}`:`M${x+32} ${my}H${x+w-32}`}" stroke="#8791A3" stroke-dasharray="18 4 2 4" vector-effect="non-scaling-stroke"/></g><rect id="fok"/>`;
+ tandai();
+}
+function tandai(){$$('.kursi').forEach(g=>{const on=+g.dataset.i===sel;g.setAttribute('aria-checked',on);g.setAttribute('tabindex',on?0:-1)});
+ $('#kur').textContent='Seat to be filled: '+KURSI[sel][1]}
+
+/* ---------- formulir ---------- */
+const form=$('#form'),F=['title','boss','city','r1','r2','r3','lo','hi','month','co','ind','name','contact'];
+let step=0,editing=null,uid=100,per={};
+let snap=null,lastId=null,ack='';
+const LAIN=['city','month','co','ind','name','contact'];
+const BLN=[...Array(12)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+4+i);return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})});
+BLN.forEach(b=>el('option',$('#month'),b));$('#month').selectedIndex=0;
+/* pemisah ribuan disisipkan sambil mengetik; bila pengunjung mengetik pemisahnya sendiri, teksnya dibiarkan sampai bentuknya benar */
+['lo','hi'].forEach(id=>{const i=$('#'+id);let lama='',sendiri=false;
+ i.addEventListener('beforeinput',()=>lama=i.value.replace(/\D/g,''));
+ i.addEventListener('input',e=>{if(e.data&&/[.,\s]/.test(e.data))sendiri=true;
+  if(!/^[\d.,\s]*$/.test(i.value))return;
+  if(sendiri){if(!/^(\d*|\d{1,3}([.,\s]\d{3})+)$/.test(i.value))return;sendiri=false}
+  let d=i.value.replace(/\D/g,''),n=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;
+  if(d===lama&&e.inputType==='deleteContentBackward'&&n){d=d.slice(0,n-1)+d.slice(n);n--}else if(d===lama&&e.inputType==='deleteContentForward')d=d.slice(0,n)+d.slice(n+1);
+  const v=d?fmtN(d):'';i.value=v;let k=0;for(let c=0;k<v.length&&c<n;k++)if(v[k]!==',')c++;i.setSelectionRange(k,k)})});
+/* isian yang berbeda per kursi disimpan terpisah, supaya pindah kursi tidak menghapus ketikan */
+const PER=['title','boss','r1','r2','r3','lo','hi'];
+const simpan=()=>per[sel]=Object.fromEntries(PER.map(k=>[k,$('#'+k).value]));
+function muat(){const k=KURSI[sel],v=per[sel]||{title:k[1],boss:k[2],r1:'',r2:'',r3:'',lo:fmtN(k[4]),hi:fmtN(k[5])};PER.forEach(n=>$('#'+n).value=v[n]);$('#r1').placeholder=k[3];lihat()}
+function pilih(i,focus){if(editing!==null&&i!==sel){pulih();setStep(0)}
+ if(i!==sel){simpan();sel=i;muat();clearErr(form)}if(!$('#done').hidden)baru();tandai();if(focus)$(`.kursi[data-i="${i}"]`).focus()}
+function pub(o){return o.secret?`${/^[aeiou]/.test(o.ind)?'An':'A'} ${o.ind?o.ind+' ':''}company${o.ind?'':' (sector not chosen)'}, ${o.city||'(location not given)'}`:(o.co||'(company name not given)')}
+const data=()=>({...Object.fromEntries(F.map(k=>[k,$('#'+k).value.trim()])),secret:$('#secret').checked,kursi:sel});
+function lihat(){const d=data();$('#preview').textContent=pub(d);const a=angka(d.lo),b=angka(d.hi);$('#range').textContent=a>0&&b>=a&&b<=MAKS?'Read as '+kisar(a,b)+' a year':'';
+ const l=bocor(d),w=$('#leak');w.hidden=!l;const t=l?`The company name still appears in: ${l}. That text is shown publicly.`:'';if(w.textContent!==t)w.textContent=t;if(ack&&ack!==l){ack='';if(step===2)setStep(2)}}
+const rata=v=>v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function bocor(d){if(!d.secret)return'';const inti=rata(d.co).replace(/\b(pt|cv|ud|tbk|persero|ltd|limited|inc)\b/g,'').trim();if(inti.length<3)return'';
+ return[['Position title',d.title],['Reports to',d.boss],['Location',d.city],['First-year outcomes',[d.r1,d.r2,d.r3].join(' | ')]].filter(([,v])=>` ${rata(v)} `.includes(` ${inti} `)).map(x=>x[0]).join(', ')}
+function kotaRapi(v){v=v.trim().replace(/\s+/g,' ');const k=v.toLowerCase(),ada=[...$$('#kota option').map(o=>o.value),...POSISI.map(p=>p.kota)].find(x=>x.toLowerCase()===k);
+ return ada||(v===k||v===v.toUpperCase()?k.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase()):v)}
+function setStep(n,focus){step=n;$$('#form>fieldset').forEach((f,i)=>f.hidden=i!==n);
+ $$('#steps li').forEach((l,i)=>{l.className=i<n?'done':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
+ $('#back').hidden=!n;$('#next').textContent=['Continue to requirements','Continue to company',editing!==null?'Save changes':'Publish position'][n];
+ const lamaP=editing!==null&&POSISI.find(p=>p.id===editing);$('#ft').textContent=lamaP?'Edit position: '+lamaP.role:'Post a position';$('#batal').hidden=!lamaP;if(focus)$$('#form>fieldset')[n].querySelector('input,select').focus({preventScroll:false})}
+function clearErr(f){f.querySelectorAll('.err').forEach(e=>e.remove());f.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')})}
+function showErr(f,list){clearErr(f);list.forEach(([id,m])=>{const i=f.querySelector('#'+id),e=el('p',null,m,'err');e.id=id+'-e';e.setAttribute('role','alert');i.after(e);i.setAttribute('aria-invalid',true);i.setAttribute('aria-describedby',e.id)});if(list[0])f.querySelector('#'+list[0][0]).focus();return !list.length}
+const okKontak=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^\+?[\d\s().-]+$/.test(v)&&v.replace(/\D/g,'').length>=9&&v.replace(/\D/g,'').length<=15);
+const E_KONTAK='Enter a WhatsApp number (at least 9 digits) or an email address.';
+function cek(n){const d=data(),e=[],w=(c,id,m)=>c&&e.push([id,m]);
+ if(n===0){w(!d.title,'title','Enter the position title.');w(!d.boss,'boss','Enter who this position reports to.');w(!d.city,'city','Enter the location.')}
+ if(n===1){w(!d.r1,'r1','Describe at least one outcome.');const a=angka(d.lo),b=angka(d.hi),maks='The limit is IDR 50,000 million (IDR 50 billion) a year.',bulat='Enter a whole number in IDR million, at least 100.';w(!(a>=100),'lo',bulat);w(a>MAKS,'lo',maks);w(!(b>=100),'hi',bulat);w(b>MAKS,'hi',maks);w(b>=100&&b<=MAKS&&a>b,'hi','The upper figure cannot be below the lower one.')}
+ if(n===2){w(!d.co,'co','Enter the company name. Only we see it if you keep it confidential.');w(!d.ind,'ind','Select a sector.');w(!d.name,'name','Enter your name.');w(!okKontak(d.contact),'contact',E_KONTAK)}
+ return showErr(form,e)}
+form.addEventListener('submit',e=>{e.preventDefault();if(!cek(step))return;if(step<2)return setStep(step+1,true);
+ for(const n of[0,1])if(!(setStep(n),cek(n)))return;
+ setStep(2);const d=data();d.city=kotaRapi(d.city);const l=bocor(d);if(l&&l!==ack){ack=l;$('#next').textContent='Publish anyway';$('#leak').focus();return}
+ const ubahan=editing!==null,o={...d,id:ubahan?editing:++uid,role:d.title,fungsi:FUNGSI[sel],kota:d.city,desc:pub(d),a:angka(d.lo),b:angka(d.hi),tahap:0,own:true};
+ const i=POSISI.findIndex(p=>p.id===o.id);i<0?POSISI.unshift(o):POSISI[i]=o;
+ $('#dt').textContent=ubahan?'Changes saved':'Position published';lastId=o.id;ack='';
+ $('#dp').textContent=`${o.role} now heads the list of open positions, shown as “${o.desc}”.`;
+ $('#dwa').href=wa(`Dear Adiwara, I would like to open a search.\n\nPosition: ${o.role}\nReports to: ${d.boss}\nLocation: ${d.city}\nFirst-year outcomes: ${[d.r1,d.r2,d.r3].filter(Boolean).join('; ')}\nAnnual package: ${kisar(o.a,o.b)}\nTarget start: ${d.month}\nCompany: ${d.co} (${d.ind})${d.secret?', to be kept confidential':''}\nContact: ${d.name}, ${d.contact}`);
+ if(ubahan)pulih();else{delete per[sel];muat();setStep(0)}form.hidden=true;$('#done').hidden=false;$('#ff').value=$('#fc').value='';opsiKota();daftar();$('#dt').focus()});
+$('#back').onclick=()=>{clearErr(form);setStep(step-1,true)};
+form.addEventListener('input',e=>{lihat();const t=e.target;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');$('#'+t.id+'-e')?.remove()}});
+/* posisi baru: data perusahaan tetap, isian jabatan mengikuti kursi */
+function baru(){pulih();muat();form.hidden=false;$('#done').hidden=true;clearErr(form);setStep(0)}
+/* keluar dari mode ubah: draf yang belum selesai dikembalikan seperti semula */
+function pulih(){if(!snap)return;const z=snap;snap=null;editing=null;ack='';per=z.per;sel=z.sel;LAIN.forEach((k,i)=>$('#'+k).value=z.v[i]);$('#secret').checked=z.secret;muat();clearErr(form);tandai();setStep(z.step)}
+function ubah(id){const o=POSISI.find(p=>p.id===id);if(!o)return;if(!snap){simpan();snap={per:{...per},sel,step,secret:$('#secret').checked,v:LAIN.map(k=>$('#'+k).value)}}
+ editing=id;ack='';sel=o.kursi;F.forEach(k=>$('#'+k).value=o[k]);$('#secret').checked=o.secret;simpan();tandai();lihat();form.hidden=false;$('#done').hidden=true;clearErr(form);setStep(0);ke()}
+function ke(){$('#brief').scrollIntoView();const t=form.hidden?$('#dt'):step?$$('#form>fieldset')[step].querySelector('input,select'):$('#title');t.focus({preventScroll:true})}
+$('#edit').onclick=()=>ubah(lastId);$('#batal').onclick=()=>{pulih();$('#ft').focus()};$('#again').onclick=()=>{baru();$('#title').focus()};
+$('#buka').onclick=$('#pick').onclick=()=>{if(form.hidden)baru();ke()};
+sv.addEventListener('click',e=>{const g=e.target.closest('.kursi');if(g)pilih(+g.dataset.i)});
+sv.addEventListener('keydown',e=>{const g=e.target.closest('.kursi');if(!g)return;const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+ if(k){e.preventDefault();pilih((+g.dataset.i+k+8)%8,true)}else if(e.key===' '||e.key==='Enter'){e.preventDefault();pilih(+g.dataset.i)}});
+sv.addEventListener('focusin',e=>{const g=e.target.closest('.kursi');if(!g||!g.matches(':focus-visible'))return;const a=g.querySelector('.ring'),f=$('#fok');['x','y','width','height'].forEach(n=>f.setAttribute(n,a.getAttribute(n)));f.style.display='inline'});
+sv.addEventListener('focusout',()=>$('#fok').style.display='none');
+hp.addEventListener('change',gambar);
+
+/* ---------- posisi terbuka ---------- */
+const TAHAP=['Newly opened','Market map','Longlist','Shortlist','Interviews','References','Offer'];
+const M=(id,role,fungsi,desc,kota,a,b,tahap,note,kerja)=>({id,role,fungsi,desc,kota,a,b,tahap,note,kerja});
+let POSISI=[
+M(1,'Chief Financial Officer','Finance','Logistics group (confidential)','Surabaya',1100,1500,3,'To prepare the group for substantially larger bank financing and bring discipline to collections across branches. Experience of leading finance in an asset-heavy business is expected.','Permanent, office based, three months’ probation'),
+M(2,'President Director','General management','Family-owned food company (confidential)','Semarang',1800,2600,1,'The second generation of owners wishes to appoint the first chief executive from outside the family. Reports to the Board of Commissioners.','Three-year board term, office based'),
+M(3,'Chief Operating Officer','Operations','PT Saptaraya Kemasan','Bekasi',1000,1400,4,'Leadership of two packaging plants, with a mandate to reduce machine downtime and reorganise three shifts.','Permanent, plant based, BPJS and supplementary cover'),
+M(4,'Chief Human Resources Officer','People','Clinic network (confidential)','Jakarta',720,960,2,'To build career paths for nurses and general practitioners and reduce turnover at branch level.','Permanent, hybrid with three office days'),
+M(5,'Chief Technology Officer','Technology','PT Lokapala Bayar','Jakarta',1300,1900,5,'Accountable for payment systems, data security and a team of about 40. Familiarity with regulatory examination is essential.','Permanent, hybrid, three months’ probation'),
+M(6,'Chief Commercial Officer','Commercial','Building materials distributor (confidential)','Surabaya',780,1080,2,'To rebuild the distributor network across East Java, Bali and Sulawesi. Frequent travel.','Permanent, office and field'),
+M(7,'Chief Marketing Officer','Marketing','PT Rimbawani Rasa','Bandung',900,1300,6,'To take a West Java beverage brand national within an accountable marketing budget.','Permanent, office based'),
+M(8,'General Counsel','Legal','Energy company (confidential)','Balikpapan',840,1150,3,'Oversight of licensing, supplier contracts and relations with regional government.','Permanent, site based, relocation allowance')];
+const opsi=(s,first,arr)=>{const v=s.value;s.replaceChildren();el('option',s,first).value='';arr.forEach(a=>el('option',s,a));s.value=arr.includes(v)?v:''};
+function opsiKota(){opsi($('#fc'),'All locations',[...new Set(POSISI.map(p=>p.kota))].sort())}
+opsi($('#ff'),'All functions',FUNGSI);opsiKota();
+let hapus=null;
+function daftar(){const f=$('#ff').value,c=$('#fc').value,L=POSISI.filter(p=>(!f||p.fungsi===f)&&(!c||p.kota===c)),u=$('#list');u.replaceChildren();
+ $('#count').textContent=L.length?L.length+(L.length>1?' positions':' position'):'No positions';$('.thead').hidden=!L.length;
+ if(!L.length){const li=el('li',u,null,'empty');el('p',li,`There is no open position${f?' in '+f.toLowerCase():''}${c?' in '+c:''} at present.`);const d=el('div',li);
+  const a=el('button',d,'Show all positions','btn');a.onclick=()=>{$('#ff').value=$('#fc').value='';daftar();$('#ff').focus()};
+  const b=el('button',d,'Open a search for this role','btn pri');b.onclick=()=>{if(f)pilih(FUNGSI.indexOf(f));if(form.hidden)baru();if(c){$('#city').value=c;lihat()}ke()}}
+ L.forEach(p=>{const li=el('li',u),b=el('button',li,null,'row-b');b.type='button';b.dataset.id=p.id;
+  const r=el('span',b,null,'r');if(p.own)el('span',r,'New','tag');r.append(p.role);
+  const co=el('span',b,p.desc,'c');if(!p.desc.endsWith(', '+p.kota))el('span',co,' · '+p.kota,'kt');el('span',b,p.kota,'k');el('span',b,kisar(p.a,p.b),'p');
+  const t=el('span',b,TAHAP[p.tahap],'stage');el('i',t).style.setProperty('--p',Math.max(4,p.tahap/6*100)+'%');b.onclick=()=>buka(p,b);
+  if(p.own){const o=el('div',li,null,'own'),x=el('button',o,'Edit','txt'),y=el('button',o,'Remove','txt');x.setAttribute('aria-label','Edit position '+p.role);y.setAttribute('aria-label','Remove position '+p.role);x.onclick=()=>ubah(p.id);
+   y.onclick=()=>{hapus=p;POSISI=POSISI.filter(q=>q!==p);if(editing===p.id)pulih();else if(form.hidden&&lastId===p.id)baru();opsiKota();daftar();$('#undo').hidden=false;$('#undo').focus()}}})}
+$('#undo').onclick=()=>{if(hapus){POSISI.unshift(hapus);hapus=null;$('#undo').hidden=true;$('#ff').value=$('#fc').value='';opsiKota();daftar();$('.row-b').focus()}};
+$('#ff').onchange=$('#fc').onchange=daftar;
+
+/* ---------- dialog ---------- */
+const dlg=$('#dlg'),af=$('#af');let cur,mode,asal;
+const FORM=[[['an','Your name','name'],['ar','Your current role and company'],['ak','Your WhatsApp or email'],['ac','Relevant experience (optional)','area']],
+ [['bn','Your name','name'],['bp','Name of the person you recommend'],['br','Their current role'],['bk','Your WhatsApp or email'],['bc','Why they would suit the role (optional)','area']]];
+let isi={};const semua={};
+function buka(p,b){cur=p;isi=semua[p.id]??={};asal=b;mode=null;$('#dh').textContent=p.role;const d=$('#facts');d.replaceChildren();
+ const rows=[['Company',p.desc],['Location',p.kota],['Annual package',kisar(p.a,p.b)],['Search stage',TAHAP[p.tahap]]];
+ if(p.own)rows.push(['Reports to',p.boss],['Target start',p.month]);else rows.push(['Terms',p.kerja]);
+ rows.forEach(([k,v])=>{const r=el('div',d);el('dt',r,k);el('dd',r,v)});
+ $('#dnote').textContent=p.own?'First-year outcomes: '+[p.r1,p.r2,p.r3].filter(Boolean).join('; '):p.note;
+ af.hidden=$('#out').hidden=true;$$('.two-act button').forEach(x=>x.setAttribute('aria-pressed',false));dlg.showModal();dlg.scrollTop=0;$('#dx').focus()}
+function formulir(m){mode=m;$$('.two-act button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===m));$('#out').hidden=true;af.hidden=false;af.replaceChildren();
+ if(m)el('p',af,'Please ask their permission first. We will not mention your name to them without your consent.','f1 hint');
+ FORM[m].forEach(([id,l,t])=>{const w=el('div',af,null,'f1');el('label',w,l).htmlFor=id;const i=el(t==='area'?'textarea':'input',w);i.id=id;i.maxLength=t==='area'?500:100;if(t==='name')i.autocomplete='name';i.value=isi[id]||''});
+ el('button',af,'Prepare WhatsApp message','btn pri').type='submit';af.querySelector('input').focus()}
+$$('.two-act button').forEach(b=>b.onclick=()=>formulir(+b.dataset.m));
+af.addEventListener('input',e=>{const t=e.target;isi[t.id]=t.value;$('#out').hidden=true;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');$('#'+t.id+'-e')?.remove()}});
+af.addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),er=[];
+ FORM[mode].forEach(([id,l,t])=>{if(t==='area')return;if(/k$/.test(id)){if(!okKontak(v(id)))er.push([id,E_KONTAK])}else if(!v(id))er.push([id,'Please complete this field.'])});
+ if(!showErr(af,er))return;const u=`${cur.role} (${tempat(cur)})`,c=v(mode?'bc':'ac');
+ const m=(mode?`Dear Adiwara, my name is ${v('bn')}. I would like to recommend ${v('bp')}, currently ${v('br')}, for the position of ${u}. My contact: ${v('bk')}.`:`Dear Adiwara, my name is ${v('an')}, currently ${v('ar')}. I would like to be considered for the position of ${u}. My contact: ${v('ak')}.`)+(c?`\n${mode?'Why they would suit it':'Relevant experience'}: ${c}`:'');
+ $('#omsg').textContent=m;$('#owa').href=wa(m);$('#out').hidden=false;$('#owa').focus()});
+$('#dx').onclick=()=>dlg.close();let tekan;dlg.addEventListener('pointerdown',e=>tekan=e.target);dlg.addEventListener('click',e=>{if(e.target===dlg&&tekan===dlg)dlg.close()});
+dlg.addEventListener('close',()=>asal?.focus());
+
+/* ---------- jadwal ---------- */
+const J=[['Market map',1,2,'the target companies, the people holding comparable roles and their likely packages.'],
+['Longlist',2,4,'15 to 25 names with short biographies and initial indications of interest.'],
+['Shortlist',4,5,'three to five candidates, each with a written assessment and the reservations we hold.'],
+['Interviews',5,8,'the schedule, a question guide and our notes after each meeting.'],
+['Reference checks',7,9,'a summary of views from former managers, peers and reports, taken with consent.'],
+['Offer',9,10,'a proposed package, support in negotiation and a plan for any counter-offer.'],
+['First 90 days',11,11,'reviews at 30, 60 and 90 days with you and the appointee.']];
+const g=$('#gantt'),hd=el('div',g,null,'g ghead');hd.setAttribute('aria-hidden',true);el('div',hd,'Stage and what you receive');
+for(let i=1;i<=10;i++)el('span',hd,i===1?'Wk 1':String(i)).style.cssText=`grid-column:${i+1};grid-row:1`;el('span',hd,'After joining').style.cssText='grid-column:12;grid-row:1';
+J.forEach(([n,a,b,t])=>{const r=el('div',g,null,'g'),d=el('div',r),after=a===11,w=after?'After the appointee joins':`Weeks ${a} to ${b}`;
+ el('span',d,w,'wk');el('h3',d,n);el('span',d,w,'sr');el('p',d,'You receive '+t);
+ for(let i=1;i<=11;i++){const c=el('span',r,null,'col');c.style.gridColumn=i+1}
+ const bar=el('span',r,null,'bar'+(after?' after':''));bar.style.gridColumn=`${a+1}/${b+2}`});
+
+/* ---------- biaya & lain ---------- */
+function biaya(){const p=+$('#pkg').value,f=p*.25;$('#pkgv').textContent=uang(p);$('#feev').textContent=uang(f);$$('.pt').forEach(e=>e.textContent=uang(f/3));$('#pkg').setAttribute('aria-valuetext',uang(p));$('#pkg').style.setProperty('--p',(p-360)/26.4+'%')}
+$('#pkg').oninput=biaya;
+$('#kwa').href=wa('Dear Adiwara, I would like to arrange a confidential conversation about a search.');
+$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$('#nav').onclick=e=>{if(e.target.tagName==='A'){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}};
+muat();gambar();setStep(0);daftar();biaya();
+</script>
+</body>
+</html>

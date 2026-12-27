@@ -8,6 +8,9 @@ import { serializeJsonForScript } from '@/services/requestSecurity';
 import { takesReplies, type Wish } from './store';
 import { timeZones, type AlbumPhoto, type Invitation, type InvitationData, type InvitationEvent, type InvitationGuest } from './types';
 import { safeLink } from './validators';
+import { clock, hours, longDate } from './when';
+
+export { clock, hours, longDate };
 
 /**
  * What all invitation designs share. An invitation is one HTML page and not a React page, so none of the public site's
@@ -20,20 +23,6 @@ export const invitationAsset = (file: string) => `/invitations/${file}${version 
 export const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
 export const lines = (value: string) => esc(value).replace(/\n/g, '<br>');
-
-/** "Sabtu, 12 Juni 2027" or "Saturday, 12 June 2027" */
-export function longDate(date: string, language: InvitationLanguage = 'id') {
-  const parts = new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'id-ID', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-  }).formatToParts(new Date(`${date}T00:00:00Z`));
-  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
-  return `${get('weekday')}, ${get('day')} ${get('month')} ${get('year')}`;
-}
-
-/** "08.00 sampai 10.00 WIB" or "08:00 to 10:00 WIB" */
-export const clock = (time: string, language: InvitationLanguage) => (language === 'en' ? time : time.replace(':', '.'));
-export const hours = (event: InvitationEvent, language: InvitationLanguage) =>
-  `${clock(event.from, language)} ${wordsFor(language).to} ${clock(event.to, language)} ${event.zone}`;
 
 const offsets = { WIB: '+07:00', WITA: '+08:00', WIT: '+09:00' };
 export const startsAt = (event: InvitationEvent) => `${event.date}T${event.from}:00${offsets[event.zone]}`;

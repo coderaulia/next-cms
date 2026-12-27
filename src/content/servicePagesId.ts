@@ -57,7 +57,7 @@ export const servicePagesId: Record<ServiceDetailPageId, ServicePageText> = {
     },
     noun: 'website',
     message: 'Halo Vanaila, saya mau penawaran untuk website bisnis.',
-    heroAlt: 'Desain website kantor hukum dengan domino yang berjatuhan',
+    heroAlt: 'Desain platform lowongan kerja dengan semua gaji pada satu skala',
     plansHeading: 'Apa tugas pertama website Anda?',
     plansIntro: 'Pilih satu. Paket yang cocok akan menyala.',
     answers: {

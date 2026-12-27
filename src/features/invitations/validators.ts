@@ -48,6 +48,7 @@ const invitation = z.object({
   notes: z.array(z.object({ title: text(40), text: text(200) })).max(10),
   thanks: text(300),
   replyUntil: date,
+  message: text(2500),
   replyNote: z.object({ on: z.boolean(), text: text(400), who: z.enum(['alone', 'all']) }),
   language: z.enum(invitationLanguages),
   fonts: z.enum(fontSetIds),

@@ -1,5 +1,6 @@
 import { songSourceMb, type InvitationLanguage } from '@/config/invitation-options';
-import type { InvitationData } from '@/features/invitations/types';
+import type { InvitationData, InvitationEvent } from '@/features/invitations/types';
+import { hours, longDate } from '@/features/invitations/when';
 import { defineCopy } from '@/i18n/pageCopy';
 
 /** Words of the invitation editor. Customers see both languages; the admin always sees the English ones. */
@@ -144,7 +145,7 @@ export const editorCopy = defineCopy({
       remove: 'Remove guest', removeSure: (name: string) => `Remove ${name}? Their link stops working and their answer is deleted.`,
       hideWish: 'Hide wish', showWish: 'Show wish', people: (n: number) => `${n} ${n === 1 ? 'person' : 'people'}`,
       sent: 'Sent', opened: 'Opened', coming: (n: number) => `Coming, ${n}`, declined: 'Not coming', arrived: (n: number) => `Arrived, ${n}`,
-      message: 'WhatsApp message', messageHint: '{tamu} becomes the name, {link} the guest’s own link', messageNeeds: 'Keep {link} in the message, otherwise guests receive no invitation.',
+      message: 'WhatsApp message', messageStyle: 'Start from', messageExample: (name: string) => `What ${name} receives`, messageHint: 'Filled in by itself: {tamu} guest, {link} their link, {mempelai} your names, {acara} every event with date, time and place. For the first event only: {tanggal}, {waktu}, {tempat}. Text between * * is bold.', messageNeeds: 'Keep {link} in the message, otherwise guests receive no invitation.',
       download: 'Download list (CSV)', none: 'No guests yet.', noMatch: 'No guests match.',
       totals: { sent: 'sent', opened: 'opened', coming: 'people coming', arrived: 'people arrived' },
       door: 'Guest book at the door', doorText: 'Open this link on the phone at the entrance. It scans the guests’ codes; each code works once. Share it only with your reception team.',
@@ -313,7 +314,7 @@ export const editorCopy = defineCopy({
       remove: 'Hapus tamu', removeSure: (name: string) => `Hapus ${name}? Tautannya tidak berlaku lagi dan jawabannya ikut terhapus.`,
       hideWish: 'Sembunyikan ucapan', showWish: 'Tampilkan ucapan', people: (n: number) => `${n} orang`,
       sent: 'Terkirim', opened: 'Dibuka', coming: (n: number) => `Hadir, ${n}`, declined: 'Tidak hadir', arrived: (n: number) => `Datang, ${n}`,
-      message: 'Pesan WhatsApp', messageHint: '{tamu} menjadi nama, {link} menjadi tautan tamu itu', messageNeeds: 'Biarkan {link} ada di pesan. Tanpa itu tamu tidak menerima undangannya.',
+      message: 'Pesan WhatsApp', messageStyle: 'Mulai dari contoh', messageExample: (name: string) => `Yang diterima ${name}`, messageHint: 'Terisi otomatis: {tamu} nama tamu, {link} tautannya, {mempelai} nama Anda berdua, {acara} semua acara dengan tanggal, waktu, dan tempat. Hanya acara pertama: {tanggal}, {waktu}, {tempat}. Teks di antara * * tampil tebal.', messageNeeds: 'Biarkan {link} ada di pesan. Tanpa itu tamu tidak menerima undangannya.',
       download: 'Unduh daftar (CSV)', none: 'Belum ada tamu.', noMatch: 'Tidak ada tamu yang cocok.',
       totals: { sent: 'terkirim', opened: 'dibuka', coming: 'orang hadir', arrived: 'orang datang' },
       door: 'Buku tamu di pintu masuk', doorText: 'Buka tautan ini di ponsel penerima tamu untuk memindai kode. Setiap kode hanya berlaku sekali. Bagikan hanya kepada penerima tamu Anda.',
@@ -421,14 +422,98 @@ export function inLanguage(data: InvitationData, language: InvitationLanguage): 
     verse: greeting('verse'),
     verseSource: greeting('verseSource'),
     giftText: swap(data.giftText, [[readyTexts[from].giftText, readyTexts[language].giftText]]),
+    message: swap(data.message, styles.map((style) => [readyMessage(from, style), readyMessage(language, style)])),
     thanks: swap(data.thanks, [[readyTexts[from].thanks, readyTexts[language].thanks]]),
     replyNote: { ...data.replyNote, text: swap(data.replyNote.text, [[readyTexts[from].replyNote, readyTexts[language].replyNote]]) },
     events: data.events.map((event) => ({ ...event, title: swap(event.title, titles) }))
   };
 }
 
-/** What the couple sends to each guest; they can change it. */
-export const whatsAppMessage = (couple: string, language: InvitationLanguage) =>
-  language === 'en'
-    ? `Dear {tamu},\n\nWe would be so happy to have you at our wedding.\nThe full invitation and your reply are here:\n{link}\n\nThis link is just for you.\n\nThank you,\n${couple}`
-    : `Yth. {tamu},\n\nDengan hormat, kami mengundang Anda ke pernikahan kami.\nUndangan lengkap dan konfirmasi kehadiran ada di sini:\n{link}\n\nTautan ini khusus untuk Anda.\n\nTerima kasih,\n${couple}`;
+/** What the couple sends to each guest; they can change it. `*…*` is bold on WhatsApp. */
+const whatsAppText = {
+  id: (hello: string, prayer: string, bye: string) => `${hello}
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i
+*{tamu}*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami, *{mempelai}*, yang akan diselenggarakan pada:
+
+{acara}
+
+Undangan lengkap, petunjuk lokasi, dan konfirmasi kehadiran dapat dibuka melalui tautan berikut:
+{link}
+
+Tautan ini dibuat khusus untuk Bapak/Ibu/Saudara/i, sehingga kami mohon untuk tidak membagikannya kepada orang lain.
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Mohon maaf apabila undangan ini hanya dapat kami sampaikan melalui pesan. ${prayer}
+
+Atas perhatian dan doa restunya, kami ucapkan terima kasih.
+
+Salam hangat,
+Kami yang berbahagia,
+*{mempelai}*${bye}`,
+  en: (hello: string, prayer: string, bye: string) => `${hello}
+
+Dear
+*{tamu}*,
+
+With great respect and joy, we request the honour of your presence and your blessing at our wedding, *{mempelai}*, which will be held on:
+
+{acara}
+
+The full invitation, directions and your reply can be found here:
+{link}
+
+This link was made especially for you, so we kindly ask you not to share it with others.
+
+It would be a great honour and happiness for us to have you with us on this day.
+
+Please forgive us for sending this invitation by message only. ${prayer}
+
+Thank you for your kind attention and your blessing.
+
+Warm regards,
+*{mempelai}*${bye}`
+};
+const salam = ['Assalamu’alaikum Warahmatullahi Wabarakatuh', '\n\nWassalamu’alaikum Warahmatullahi Wabarakatuh'] as const;
+const messages = {
+  id: {
+    islamic: whatsAppText.id(salam[0], 'Semoga Allah SWT senantiasa memberikan kesehatan dan kelapangan kepada kita semua, sehingga dapat berkumpul pada hari yang berbahagia tersebut.', salam[1]),
+    general: whatsAppText.id('Salam sejahtera bagi kita semua,', 'Semoga kita semua senantiasa diberikan kesehatan dan kelapangan, sehingga dapat berkumpul pada hari yang berbahagia tersebut.', ''),
+    christian: whatsAppText.id('Salam sejahtera dalam kasih Tuhan,', 'Semoga Tuhan senantiasa memberkati kita semua dengan kesehatan, sehingga dapat berkumpul pada hari yang berbahagia tersebut.', '\n\nTuhan memberkati.')
+  },
+  en: {
+    islamic: whatsAppText.en(salam[0], 'May Allah grant us all good health, so that we can gather on this happy day.', salam[1]),
+    general: whatsAppText.en('Greetings to you and your family,', 'We wish us all good health, so that we can gather on this happy day.', ''),
+    christian: whatsAppText.en('Greetings in the love of God,', 'May God bless us all with good health, so that we can gather on this happy day.', '\n\nGod bless you.')
+  }
+} as const;
+export const greetingStyles = ['islamic', 'general', 'christian'] as const;
+export const readyMessage = (language: InvitationLanguage, style: GreetingStyle): string => messages[language][style];
+
+/** The couple's own message, or ours in the style of the greeting they chose. */
+export const messageFor = (data: InvitationData) =>
+  data.message.trim() ? data.message : readyMessage(data.language, greetingStyles.find((style) => data.welcome === greetings[data.language][style].welcome) ?? 'islamic');
+
+/** The message for one guest, with the words between { } filled in from the invitation. */
+export function fillMessage(message: string, data: InvitationData, guest: string, link: string) {
+  const { language, events } = data;
+  const label = language === 'en' ? ['Date', 'Time', 'Venue'] : ['Hari, tanggal', 'Waktu', 'Tempat'];
+  const day = (event: InvitationEvent) => (event.date ? longDate(event.date, language) : '');
+  const [first] = events;
+  const values: Record<string, string> = {
+    tamu: guest.trim(), link,
+    mempelai: [data.bride.short, data.groom.short].map((name) => name.trim()).filter(Boolean).join(' & '),
+    acara: events.map((event) => [
+      event.title.trim() && `*${event.title.trim()}*`, day(event) && `${label[0]}: ${day(event)}`, `${label[1]}: ${hours(event, language)}`,
+      event.place.trim() && `${label[2]}: ${event.place.trim()}`, event.address.trim()
+    ].filter(Boolean).join('\n')).join('\n\n'),
+    tanggal: first ? day(first) : '',
+    waktu: first ? hours(first, language) : '',
+    tempat: first ? [first.place, first.address].map((part) => part.trim()).filter(Boolean).join(', ') : ''
+  };
+  return message.replace(/\{(\w+)\}/g, (found, name: string) => (Object.hasOwn(values, name) ? values[name] : found));
+}

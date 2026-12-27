@@ -47,6 +47,8 @@ export type InvitationData = {
   /** Last day guests can answer. Empty means no limit. */
   replyUntil: string;
   /** A few words at the reply, for example that only the invited person can come. alone: only on links for one person */
+  /** Sent with each guest's link on WhatsApp. Empty: our own, see `messageFor` */
+  message: string;
   replyNote: { on: boolean; text: string; who: 'alone' | 'all' };
   /** Of every word we write on the page. What the couple typed stays as it is. */
   language: InvitationLanguage;
@@ -144,6 +146,7 @@ export const emptyInvitation: InvitationData = {
   notes: [],
   thanks: 'Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.',
   replyUntil: '',
+  message: '',
   replyNote: { on: false, text: '', who: 'alone' },
   language: 'id',
   fonts: 'own',

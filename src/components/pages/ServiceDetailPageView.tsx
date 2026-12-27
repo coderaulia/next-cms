@@ -7,7 +7,7 @@ import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { ServiceHelper, ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
-import { spotlightDesigns } from '@/config/spotlight';
+import { websiteDesigns } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
 import { demoVideos } from '@/config/videos';
 import { serviceDetailCopy } from '@/content/serviceDetail';
@@ -65,11 +65,12 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
 
   const [title, accent] = halves(hero?.heading || page.title);
   const price = t.fromPrice(t.million(servicePricesMillion[pageId], pageId));
-  const picture = hero?.mediaImage
+  // A database may still hold the picture we showed here before.
+  const picture = hero?.mediaImage && hero.mediaImage !== config.heroImage?.replaces
     ? { src: hero.mediaImage, alt: hero.mediaAlt, position: config.heroImage?.src === hero.mediaImage ? config.heroImage.position : 'top' }
     : config.heroImage;
   // An editor can still put another picture in the hero.
-  const template = spotlightDesigns.find((design) => design.image === picture?.src);
+  const template = websiteDesigns.find((design) => design.image === picture?.src);
   // The hero's cut-outs take the colour of the section below it.
   const heroNext = config.tool === 'videos' ? 'white' : config.tool === 'app-check' ? 'paper' : plans.length > 0 ? null : 'paper';
   const heroStyle = (heroNext ? { '--next': heroNext === 'white' ? '#fff' : 'var(--b-paper)' } : undefined) as CSSProperties | undefined;
@@ -264,7 +265,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
         ) : null}
       </section>
 
-      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} /> : null}
+      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} designs={websiteDesigns} /> : null}
 
       {pageId === 'service-website-development' ? <WebsiteDomain /> : null}
 

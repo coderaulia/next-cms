@@ -158,7 +158,7 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
           </button>
         </div>
       ) : tab === 'guests' ? (
-        <GuestsPanel invitation={invitation} guests={guests} setGuests={setGuests} setInvitation={setInvitation} admin={isAdmin} language={data.language} t={t} />
+        <GuestsPanel invitation={invitation} guests={guests} setGuests={setGuests} setInvitation={setInvitation} admin={isAdmin} data={data} change={change} t={t} />
       ) : tab === 'album' ? (
         <AlbumPanel id={id} admin={isAdmin} plan={plan} booth={data.booth} t={t} locale={locale} toPlans={() => setTab('order')} />
       ) : (

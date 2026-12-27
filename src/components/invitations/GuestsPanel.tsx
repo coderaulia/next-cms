@@ -4,10 +4,9 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Copy, Download, MoreHorizontal, Send } from 'lucide-react';
 
 import { planOf } from '@/config/invitation-plans';
-import type { InvitationLanguage } from '@/config/invitation-options';
-import { whatsAppMessage, type EditorCopy } from '@/content/invitationEditor';
+import { fillMessage, greetingStyles, messageFor, readyMessage, type EditorCopy } from '@/content/invitationEditor';
 import { readGuestList } from '@/features/invitations/guestList';
-import { maxSeats, type Invitation, type InvitationGuest } from '@/features/invitations/types';
+import { maxSeats, type Invitation, type InvitationData, type InvitationGuest } from '@/features/invitations/types';
 
 import { call } from './api';
 import { Field } from './fields';
@@ -18,7 +17,8 @@ type Props = {
   setGuests: (make: (guests: InvitationGuest[]) => InvitationGuest[]) => void;
   setInvitation: (invitation: Invitation) => void;
   admin: boolean;
-  language: InvitationLanguage;
+  data: InvitationData;
+  change: (make: (data: InvitationData) => InvitationData) => void;
   t: EditorCopy;
 };
 
@@ -38,7 +38,7 @@ const byGroupAndName = (a: InvitationGuest, b: InvitationGuest) => a.groupName.l
 /** A cell that starts with = or + would run as a formula when the file is opened in a spreadsheet. */
 const cell = (value: string | number) => `"${String(value).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`;
 
-export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admin, language, t }: Props) {
+export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admin, data, change: changeData, t }: Props) {
   const words = t.guests;
   const plan = planOf(invitation.plan);
   const live = invitation.status === 'live';
@@ -52,8 +52,15 @@ export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admi
   const [shown, setShown] = useState(pageSize);
   const [copied, setCopied] = useState('');
   const [editing, setEditing] = useState<{ id: string; guest: typeof blank } | null>(null);
+  // Before, a changed message stayed on the device where it was typed.
   const messageKey = `invitation-message-${invitation.id}`;
-  const [message, setMessage] = useState(() => localStorage.getItem(messageKey) ?? whatsAppMessage(invitation.title, language));
+  const [typedBefore, setTypedBefore] = useState(() => localStorage.getItem(messageKey) ?? '');
+  const message = data.message.trim() ? data.message : typedBefore || messageFor(data);
+  const setMessage = (value: string) => {
+    localStorage.removeItem(messageKey);
+    setTypedBefore('');
+    changeData((old) => ({ ...old, message: value }));
+  };
 
   const read = useMemo(() => readGuestList(paste), [paste]);
   const names = useMemo(() => new Set(guests.map((guest) => guest.name.toLowerCase())), [guests]);
@@ -97,7 +104,8 @@ export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admi
     try { await navigator.clipboard.writeText(text); setCopied(id); setTimeout(() => setCopied(''), 1800); } catch { window.prompt(words.copy, text); }
   };
   const whatsApp = (guest: InvitationGuest) =>
-    `https://wa.me/${guest.phone}?text=${encodeURIComponent(message.replaceAll('{tamu}', () => guest.name).replaceAll('{link}', () => link(guest)))}`;
+    `https://wa.me/${guest.phone}?text=${encodeURIComponent(fillMessage(message, data, guest.name, link(guest)))}`;
+  const example = guests[0] ? { name: guests[0].name, link: link(guests[0]) } : { name: words.nameExample, link: `${window.location.origin}/inv/…` };
   const newDoor = async () => {
     if (!window.confirm(words.doorSure)) return;
     const answer = await call<{ invitation: Invitation }>(`/${invitation.id}`, admin, 'PUT', { newDoorKey: true });
@@ -235,14 +243,22 @@ export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admi
         {guests.length ? <button type="button" className="iw-btn iw-btn--text" onClick={download}><Download size={17} aria-hidden="true" /> {words.download}</button> : null}
       </section>
 
-      {live ? (
-        <section className="iw-card iw-pad">
-          <Field
-            label={words.message} area={8} max={1500} value={message} hint={words.messageHint} error={message.includes('{link}') ? '' : words.messageNeeds}
-            onChange={(value) => { setMessage(value); localStorage.setItem(messageKey, value); }}
-          />
-        </section>
-      ) : null}
+      <section className="iw-card iw-pad iw-form">
+        <h3>{words.message}</h3>
+        <div className="iw-field">
+          <span className="iw-label">{words.messageStyle}</span>
+          <div className="iw-chips">
+            {greetingStyles.map((style) => (
+              <button key={style} type="button" className="iw-chip" aria-pressed={message === readyMessage(data.language, style)} onClick={() => setMessage(readyMessage(data.language, style))}>{t.words[style]}</button>
+            ))}
+          </div>
+        </div>
+        <Field label={words.message} area={14} max={2500} value={message} hint={words.messageHint} error={message.includes('{link}') ? '' : words.messageNeeds} onChange={setMessage} />
+        <div className="iw-field">
+          <span className="iw-label">{words.messageExample(example.name)}</span>
+          <p className="iw-chat">{fillMessage(message, data, example.name, example.link).split(/\*([^*\n]+)\*/).map((part, index) => (index % 2 ? <strong key={index}>{part}</strong> : part))}</p>
+        </div>
+      </section>
 
       <section className="iw-card iw-pad">
         <h3>{words.door}</h3>
