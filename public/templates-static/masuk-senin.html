@@ -34,7 +34,7 @@ header{display:flex;align-items:center;gap:8px 28px;padding:10px var(--x)}
 nav{display:flex;gap:26px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .acts{display:flex;gap:6px;align-items:center}
 .acts .btn{min-height:44px;padding:6px 16px}
-#savedBtn{border-color:transparent;padding-inline:10px}
+#savedBtn,#profBtn{border-color:transparent;padding-inline:10px}
 
 .hero{background:var(--ink);color:#fff;padding:clamp(22px,2.6vw,36px) var(--x) clamp(20px,2.4vw,32px)}
 .hero p.sub{text-wrap:balance;margin-top:12px;font-size:19px;color:#D5E3F8;max-width:44em}
@@ -141,8 +141,8 @@ ul.rows{list-style:none;padding:0}
 .cols{grid-template-columns:minmax(0,1fr)}
 .axis .t{display:none}
 .info{padding:8px 0 0}.top{padding-right:0}
-.top{align-items:baseline}
-.ttl{font-size:18px;white-space:normal}
+.top{align-items:baseline;flex-wrap:wrap;row-gap:2px}.fig{order:2}.mark,.pill{order:3}
+.ttl{flex:1 1 40%;font-size:18px;white-space:normal}
 .co{white-space:normal}
 .fig{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin-left:auto;flex:none;font-weight:700;font-size:16px}
 .see,.lab{display:none}
@@ -224,20 +224,90 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 @media(max-width:360px){
 .logo svg{display:none}.logo{font-size:17px}header{gap:4px;padding-inline:12px}.acts{gap:0}.acts .btn{font-size:14px;padding-inline:8px}#savedBtn{padding-inline:4px}
 }
+.swap{display:grid}.swap>span{grid-area:1/1;text-wrap:balance}.swap>.off{visibility:hidden}
+.ib{display:inline-flex;align-items:center;gap:6px}.ib svg{display:none}
+.btn:disabled{opacity:1;background:var(--ice);cursor:default}
+.pill{flex:none;background:var(--ice);font-size:14px;font-weight:600;border-radius:5px;padding:0 7px;white-space:nowrap}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
+.fm>div{min-width:0}.fm label .note{display:inline}
+.fm label,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.fm input:not([type=checkbox]),.fm select,.fm textarea,textarea,.mv select{width:100%;min-width:0;height:48px;padding:0 12px;border:1.5px solid var(--edge);border-radius:8px;font:inherit;font-size:16px;color:inherit;background-color:#fff}
+.fm select{padding-right:34px}
+textarea,.fm textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.fm .miss input,.fm .miss select,.fm .miss textarea{border-color:var(--c);border-width:2px;background-color:#FFF1EE}
+.note{font-size:14px;color:var(--mut);margin-top:3px}.note:empty{display:none}
+.note.auto{color:var(--ink);font-weight:600}
+.note .link{min-height:44px;font-size:14px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.fm .check input,.check input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.cvbox{background:var(--wash);border-radius:10px;padding:14px;margin-top:16px}
+.cvbox .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cvbox p.res{margin-top:8px;font-weight:600;font-size:15px}.cvbox p.res:empty{display:none}
+
+.ats{background:var(--ice);padding:clamp(48px,6vw,80px) var(--x)}
+.ats .lead{margin-top:8px;max-width:44em}
+.pick{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;margin-top:22px}
+.pick div{flex:0 1 420px;min-width:0}.pick label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.pick select{width:100%;height:48px;border:1.5px solid var(--edge);border-radius:8px;padding-left:12px;font-size:16px}
+.pick p{font-weight:600;padding-bottom:10px}
+#live{min-height:26px;margin-top:8px;font-size:15px}
+.tabs{display:none}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:10px;border:1px solid var(--pale)}
+.col{min-width:0;border-left:1px solid var(--line);padding-bottom:12px}.col:first-child{border-left:0}
+.col h3{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font-size:17px;border-bottom:1.5px solid var(--ink)}
+.col ul,.out ul{list-style:none;padding:0;min-height:60px}
+.col.over,.out.over{background:var(--wash);outline:2px dashed var(--ink);outline-offset:-4px}
+.app{padding:12px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.app[draggable=true]{cursor:grab}
+.app .nm{display:block;background:none;border:0;padding:0;min-height:44px;width:100%;text-align:left;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.app .m{color:var(--mut)}
+.exp{margin:6px 0}.exp b{font-weight:700}
+.gauge{position:relative;height:10px;background:var(--line);border-radius:3px;margin-top:4px}
+.gauge s{position:absolute;top:0;bottom:0;background:var(--pale)}
+.gauge i{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.mv{display:block;margin-top:8px}.mv span{font-size:14px;font-weight:600}.mv select{height:44px;padding-right:30px}
+.none{padding:14px;color:var(--mut);font-size:15px}
+.out{margin-top:12px;border:1px dashed #8DA9CF;border-radius:10px}
+.out h3{font-size:16px;font-weight:600;padding:10px 14px;color:var(--mut)}
+.out ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.blank{background:#fff;border-radius:10px;padding:24px;margin-bottom:12px}.blank p{margin-bottom:14px;max-width:36em}
+.ats .demo{margin-top:14px}
+
+@media(max-width:1099px){nav{display:none}}
+@media(max-width:899px){
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.tabs button{grid-column:span 2;min-height:48px;padding:0 2px;white-space:nowrap;border:0;border-radius:8px 8px 0 0;background:#C4DAF4;font-weight:600;font-size:14px}
+.tabs button:nth-child(n+4){grid-column:span 3}
+.tabs button[aria-selected=true]{background:#fff;font-weight:800;box-shadow:inset 0 3px var(--ink)}
+.board{display:block;border-radius:0 0 10px 10px}
+.board .col{border:0}.col h3{display:none}
+.col:not(.cur){display:none}
+.out{border:0;margin:0;background:#fff;border-radius:0 0 10px 10px}.out h3{display:none}.out:not(.cur){display:none}.out ul{display:block}
+.board.hide{display:none}
+}
+@media(max-width:700px){
+.fm{grid-template-columns:minmax(0,1fr)}
+.dh h2{font-size:22px}.dh p{font-size:15px;line-height:1.4}
+.ib svg{display:block}.ib .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.acts .btn.ib{min-width:44px;padding-inline:8px;border-color:transparent}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.flash{background:#FFD9CF}}
+.auto{margin:8px 0 -14px;font-size:17px;color:#D5E3F8}.auto .link{color:#fff;font-weight:700;min-height:44px}
+.hero:has(#t-pasang[aria-selected=true]) .auto{display:none}
+@media(max-width:600px){.auto span{display:none}.auto .link{padding-left:0}}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="#top"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="1" width="14" height="5" rx="1.5" fill="#0B1B3A"/><rect x="6" y="8.5" width="16" height="5" rx="1.5" fill="#FF5A36"/><rect x="11" y="16" width="15" height="5" rx="1.5" fill="#0B1B3A"/></svg>Masuk Senin</a>
 <nav aria-label="Menu"><a href="#lowongan">Lowongan</a><a href="#cara">Cara kerja</a><a href="#perusahaan">Untuk perusahaan</a></nav>
-<div class="acts"><button type="button" class="btn" id="savedBtn">Tersimpan <b id="nSaved">0</b></button><button type="button" class="btn go" data-post aria-label="Pasang lowongan">Pasang<span class="wide">lowongan</span></button></div>
+<div class="acts"><button type="button" class="btn ib" id="profBtn"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 21c1-5 4-7 8-7s7 2 8 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span class="tx">Profilku</span></button><button type="button" class="btn ib" id="savedBtn"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2h12v18l-6-4.5L4 20z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="tx">Tersimpan</span> <b id="nSaved">0</b></button><button type="button" class="btn go" data-post aria-label="Pasang lowongan">Pasang<span class="wide">lowongan</span></button></div>
 </header>
 
 <main id="top">
 <div class="hero" id="alat">
-<h1>Lihat gajinya dulu, baru lamar.</h1>
-<p class="sub">Setiap lowongan di sini wajib mencantumkan gaji, jadi kamu bisa membandingkannya sebelum melamar.</p>
+<h1 class="swap"><span>Lihat gajinya dulu, baru lamar.</span><span class="off">Semua pelamar di satu papan.</span></h1>
+<p class="sub swap"><span>Setiap lowongan di sini wajib mencantumkan gaji, jadi kamu bisa membandingkannya sebelum melamar.</span><span class="off">Pasang lowongan, lalu pantau setiap pelamar dari lamaran masuk sampai hari pertama kerja. ATS (sistem pelacak pelamar) sudah termasuk, tanpa aplikasi tambahan.</span></p>
 <div class="switch" role="tablist" aria-label="Kamu mau apa?">
 <button type="button" role="tab" id="t-cari" aria-controls="p-cari" aria-selected="true">Cari kerja</button>
 <button type="button" role="tab" id="t-pasang" aria-controls="p-pasang" aria-selected="false" tabindex="-1">Pasang lowongan</button>
@@ -260,6 +330,7 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 <div class="mob"><a class="btn go" href="#lowongan" id="see">Lihat lowongan</a></div>
 </div>
 
+<p class="auto" id="auto"><span>Capek mengisi data yang sama? </span><button type="button" class="link" id="autoBtn">Isi otomatis dari CV</button></p>
 <div class="panel" role="tabpanel" id="p-pasang" aria-labelledby="t-pasang" hidden>
 <form id="form" class="post" novalidate>
 <div class="fa">
@@ -281,7 +352,7 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 <fieldset class="full tasks"><legend>Tugas utama (paling banyak 3, minimal 1)</legend>
 <input type="text" id="f-t1" maxlength="90" aria-label="Tugas 1" placeholder="Contoh: Membalas pesan pembeli" aria-describedby="e-t1"><input type="text" id="f-t2" maxlength="90" aria-label="Tugas 2" placeholder="Tugas kedua (boleh kosong)"><input type="text" id="f-t3" maxlength="90" aria-label="Tugas 3" placeholder="Tugas ketiga (boleh kosong)"><p class="err" id="e-t1"></p></fieldset>
 <div class="full"><label for="f-contact">WhatsApp atau email untuk pelamar</label><input type="text" id="f-contact" maxlength="80" placeholder="0812 3456 7890 atau hrd@usahamu.co.id" aria-describedby="e-contact"><p class="err" id="e-contact"></p></div>
-<div class="full"><button type="submit" class="btn go" id="send">Tayangkan</button> <button type="button" class="btn" id="cancel" hidden>Batal ubah</button>
+<div class="full"><button type="submit" class="btn go" id="send">Tayangkan</button> <button type="button" class="btn" id="cancel" hidden>Batal ubah</button> <button type="button" class="link" id="postLink">Lihat papan pelamar</button>
 <p class="demo">Ini demo: lowongan yang kamu pasang hanya tampil di perangkat ini dan hilang saat halaman ditutup.</p></div>
 </div>
 </form>
@@ -300,6 +371,18 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 </div>
 </section>
 
+<section class="ats" id="perusahaan" aria-labelledby="h-ats">
+<h2 id="h-ats">Papan pelamar</h2>
+<p class="lead">Untuk perusahaan: setiap lowongan punya papannya sendiri. Geser kartu atau pakai pilihan Pindahkan ke, buka namanya untuk membaca jawaban dan menulis catatan. Urutan dan keputusan tetap di tanganmu, tidak ada nilai otomatis.</p>
+<div class="pick"><div><label for="bJob">Lowongan</label><select id="bJob"></select></div><p id="bInfo"></p></div>
+<p id="live" role="status"></p>
+<div class="blank" id="blank" hidden><p>Belum ada pelamar untuk lowongan ini. Lamaran yang masuk muncul di kolom Baru.</p><button type="button" class="btn" id="tryApply">Coba lamar lowongan ini</button></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Tahap pelamar"></div>
+<div class="board" id="board"></div>
+<div id="outBox"></div>
+<p class="demo">Di demo ini papan hanya berisi contoh pelamar dan lamaran yang kamu kirim sendiri. Semuanya hilang saat halaman ditutup.</p>
+</section>
+
 <section class="how" id="cara">
 <h2>Cara kerja</h2>
 <p class="lead">Contoh dari Senin ke Senin, mulai dari lowongan dipasang sampai hari pertama kerja. Lamanya tergantung tiap perusahaan.</p>
@@ -308,22 +391,22 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 <h3 class="who">Kalau kamu membuka lowongan</h3>
 <div class="step "><p>Isi formulir di bagian atas halaman, termasuk rentang gaji.</p><div class="lane" aria-hidden="true"><s style="--d:1"></s></div></div>
 <div class="step "><p>Cek pratinjaunya. Kamu bisa lihat posisi gajimu dibanding lowongan lain.</p><div class="lane" aria-hidden="true"><s style="--d:1"></s></div></div>
-<div class="step "><p>Tayangkan. Pelamar menghubungi nomor atau email yang kamu tulis.</p><div class="lane" aria-hidden="true"><s style="--d:1 / 3"></s></div></div>
+<div class="step "><p>Tayangkan, lalu pantau setiap pelamar di papan pelamar.</p><div class="lane" aria-hidden="true"><s style="--d:1 / 3"></s></div></div>
 <h3 class="who">Kalau kamu cari kerja</h3>
 <div class="step seek"><p>Tulis posisi atau pilih kota, lalu pasang gaji minimalmu di skala.</p><div class="lane" aria-hidden="true"><s style="--d:2 / 4"></s></div></div>
 <div class="step seek"><p>Buka lowongan untuk membaca tugas, syarat, jam kerja, dan tanggal mulai.</p><div class="lane" aria-hidden="true"><s style="--d:3 / 5"></s></div></div>
-<div class="step seek"><p>Tekan Lamar lewat WhatsApp. Pesannya sudah terisi, tinggal tambah nama dan CV.</p><div class="lane" aria-hidden="true"><s style="--d:3 / 6"></s></div></div>
+<div class="step seek"><p>Tekan Lamar. Datamu terisi dari profil, lalu kirim lewat WhatsApp.</p><div class="lane" aria-hidden="true"><s style="--d:3 / 6"></s></div></div>
 <div class="step first"><p>Senin berikutnya: hari pertama kerja</p><div class="lane" aria-hidden="true"><s style="--d:8"></s></div></div>
 </div>
 </section>
 
 <div class="dual">
-<section id="perusahaan">
+<section id="biaya">
 <h2>Biaya untuk perusahaan</h2>
 <p class="hint">Harga di bawah ini contoh.</p>
 <dl class="price">
-<div><dt>Lowongan pertama</dt><dd>Rp0</dd><dd class="n">Tayang 14 hari. Satu kali untuk setiap usaha.</dd></div>
-<div><dt>Lowongan berikutnya</dt><dd>Rp150.000</dd><dd class="n">Tayang 30 hari, per posisi. Bisa diubah atau ditutup kapan saja.</dd></div>
+<div><dt>Lowongan pertama</dt><dd>Rp0</dd><dd class="n">Tayang 14 hari, sudah dengan papan pelamar. Satu kali untuk setiap usaha.</dd></div>
+<div><dt>Lowongan berikutnya</dt><dd>Rp150.000</dd><dd class="n">Tayang 30 hari per posisi, sudah dengan papan pelamar. Bisa diubah atau ditutup kapan saja.</dd></div>
 <div><dt>Pencari kerja</dt><dd>Rp0</dd><dd class="n">Melamar tidak pernah dipungut biaya.</dd></div>
 </dl>
 <button type="button" class="btn" data-post>Pasang lowongan</button>
@@ -331,6 +414,7 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 <section aria-labelledby="h-faq">
 <h2 id="h-faq">Pertanyaan yang sering muncul</h2>
 <div class="faq">
+<details><summary>Data profil dan lamaran saya disimpan di mana?</summary><p>Hanya di halaman ini, selama halamannya terbuka. Tidak ada yang disimpan di perangkat atau dikirim ke server. Begitu ditutup, semuanya hilang.</p></details>
 <details><summary>Kenapa gaji wajib ditulis?</summary><p>Supaya pelamar tidak membuang ongkos dan waktu untuk wawancara yang angkanya sejak awal tidak cocok. Perusahaan juga menerima lamaran dari orang yang sudah setuju dengan kisarannya.</p></details>
 <details><summary>Apakah angkanya gaji pokok atau sudah termasuk tunjangan?</summary><p>Yang ditulis adalah uang tetap yang diterima setiap bulan sebelum potongan. Bonus, lembur, dan komisi dijelaskan terpisah di rincian lowongan.</p></details>
 <details><summary>Saya diminta membayar saat melamar. Wajar tidak?</summary><p>Tidak. Jangan kirim uang untuk seragam, tiket, tes, atau biaya admin. Laporkan lowongannya lewat tautan kontak di bagian bawah halaman.</p></details>
@@ -341,9 +425,21 @@ dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
 </main>
 
 <footer>
-<div><b>Masuk Senin</b><br>Lowongan, perusahaan, dan angka adalah contoh. Template oleh Vanaila Digital.</div>
+<div><b>Masuk Senin</b><br>Lowongan, perusahaan, pelamar, dan angka adalah contoh. Template oleh Vanaila Digital.</div>
 <div class="l"><a href="#lowongan">Lowongan</a><a href="#cara">Cara kerja</a><a href="#perusahaan">Untuk perusahaan</a><a id="hi" target="_blank" rel="noopener" href="#">Hubungi kami lewat WhatsApp</a></div>
 </footer>
+
+<dialog id="pdlg" aria-labelledby="pTitle">
+<div class="dh"><div><h2 id="pTitle">Profilku</h2><p>Isi sekali, lamar berkali-kali.</p></div><button type="button" class="btn" id="pClose">Tutup</button></div>
+<div class="db">
+<p class="note">Datamu hanya ada di halaman ini dan hilang saat halaman ditutup. Tidak ada yang disimpan atau dikirim.</p>
+<div class="cvbox"><label class="lbl" for="cv">Tempel isi CV</label><p class="note">Salin teks dari CV-mu, lalu tempel di sini.</p><textarea id="cv" rows="4" autocomplete="off"></textarea>
+<div class="row2"><button type="button" class="btn" id="cvRead">Isi dari teks ini</button><button type="button" class="link" id="cvSample">Pakai CV contoh</button></div><p class="res" id="cvRes" role="status"></p></div>
+<form id="pForm" class="fm" novalidate></form>
+<p><button type="button" class="btn" id="offer" hidden style="margin-top:14px"></button></p><p class="note" id="offerMsg" role="status"></p>
+</div>
+<div class="df"><button type="button" class="btn go" id="pDone">Selesai</button></div>
+</dialog>
 
 <dialog id="dlg" aria-labelledby="dTitle">
 <div class="dh"><div><h2 id="dTitle"></h2><p id="dSub"></p></div><button type="button" class="btn" id="close">Tutup</button></div>
@@ -409,6 +505,7 @@ function row(j,preview){
  if(preview)t=el('p','ttl',j.t);else{t=el('button','ttl',j.t);t.type='button';t.id='b-'+j.id;t.onclick=()=>open(j.id,t.id)}
  top.append(t);
  if(j.own&&!preview)top.append(el('span','mark','Baru kamu pasang'));
+ if(!preview&&applied.has(j.id))top.append(el('span','pill','Sudah dilamar'));
  top.append(el('span','fig',j.lo?range(j):'Gaji belum diisi'));
  info.append(top,el('p','co',[j.c,j.city,j.mode==='Di kantor'?'':j.mode].filter(Boolean).join(' · ')));
  if(j.own&&!preview){
@@ -416,7 +513,8 @@ function row(j,preview){
   a.onclick=()=>edit(j.id);
   b.onclick=()=>{if(b.dataset.sure){remove(j.id)}else{b.dataset.sure=1;b.textContent='Tekan lagi untuk menghapus'}};
   b.onblur=()=>{delete b.dataset.sure;b.textContent='Hapus'};
-  o.append(a,b);info.append(o);
+  const c=el('button','link','Papan pelamar');c.type='button';c.onclick=()=>{boardSel=j.id;$('#live').textContent='';drawBoard();$('#perusahaan').scrollIntoView();$('#bJob').focus({preventScroll:true})};
+  o.append(a,b,c);info.append(o);
  }
  cell.append(info);
  if(!preview){const see=el('span','see','Lihat');see.setAttribute('aria-hidden','true');cell.append(see)}
@@ -513,7 +611,7 @@ $('#filt').onclick=()=>{const o=$('#more').classList.toggle('open');$('#filt').s
 
 /* tab */
 const tabs=[$('#t-cari'),$('#t-pasang')];
-function tab(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i})}
+function tab(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i});document.querySelectorAll('.swap').forEach(h=>[...h.children].forEach((c,k)=>c.classList.toggle('off',k!==i)))}
 tabs.forEach((t,i)=>{t.onclick=()=>tab(i);t.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();tab(1-i);tabs[1-i].focus()}}});
 document.querySelectorAll('[data-post]').forEach(b=>b.onclick=()=>{if(editing)stopEdit();tab(1);$('#alat').scrollIntoView();$('#f-title').focus({preventScroll:true})});
 
@@ -591,7 +689,7 @@ $('#form').onsubmit=e=>{
  mine=[j,...mine.filter(x=>x.id!==id)];
  if(changed)stopEdit();else{clearForm();preview()}
  fillCities();S.sort='new';$('#sort').value='new';reset();tab(1);
- const r=$('#r-'+id);r.classList.add('flash');r.scrollIntoView({block:'center'});$('#b-'+id).focus({preventScroll:true});
+ drawBoard();const r=$('#r-'+id);r.classList.add('flash');r.scrollIntoView({block:'center'});$('#b-'+id).focus({preventScroll:true});
  $('#count').textContent=(changed?'Perubahan disimpan. ':`Lowongan "${j.t}" sudah tayang di urutan teratas. `)+$('#count').textContent;
 };
 let draft=null;
@@ -612,8 +710,8 @@ function edit(id){
  $('#send').textContent='Simpan perubahan';$('#cancel').hidden=false;preview();tab(1);$('#alat').scrollIntoView();F('title').focus({preventScroll:true});
 }
 function remove(id){
- mine=mine.filter(x=>x.id!==id);saved.delete(id);$('#nSaved').textContent=saved.size;
- if(editing===id)stopEdit();fillCities();draw();
+ mine=mine.filter(x=>x.id!==id);saved.delete(id);applied.delete(id);delete drafts[id];for(let i=apps.length;i--;)if(apps[i].job===id)apps.splice(i,1);$('#nSaved').textContent=saved.size;
+ if(editing===id)stopEdit();fillCities();draw();drawBoard();
  $('#count').textContent='Lowonganmu sudah dihapus. '+$('#count').textContent;
  $('#sort').focus({preventScroll:true});
 }
@@ -626,22 +724,19 @@ function section(title,items){
  const u=el('ul');items.forEach(x=>u.append(el('li','',x)));return[el('h3','',title),u];
 }
 function open(id,from){
- const j=all().find(x=>x.id===id);if(!dlg.open)returnTo=from;opened=id;
+ const j=all().find(x=>x.id===id);if(!dlg.open)returnTo=from;opened=id;applyingTo=null;
  $('#dTitle').textContent=j.t;$('#dSub').textContent=`${j.c}, ${j.city}`;
  const body=[el('p','pay',range(j)+' per bulan'),el('p','',`${j.mode} · ${j.type} · dipasang ${ago(j.d)}`),...section('Tugas',j.tasks),...section('Syarat',j.req),...section('Jam kerja',j.hours&&[j.hours]),...section('Fasilitas',j.ben),...section('Mulai kerja',j.start&&[j.start])];
  if(j.own)body.push(...section('Kontak pelamar',[j.contact]));
  $('#dBody').replaceChildren(...body);
- const msg=`Halo ${j.c}, saya mau melamar posisi ${j.t} di ${j.city} (${range(j)}) yang saya lihat di Masuk Senin. Nama saya: `;
- const mail=j.own&&j.contact.includes('@');
- const a=el('a','btn go',mail?'Lamar lewat email':'Lamar lewat WhatsApp');
- a.href=mail?'mailto:'+encodeURIComponent(j.contact).replace('%40','@')+'?subject='+encodeURIComponent('Lamaran '+j.t)+'&body='+encodeURIComponent(msg):wa(msg,j.own?j.contact.replace(/\D/g,'').replace(/^0/,'62'):WA);
- a.target='_blank';a.rel='noopener';
+ const a=el('button','btn go',applied.has(id)?'Sudah dilamar':'Lamar');a.type='button';a.id='apply';
+ a.onclick=()=>applied.has(id)?confirmApply(id):showApply(id);
  const s=el('button','btn',saved.has(id)?'Hapus simpanan':'Simpan');s.type='button';
  s.onclick=()=>{saved.has(id)?saved.delete(id):saved.add(id);$('#nSaved').textContent=saved.size;s.textContent=saved.has(id)?'Hapus simpanan':'Simpan'};
  $('#dFoot').hidden=false;$('#dFoot').replaceChildren(a,s);show();
 }
 $('#savedBtn').onclick=()=>{
- returnTo='savedBtn';opened=null;$('#dTitle').textContent='Lowongan tersimpan';$('#dSub').textContent='Tersimpan selama halaman ini terbuka.';
+ returnTo='savedBtn';opened=null;applyingTo=null;$('#dTitle').textContent='Lowongan tersimpan';$('#dSub').textContent='Tersimpan selama halaman ini terbuka.';
  $('#dFoot').hidden=true;
  const L=all().filter(j=>saved.has(j.id));
  if(!L.length){
@@ -657,7 +752,298 @@ $('#savedBtn').onclick=()=>{
 };
 $('#close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{const t=returnTo&&document.getElementById(returnTo);if(t)t.focus({preventScroll:true})});
+dlg.addEventListener('close',()=>{applyingTo=null;const t=returnTo&&document.getElementById(returnTo);if(t)t.focus({preventScroll:true})});
+
+/* tanda sudah dilamar, profil, lamaran, papan pelamar */
+const applied=new Map(),drafts={};
+const EDU=['','SD','SMP','SMA/SMK','D3','S1/D4','S2','S3'],STARTS=['','Secepatnya','2 minggu setelah diterima','1 bulan setelah diterima','Lebih dari 1 bulan'];
+const FIELDS=[
+ ['nama','Nama lengkap','text','name',80],
+ ['wa','Nomor WhatsApp','tel','tel',24],
+ ['email','Email','email','email',80],
+ ['kota','Kota tempat tinggal','text','address-level2',40],
+ ['posisi','Posisi terakhir','text','organization-title',60],
+ ['tahun','Pengalaman (tahun)','text','off',4],
+ ['didik','Pendidikan','select','off',EDU],
+ ['gaji','Harapan gaji (Rp per bulan)','text','off',20],
+ ['mulai','Bisa mulai','select','off',STARTS],
+ ['ringkas','Ringkasan singkat tentang kamu','textarea','off',400]];
+const LABEL={nama:'nama',wa:'nomor WhatsApp',email:'email',kota:'kota',posisi:'posisi terakhir',tahun:'lama pengalaman',didik:'pendidikan'};
+const NEED=['nama','wa','kota','gaji','mulai'];
+function makeFields(pre,box){
+ FIELDS.forEach(([k,label,type,ac,extra])=>{
+  const d=el('div',k==='ringkas'?'full':''),l=el('label','',label);l.htmlFor=pre+k;
+  if(pre==='a-'&&!NEED.includes(k))l.append(el('span','note',' (opsional)'));
+  let f;
+  if(type==='select'){f=el('select');extra.forEach(o=>f.append(new Option(o||'Pilih',o)))}
+  else if(type==='textarea'){f=el('textarea');f.maxLength=extra;f.rows=3}
+  else{f=el('input');f.type=type;f.maxLength=extra;if(k==='tahun'||k==='gaji')f.inputMode='numeric'}
+  f.id=pre+k;f.name=ac==='off'?k:ac;f.autocomplete=ac;f.setAttribute('aria-describedby',pre+'n-'+k+' '+pre+'e-'+k);
+  const n=el('p','note');n.id=pre+'n-'+k;const e=el('p','err');e.id=pre+'e-'+k;
+  d.append(l,f,n,e);box.append(d);
+ });
+}
+const val1=(pre,k)=>$('#'+pre+k).value.trim();
+const read=pre=>Object.fromEntries(FIELDS.map(([k])=>[k,val1(pre,k)]));
+const waNum=v=>v.replace(/\D/g,'').replace(/^620?/,'62').replace(/^0/,'62');
+function fault(k,v,need){
+ if(!v)return need?'Bagian ini belum diisi.':'';
+ if(k==='nama'&&v.length<2)return'Tulis namamu.';
+ if(k==='wa'&&!(/^[+(\d][\d\s().-]+$/.test(v)&&/^628\d{8,11}$/.test(waNum(v))))return'Tulis nomor WhatsApp yang diawali 08 atau +62.';
+ if(k==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return'Alamat email belum lengkap.';
+ if(k==='tahun'&&!(/^\d{1,2}([.,]5)?$/.test(v)&&parseFloat(v)<=50))return'Tulis angka tahun saja, contoh 2.';
+ if(k==='gaji'){const n=money(v);if(!sane(n))return'Tulis angka penuh per bulan, Rp1.000.000 sampai Rp100.000.000.'}
+ return'';
+}
+function validate(pre,needAll){
+ let first=null;
+ FIELDS.forEach(([k])=>{
+  const f=$('#'+pre+k),m=fault(k,f.value.trim(),needAll&&NEED.includes(k));
+  $('#'+pre+'e-'+k).textContent=m;f.setAttribute('aria-invalid',!!m);
+  if(m&&!first)first=f;
+ });
+ if(first)first.focus();
+ return!first;
+}
+function formatMoney(f){const n=money(f.value);if(n)f.value=n.toLocaleString('id-ID')}
+
+/* profil */
+const pdlg=$('#pdlg'),auto=new Set();
+makeFields('p-',$('#pForm'));
+function offer(){
+ const n=money(val1('p-','gaji')),b=$('#offer');
+ b.hidden=!(sane(n)&&n>=MINV+5e5);
+ if(!b.hidden){const v=Math.min(MAXV,Math.floor(n/5e5)*5e5);b.textContent=`Jadikan Rp${jt(v)} juta garis gaji minimalmu`;b.dataset.v=v}
+}
+$('#offer').onclick=e=>{const v=+e.currentTarget.dataset.v;setMin(v);$('#cvRes').textContent='';$('#offerMsg').textContent=`Garis gaji minimal dipasang di Rp${jt(v)} juta.`};
+$('#pForm').addEventListener('input',e=>{
+ const k=e.target.id.slice(2);auto.delete(k);$('#p-n-'+k).textContent='';
+ $('#p-e-'+k).textContent='';e.target.removeAttribute('aria-invalid');$('#offerMsg').textContent='';offer();
+});
+$('#pForm').addEventListener('change',e=>{if(e.target.id==='p-gaji'){formatMoney(e.target);offer()}});
+$('#pForm').onsubmit=e=>{e.preventDefault();if(validate('p-'))pdlg.close()};
+$('#pDone').onclick=()=>{if(validate('p-'))pdlg.close()};
+$('#pClose').onclick=()=>pdlg.close();
+pdlg.addEventListener('click',e=>{if(e.target===pdlg)pdlg.close()});
+function openProfile(){offer();$('#offerMsg').textContent='';pdlg.showModal();$('#pdlg .db').scrollTop=0;$('#pClose').focus()}
+$('#profBtn').onclick=openProfile;$('#autoBtn').onclick=openProfile;
+pdlg.addEventListener('close',()=>{if(dlg.open&&applyingTo)showApply(applyingTo)});
+
+/* pembaca CV: hanya mengambil yang benar-benar tertulis */
+const CITIES='Jakarta Selatan,Jakarta Pusat,Jakarta Barat,Jakarta Timur,Jakarta Utara,Tangerang Selatan,Jakarta,Bandung,Bekasi,Depok,Bogor,Tangerang,Karawang,Semarang,Surakarta,Solo,Yogyakarta,Jogja,Surabaya,Sidoarjo,Malang,Denpasar,Medan,Palembang,Pekanbaru,Padang,Batam,Lampung,Serang,Cilegon,Cirebon,Tasikmalaya,Sukabumi,Purwokerto,Magelang,Salatiga,Klaten,Kudus,Tegal,Pekalongan,Gresik,Mojokerto,Kediri,Madiun,Jember,Banyuwangi,Mataram,Kupang,Pontianak,Banjarmasin,Samarinda,Balikpapan,Makassar,Manado,Palu,Kendari,Ambon,Jayapura,Sorong,Jambi,Bengkulu,Banda Aceh'.split(',');
+const findCity=t=>{let best=null;CITIES.forEach(c=>{const m=new RegExp('\\b'+c+'\\b','i').exec(t);if(m&&(!best||m.index<best.i||(m.index===best.i&&c.length>best.c.length)))best={c,i:m.index}});return best&&(best.c==='Jogja'?'Yogyakarta':best.c)};
+const HEAD=/^(curriculum vitae|cv|daftar riwayat hidup|resume|data (diri|pribadi)|profil.*|tentang( saya)?|ringkasan|kontak|pengalaman.*|riwayat.*|pendidikan.*|keahlian|kemampuan|organisasi|sertifikat.*)\s*:?$/i;
+const title=s=>s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,c=>c.toUpperCase()):s;
+function findName(lines){
+ const ok=s=>/^\p{L}[\p{L}\s.'-]{1,48}$/u.test(s)&&s.split(/\s+/).length<=5&&!HEAD.test(s);
+ for(const l of lines){const m=l.match(/^nama( lengkap)?\s*[:=]\s*(.+)$/i);if(m){const s=m[2].split(/[,|•]/)[0].trim();if(ok(s))return title(s)}}
+ for(const l of lines.slice(0,4)){if(HEAD.test(l))continue;const s=l.split(/\s*[,|•]\s*|\s[-–—]\s/)[0].trim();return ok(s)?title(s):''}
+ return'';
+}
+const DATE=/(?:(?:jan|feb|mar|apr|mei|may|jun|jul|agu|ags|aug|sep|okt|oct|nov|des|dec)[a-z]*\.?\s*)?(?:19|20)\d\d(?:\s*(?:-|–|—|s\/d|sampai|hingga|to)\s*(?:(?:(?:jan|feb|mar|apr|mei|may|jun|jul|agu|ags|aug|sep|okt|oct|nov|des|dec)[a-z]*\.?\s*)?(?:19|20)\d\d|sekarang|saat ini|kini|present|now))?/i;
+const FIRM=/^(pt|cv|ud|toko|kantor|klinik|yayasan|koperasi|restoran|kedai|apotek|studio|sekolah|bank)\b/i;
+const jobPart=s=>{const p=s.replace(/^[\s•*·\-–—\d.)]+(?=\p{L})/u,'').split(/\s*[|,@(:]\s*|\s+[-–—]\s+|\s+(?:di|at|pada)\s+/i).map(x=>x.trim()).find(x=>x.length>2&&!FIRM.test(x)&&!CITIES.includes(x)&&x.split(/\s+/).length<=6&&/\p{L}/u.test(x));return p?title(p):''};
+function findJob(lines){
+ for(const l of lines){const m=l.match(/^(?:posisi|jabatan)(?: terakhir| saat ini)?\s*[:=]\s*(.+)$/i);if(m)return jobPart(m[1])}
+ const s=lines.findIndex(l=>/^(pengalaman|riwayat (kerja|pekerjaan)|work experience|experience)( kerja)?\s*:?$/i.test(l));if(s<0)return'';
+ let block=[];for(const l of lines.slice(s+1)){if(HEAD.test(l))break;block.push(l)}
+ let best='',top=-1;
+ block.forEach((l,i)=>{
+  const d=l.match(DATE);if(!d)return;
+  const end=/sekarang|saat ini|kini|present|now/i.test(d[0])?9999:Math.max(...d[0].match(/(19|20)\d\d/g).map(Number));
+  if(end<=top)return;
+  const rest=l.replace(DATE,' ').replace(/\(\s*\)/g,' ').trim();
+  const p=jobPart(rest)||jobPart((block[i-1]||'').replace(DATE,''))||jobPart((block[i+1]||'').replace(DATE,''));
+  if(p){best=p;top=end}
+ });
+ return best||(block[0]?jobPart(block[0].replace(DATE,'')):'');
+}
+function readCV(text){
+ const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),r={};
+ const em=text.match(/[A-Z0-9._%+-]+@[A-Z0-9-]+(\.[A-Z0-9-]+)*\.[A-Z]{2,}/i);if(em)r.email=em[0];
+ const ph=text.match(/(?<![\d])(?:\(?\+?62\)?|0)[\s().-]{0,3}8(?:[\s().-]{0,2}\d){8,11}(?!\d)/);
+ if(ph){const n=waNum(ph[0]);if(/^628\d{8,11}$/.test(n))r.wa='0'+n.slice(2)}
+ r.nama=findName(lines);
+ const home=lines.find(l=>/^(alamat|domisili|tempat tinggal)\b/i.test(l));
+ r.kota=(home&&findCity(home))||findCity(lines.slice(0,5).filter(l=>!/lahir|universitas|politeknik|institut|sma|smk/i.test(l)).join('\n'));
+ r.posisi=findJob(lines);
+ const y=text.match(/(\d{1,2})\s*\+?\s*(?:tahun|thn|th|years?)\s+(?:of\s+)?(?:pengalaman|experience)/i)||text.match(/(?:pengalaman(?: kerja)?|experience)\s*(?:selama|sekitar|lebih dari|:)?\s*(\d{1,2})\s*\+?\s*(?:tahun|thn|years?)/i);
+ if(y)r.tahun=y[1];
+ r.didik=[['S3',/\bS-?3\b|\b[Dd]oktor\b/],['S2',/\bS-?2\b|\b[Mm]agister\b|\bMAGISTER\b|\b[Mm]aster of\b/],['S1/D4',/\bS-?1\b|\bD-?(4|IV)\b|\b[Ss]arjana\b|\bSARJANA\b/],['D3',/\bD-?(3|III)\b|\b[Dd]iploma\b/],['SMA/SMK',/\b(SMA|SMK|SMU|STM|MAN|SMEA)\b|\bMA Negeri\b|\bsmk\b|\bsma\b/],['SMP',/\bSMP\b|\bMTs\b/],['SD',/\bSD(N)?\b/]].find(([,re])=>re.test(text))?.[0];
+ Object.keys(r).forEach(k=>{if(!r[k])delete r[k]});
+ return r;
+}
+function fillFromCV(){
+ const text=$('#cv').value,res=$('#cvRes');
+ if(!text.trim()){res.textContent='Tempel dulu teks CV-mu di kotak di atas.';$('#cv').focus();return}
+ const r=readCV(text);let done=0,keep=0;
+ FIELDS.forEach(([k])=>{
+  if(!r[k])return;
+  const f=$('#p-'+k),n=$('#p-n-'+k),v=String(r[k]).slice(0,f.maxLength>0?f.maxLength:80),cur=f.value.trim();
+  const put=()=>{f.value=v;auto.add(k);n.className='note auto';n.textContent='terisi otomatis, cek lagi';$('#p-e-'+k).textContent='';f.removeAttribute('aria-invalid')};
+  if(!cur||auto.has(k)){put();done++}
+  else if(cur.toLowerCase()!==v.toLowerCase()){
+   const b=el('button','link','Pakai ini');b.type='button';b.setAttribute('aria-label','Pakai '+LABEL[k]+' dari CV');
+   b.onclick=()=>{put();f.focus()};n.className='note';n.replaceChildren(`Di CV tertulis: ${v} `,b);keep++;
+  }
+ });
+ const lost=Object.keys(LABEL).filter(k=>!r[k]).map(k=>LABEL[k]);
+ res.textContent=[done?`${done} bagian terisi otomatis, cek lagi.`:'',keep?`${keep} bagian berbeda dengan yang sudah kamu tulis, tidak kami ganti.`:'',lost.length?`Tidak ditemukan: ${lost.join(', ')}.`:'',!done&&!keep&&lost.length===7?'Isi sendiri di bawah.':''].filter(Boolean).join(' ');
+}
+$('#cvRead').onclick=fillFromCV;
+$('#cvSample').onclick=()=>{
+ $('#cv').value=`Rani Puspita
+Domisili: Bandung
+0812-3456-7890 | rani.puspita@contoh.id
+
+Pengalaman kerja selama 3 tahun.
+
+Pengalaman
+2023 - sekarang: Admin toko online, Toko Benang Sore
+2021 - 2023: Kasir, Swalayan Pojok Gembira
+
+Pendidikan
+SMK Akuntansi, lulus 2021`;
+ fillFromCV();
+};
+
+/* lamaran */
+let applyingTo=null;
+const jobOf=id=>all().find(j=>j.id===id);
+function showApply(id){
+ const j=jobOf(id);applyingTo=id;
+ const d=drafts[id]||(drafts[id]={}),prof=read('p-');
+ $('#dTitle').textContent='Lamar '+j.t;$('#dSub').textContent=`${j.c}, ${j.city} · ${range(j)}`;
+ const intro=el('p','',Object.values(prof).some(Boolean)?'Sudah terisi dari profilmu. Ubah di sini kalau perlu, hanya untuk lamaran ini.':'Isi sekali saja. Kalau disimpan ke profil, lamaran berikutnya sudah terisi.');intro.style.marginTop='14px';
+ const cv=el('button','btn','Tempel isi CV');cv.type='button';cv.style.marginTop='10px';cv.onclick=openProfile;
+ const form=el('form','fm');form.id='aForm';form.noValidate=true;
+ const keepL=el('label','check full'),keep=el('input');keep.type='checkbox';keep.id='a-keep';
+ keep.checked=d._keep??!prof.nama;keep.onchange=()=>d._keep=keep.checked;keepL.append(keep,'Simpan ke profil juga');
+ $('#dBody').replaceChildren(intro,cv,form);makeFields('a-',form);form.append(keepL);
+ FIELDS.forEach(([k])=>{
+  const f=$('#a-'+k);f.value=d[k]??prof[k];
+  const mark=()=>{const miss=NEED.includes(k)&&!f.value.trim();f.parentNode.classList.toggle('miss',miss);$('#a-n-'+k).textContent=miss?'Belum diisi':''};
+  mark();
+  f.oninput=()=>{d[k]=f.value;mark();$('#a-e-'+k).textContent='';f.removeAttribute('aria-invalid')};
+  f.onchange=()=>{if(k==='gaji')formatMoney(f);d[k]=f.value};
+ });
+ form.onsubmit=e=>{e.preventDefault();send(id)};
+ const b=el('button','btn go','Kirim lamaran');b.type='submit';b.setAttribute('form','aForm');
+ $('#dFoot').hidden=false;$('#dFoot').replaceChildren(b);show();
+}
+const boardJob=j=>j.own||j.id===sample.id;
+function message(j,a){
+ return[`Halo ${j.c}, saya melamar posisi ${j.t} di ${j.city} (${range(j)}) yang saya lihat di Masuk Senin.`,'',`Nama: ${a.nama}`,`Kota: ${a.kota}`,a.email&&`Email: ${a.email}`,a.posisi&&`Posisi terakhir: ${a.posisi}`,a.tahun&&`Pengalaman: ${a.tahun} tahun`,a.didik&&`Pendidikan: ${a.didik}`,`Gaji yang diharapkan: Rp${money(a.gaji).toLocaleString('id-ID')}`,`Bisa mulai: ${a.mulai}`,a.ringkas&&`\n${a.ringkas}`].filter(x=>x!==false&&x!==undefined&&x!==null&&(x===''||x)).join('\n');
+}
+function send(id){
+ if(!validate('a-',true))return;
+ const j=jobOf(id),a=read('a-');
+ if($('#a-keep').checked)FIELDS.forEach(([k])=>{if(a[k]){if($('#p-'+k).value!==a[k]){auto.delete(k);$('#p-n-'+k).textContent=''}$('#p-'+k).value=a[k]}});
+ applied.set(id,a);delete drafts[id];applyingTo=null;
+ if(boardJob(j))apps.push({id:'u'+(++seq),job:id,name:a.nama,expect:money(a.gaji),d:0,stage:'baru',wa:waNum(a.wa),a,note:''});
+ draw();drawBoard();confirmApply(id);
+}
+function confirmApply(id){
+ const j=jobOf(id),a=applied.get(id);applyingTo=null;
+ $('#dTitle').textContent='Lamaran tercatat';$('#dSub').textContent=`${j.t}, ${j.c}`;
+ const mail=j.own&&j.contact.includes('@'),msg=message(j,a);
+ const p=el('p','',`Satu langkah lagi: kirim pesannya ke perusahaan lewat ${mail?'email':'WhatsApp'}. Datamu sudah tertulis di pesan, tinggal lampirkan CV.`);p.style.marginTop='16px';
+ const q=el('p','note','Di demo ini tidak ada data yang dikirim ke server. Lamaranmu hilang saat halaman ditutup.'+(boardJob(j)?' Karena ini lowongan di papan pelamar, namamu juga muncul di kolom Baru.':''));
+ const h=el('h3','','Isi pesan'),pre=el('p','',msg);pre.style.whiteSpace='pre-line';
+ $('#dBody').replaceChildren(p,q,h,pre);
+ const l=el('a','btn go',mail?'Kirim lewat email':'Kirim lewat WhatsApp');
+ l.href=mail?'mailto:'+encodeURIComponent(j.contact).replace('%40','@')+'?subject='+encodeURIComponent('Lamaran '+j.t)+'&body='+encodeURIComponent(msg):wa(msg,j.own?waNum(j.contact):WA);
+ l.target='_blank';l.rel='noopener';$('#dFoot').hidden=false;$('#dFoot').replaceChildren(l);show();
+}
+
+/* papan pelamar */
+const sample=JOBS.find(j=>j.t==='Admin toko online');
+const STAGES=[['baru','Baru'],['dihubungi','Dihubungi'],['wawancara','Wawancara'],['diterima','Diterima'],['tidak','Tidak lanjut']];
+const P=(name,expect,d,stage,posisi,tahun,didik,kota,mulai,ringkas,note='')=>({id:'s'+name.replace(/\W/g,''),job:sample.id,name,expect:expect*1e6,d,stage,wa:WA,note,a:{posisi,tahun,didik,kota,mulai,ringkas,email:''}});
+const apps=[
+ P('Dewi A.',5.5,0,'baru','Admin toko online','2','SMA/SMK','Bandung','Secepatnya','Terbiasa membalas chat pembeli dan mencetak resi.'),
+ P('Rizky P.',6.2,0,'baru','Kasir','1','SMA/SMK','Cimahi','2 minggu setelah diterima','Ingin pindah ke pekerjaan admin. Lancar memakai spreadsheet.'),
+ P('Sinta M.',5.1,1,'baru','Belum pernah bekerja','0','D3','Bandung','Secepatnya','Baru lulus Administrasi Bisnis, pernah magang di gudang.'),
+ P('Bagus W.',5.8,2,'dihubungi','Admin gudang','3','SMA/SMK','Bandung','1 bulan setelah diterima','Pernah mengurus stok dan surat jalan.','Sudah dibalas, menunggu jadwal.'),
+ P('Nadia R.',4.8,3,'dihubungi','Customer service','2','S1/D4','Sumedang','2 minggu setelah diterima','Sabar menghadapi keluhan pelanggan.'),
+ P('Yusuf H.',5.4,4,'wawancara','Admin toko online','4','D3','Bandung','1 bulan setelah diterima','Pernah mengelola dua toko di lokapasar.','Wawancara Kamis pukul 10.00.'),
+ P('Maya L.',6.5,5,'tidak','Supervisor toko','5','S1/D4','Bandung','1 bulan setelah diterima','Mencari posisi dengan tanggung jawab tim.','Mencari posisi setingkat supervisor.')];
+let boardSel=sample.id,tabSel='baru';
+const rel=(v,j)=>v<j.lo?'di bawah kisaran':v>j.hi?'di atas kisaran':'dalam kisaran';
+const rp=v=>'Rp'+jt(v)+' juta';
+function gauge(v,j){
+ const lo=Math.min(j.lo,v)*.85,hi=Math.max(j.hi,v)*1.1,x=n=>(n-lo)/(hi-lo)*100+'%';
+ const g=el('div','gauge'),s=el('s'),i=el('i');g.setAttribute('aria-hidden','true');
+ s.style.left=x(j.lo);s.style.width=(j.hi-j.lo)/(hi-lo)*100+'%';i.style.left=x(v);g.append(s,i);return g;
+}
+function move(id,stage,keep){
+ const p=apps.find(x=>x.id===id);if(!p||p.stage===stage)return;
+ p.stage=stage;apps.push(...apps.splice(apps.indexOf(p),1));drawBoard();
+ const name=STAGES.find(s=>s[0]===stage)[1];
+ $('#live').textContent=`${p.name} dipindahkan ke ${name}.`;
+ if(keep){const s=document.getElementById('mv-'+id);if(s&&s.offsetParent)s.focus({preventScroll:true});else $('#tab-'+tabSel).focus({preventScroll:true})}
+}
+function mover(p,pre){
+ const l=el('label','mv'),s=el('select');l.append(el('span','','Pindahkan ke'),s);s.id=pre+p.id;
+ STAGES.forEach(([k,n])=>s.append(new Option(n,k)));s.value=p.stage;
+ s.setAttribute('aria-label','Pindahkan '+p.name+' ke');s.onchange=()=>move(p.id,s.value,pre==='mv-');return l;
+}
+function card(p,j){
+ const li=el('li','app');li.id='c-'+p.id;li.draggable=true;
+ const n=el('button','nm',p.name);n.type='button';n.id='n-'+p.id;n.onclick=()=>openApplicant(p.id,n.id);
+ const e=el('div','exp');e.append(el('b','',rp(p.expect)),', '+rel(p.expect,j),gauge(p.expect,j));
+ li.append(n,el('p','m','Melamar: '+j.t),e,el('p','m','Masuk '+ago(p.d)));
+ if(p.note)li.append(el('p','','Catatan: '+p.note));
+ li.append(mover(p,'mv-'));
+ li.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',p.id);ev.dataTransfer.effectAllowed='move'};
+ return li;
+}
+function drawBoard(){
+ const jobs=[sample,...mine];if(!jobs.some(j=>j.id===boardSel))boardSel=sample.id;
+ const sel=$('#bJob');sel.replaceChildren(...jobs.map(j=>new Option(`${j.t}, ${j.c}${j.own?' (lowonganmu)':' (contoh)'}`,j.id)));sel.value=boardSel;
+ const j=jobs.find(x=>x.id===boardSel),list=apps.filter(p=>p.job===j.id);
+ $('#bInfo').textContent=`${list.length} pelamar · kisaran gaji ${range(j)}`;
+ $('#blank').hidden=list.length>0;
+ STAGES.forEach(([k,n])=>{
+  const L=list.filter(p=>p.stage===k);
+  $('#tab-'+k).textContent=`${n} ${L.length}`;$('#num-'+k).textContent=L.length;
+  $('#ul-'+k).replaceChildren(...(L.length?L.map(p=>card(p,j)):[el('li','none',k==='tidak'?'Geser ke sini yang tidak dilanjutkan.':'Belum ada.')]));
+ });
+ pickTab(tabSel);
+}
+function pickTab(k){
+ tabSel=k;
+ STAGES.forEach(([s])=>{const t=$('#tab-'+s),on=s===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#col-'+s).classList.toggle('cur',on)});
+ $('#board').classList.toggle('hide',k==='tidak');
+}
+STAGES.forEach(([k,n],i)=>{
+ const t=el('button','',n);t.type='button';t.id='tab-'+k;t.setAttribute('role','tab');t.setAttribute('aria-controls','col-'+k);
+ t.onclick=()=>pickTab(k);
+ t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const next=STAGES[(i+d+5)%5][0];pickTab(next);$('#tab-'+next).focus()}};
+ $('#tabs').append(t);
+ const out=k==='tidak',col=el('div',out?'out':'col'),h=el('h3','',n),num=el('span','',''),u=el('ul');
+ col.id='col-'+k;num.id='num-'+k;u.id='ul-'+k;h.append(out?' ':'',num);col.append(h,u);
+ col.ondragover=e=>{e.preventDefault();col.classList.add('over')};
+ col.ondragleave=e=>{if(!col.contains(e.relatedTarget))col.classList.remove('over')};
+ col.ondrop=e=>{e.preventDefault();col.classList.remove('over');move(e.dataTransfer.getData('text/plain'),k)};
+ (out?$('#outBox'):$('#board')).append(col);
+});
+$('#bJob').onchange=e=>{boardSel=e.target.value;$('#live').textContent='';drawBoard()};
+$('#tryApply').onclick=()=>{returnTo='tryApply';showApply(boardSel)};
+$('#postLink').onclick=()=>$('#perusahaan').scrollIntoView();
+function openApplicant(id,from){
+ const p=apps.find(x=>x.id===id),j=jobOf(p.job),a=p.a;returnTo=from;opened=null;applyingTo=null;
+ $('#dTitle').textContent=p.name;$('#dSub').textContent=`Melamar ${j.t}, ${j.c}`;
+ const pay=el('p','pay',rp(p.expect)+' diharapkan'),r=el('p','',`Kisaran lowongan ${range(j)}, jadi ${rel(p.expect,j)}.`);
+ const dl=[['Masuk',ago(p.d)],['Kota',a.kota],['Email',a.email],['Posisi terakhir',a.posisi],['Pengalaman',a.tahun&&a.tahun+' tahun'],['Pendidikan',a.didik],['Bisa mulai',a.mulai],['Tentang pelamar',a.ringkas]].filter(x=>x[1]);
+ const ans=dl.flatMap(([k,v])=>[el('h3','',k),el('p','',v)]);
+ const lab=el('label','lbl','Catatan untuk timmu'),ta=el('textarea');ta.id='note';lab.htmlFor='note';ta.maxLength=300;ta.value=p.note;lab.style.marginTop='20px';
+ ta.oninput=()=>{p.note=ta.value.trim();drawBoard()};
+ $('#dBody').replaceChildren(pay,r,gauge(p.expect,j),...ans,lab,ta,mover(p,'dm-'));
+ const w=el('a','btn go','Hubungi lewat WhatsApp');w.target='_blank';w.rel='noopener';w.href=wa(`Halo ${p.name.replace(/\.$/,'')}, kami dari ${j.c} mengenai lamaranmu untuk posisi ${j.t}.`,p.wa);
+ $('#dFoot').hidden=false;$('#dFoot').replaceChildren(w);show();
+}
+drawBoard();
 
 $('#hi').href=wa('Halo Masuk Senin, saya mau bertanya soal lowongan.');
 fillCities();setMin(MINV);preview();
