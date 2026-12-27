@@ -59,7 +59,7 @@ export function partsOf(design: InvitationDesign, d: InvitationData, guest: Gues
     questions: d.questions.length
       ? `<div class="quiz">${d.questions.map((q) => `<button type="button" data-flip aria-expanded="false"><span>${esc(q.question)}</span><i data-fit="2">${esc(q.answer)}</i></button>`).join('')}</div>`
       : '',
-    rsvp: `<div class="rsvp0">${reply(guest, d)}</div><ul class="wish" data-wishes>${wishes.map((w) => `<li><b>${esc(w.name)}</b><p>${lines(w.text)}</p></li>`).join('')}</ul>`,
+    rsvp: `<div class="rsvp0">${reply(guest, d, preview)}</div><ul class="wish" data-wishes>${wishes.map((w) => `<li><b>${esc(w.name)}</b><p>${lines(w.text)}</p></li>`).join('')}</ul>`,
     dress:
       d.dressText || d.dressColors.length
         ? `${d.dressText ? `<p class="soft">${lines(d.dressText)}</p>` : ''}${d.dressColors.length ? `<div class="wear">${d.dressColors.map((c) => `<div><i style="--c:${c.color}"></i><span data-fit="2">${esc(c.name)}</span></div>`).join('')}</div>` : ''}${d.dressNote ? `<p class="soft">${lines(d.dressNote)}</p>` : ''}`

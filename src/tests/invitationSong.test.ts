@@ -29,12 +29,20 @@ describe('a song', () => {
     expect(cleanMp3(join(sound, frame().subarray(0, 100)))).toEqual(sound);
   });
 
+  it('reads real songs with other pieces in them, and leaves those out', () => {
+    const cut = frame().subarray(200).fill(7);
+    expect(cleanMp3(join(tag, cut, sound))).toEqual(sound);
+    expect(cleanMp3(join(tag, sound, tag, cut, sound))).toEqual(join(sound, sound));
+    const long = join(...Array.from({ length: 30 }, () => sound));
+    expect(cleanMp3(join(long, 'APETAGEX', new Uint8Array(200_000).fill(9)))).toEqual(long);
+    expect(cleanMp3(join('<html><script></script>', sound))).toEqual(sound);
+  });
+
   it('refuses everything else, whatever it is called', () => {
     for (const bad of [
       new Uint8Array(0), join('<!doctype html><script></script>'), join('MZ', new Uint8Array(5000)), join(tag),
-      join('ID3', [4, 0, 0, 0x7f, 0x7f, 0x7f, 0x7f], sound), join('<html>', sound), join(frame(), frame(), new Uint8Array(9000)),
-      join([0xff, 0xfb, 0x90, 0x00], 'fake', new Uint8Array(9000)), join(sound, 'PK', new Uint8Array(200_000)),
-      join(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), sound)
+      join('ID3', [4, 0, 0, 0x7f, 0x7f, 0x7f, 0x7f], sound), join(frame(), frame(), new Uint8Array(9000)),
+      join([0xff, 0xfb, 0x90, 0x00], 'fake', new Uint8Array(9000)), join(sound, 'PK', new Uint8Array(200_000))
     ]) {
       expect(cleanMp3(bad)).toBeNull();
     }

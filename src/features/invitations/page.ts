@@ -180,13 +180,16 @@ ${gate}
 }
 
 /** The form a guest answers with; inv.js sends it and shows the pass afterwards. */
-export function reply(guest: Guest, data: InvitationData) {
+export function reply(guest: Guest, data: InvitationData, preview: PreviewMode = null) {
   const w = wordsFor(data.language).reply;
   const open = takesReplies(data);
   if (!open && !guest.reply) return `<p>${w.closed}</p>`;
   const no = guest.reply === 'no';
+  const { on, text, who } = data.replyNote;
+  // The couple always sees it in the preview, where the guest is made up.
+  const note = on && text.trim() && (who === 'all' || guest.seats === 1 || preview) ? `<p class="kind">${lines(text.trim())}</p>` : '';
   const privacy = data.language === 'en' ? '/privacy-policy' : '/id/privacy-policy';
-  return `<form class="rsvp"${guest.reply ? ' hidden' : ''}><p class="ask">${data.replyUntil ? w.askUntil(longDate(data.replyUntil, data.language)) : w.ask}</p><fieldset><legend>${w.question}</legend><label class="pick"><input type="radio" name="yes" id="yes"${no ? '' : ' checked'}><span>${w.yes}</span></label><label class="pick"><input type="radio" name="yes" id="no"${no ? ' checked' : ''}><span>${w.no}</span></label></fieldset>
+  return `${note}<form class="rsvp"${guest.reply ? ' hidden' : ''}><p class="ask">${data.replyUntil ? w.askUntil(longDate(data.replyUntil, data.language)) : w.ask}</p><fieldset><legend>${w.question}</legend><label class="pick"><input type="radio" name="yes" id="yes"${no ? '' : ' checked'}><span>${w.yes}</span></label><label class="pick"><input type="radio" name="yes" id="no"${no ? ' checked' : ''}><span>${w.no}</span></label></fieldset>
 <div data-count${no ? ' hidden' : ''}><span class="lab">${w.count}</span><div class="step"><button type="button" aria-label="${w.less}" data-less>−</button><b aria-live="polite" data-n>${guest.coming || guest.seats}</b><button type="button" aria-label="${w.more}" data-more>+</button></div><p class="note">${w.seats(guest.seats)}</p></div>
 <label><span class="lab">${w.wish}</span><textarea id="wish" maxlength="500" placeholder="${w.wishHint}">${esc(guest.wish)}</textarea></label><p class="oops" role="alert" hidden></p><p class="note">${w.privacy} <a href="${privacy}" target="_blank" rel="noopener">${w.privacyLink}</a></p><button class="go">${w.send}</button></form><div class="pass" hidden></div>`;
 }

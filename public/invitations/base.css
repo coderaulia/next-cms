@@ -46,3 +46,5 @@ canvas{display:block}.first h1,.gate h1,.name,.gate .c span,.n1,.n2{white-space:
 .verse small{display:block}.quiz{display:grid;margin-top:24px}.quiz button{width:100%;min-height:64px;text-align:left;display:block;padding:18px 0}.quiz span,.quiz i{display:block;font-style:normal}.quiz [aria-expanded=false] i{visibility:hidden;height:0}
 .film{display:block;position:relative;color:inherit}.film svg{position:absolute;width:62px;left:calc(50% - 31px);top:calc(50% - 31px)}.film [data-hint]:after{display:none}
 .oops{font-size:16px}.go:disabled{opacity:.6}
+/* the couple's note at the reply */
+.kind{margin:22px auto 0;max-width:34em;font-style:italic}.kind+.rsvp{margin-top:22px}

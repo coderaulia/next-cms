@@ -46,6 +46,8 @@ export type InvitationData = {
   thanks: string;
   /** Last day guests can answer. Empty means no limit. */
   replyUntil: string;
+  /** A few words at the reply, for example that only the invited person can come. alone: only on links for one person */
+  replyNote: { on: boolean; text: string; who: 'alone' | 'all' };
   /** Of every word we write on the page. What the couple typed stays as it is. */
   language: InvitationLanguage;
   fonts: FontSetId;
@@ -142,6 +144,7 @@ export const emptyInvitation: InvitationData = {
   notes: [],
   thanks: 'Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.',
   replyUntil: '',
+  replyNote: { on: false, text: '', who: 'alone' },
   language: 'id',
   fonts: 'own',
   storyPhotos: false,

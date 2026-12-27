@@ -1,4 +1,4 @@
-import { songMb, type InvitationLanguage } from '@/config/invitation-options';
+import { songSourceMb, type InvitationLanguage } from '@/config/invitation-options';
 import type { InvitationData } from '@/features/invitations/types';
 import { defineCopy } from '@/i18n/pageCopy';
 
@@ -24,8 +24,8 @@ export const editorCopy = defineCopy({
       picture: 'This photo cannot be opened. Use a JPG or PNG.',
       big: 'This photo is too large.',
       upload: 'The photo could not be saved. Please try again.',
-      song: 'This file is not an MP3 we can play. Choose another one.',
-      songSize: `The song is too large. Choose an MP3 of at most ${songMb} MB.`,
+      song: 'We cannot read this file as a song. Songs from Apple Music or Spotify are locked. Choose an MP3 or M4A file.',
+      songSize: `The song is too large. Choose one of at most ${songSourceMb} MB.`,
       allowed: 'Please tick the box first: we are allowed to use this song.',
       taken: 'This email already has an account. Log in instead.',
       wrong: 'The email or password is not right.',
@@ -61,7 +61,7 @@ export const editorCopy = defineCopy({
       dress: ['Dress code', 'Colours for your guests'],
       gifts: ['Gifts', 'Bank accounts or e-wallets'],
       more: ['Film, livestream and notes', 'Links and practical information'],
-      reply: ['Last day to answer', 'After this day guests can no longer reply'],
+      reply: ['RSVP', 'Last day to answer and a note for guests'],
       fonts: ['Letters', 'How your names and titles are written'],
       music: ['Song and music', 'Choose a melody or upload your own song'],
       booth: ['Photobooth', 'Guests take photos at your invitation']
@@ -99,11 +99,15 @@ export const editorCopy = defineCopy({
       notes: 'Good to know', noteTitle: 'Title', noteTitleExample: 'Parking', noteText: 'Text', addNote: 'Add a note'
     },
     replyUntil: 'Last day to answer',
+    replyNote: {
+      on: 'Note at the reply', onHelp: 'For example: only the invited person can come.', text: 'Note',
+      who: 'Who sees it?', alone: 'Guests with 1 seat', aloneHelp: 'Set the seats in the Guests tab', all: 'All guests', allHelp: 'On every invitation', preview: 'In the preview you always see it.'
+    },
     fonts: { own: 'From the design', sample: ['Laras', 'Bima'] },
     music: {
-      which: 'Which music?', ours: 'A melody from us', oursHelp: 'Free of charge, ready to use', own: 'Our own song', ownHelp: 'You upload one MP3', none: 'No music', noneHelp: 'The invitation stays quiet',
+      which: 'Which music?', ours: 'A melody from us', oursHelp: 'Free of charge, ready to use', own: 'Our own song', ownHelp: 'You upload one song file', none: 'No music', noneHelp: 'The invitation stays quiet',
       pick: 'Choose a melody', listen: 'Listen', stop: 'Stop', allow: 'We are allowed to use this song', allowNote: 'Songs by known artists normally need permission.',
-      upload: 'Choose an MP3', replace: 'Choose another MP3', uploading: 'Uploading…', limit: `One MP3, at most ${songMb} MB.`, player: 'Listen to your song',
+      upload: 'Choose a song', replace: 'Choose another song', uploading: 'Preparing the song…', limit: `MP3 or M4A, at most ${songSourceMb} MB. We make large files smaller, which can take a minute.`, player: 'Listen to your song',
       start: 'Start at (minutes:seconds)', startHint: 'For example 0:45 skips a long opening.', startHere: 'Start where the player is now',
       missing: 'No song yet', fallback: 'Until you upload a song, our melody plays.'
     },
@@ -189,8 +193,8 @@ export const editorCopy = defineCopy({
       picture: 'Foto ini tidak bisa dibuka. Gunakan JPG atau PNG.',
       big: 'Ukuran foto ini terlalu besar.',
       upload: 'Foto gagal disimpan. Silakan coba lagi.',
-      song: 'File ini bukan MP3 yang bisa diputar. Pilih file lain.',
-      songSize: `Ukuran lagu terlalu besar. Pilih MP3 maksimal ${songMb} MB.`,
+      song: 'File ini tidak terbaca sebagai lagu. Lagu dari Apple Music atau Spotify terkunci. Pilih file MP3 atau M4A.',
+      songSize: `Ukuran lagu terlalu besar. Pilih yang maksimal ${songSourceMb} MB.`,
       allowed: 'Centang dulu kotaknya: kami boleh memakai lagu ini.',
       taken: 'Email ini sudah punya akun. Silakan masuk.',
       wrong: 'Email atau kata sandi salah.',
@@ -226,7 +230,7 @@ export const editorCopy = defineCopy({
       dress: ['Busana', 'Warna pakaian untuk tamu'],
       gifts: ['Tanda kasih', 'Rekening bank atau dompet digital'],
       more: ['Film, siaran langsung, dan catatan', 'Tautan dan informasi praktis'],
-      reply: ['Batas konfirmasi', 'Setelah hari ini tamu tidak bisa menjawab lagi'],
+      reply: ['RSVP', 'Batas konfirmasi dan catatan untuk tamu'],
       fonts: ['Huruf', 'Bentuk tulisan nama dan judul'],
       music: ['Lagu dan musik', 'Pilih melodi atau unggah lagu sendiri'],
       booth: ['Photobooth', 'Tamu berfoto di undangan Anda']
@@ -264,11 +268,15 @@ export const editorCopy = defineCopy({
       notes: 'Perlu diketahui', noteTitle: 'Judul', noteTitleExample: 'Parkir', noteText: 'Teks', addNote: 'Tambah catatan'
     },
     replyUntil: 'Hari terakhir konfirmasi',
+    replyNote: {
+      on: 'Catatan di bagian RSVP', onHelp: 'Misalnya: undangan hanya untuk satu orang, tanpa pasangan.', text: 'Catatan',
+      who: 'Siapa yang melihatnya?', alone: 'Tamu dengan 1 kursi', aloneHelp: 'Jumlah kursi diatur di tab Tamu', all: 'Semua tamu', allHelp: 'Di setiap undangan', preview: 'Di pratinjau, catatan ini selalu tampil.'
+    },
     fonts: { own: 'Dari desain', sample: ['Laras', 'Bima'] },
     music: {
-      which: 'Musik yang mana?', ours: 'Melodi dari kami', oursHelp: 'Gratis, siap pakai', own: 'Lagu kami sendiri', ownHelp: 'Anda unggah satu MP3', none: 'Tanpa musik', noneHelp: 'Undangan tampil tanpa suara',
+      which: 'Musik yang mana?', ours: 'Melodi dari kami', oursHelp: 'Gratis, siap pakai', own: 'Lagu kami sendiri', ownHelp: 'Anda unggah satu file lagu', none: 'Tanpa musik', noneHelp: 'Undangan tampil tanpa suara',
       pick: 'Pilih melodi', listen: 'Dengar', stop: 'Berhenti', allow: 'Kami boleh memakai lagu ini', allowNote: 'Lagu dari penyanyi terkenal biasanya perlu izin.',
-      upload: 'Pilih MP3', replace: 'Ganti MP3', uploading: 'Mengunggah…', limit: `Satu MP3, maksimal ${songMb} MB.`, player: 'Dengarkan lagu Anda',
+      upload: 'Pilih lagu', replace: 'Ganti lagu', uploading: 'Menyiapkan lagu…', limit: `MP3 atau M4A, maksimal ${songSourceMb} MB. File besar kami kecilkan, bisa sampai satu menit.`, player: 'Dengarkan lagu Anda',
       start: 'Mulai dari (menit:detik)', startHint: 'Misalnya 0:45 untuk melewati intro yang panjang.', startHere: 'Mulai dari posisi pemutar sekarang',
       missing: 'Belum ada lagu', fallback: 'Selama belum ada lagu, melodi dari kami yang diputar.'
     },
@@ -387,12 +395,14 @@ export const readyTexts = {
   id: {
     giftText: 'Kehadiran dan doa Anda adalah hadiah terindah. Apabila ingin mengirim tanda kasih:',
     thanks: 'Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.',
-    reception: 'Resepsi'
+    reception: 'Resepsi',
+    replyNote: 'Kami merayakan hari ini secara sederhana, hanya bersama keluarga dan sahabat terdekat. Terima kasih atas pengertian Anda.'
   },
   en: {
     giftText: 'Your presence and your wishes are the greatest gift. If you would like to send something:',
     thanks: 'It would make us very happy to have you with us.',
-    reception: 'Reception'
+    reception: 'Reception',
+    replyNote: 'We are keeping our celebration intimate, surrounded by our beloved family and closest friends only. Thank you for your kind understanding.'
   }
 } as const;
 
@@ -412,6 +422,7 @@ export function inLanguage(data: InvitationData, language: InvitationLanguage): 
     verseSource: greeting('verseSource'),
     giftText: swap(data.giftText, [[readyTexts[from].giftText, readyTexts[language].giftText]]),
     thanks: swap(data.thanks, [[readyTexts[from].thanks, readyTexts[language].thanks]]),
+    replyNote: { ...data.replyNote, text: swap(data.replyNote.text, [[readyTexts[from].replyNote, readyTexts[language].replyNote]]) },
     events: data.events.map((event) => ({ ...event, title: swap(event.title, titles) }))
   };
 }

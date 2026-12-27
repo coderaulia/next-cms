@@ -97,7 +97,7 @@ export const renderRenda: Design = (invitation, guest, wishes, preview = null, a
     booth && linen('booth', `${title(c.booth)}${booth}`),
     velvet(
       'rsvp',
-        `${title([c.rsvp, 'RSVP'])}<div class="rsvp0">${reply(guest, d)}</div><ul class="wish" data-wishes>${wishes.map((w) => `<li><b data-fit="2">${esc(w.name)}</b><p>${lines(w.text)}</p></li>`).join('')}</ul>`
+        `${title([c.rsvp, 'RSVP'])}<div class="rsvp0">${reply(guest, d, preview)}</div><ul class="wish" data-wishes>${wishes.map((w) => `<li><b data-fit="2">${esc(w.name)}</b><p>${lines(w.text)}</p></li>`).join('')}</ul>`
     ),
     (d.dressText || d.dressColors.length > 0) &&
       linen(

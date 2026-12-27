@@ -1,4 +1,4 @@
-import { songMb } from '@/config/invitation-options';
+import { songMb, songSourceMb } from '@/config/invitation-options';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 export type Answer<T> = ({ ok: true } & T) | { ok: false; error: string };
@@ -56,9 +56,22 @@ export async function sendPhoto(invitationId: string, admin: boolean, file: File
 }
 
 export async function sendSong(invitationId: string, admin: boolean, file: File): Promise<Answer<{ url: string }>> {
-  if (file.size > songMb * 1024 * 1024) return { ok: false, error: 'songSize' };
-  const form = new FormData();
-  form.set('file', file);
-  form.set('allowed', 'yes');
-  return call<{ url: string }>(`/${invitationId}/song`, admin, 'POST', form);
+  const maxBytes = songMb * 1024 * 1024;
+  if (file.size > songSourceMb * 1024 * 1024) return { ok: false, error: 'songSize' };
+  const send = (mp3: File) => {
+    const form = new FormData();
+    form.set('file', mp3);
+    form.set('allowed', 'yes');
+    return call<{ url: string }>(`/${invitationId}/song`, admin, 'POST', form);
+  };
+  if (file.size <= maxBytes) {
+    const answer = await send(file);
+    if (answer.ok || answer.error !== 'song') return answer;
+  }
+  // Too large, or not an MP3 whatever its name says: phones often save songs as M4A.
+  try {
+    return await send(await (await import('./makeMp3')).makeMp3(file, maxBytes));
+  } catch {
+    return { ok: false, error: 'song' };
+  }
 }

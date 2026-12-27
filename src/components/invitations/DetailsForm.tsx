@@ -34,6 +34,7 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
   const [open, setOpen] = useState<SectionId | null>('couple');
   const set = (patch: Partial<InvitationData>) => change((old) => ({ ...old, ...patch }));
   const setPerson = (who: 'bride' | 'groom', patch: Partial<InvitationPerson>) => change((old) => ({ ...old, [who]: { ...old[who], ...patch } }));
+  const setNote = (patch: Partial<InvitationData['replyNote']>) => change((old) => ({ ...old, replyNote: { ...old.replyNote, ...patch } }));
   const photo = { send, room, t };
   const problems = invitationProblems(data);
   // Ready-made words and examples follow the language of the invitation, not that of the editor.
@@ -252,8 +253,21 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
         <BoothFields booth={data.booth} plan={plan} onChange={(booth) => { set({ booth }); onPart('booth'); }} t={t} />
       ))}
 
-      {section('reply', 'rsvp', optional(data.replyUntil), (
-        <Field label={t.replyUntil} type="date" low="2020-01-01" high="2099-12-31" value={data.replyUntil} onChange={(replyUntil) => set({ replyUntil })} />
+      {section('reply', 'rsvp', optional(data.replyUntil || data.replyNote.on), (
+        <>
+          <Field label={t.replyUntil} type="date" low="2020-01-01" high="2099-12-31" value={data.replyUntil} onChange={(replyUntil) => set({ replyUntil })} />
+          <Switch label={t.replyNote.on} help={t.replyNote.onHelp} checked={data.replyNote.on} onChange={(on) => setNote({ on, text: data.replyNote.text.trim() || ready.replyNote })} />
+          {data.replyNote.on ? (
+            <>
+              <Field label={t.replyNote.text} area={4} max={400} value={data.replyNote.text} onChange={(text) => setNote({ text })} />
+              <Choices
+                legend={t.replyNote.who} name="replyNote" two value={data.replyNote.who} onChange={(who) => setNote({ who })}
+                options={[{ value: 'alone', label: t.replyNote.alone, help: t.replyNote.aloneHelp }, { value: 'all', label: t.replyNote.all, help: t.replyNote.allHelp }]}
+              />
+              <small>{t.replyNote.preview}</small>
+            </>
+          ) : null}
+        </>
       ))}
     </div>
   );

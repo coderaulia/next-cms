@@ -24,9 +24,26 @@ function frameAt(bytes: Uint8Array, at: number) {
   return { length, kind: `${version}:${sample}` };
 }
 
+/** Where the next sound begins: four frames of one kind in a row, so that chance bytes are not taken for sound. */
+function soundFrom(bytes: Uint8Array, from: number, kind?: string) {
+  for (let at = from; at + 4 <= bytes.length; at++) {
+    const first = frameAt(bytes, at);
+    if (!first || (kind && first.kind !== kind)) continue;
+    let next = at;
+    let run = 0;
+    for (let frame: typeof first | null = first; run < 4 && frame?.kind === first.kind; frame = frameAt(bytes, next)) {
+      next += frame.length;
+      run++;
+    }
+    if (run === 4 && next <= bytes.length) return { at, kind: first.kind };
+  }
+  return null;
+}
+
 /**
- * Only the sound of an MP3: the run of frames that follow each other from the start (after the ID3 tag). Tags, cover
- * pictures and anything glued to the end are left out, so nothing else hides in the file. Null when it is not an MP3.
+ * Only the sound of an MP3: its frames. Tags, cover pictures and anything before, between or after them are left out,
+ * so nothing else hides in the file. Many real songs have such pieces: a cut-off first frame, two parts joined, a large
+ * tag at the end. Null when it is not an MP3, or when less than half of it is sound.
  */
 export function cleanMp3(bytes: Uint8Array): Uint8Array<ArrayBuffer> | null {
   let start = 0;
@@ -35,16 +52,28 @@ export function cleanMp3(bytes: Uint8Array): Uint8Array<ArrayBuffer> | null {
     start += 10 + size + (bytes[start + 5] & 0x10 ? 10 : 0);
   }
   while (bytes[start] === 0) start++;
-  const first = frameAt(bytes, start);
-  let end = start;
+  const parts: Uint8Array[] = [];
   let frames = 0;
-  for (let frame = first; frame && frame.kind === first!.kind && end + frame.length <= bytes.length; frame = frameAt(bytes, end)) {
-    end += frame.length;
-    frames++;
+  let sound = soundFrom(bytes, start);
+  const kind = sound?.kind;
+  while (sound) {
+    let end = sound.at;
+    for (let frame = frameAt(bytes, end); frame && frame.kind === kind && end + frame.length <= bytes.length; frame = frameAt(bytes, end)) {
+      end += frame.length;
+      frames++;
+    }
+    parts.push(bytes.subarray(sound.at, end));
+    sound = soundFrom(bytes, end, kind);
   }
-  // A few hundred bytes of tags may follow; much more means the file is broken or is something else.
-  if (frames < 20 || bytes.length - end > 128 * 1024) return null;
-  return new Uint8Array(bytes.subarray(start, end));
+  const size = parts.reduce((total, part) => total + part.length, 0);
+  if (frames < 20 || size * 2 < bytes.length - start) return null;
+  const clean = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) {
+    clean.set(part, at);
+    at += part.length;
+  }
+  return clean;
 }
 
 /** Uploads above the one in use, to try other songs before the unused ones are deleted. */

@@ -46,8 +46,9 @@ export const tunes: Record<TuneId, string> = {
   canon: 'Canon in D (Pachelbel)', ode: 'Ode to Joy (Beethoven)', greensleeves: 'Greensleeves', brahms: 'Wiegenlied (Brahms)', senja: 'Senja (Vanaila)', embun: 'Embun (Vanaila)'
 };
 
-/** A couple's own song: one MP3. */
+/** A couple's own song: one MP3. A larger file, or another kind such as M4A, is made into one on their device. */
 export const songMb = 6;
+export const songSourceMb = 60;
 
 /** Photos a guest sends to the album. The number for the whole album is `album` in invitation-plans.ts. */
 export const albumPhotosPerGuest = 5;

@@ -174,7 +174,7 @@ function OwnSong({ music, change, send, t }: { music: Music; change: Change; sen
         ) : null}
       </div>
       <small>{music.url ? words.limit : `${words.limit} ${words.fallback}`}</small>
-      <input ref={input} type="file" accept="audio/mpeg,.mp3" hidden onChange={(event) => { void pick(event.target.files?.[0]); event.target.value = ''; }} />
+      <input ref={input} type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden onChange={(event) => { void pick(event.target.files?.[0]); event.target.value = ''; }} />
       <div role="status">{error ? <p className="iw-error">{error}</p> : null}</div>
     </div>
   );
