@@ -1,4 +1,4 @@
-import type { ServiceDetailPageId } from '@/features/cms/types';
+import type { PaymentAccount, ServiceDetailPageId } from '@/features/cms/types';
 
 export type ProposalLocale = 'id' | 'en';
 export type ProposalStatus = 'draft' | 'sent' | 'accepted' | 'declined';
@@ -87,3 +87,6 @@ export type PlanOption = {
   priceText: string;
 };
 export type ServiceOption = { id: ServiceDetailPageId; label: string; plans: Record<ProposalLocale, PlanOption[]> };
+
+/** Who the client sees as the sender, from the site settings, and where they pay. */
+export type Sender = { name: string; email: string; address: string; accounts: PaymentAccount[] };

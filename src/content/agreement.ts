@@ -30,6 +30,12 @@ Jika bahan atau keputusan dari Klien terlambat, jadwal mundur selama keterlambat
 
 {price}
 
+Pembayaran dikirim ke rekening berikut:
+
+{accounts}
+
+Rekening ini ditunjuk oleh Vanaila. Pembayaran ke rekening ini, juga jika atas nama orang yang mewakili Vanaila, berlaku sebagai pembayaran kepada Vanaila menurut perjanjian ini. Untuk setiap pembayaran, Vanaila memberikan tanda terima. Rekening hanya berubah jika Vanaila memberitahukannya secara tertulis; pastikan dulu lewat kontak Vanaila yang sudah dikenal.
+
 Jika pembayaran terlambat, Vanaila mengingatkan Klien secara tertulis dan boleh menghentikan pekerjaan sementara sampai pembayaran diterima. Tidak ada denda keterlambatan.
 
 ## Pasal 4. Pemeriksaan dan serah terima
@@ -123,6 +129,12 @@ If material or decisions from the Client are late, the schedule moves by the sam
 ## Article 3. Price and payment
 
 {price}
+
+Payments go to this account:
+
+{accounts}
+
+Vanaila has chosen this account. A payment to it, also when it is in the name of a person who represents Vanaila, counts as a payment to Vanaila under this agreement. Vanaila gives a receipt for every payment. The account only changes if Vanaila says so in writing; check this first through a contact of Vanaila that is already known.
 
 If a payment is late, Vanaila reminds the Client in writing and may pause the work until the payment arrives. There is no late fee.
 

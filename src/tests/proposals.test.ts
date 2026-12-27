@@ -66,7 +66,7 @@ describe('the agreement', () => {
   it('is in Indonesian, with the work and the price of the proposal', () => {
     const { terms, translation } = agreement('id');
     expect(translation).toBe('');
-    for (const part of ['28 Desember 2026', 'PT Vanaila Digital Vision', 'Jalan Contoh 1, Bogor', 'Budi, PT Maju', 'Rp3.500.000', 'Tidak ada PPN', '- 5 halaman', 'P-2026-001']) expect(terms).toContain(part);
+    for (const part of ['28 Desember 2026', 'PT Vanaila Digital Vision', 'Jalan Contoh 1, Bogor', 'Budi, PT Maju', 'Rp3.500.000', 'Tidak ada PPN', '- 5 halaman', 'P-2026-001', '- BCA 123 456, atas nama Nama Contoh']) expect(terms).toContain(part);
     expect(terms).not.toMatch(/\{\w+\}|berlaku sampai/);
   });
 
@@ -188,7 +188,7 @@ describe('leads', () => {
   });
 });
 
-const sender = { name: 'Vanaila', email: 'halo@vanaila.com', address: 'Jalan Contoh 1, Bogor' };
+const sender = { name: 'Vanaila', email: 'halo@vanaila.com', address: 'Jalan Contoh 1, Bogor', accounts: [{ bank: 'BCA', number: '123 456', name: 'Nama Contoh', enabled: true }] };
 
 describe('opening a proposal in Studio', () => {
   it('sends the texts and the written price after the #, never to a server', () => {

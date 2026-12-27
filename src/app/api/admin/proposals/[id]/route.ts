@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 
 import { getSettings } from '@/features/cms/contentStore';
+import { shownPayment } from '@/features/cms/payment';
 import { logProposal, openProposals, readInput, refuse } from '@/features/proposals/access';
 import { sendRefusal } from '@/features/proposals/proposal';
 import { deleteProposal, getProposal, setProposalStatus, updateProposal } from '@/features/proposals/store';
+import type { Sender } from '@/features/proposals/types';
 import { validateProposalData, validateProposalStatus } from '@/features/proposals/validators';
 
 type Context = { params: Promise<{ id: string }> };
@@ -12,8 +14,10 @@ const gone = () => refuse('This proposal no longer exists.', 404);
 export async function GET(request: Request, { params }: Context) {
   const auth = await openProposals(request, 'content:read');
   if ('error' in auth) return auth.error;
-  const [proposal, { general, contact }] = await Promise.all([getProposal((await params).id), getSettings()]);
-  return proposal ? NextResponse.json({ proposal, sender: { name: general.siteName, email: contact.emailValue, address: contact.addressLine1 } }) : gone();
+  const [proposal, { general, contact, payment }] = await Promise.all([getProposal((await params).id), getSettings()]);
+  if (!proposal) return gone();
+  const sender: Sender = { name: general.siteName, email: contact.emailValue, address: contact.addressLine1, accounts: shownPayment(payment).accounts };
+  return NextResponse.json({ proposal, sender });
 }
 
 export async function PUT(request: Request, { params }: Context) {

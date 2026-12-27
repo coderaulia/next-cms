@@ -8,8 +8,8 @@ import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import { nextStatuses, proposalText, sendRefusal, splitFor, todayInJakarta } from '@/features/proposals/proposal';
-import { agreementLink, studioLink, type Sender } from '@/features/proposals/studio';
-import type { Proposal, ProposalData, ProposalSettings, ProposalStatus, Tax } from '@/features/proposals/types';
+import { agreementLink, studioLink } from '@/features/proposals/studio';
+import type { Proposal, ProposalData, ProposalSettings, ProposalStatus, Sender, Tax } from '@/features/proposals/types';
 
 import { callAdmin } from './api';
 import { ProposalPreview } from './ProposalPreview';

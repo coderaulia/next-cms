@@ -3,10 +3,7 @@ import { siteProfile } from '@/config/site-profile';
 
 import { buildAgreement } from './agreement';
 import { priceSection } from './proposal';
-import type { Proposal, ProposalSettings } from './types';
-
-/** Who the client sees as the sender: the site name and email from the settings. */
-export type Sender = { name: string; email: string; address: string };
+import type { Proposal, ProposalSettings, Sender } from './types';
 
 /**
  * Opens a proposal in Vanaila Studio, for the design and the PDF. The text travels after the "#" of the address,
