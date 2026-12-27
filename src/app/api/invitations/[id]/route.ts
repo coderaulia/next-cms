@@ -17,7 +17,7 @@ import {
 import { cleanSongs, listSongs } from '@/features/invitations/song';
 import { picturesOf } from '@/features/invitations/types';
 import { leadDetails } from '@/features/privacy/store';
-import { invitationProblems, sameWedding, validateInvitation } from '@/features/invitations/validators';
+import { liveRefusal, sameWedding, validateInvitation } from '@/features/invitations/validators';
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -37,7 +37,7 @@ export async function GET(request: Request, { params }: Context) {
   });
 }
 
-/** `data`, `plan` and `newDoorKey` for the customer; the admin also sets `status` and `onlineUntil`. */
+/** `data`, `plan` and `newDoorKey` for the customer; the admin also sets `status` and `onlineUntil`, and with `override` publishes what is not complete. */
 export async function PUT(request: Request, { params }: Context) {
   const asked = await openInvitation(request, (await params).id);
   if ('error' in asked) return asked.error;
@@ -86,7 +86,11 @@ export async function PUT(request: Request, { params }: Context) {
   if ((change.data || change.plan) && picturesOf(after.data).length > plan.photos) return refuse('photos', 409);
   if (change.plan && (await listGuests(invitation.id)).length > guestLimit(plan.id, invitation.publishedAt !== null)) return refuse('guests', 409);
   // Guests must never meet a half-filled invitation.
-  if (after.status === 'live' && (change.data || change.status) && invitationProblems(after.data).length) return refuse('incomplete', 409);
+  if (after.status === 'live' && (change.data || change.status)) {
+    // Setting the status has asked for the right to publish above; for others `override` does nothing.
+    const refused = liveRefusal(invitation, after.data, change.status === 'live' && body.override === true);
+    if (refused) return refuse(refused, 409);
+  }
 
   const saved = await updateInvitation(invitation.id, change);
   if (!saved) return change.plan ? refuse('guests', 409) : refuse('missing', 404);

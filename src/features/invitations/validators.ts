@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { invitationDesignIds } from '@/config/invitation-designs';
 import { fontSetIds, invitationLanguages, tuneIds } from '@/config/invitation-options';
 
-import { maxSeats, withNewChoices, type GuestInput, type InvitationData } from './types';
+import { maxSeats, withNewChoices, type GuestInput, type Invitation, type InvitationData } from './types';
 
 const text = (max: number) => z.string().max(max);
 /** Pictures go into the page's styles, so only plain addresses are let through. */
@@ -98,6 +98,17 @@ export function invitationProblems(data: InvitationData): InvitationProblem[] {
   if (data.film.trim() && !safeLink(data.film, 'film')) found.push('film');
   if (data.live.trim() && !safeLink(data.live, 'live')) found.push('live');
   return found;
+}
+
+/**
+ * Why an invitation may not be online like this, or null. An admin can publish in spite of problems (`override`), but
+ * not without a date: guests would see a made-up one. After that only new problems are refused, so it can still be edited.
+ */
+export function liveRefusal(before: Pick<Invitation, 'status' | 'data'>, data: InvitationData, override: boolean): 'incomplete' | 'date' | null {
+  const known = before.status === 'live' ? invitationProblems(before.data) : [];
+  const undated = (item: InvitationData) => !item.events.length || item.events.some((event) => !event.date);
+  if (undated(data) && !(before.status === 'live' && undated(before.data))) return override ? 'date' : 'incomplete';
+  return override || invitationProblems(data).every((problem) => known.includes(problem)) ? null : 'incomplete';
 }
 
 /**

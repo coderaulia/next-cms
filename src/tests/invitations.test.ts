@@ -10,7 +10,7 @@ import { calendarLink, longDate, startsAt } from '@/features/invitations/page';
 import { renderInvitation } from '@/features/invitations/render';
 import { isOnline, lastDayOnline, takesReplies } from '@/features/invitations/store';
 import { emptyInvitation, type Invitation, type InvitationData } from '@/features/invitations/types';
-import { invitationProblems, normalizePhone, safeLink, sameWedding, validateRegistration, validateGuests, validateInvitation, validateReply } from '@/features/invitations/validators';
+import { invitationProblems, liveRefusal, normalizePhone, safeLink, sameWedding, validateRegistration, validateGuests, validateInvitation, validateReply } from '@/features/invitations/validators';
 import { proxy } from '@/proxy';
 
 const event = { title: 'Akad Nikah', date: '2027-06-12', from: '08:00', to: '10:00', zone: 'WIB' as const, place: 'Masjid', address: 'Bandung', map: '' };
@@ -178,6 +178,21 @@ describe('customers', () => {
       expect(safeLink(bad, 'film')).toBe('');
     }
     expect(safeLink('https://www.google.com/url?q=https://evil.io', 'map')).toBe('');
+  });
+
+  it('lets an admin publish an unfinished invitation, but not without a date', () => {
+    const draft = { status: 'draft' as const, data };
+    const unfinished = { ...data, welcome: '', events: [{ ...event, place: '' }] };
+    const undated = { ...data, events: [{ ...event, date: '' }] };
+    expect(liveRefusal(draft, data, false)).toBeNull();
+    expect(liveRefusal(draft, unfinished, false)).toBe('incomplete');
+    expect(liveRefusal(draft, unfinished, true)).toBeNull();
+    expect(liveRefusal(draft, undated, true)).toBe('date');
+    // Online with these gaps: it can still be edited, but nothing more may go missing.
+    const live = { status: 'live' as const, data: unfinished };
+    expect(liveRefusal(live, { ...unfinished, thanks: 'Halo' }, false)).toBeNull();
+    expect(liveRefusal(live, { ...unfinished, film: 'https://evil.io' }, false)).toBe('incomplete');
+    expect(liveRefusal(live, { ...unfinished, events: undated.events }, false)).toBe('incomplete');
   });
 
   it('is for one wedding: names and days are fixed, the rest is not', () => {

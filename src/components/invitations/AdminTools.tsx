@@ -6,6 +6,7 @@ import { planOf, rupiah } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
 import { LeadNotes } from '@/components/admin/LeadNotes';
 import { orderCode } from '@/features/invitations/types';
+import { invitationProblems } from '@/features/invitations/validators';
 
 import { call } from './api';
 import type { AdminTools as Tools } from './Workspace';
@@ -13,13 +14,15 @@ import type { AdminTools as Tools } from './Workspace';
 const t = editorCopy.en;
 
 /** The admin's part of the editor: publish after payment, how long it stays online, and the customer's account. */
-export function AdminTools({ invitation, customer, lead, lastDay, update }: Tools) {
+export function AdminTools({ invitation, data, customer, lead, lastDay, update }: Tools) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState(customer?.blocked ?? false);
   const [resetLink, setResetLink] = useState('');
   const plan = planOf(invitation.plan);
   const live = invitation.status === 'live';
+  const problems = invitationProblems(data).map((problem) => t.order.problems[problem]);
+  const ended = live && lastDay !== '' && lastDay < new Date().toISOString().slice(0, 10);
 
   const run = async (body: object) => {
     setBusy(true);
@@ -28,7 +31,8 @@ export function AdminTools({ invitation, customer, lead, lastDay, update }: Tool
     setBusy(false);
   };
   const publish = () => {
-    if (window.confirm(`Has ${rupiah(plan.price)} for ${plan.name} been paid? The invitation goes online now.`)) void run({ status: 'live' });
+    const missing = problems.length ? `\n\nNot complete yet:\n${problems.map((problem) => `- ${problem}`).join('\n')}\nGuests will see it like this.` : '';
+    if (window.confirm(`Publish now? Guests can open it right away. Price: ${rupiah(plan.price)} for ${plan.name}. You can also publish before it is paid.${missing}`)) void run({ status: 'live', override: problems.length > 0 });
   };
   const account = async (body: object) => {
     const answer = await call<{ token?: string; customer?: { blocked: boolean } }>(`/customers/${customer!.id}`, true, 'POST', body);
@@ -49,9 +53,16 @@ export function AdminTools({ invitation, customer, lead, lastDay, update }: Tool
       <div className="iw-btns">
         {live
           ? <button type="button" className="iw-btn iw-btn--soft" disabled={busy} onClick={() => { if (window.confirm('Take this invitation offline? Guests can no longer open it.')) void run({ status: 'draft' }); }}>Take offline</button>
-          : <button type="button" className="iw-btn iw-btn--big" disabled={busy} onClick={publish}>Payment received, publish</button>}
+          : <button type="button" className="iw-btn iw-btn--big" disabled={busy} onClick={publish}>{problems.length ? 'Publish anyway' : 'Publish'}</button>}
         <span>Order <strong>{orderCode(invitation.id)}</strong>, {plan.name}, {rupiah(plan.price)}</span>
       </div>
+      {problems.length ? (
+        <div className="iw-note">
+          <strong>Not complete yet</strong>
+          <ul>{problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>
+        </div>
+      ) : null}
+      {ended ? <p className="iw-note">Its last day online was {lastDay}, so guests see that it has ended. Choose a later day under “Online until” to open it again.</p> : null}
       {message ? <p className="iw-error" role="alert">{message}</p> : null}
       <label className="iw-field" style={{ maxWidth: 280 }}>
         <span className="iw-label">Online until</span>
