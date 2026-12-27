@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk Senin: lowongan kerja yang selalu menyebut gaji</title>
+<meta name="description" content="Cari lowongan dan bandingkan gajinya dalam satu skala. Perusahaan bisa pasang lowongan langsung dari halaman depan.">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Ganti sebelum dipakai klien: nama, nomor WA (const WA), lowongan contoh (const JOBS), harga pasang lowongan di bagian Untuk perusahaan, tanya jawab, dan email. Lowongan yang dipasang pengunjung hanya disimpan di memori halaman. -->
+<style>
+:root{--x:clamp(16px,4.5vw,64px);--ink:#0B1B3A;--ice:#DCEBFB;--wash:#F2F7FE;--c:#FF5A36;--mut:#4A5672;--line:#DCE3EF;--edge:#8593AD;--pale:#C7D3E6;--err:#B4230C;
+--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B1B3A' stroke-width='2'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(44px,5.6vw,80px);letter-spacing:-.05em;line-height:1}h2{font-size:clamp(28px,2.8vw,40px)}
+h3{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 20px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:600;text-decoration:none;line-height:1.25;text-align:center}
+.btn:hover{background:var(--ice)}
+.btn.go{background:var(--c);border-color:var(--c)}.btn.go:hover{background:#FF7A5C;border-color:#FF7A5C}
+.link{background:none;border:0;padding:0 4px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+header{display:flex;align-items:center;gap:8px 28px;padding:10px var(--x)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none;min-height:44px;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:26px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.acts{display:flex;gap:6px;align-items:center}
+.acts .btn{min-height:44px;padding:6px 16px}
+#savedBtn{border-color:transparent;padding-inline:10px}
+
+.hero{background:var(--ink);color:#fff;padding:clamp(22px,2.6vw,36px) var(--x) clamp(20px,2.4vw,32px)}
+.hero p.sub{text-wrap:balance;margin-top:12px;font-size:19px;color:#D5E3F8;max-width:44em}
+.switch{display:flex;gap:4px;margin-top:22px}
+.switch button{min-height:48px;padding:0 24px;border:0;border-radius:10px 10px 0 0;background:#1C3161;color:#fff;font-weight:700}
+.switch button[aria-selected=true]{background:#fff;color:var(--ink)}
+.switch :focus-visible{outline-color:#fff}
+.panel{background:#fff;color:var(--ink);border-radius:0 10px 10px 10px}
+
+.find{display:grid;grid-template-columns:1.25fr .9fr 1.5fr 1.15fr}
+.cell,.more>.cell{min-width:0;padding:10px 18px 8px;border-left:1px solid var(--line)}
+.find>.cell:first-child{border-left:0}
+.more{display:contents}
+.cell label,.cell legend{display:block;font-weight:700;font-size:14px;margin:0 0 2px;padding:0;float:left;width:100%}
+.seg{clear:both}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:600;font-size:15px;margin-bottom:5px}
+.find input[type=search],.find select{width:100%;min-width:0;height:44px;border:0;border-radius:6px;background-color:transparent;padding:0;font-size:17px}
+.find select{padding-right:22px}
+select{appearance:none;-webkit-appearance:none;background:#fff var(--chev) no-repeat right 12px center;padding-right:34px;cursor:pointer}
+.find select{background-color:transparent;background-position:right 2px center}
+.seg{display:flex;height:44px;background:var(--wash);border-radius:8px;padding:0}
+.seg label{flex:1 1 auto;margin:0;position:relative;display:flex}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-weight:500;font-size:15px;padding:0 8px;white-space:nowrap}
+.seg input:checked+span{background:var(--ink);color:#fff;font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;--f:0%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--f),var(--pale) var(--f))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--pale)}
+input[type=range]::-moz-range-progress{height:4px;background:var(--c)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.mob,#filt{display:none}
+
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px clamp(20px,3vw,44px);align-items:start;padding:clamp(16px,2.2vw,28px)}
+.fa,.fb{display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-column:1;align-content:start}
+.full{grid-column:1/-1}
+label.lb,.post label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.post input,.post select{width:100%;min-width:0;height:48px;padding-inline:12px;border:1.5px solid var(--edge);border-radius:8px;font-size:16px;background-color:#fff}
+.post select{padding-right:34px}
+[aria-invalid=true]{border-color:var(--err)!important;border-width:2px!important}
+.pv{grid-column:2;grid-row:1/span 2;position:sticky;top:12px;background:var(--wash);border-radius:10px;padding:18px;container-type:inline-size;min-width:0}
+.pv h3{margin-bottom:12px}
+.pv .row{background:#fff;border:0;border-radius:8px;padding:6px 0;--bg:#fff}
+.pv .info{padding-inline:10px}
+#cmp{margin-top:14px;font-weight:600}
+.hint{font-size:15px;color:var(--mut)}
+.err{color:var(--err);font-weight:600;font-size:15px;margin-top:4px}.err:empty{display:none}
+.money{position:relative}.money b{position:absolute;left:12px;top:11px;font-weight:600;color:var(--mut)}.money input{padding-left:42px!important}
+.tasks input+input{margin-top:8px}
+.demo{font-size:15px;color:var(--mut);margin-top:8px}
+
+.list{padding:14px var(--x) clamp(48px,6vw,88px)}
+.bar{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
+.bar .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-right:auto}
+.bar h2{font-size:28px}#count{font-weight:500;color:var(--mut);font-size:15px}
+.sort{display:flex;align-items:center;gap:10px}.sort label{font-weight:600;font-size:15px}
+.sort select{height:44px;border:1.5px solid var(--edge);border-radius:8px;padding-left:12px}
+.wrap{container-type:inline-size}
+.cols{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);column-gap:16px}
+.axis{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1.5px solid var(--ink)}
+.axis .t{align-self:end;padding:0 0 4px 10px;font-weight:600;font-size:14px}
+.ax{user-select:none;position:relative;height:62px;font-size:14px;color:var(--mut);cursor:ew-resize;touch-action:pan-y}
+.ax i{position:absolute;z-index:1;bottom:3px;transform:translateX(-50%);font-style:normal;white-space:nowrap;line-height:1.3;background:#fff;padding:0 3px}
+.ax i:last-of-type{transform:translateX(-100%);padding-right:0}
+.knob{position:absolute;z-index:2;top:0;--w:100px;width:var(--w);left:clamp(0px,calc(var(--m)*100% - var(--w)/2),calc(100% - var(--w)));height:44px;border:0;background:none;padding:0;cursor:ew-resize;touch-action:pan-y;display:flex;align-items:center;justify-content:center}
+.knob span{display:block;background:var(--ink);color:#fff;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap}
+.knob:focus-visible{outline:0}.knob:focus-visible span{outline:3px solid var(--c);outline-offset:2px}
+.knob.unset{--w:184px;justify-content:flex-start}
+.tick{position:absolute;left:calc(var(--m)*100%);top:32px;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.unset~.tick,.tick.unset{display:none}
+.pv .axis{position:static;background:none;border:0;display:block;padding:0}
+.pv .axis .ax{height:24px;cursor:auto}.pv .ax i{background:var(--wash)}
+
+ul.rows{list-style:none;padding:0}
+.row{--bg:#fff;position:relative;background:var(--bg);border-bottom:1px solid var(--line);align-items:center;min-height:63px;scroll-margin-top:90px}
+.rows .row:hover,.rows .row:focus-within{--bg:var(--ice)}
+.info{min-width:0;padding:6px 10px}
+.top{padding-right:52px}
+.top{display:flex;align-items:center;gap:8px;min-width:0}
+.ttl{min-width:0;background:none;border:0;padding:0;text-align:left;font-weight:600;font-size:20px;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl::after{content:"";position:absolute;inset:0;z-index:1}
+.ttl:focus-visible{outline:0}.ttl:focus-visible::after{outline:3px solid var(--ink);outline-offset:-3px}
+.co{font-size:15px;line-height:1.45;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{flex:none;background:var(--ink);color:#fff;font-size:14px;font-weight:600;border-radius:5px;padding:0 7px;white-space:nowrap}
+.see{position:absolute;right:10px;top:9px;font-weight:700;font-size:15px;opacity:0;text-decoration:underline;text-underline-offset:4px}
+.info{position:static}.cell-i{position:relative;min-width:0}
+.row:hover .see,.row:focus-within .see{opacity:1}
+.track{position:relative;align-self:stretch;min-height:44px;background-image:var(--grid);background-repeat:no-repeat}
+.track s{position:absolute;top:50%;height:30px;margin-top:-15px;border-radius:5px;background:var(--c);min-width:6px;text-decoration:none;transition:left .2s,width .2s}
+.track s.over{min-width:18px;border-radius:5px 0 0 5px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.lab{position:absolute;z-index:1;pointer-events:none;top:50%;transform:translateY(-50%);font-weight:700;font-size:16px;white-space:nowrap;background:var(--bg);padding:1px 6px;border-radius:4px}
+.track::after{content:"";position:absolute;top:0;bottom:-1px;left:calc(var(--m)*100%);width:2px;margin-left:-1px;background:var(--ink)}
+.track.nol::after,.nomin .rows .track::after{display:none}
+.fig{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row.low .ttl,.row.low .lab,.row.low .fig{color:#57627C}
+.row.low .track s{background:var(--pale)}.row.low .mark{background:#57627C}
+.own{display:flex;gap:6px;position:relative;z-index:2}
+.flash{animation:fl 2.6s ease-out}.flash .lab{background:transparent}
+@keyframes fl{0%,55%{background:#FFD9CF}100%{background:#fff}}
+.empty{padding:28px 10px;border-bottom:1px solid var(--line)}.empty p{margin-bottom:14px;max-width:34em}
+
+@container (max-width:700px){
+.cols{grid-template-columns:minmax(0,1fr)}
+.axis .t{display:none}
+.info{padding:8px 0 0}.top{padding-right:0}
+.top{align-items:baseline}
+.ttl{font-size:18px;white-space:normal}
+.co{white-space:normal}
+.fig{position:static;width:auto;height:auto;clip:auto;overflow:visible;margin-left:auto;flex:none;font-weight:700;font-size:16px}
+.see,.lab{display:none}
+.row .track{height:26px;min-height:0;align-self:auto;margin-bottom:6px}
+.track s{height:14px;margin-top:-7px}
+}
+
+.how{background:var(--ice);padding:clamp(48px,6vw,80px) var(--x)}
+.how .lead{margin-top:8px;max-width:40em}
+.week{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;margin-top:28px}
+.week>*{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+.days,.lane{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.days{grid-column:2;font-size:14px;font-weight:600;text-align:center;padding-bottom:6px}
+.lane{align-self:stretch;align-items:center;background:repeating-linear-gradient(90deg,#B4CCEB 0 1px,transparent 1px 12.5%)}
+.lane s{grid-row:1;grid-column:var(--d);height:26px;margin:0 3px;border-radius:5px;background:var(--ink)}
+.seek .lane s{background:#5874AD}.first .lane s{background:var(--c)}
+.week .who{display:block;border-top:2px solid var(--ink);padding:16px 0 6px;margin-top:8px}
+.step{border-top:1px solid #B4CCEB;min-height:58px}.step p{padding:10px 0}
+.first{border-top:2px solid var(--ink);margin-top:8px;min-height:64px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,104px);padding:clamp(48px,6vw,88px) var(--x);align-items:start}
+.price{margin:20px 0 24px}.price div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.price dt{font-weight:700;font-size:19px}.price dd{font-size:26px;font-weight:800;letter-spacing:-.03em;grid-row:span 2;align-self:center;text-align:right}
+.price dd.n{grid-row:auto;grid-column:1;font-size:16px;font-weight:400;letter-spacing:0;text-align:left;color:var(--mut)}
+.faq{margin-top:20px}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;cursor:pointer;padding:16px 0;min-height:56px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--ink),var(--ink)) center/16px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 16px no-repeat}
+.faq details[open] summary::after{background-size:16px 2px,0 0}
+.faq p{padding:0 0 18px;max-width:40em}
+footer{background:var(--ink);color:#fff;padding:28px var(--x);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer div.l{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer :focus-visible{outline-color:#fff}
+
+dialog{color:var(--ink);border:0;padding:0;margin:0 0 0 auto;width:min(520px,100%);height:100%;max-height:100%;max-width:100%;background:#fff}
+dialog::backdrop{background:rgba(11,27,58,.6)}
+dialog[open]{display:flex;flex-direction:column}
+.dh{display:flex;gap:12px;justify-content:space-between;align-items:start;padding:18px 24px;background:var(--ink);color:#fff}
+.dh h2{font-size:28px;overflow-wrap:anywhere}.dh p{color:#D5E3F8}
+.dh .btn{background:transparent;border-color:#fff;min-height:44px}.dh .btn:hover{background:#1C3161}.dh :focus-visible{outline-color:#fff}
+.db{flex:1;overflow:auto;padding:4px 24px 24px;overflow-wrap:anywhere}
+.db h3{font-size:17px;margin:20px 0 6px}.db ul{padding-left:20px}.db li{margin-bottom:4px}
+.pay{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:16px}
+.df{display:flex;gap:10px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.df .go{flex:1}
+.saved{list-style:none;padding:0!important}.saved li{border-bottom:1px solid var(--line);margin:0}
+.saved button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 0}
+
+@media(max-width:1060px){
+.find{grid-template-columns:1fr 1fr}.cell,.more>.cell{border-top:1px solid var(--line)}.find>.cell:first-child,.more>.cell:nth-child(2){border-left:0}.find>.cell:first-child,.more>.cell:first-child{border-top:0}
+}
+@media(max-width:900px){
+nav{display:none}
+.post{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.pv{grid-column:1;grid-row:auto;position:static}.fa,.fb{grid-column:1}
+.dual{grid-template-columns:minmax(0,1fr)}
+.week{grid-template-columns:minmax(0,1fr)}.week>*{grid-template-columns:minmax(0,1fr)}.days{grid-column:1}
+.lane{height:30px}.lane s{height:14px}.step p{padding:10px 0 4px}.step .lane{margin-bottom:8px}.first p{padding-top:12px}
+}
+@media(max-width:700px){
+header{gap:6px;padding-block:6px}.wide{display:none}.logo{font-size:19px}
+.acts .btn{font-size:15px;padding:6px 12px}#savedBtn{padding-inline:6px}
+h1{font-size:44px}.hero p.sub{font-size:16px;margin-top:10px}
+.switch{margin-top:16px}.switch button{flex:1;padding:0 8px}
+.panel{border-radius:0 0 10px 10px}
+.find{grid-template-columns:minmax(0,1fr)}.find>.cell{border:0}
+.more{display:none;grid-column:1/-1}.more.open{display:block}.more>.cell{border:0;border-top:1px solid var(--line)}
+.mob{display:block;padding:8px 14px 14px}.mob .go{width:100%}
+#filt{display:flex;width:auto;margin-inline:14px!important;align-items:center;justify-content:space-between;min-height:44px;margin:0;border:0;border-top:1px solid var(--line);background:none;padding:0 4px;font-weight:700}
+#filt::after{content:"";width:12px;height:8px;background:var(--chev)}#filt[aria-expanded=true]::after{transform:rotate(180deg)}
+.seg span{padding:0 4px}
+.fa{grid-template-columns:minmax(0,1fr)}.pv{padding:14px 10px}
+.list{padding-top:12px}
+dialog{margin:auto 0 0;width:100%;height:94%;border-radius:12px 12px 0 0}
+.dh,.db,.df{padding-inline:16px}
+}
+@media(max-width:360px){
+.logo svg{display:none}.logo{font-size:17px}header{gap:4px;padding-inline:12px}.acts{gap:0}.acts .btn{font-size:14px;padding-inline:8px}#savedBtn{padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.flash{background:#FFD9CF}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#top"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><rect x="0" y="1" width="14" height="5" rx="1.5" fill="#0B1B3A"/><rect x="6" y="8.5" width="16" height="5" rx="1.5" fill="#FF5A36"/><rect x="11" y="16" width="15" height="5" rx="1.5" fill="#0B1B3A"/></svg>Masuk Senin</a>
+<nav aria-label="Menu"><a href="#lowongan">Lowongan</a><a href="#cara">Cara kerja</a><a href="#perusahaan">Untuk perusahaan</a></nav>
+<div class="acts"><button type="button" class="btn" id="savedBtn">Tersimpan <b id="nSaved">0</b></button><button type="button" class="btn go" data-post aria-label="Pasang lowongan">Pasang<span class="wide">lowongan</span></button></div>
+</header>
+
+<main id="top">
+<div class="hero" id="alat">
+<h1>Lihat gajinya dulu, baru lamar.</h1>
+<p class="sub">Setiap lowongan di sini wajib mencantumkan gaji, jadi kamu bisa membandingkannya sebelum melamar.</p>
+<div class="switch" role="tablist" aria-label="Kamu mau apa?">
+<button type="button" role="tab" id="t-cari" aria-controls="p-cari" aria-selected="true">Cari kerja</button>
+<button type="button" role="tab" id="t-pasang" aria-controls="p-pasang" aria-selected="false" tabindex="-1">Pasang lowongan</button>
+</div>
+
+<div class="panel" role="tabpanel" id="p-cari" aria-labelledby="t-cari">
+<form id="find" class="find" role="search">
+<div class="cell"><label for="q">Posisi atau perusahaan</label><input type="search" id="q" placeholder="Contoh: admin, barista" autocomplete="off"></div>
+<button type="button" id="filt" aria-expanded="false" aria-controls="more">Saring</button>
+<div class="more" id="more">
+<div class="cell"><label for="city">Kota</label><select id="city"><option value="">Semua kota</option></select></div>
+<fieldset class="cell"><legend>Tempat kerja</legend><div class="seg">
+<label><input type="radio" name="mode" value="" checked><span>Semua</span></label>
+<label><input type="radio" name="mode" value="Di kantor"><span>Di kantor</span></label>
+<label><input type="radio" name="mode" value="Hybrid"><span>Hybrid</span></label>
+<label><input type="radio" name="mode" value="Remote"><span>Remote</span></label></div></fieldset>
+<div class="cell"><label for="min">Gaji minimal: <output id="minOut">belum diatur</output></label><input type="range" id="min" min="3" max="20" step="0.5" value="3"></div>
+</div>
+</form>
+<div class="mob"><a class="btn go" href="#lowongan" id="see">Lihat lowongan</a></div>
+</div>
+
+<div class="panel" role="tabpanel" id="p-pasang" aria-labelledby="t-pasang" hidden>
+<form id="form" class="post" novalidate>
+<div class="fa">
+<div class="full"><label for="f-title">Posisi</label><input type="text" id="f-title" maxlength="60" placeholder="Contoh: Admin toko online" aria-describedby="e-title"><p class="err" id="e-title"></p></div>
+<div><label for="f-co">Nama perusahaan atau usaha</label><input type="text" id="f-co" maxlength="60" autocomplete="organization" aria-describedby="e-co"><p class="err" id="e-co"></p></div>
+<div><label for="f-city">Kota</label><input type="text" id="f-city" maxlength="40" list="cities" aria-describedby="e-city"><datalist id="cities"></datalist><p class="err" id="e-city"></p></div>
+<div><label for="f-mode">Tempat kerja</label><select id="f-mode"><option>Di kantor</option><option>Hybrid</option><option>Remote</option></select></div>
+<div><label for="f-type">Status</label><select id="f-type"><option>Kontrak</option><option>Tetap</option></select></div>
+<div><label for="f-lo">Gaji per bulan, dari</label><div class="money"><b aria-hidden="true">Rp</b><input type="text" id="f-lo" inputmode="numeric" placeholder="4.500.000" aria-describedby="e-lo"></div><p class="err" id="e-lo"></p></div>
+<div><label for="f-hi">Sampai</label><div class="money"><b aria-hidden="true">Rp</b><input type="text" id="f-hi" inputmode="numeric" placeholder="5.500.000" aria-describedby="e-hi"></div><p class="err" id="e-hi"></p></div>
+<p class="hint full">Lowongan tanpa gaji tidak kami terima. Pelamar perlu tahu angkanya sebelum mengirim lamaran.</p>
+</div>
+<div class="pv" role="group" aria-label="Pratinjau lowongan">
+<h3>Begini barisnya di daftar</h3>
+<div class="wrap" id="pvBox"></div>
+<p id="cmp" aria-live="polite"></p>
+</div>
+<div class="fb">
+<fieldset class="full tasks"><legend>Tugas utama (paling banyak 3, minimal 1)</legend>
+<input type="text" id="f-t1" maxlength="90" aria-label="Tugas 1" placeholder="Contoh: Membalas pesan pembeli" aria-describedby="e-t1"><input type="text" id="f-t2" maxlength="90" aria-label="Tugas 2" placeholder="Tugas kedua (boleh kosong)"><input type="text" id="f-t3" maxlength="90" aria-label="Tugas 3" placeholder="Tugas ketiga (boleh kosong)"><p class="err" id="e-t1"></p></fieldset>
+<div class="full"><label for="f-contact">WhatsApp atau email untuk pelamar</label><input type="text" id="f-contact" maxlength="80" placeholder="0812 3456 7890 atau hrd@usahamu.co.id" aria-describedby="e-contact"><p class="err" id="e-contact"></p></div>
+<div class="full"><button type="submit" class="btn go" id="send">Tayangkan</button> <button type="button" class="btn" id="cancel" hidden>Batal ubah</button>
+<p class="demo">Ini demo: lowongan yang kamu pasang hanya tampil di perangkat ini dan hilang saat halaman ditutup.</p></div>
+</div>
+</form>
+</div>
+</div>
+
+<section class="list" id="lowongan" aria-labelledby="h-low">
+<div class="bar">
+<div class="h"><h2 id="h-low">Lowongan</h2><p><span id="count" role="status"></span></p><button type="button" class="link" data-reset hidden>Hapus saringan</button></div>
+<div class="sort"><label for="sort">Urutkan</label><select id="sort"><option value="new">Terbaru</option><option value="pay">Gaji tertinggi</option></select></div>
+</div>
+<div class="wrap">
+<div class="cols axis" id="axis"><span class="t">Gaji per bulan, juta rupiah</span><div class="ax" id="ax"></div></div>
+<div class="empty" id="empty" hidden><p id="emptyMsg"></p><button type="button" class="btn" data-reset>Hapus semua saringan</button></div>
+<ul class="rows" id="rows"></ul>
+</div>
+</section>
+
+<section class="how" id="cara">
+<h2>Cara kerja</h2>
+<p class="lead">Contoh dari Senin ke Senin, mulai dari lowongan dipasang sampai hari pertama kerja. Lamanya tergantung tiap perusahaan.</p>
+<div class="week">
+<div aria-hidden="true"><div class="days"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span><span>Sen</span></div></div>
+<h3 class="who">Kalau kamu membuka lowongan</h3>
+<div class="step "><p>Isi formulir di bagian atas halaman, termasuk rentang gaji.</p><div class="lane" aria-hidden="true"><s style="--d:1"></s></div></div>
+<div class="step "><p>Cek pratinjaunya. Kamu bisa lihat posisi gajimu dibanding lowongan lain.</p><div class="lane" aria-hidden="true"><s style="--d:1"></s></div></div>
+<div class="step "><p>Tayangkan. Pelamar menghubungi nomor atau email yang kamu tulis.</p><div class="lane" aria-hidden="true"><s style="--d:1 / 3"></s></div></div>
+<h3 class="who">Kalau kamu cari kerja</h3>
+<div class="step seek"><p>Tulis posisi atau pilih kota, lalu pasang gaji minimalmu di skala.</p><div class="lane" aria-hidden="true"><s style="--d:2 / 4"></s></div></div>
+<div class="step seek"><p>Buka lowongan untuk membaca tugas, syarat, jam kerja, dan tanggal mulai.</p><div class="lane" aria-hidden="true"><s style="--d:3 / 5"></s></div></div>
+<div class="step seek"><p>Tekan Lamar lewat WhatsApp. Pesannya sudah terisi, tinggal tambah nama dan CV.</p><div class="lane" aria-hidden="true"><s style="--d:3 / 6"></s></div></div>
+<div class="step first"><p>Senin berikutnya: hari pertama kerja</p><div class="lane" aria-hidden="true"><s style="--d:8"></s></div></div>
+</div>
+</section>
+
+<div class="dual">
+<section id="perusahaan">
+<h2>Biaya untuk perusahaan</h2>
+<p class="hint">Harga di bawah ini contoh.</p>
+<dl class="price">
+<div><dt>Lowongan pertama</dt><dd>Rp0</dd><dd class="n">Tayang 14 hari. Satu kali untuk setiap usaha.</dd></div>
+<div><dt>Lowongan berikutnya</dt><dd>Rp150.000</dd><dd class="n">Tayang 30 hari, per posisi. Bisa diubah atau ditutup kapan saja.</dd></div>
+<div><dt>Pencari kerja</dt><dd>Rp0</dd><dd class="n">Melamar tidak pernah dipungut biaya.</dd></div>
+</dl>
+<button type="button" class="btn" data-post>Pasang lowongan</button>
+</section>
+<section aria-labelledby="h-faq">
+<h2 id="h-faq">Pertanyaan yang sering muncul</h2>
+<div class="faq">
+<details><summary>Kenapa gaji wajib ditulis?</summary><p>Supaya pelamar tidak membuang ongkos dan waktu untuk wawancara yang angkanya sejak awal tidak cocok. Perusahaan juga menerima lamaran dari orang yang sudah setuju dengan kisarannya.</p></details>
+<details><summary>Apakah angkanya gaji pokok atau sudah termasuk tunjangan?</summary><p>Yang ditulis adalah uang tetap yang diterima setiap bulan sebelum potongan. Bonus, lembur, dan komisi dijelaskan terpisah di rincian lowongan.</p></details>
+<details><summary>Saya diminta membayar saat melamar. Wajar tidak?</summary><p>Tidak. Jangan kirim uang untuk seragam, tiket, tes, atau biaya admin. Laporkan lowongannya lewat tautan kontak di bagian bawah halaman.</p></details>
+<details><summary>Bisakah lowongan diubah setelah tayang?</summary><p>Bisa. Di demo ini, lowongan yang kamu pasang punya tombol Ubah dan Hapus langsung di barisnya.</p></details>
+</div>
+</section>
+</div>
+</main>
+
+<footer>
+<div><b>Masuk Senin</b><br>Lowongan, perusahaan, dan angka adalah contoh. Template oleh Vanaila Digital.</div>
+<div class="l"><a href="#lowongan">Lowongan</a><a href="#cara">Cara kerja</a><a href="#perusahaan">Untuk perusahaan</a><a id="hi" target="_blank" rel="noopener" href="#">Hubungi kami lewat WhatsApp</a></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+<div class="dh"><div><h2 id="dTitle"></h2><p id="dSub"></p></div><button type="button" class="btn" id="close">Tutup</button></div>
+<div class="db" id="dBody"></div>
+<div class="df" id="dFoot"></div>
+</dialog>
+
+<script>
+const WA='6281200000000',$=s=>document.querySelector(s),wa=(t,n=WA)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+const LO=2.5e6,HI=25e6,MINV=3e6,MAXV=20e6;
+const PTS=[[10e6,.66],[15e6,.81],[25e6,1]];
+function pos(v){
+ if(v<=LO)return 0;if(v<=10e6)return .66*Math.log(v/LO)/Math.log(4);
+ for(let i=1;i<PTS.length;i++){const[a,x]=PTS[i-1],[b,y]=PTS[i];if(v<=b)return x+(v-a)/(b-a)*(y-x)}return 1;
+}
+function val(p){
+ if(p<=.66)return LO*Math.pow(4,Math.max(0,p)/.66);
+ for(let i=1;i<PTS.length;i++){const[a,x]=PTS[i-1],[b,y]=PTS[i];if(p<=y)return a+(p-x)/(y-x)*(b-a)}return HI;
+}
+const TICKS=[3,4,5,7,10,15,25];
+document.documentElement.style.setProperty('--grid',TICKS.map(()=>'linear-gradient(var(--line),var(--line))').join());
+const gs=document.createElement('style');gs.textContent=`.track{background-size:1px 100%;background-position:${TICKS.map(v=>pos(v*1e6)*100+'% 0').join()}}`;document.head.append(gs);
+const jt=v=>(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:2});
+const range=j=>j.lo===j.hi?'Rp'+jt(j.lo)+' juta':'Rp'+jt(j.lo)+'–'+jt(j.hi)+' juta';
+const GROUPS={kantor:'kantor, admin, dan keuangan',toko:'toko, kafe, dan layanan',lapangan:'teknik dan lapangan',profesi:'kesehatan dan pendidikan',digital:'teknologi dan desain'};
+const WORDS={digital:/develop|program|desain|design|konten|content|data|digital|editor|video|software|it support/i,profesi:/perawat|bidan|guru|pengajar|apoteker|dokter|tutor|terapis|gizi/i,kantor:/admin|pajak|akunt|keuangan|finance|hrd|personalia|staf|sekretaris|resepsionis|customer service/i,lapangan:/teknisi|sopir|driver|kurir|gudang|operator|mekanik|produksi|las|listrik|satpam|lapangan/i,toko:/barista|kasir|sales|pramuniaga|toko|koki|cook|pelayan|waiter|kafe|resto|spg/i};
+const group=t=>/admin/i.test(t)?'kantor':Object.keys(WORDS).find(k=>WORDS[k].test(t));
+const R=(t,c,city,mode,type,g,lo,hi,d,tasks,req,hours,ben,start)=>({t,c,city,mode,type,g,lo:lo*1e6,hi:hi*1e6,d,tasks,req,hours,ben,start});
+const BPJS='BPJS Kesehatan dan Ketenagakerjaan';
+const JOBS=[
+R('Barista','Kedai Uap Pagi','Yogyakarta','Di kantor','Kontrak','toko',3,3.6,0,['Membuat minuman kopi dan non-kopi','Melayani pesanan di kasir','Membersihkan alat setiap tutup'],['Minimal SMA/SMK','Mau belajar, pengalaman tidak wajib'],'6 hari seminggu, sif 8 jam',[BPJS,'Makan satu kali per sif'],'Awal bulan depan'),
+R('Admin gudang','PT Raksa Palet','Bekasi','Di kantor','Kontrak','kantor',6.6,7.2,1,['Mencatat barang masuk dan keluar','Mencocokkan stok fisik dengan sistem','Membuat surat jalan'],['SMA/SMK','Bisa memakai Excel','Pengalaman gudang 1 tahun'],'Senin sampai Jumat, 08.00 sampai 17.00',[BPJS,'Uang makan','Lembur dibayar'],'Secepatnya'),
+R('Admin toko online','Toko Benang Sore','Bandung','Di kantor','Kontrak','kantor',5.1,5.8,1,['Membalas pesan pembeli','Mencetak resi dan mengecek pesanan','Memperbarui stok di lokapasar'],['SMA/SMK','Teliti dan cepat mengetik'],'6 hari seminggu, 09.00 sampai 17.00',[BPJS,'Uang makan'],'Secepatnya'),
+R('Staf keuangan','PT Timbang Rapi','Semarang','Di kantor','Tetap','kantor',5,6.5,6,['Mencatat transaksi harian','Menyiapkan pembayaran pemasok','Rekonsiliasi rekening bank'],['D3 atau S1 Akuntansi','Pengalaman 1 tahun'],'Senin sampai Jumat, 08.00 sampai 17.00',[BPJS,'THR','Masa percobaan 3 bulan'],'1 bulan setelah diterima'),
+R('Perawat klinik','Klinik Embun Raya','Semarang','Di kantor','Kontrak','profesi',4.2,5.2,1,['Memeriksa tanda vital pasien','Mendampingi dokter saat tindakan','Mengisi rekam medis'],['D3 atau Ners Keperawatan','Punya STR'],'6 hari seminggu, dua sif bergantian',[BPJS,'Uang jaga malam'],'2 minggu setelah diterima'),
+R('Staf pajak','Konsultan Saraswa','Jakarta Selatan','Hybrid','Tetap','kantor',7,9,2,['Menyiapkan SPT masa dan tahunan klien','Merekap faktur pajak','Menjawab pertanyaan klien'],['S1 Akuntansi atau Perpajakan','Brevet A dan B','Pengalaman 1 tahun'],'Senin sampai Jumat, 2 hari dari rumah',[BPJS,'THR','Biaya brevet lanjutan'],'1 bulan setelah diterima'),
+R('Frontend developer','PT Layarkata Digital','Bandung','Remote','Tetap','digital',10,16,2,['Membangun halaman web dengan React','Memperbaiki performa dan aksesibilitas','Meninjau kode rekan'],['Pengalaman React 2 tahun','Paham Git','Bisa membaca dokumentasi Inggris'],'Senin sampai Jumat, jam inti 10.00 sampai 16.00',[BPJS,'Tunjangan internet','Laptop kerja'],'1 bulan setelah diterima'),
+R('Guru SD kelas 3','SD Tunas Rimba','Depok','Di kantor','Kontrak','profesi',6,7,3,['Mengajar tematik dan matematika','Menyusun rencana belajar mingguan','Berkomunikasi dengan orang tua'],['S1 PGSD atau pendidikan','Sabar dan rapi mencatat perkembangan anak'],'Senin sampai Jumat, 07.00 sampai 15.00',[BPJS,'Libur mengikuti kalender sekolah'],'Tahun ajaran baru'),
+R('Teknisi AC','Hawa Teduh Teknik','Surabaya','Di kantor','Kontrak','lapangan',5.8,7,3,['Servis dan pasang AC rumah dan kantor','Mengecek kebocoran freon','Membuat laporan kunjungan'],['SMK teknik','Punya SIM C','Pengalaman 1 tahun'],'6 hari seminggu, 08.00 sampai 16.00',[BPJS,'Alat kerja disediakan','Insentif per unit'],'Secepatnya'),
+R('Desainer grafis','Studio Garis Kelapa','Denpasar','Hybrid','Kontrak','digital',5,7,4,['Membuat materi media sosial','Menyiapkan file cetak','Menjaga konsistensi identitas merek klien'],['Menguasai Figma atau Illustrator','Sertakan portofolio'],'Senin sampai Jumat, 3 hari di studio',[BPJS,'Jam masuk fleksibel'],'2 minggu setelah diterima'),
+R('Sales lapangan','PT Pikul Niaga','Medan','Di kantor','Kontrak','toko',4.7,7,4,['Mengunjungi toko pelanggan','Mencatat pesanan dan tagihan','Membuka pelanggan baru'],['SMA/SMK','Punya motor dan SIM C'],'Senin sampai Sabtu',[BPJS,'Uang bensin','Komisi di luar gaji'],'Secepatnya'),
+R('Kasir','Swalayan Pojok Gembira','Solo','Di kantor','Kontrak','toko',3,3.4,5,['Melayani pembayaran','Menghitung kas di akhir sif','Menata rak dekat kasir'],['SMA/SMK','Teliti berhitung'],'6 hari seminggu, sif pagi atau siang',[BPJS,'Seragam gratis'],'Awal bulan depan'),
+R('Customer service','PT Sapa Lekas','Yogyakarta','Remote','Kontrak','kantor',3.5,4.5,5,['Menjawab chat dan email pelanggan','Mencatat keluhan ke sistem','Meneruskan kasus sulit ke tim terkait'],['SMA/SMK','Mengetik cepat dan rapi','Punya koneksi internet stabil'],'5 hari seminggu, sif 8 jam',[BPJS,'Tunjangan internet'],'2 minggu setelah diterima'),
+R('Apoteker penanggung jawab','Apotek Daun Cengkih','Makassar','Di kantor','Tetap','profesi',7,9.5,6,['Memeriksa resep dan memberi konseling','Mengawasi stok obat','Mengurus laporan ke dinas'],['Apoteker dengan STRA aktif','Bersedia mengurus SIPA'],'6 hari seminggu, 7 jam per hari',[BPJS,'THR','Tunjangan profesi'],'1 bulan setelah diterima'),
+R('Staf HRD','PT Rumpun Insan','Tangerang','Hybrid','Tetap','kantor',6.5,8.5,7,['Menjadwalkan wawancara','Mengurus absensi dan penggajian','Menyiapkan kontrak kerja'],['S1 Psikologi atau Manajemen','Paham aturan ketenagakerjaan dasar'],'Senin sampai Jumat, 1 hari dari rumah',[BPJS,'THR','Masa percobaan 3 bulan'],'1 bulan setelah diterima'),
+R('Operator produksi','PT Bungkus Prima','Karawang','Di kantor','Kontrak','lapangan',6.4,7,8,['Menjalankan mesin pengemas','Memeriksa mutu kemasan','Menjaga area kerja bersih'],['SMA/SMK','Bersedia kerja tiga sif','Sehat dan tidak buta warna'],'Tiga sif, 40 jam seminggu',[BPJS,'Antar jemput','Lembur dibayar'],'Awal bulan depan'),
+R('Editor video','Studio Potong Rekam','Jakarta Selatan','Remote','Kontrak','digital',6,9,9,['Memotong video pendek','Menambah teks dan suara','Menyelesaikan revisi sesuai jadwal'],['Menguasai Premiere atau DaVinci','Sertakan contoh karya'],'Senin sampai Jumat, jam bebas, rapat pagi',[BPJS,'Tunjangan perangkat'],'2 minggu setelah diterima'),
+R('Supervisor toko','Perabot Jati Anom','Balikpapan','Di kantor','Tetap','toko',6,8,10,['Menyusun jadwal tim toko','Memantau target penjualan harian','Menangani keluhan pembeli'],['Pengalaman ritel 3 tahun','Pernah memimpin tim'],'6 hari seminggu, sif bergantian',[BPJS,'THR','Bonus target'],'1 bulan setelah diterima'),
+R('Manajer proyek konstruksi','PT Tiang Mahoni','Balikpapan','Di kantor','Kontrak','lapangan',18,24,11,['Memimpin jadwal dan anggaran proyek','Mengoordinasi mandor dan vendor','Melaporkan kemajuan ke pemilik'],['S1 Teknik Sipil','Pengalaman memimpin proyek 6 tahun'],'Senin sampai Sabtu di lokasi proyek',[BPJS,'Mes proyek','Tiket pulang tiap 2 bulan'],'1 bulan setelah diterima'),
+R('Analis data','PT Peta Dagang','Surabaya','Hybrid','Tetap','digital',9,13,12,['Menyusun laporan penjualan mingguan','Membuat dasbor','Menjelaskan temuan ke tim'],['SQL dan spreadsheet','Pengalaman 2 tahun'],'Senin sampai Jumat, 2 hari dari rumah',[BPJS,'THR','Asuransi tambahan'],'1 bulan setelah diterima')];
+JOBS.forEach((j,i)=>j.id='j'+i);
+
+const S={q:'',city:'',mode:'',min:LO,sort:'new'},saved=new Set();
+let mine=[],seq=0,editing=null,opened=null,returnTo=null;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const all=()=>[...mine,...JOBS];
+const ago=d=>d===0?'hari ini':d===1?'kemarin':d+' hari lalu';
+
+function row(j,preview){
+ const li=el(preview?'div':'li','row cols');
+ const cell=el('div','cell-i'),info=el('div','info'),top=el('div','top');
+ let t;
+ if(preview)t=el('p','ttl',j.t);else{t=el('button','ttl',j.t);t.type='button';t.id='b-'+j.id;t.onclick=()=>open(j.id,t.id)}
+ top.append(t);
+ if(j.own&&!preview)top.append(el('span','mark','Baru kamu pasang'));
+ top.append(el('span','fig',j.lo?range(j):'Gaji belum diisi'));
+ info.append(top,el('p','co',[j.c,j.city,j.mode==='Di kantor'?'':j.mode].filter(Boolean).join(' · ')));
+ if(j.own&&!preview){
+  const o=el('div','own'),a=el('button','link','Ubah'),b=el('button','link','Hapus');a.type=b.type='button';
+  a.onclick=()=>edit(j.id);
+  b.onclick=()=>{if(b.dataset.sure){remove(j.id)}else{b.dataset.sure=1;b.textContent='Tekan lagi untuk menghapus'}};
+  b.onblur=()=>{delete b.dataset.sure;b.textContent='Hapus'};
+  o.append(a,b);info.append(o);
+ }
+ cell.append(info);
+ if(!preview){const see=el('span','see','Lihat');see.setAttribute('aria-hidden','true');cell.append(see)}
+ const tr=el('div','track'+(preview?' nol':''));tr.setAttribute('aria-hidden','true');
+ if(j.lo){
+  const a=pos(j.lo),b=pos(j.hi),bar=el('s'),lab=el('span','lab',range(j));
+  bar.style.left=`min(${a*100}%,calc(100% - ${j.hi>HI?18:6}px))`;bar.style.width=(b-a)*100+'%';
+  if(b>.78)lab.style.right=`calc(${(1-a)*100}% + 4px)`;else lab.style.left=`calc(${b*100}% + 4px)`;
+  if(j.hi>HI)bar.className='over';
+  tr.append(bar,lab);
+ }
+ li.append(cell,tr);return li;
+}
+
+function ticks(box){
+ TICKS.forEach(v=>{const i=el('i','',v===3?'3 jt':v===25?'25 jt':String(v));i.style.left=pos(v*1e6)*100+'%';box.append(i)});
+}
+
+function matches(j){
+ const q=S.q.trim().toLowerCase();
+ return(!q||(j.t+' '+j.c).toLowerCase().includes(q))&&(!S.city||j.city.toLowerCase()===S.city.toLowerCase())&&(!S.mode||j.mode===S.mode);
+}
+function draw(){
+ const L=all().filter(matches);
+ const low=j=>S.min>MINV&&j.hi<S.min;
+ L.sort((a,b)=>S.sort==='pay'?b.hi-a.hi||b.lo-a.lo:a.d-b.d);
+ L.sort((a,b)=>low(a)-low(b));
+ $('#rows').replaceChildren(...L.map(j=>{const r=row(j);r.id='r-'+j.id;if(low(j))r.classList.add('low');return r}));
+ const n=L.filter(j=>!low(j)).length,under=L.length-n;
+ $('#count').textContent=(n?n+(S.q||S.city||S.mode||S.min>MINV?' lowongan cocok':' lowongan'):'Tidak ada lowongan yang cocok')+(under?`, ${under} di bawah gaji minimalmu`:'');
+ $('#empty').hidden=n>0;
+ $('#emptyMsg').textContent=under?`Belum ada yang mencapai Rp${jt(S.min)} juta dengan saringan ini. Turunkan garis gaji atau hapus saringan.`:'Coba kata yang lebih umum, pilih semua kota, atau hapus semua saringan.';
+ $('#see').textContent=n?`Lihat ${n} lowongan`:'Lihat daftar';
+ document.querySelectorAll('[data-reset]').forEach(b=>{if(!b.closest('#empty'))b.hidden=!(S.q||S.city||S.mode||S.min>MINV)});
+ const k=(S.city?1:0)+(S.mode?1:0)+(S.min>MINV?1:0);$('#filt').textContent=k?`Saring (${k} dipakai)`:'Saring';
+}
+function setMin(v){
+ S.min=Math.min(MAXV,Math.max(MINV,Math.round(v/5e5)*5e5));
+ const on=S.min>MINV,txt=on?`Rp${jt(S.min)} juta`:'belum diatur';
+ const sl=$('#min');sl.value=S.min/1e6;sl.style.setProperty('--f',(S.min-MINV)/(MAXV-MINV)*100+'%');$('#minOut').textContent=txt;sl.setAttribute('aria-valuetext',txt);
+ document.documentElement.style.setProperty('--m',pos(S.min));
+ document.body.classList.toggle('nomin',!on);
+ const k=$('#knob');k.firstChild.textContent=on?`Min. ${txt}`:'Geser: gaji minimalmu';k.classList.toggle('unset',!on);$('#ax .tick').classList.toggle('unset',!on);
+ k.setAttribute('aria-valuenow',S.min/1e6);k.setAttribute('aria-valuetext',txt);
+ draw();
+}
+function fillCities(){
+ const c=[...new Set(all().map(j=>j.city))].sort(),sel=$('#city'),v=sel.value;
+ sel.replaceChildren(new Option('Semua kota',''),...c.map(x=>new Option(x,x)));sel.value=c.includes(v)?v:'';S.city=sel.value;
+ $('#cities').replaceChildren(...c.map(x=>new Option(x)));
+}
+function reset(){
+ S.q='';S.city='';S.mode='';$('#find').reset();$('#city').value='';setMin(MINV);
+}
+
+/* skala */
+const ax=$('#ax');ticks(ax);
+const tick=el('span','tick'),knob=el('button','knob');knob.type='button';knob.id='knob';knob.append(el('span'));
+knob.setAttribute('role','slider');knob.setAttribute('aria-label','Gaji minimal per bulan, dalam juta rupiah');knob.setAttribute('aria-valuemin','3');knob.setAttribute('aria-valuemax','20');
+ax.append(knob,tick);
+const drag=e=>{const r=ax.getBoundingClientRect();setMin(val((e.clientX-r.left)/r.width))};
+let g=null;
+ax.addEventListener('pointerdown',e=>{if(e.button)return;g={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,drag:false}});
+ax.addEventListener('pointermove',e=>{
+ if(!g||e.pointerId!==g.id)return;
+ const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);
+ if(dx>6||dy>6)g.moved=true;
+ if(!g.drag&&dx>6&&dx>dy){g.drag=true;ax.setPointerCapture(e.pointerId)}
+ if(g.drag)drag(e);
+});
+ax.addEventListener('pointerup',e=>{
+ if(!g||e.pointerId!==g.id)return;
+ if(!g.moved&&!e.target.closest('.knob'))drag(e);
+ if(!g.moved||g.drag)knob.focus({preventScroll:true});
+ g=null;
+});
+ax.addEventListener('pointercancel',()=>{g=null});
+ax.addEventListener('dragstart',e=>e.preventDefault());
+knob.addEventListener('keydown',e=>{
+ const d={ArrowRight:5e5,ArrowUp:5e5,ArrowLeft:-5e5,ArrowDown:-5e5,PageUp:2e6,PageDown:-2e6}[e.key];
+ if(d){e.preventDefault();setMin(S.min+d)}else if(e.key==='Home'){e.preventDefault();setMin(MINV)}else if(e.key==='End'){e.preventDefault();setMin(MAXV)}
+});
+
+/* saringan */
+$('#q').oninput=e=>{S.q=e.target.value;draw()};
+$('#city').onchange=e=>{S.city=e.target.value;draw()};
+$('#find').addEventListener('change',e=>{if(e.target.name==='mode'){S.mode=e.target.value;draw()}});
+$('#find').onsubmit=e=>{e.preventDefault();$('#lowongan').scrollIntoView()};
+$('#min').oninput=e=>setMin(e.target.value*1e6);
+$('#sort').onchange=e=>{S.sort=e.target.value;draw()};
+document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{reset();$('#q').focus({preventScroll:true})});
+
+$('#filt').onclick=()=>{const o=$('#more').classList.toggle('open');$('#filt').setAttribute('aria-expanded',o)};
+
+/* tab */
+const tabs=[$('#t-cari'),$('#t-pasang')];
+function tab(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i})}
+tabs.forEach((t,i)=>{t.onclick=()=>tab(i);t.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();tab(1-i);tabs[1-i].focus()}}});
+document.querySelectorAll('[data-post]').forEach(b=>b.onclick=()=>{if(editing)stopEdit();tab(1);$('#alat').scrollIntoView();$('#f-title').focus({preventScroll:true})});
+
+/* formulir */
+/* 0 = kosong, NaN = ada huruf atau tanda lain */
+function money(v){
+ let t=v.trim().replace(/^rp\.?\s*/i,'').replace(/,-$/,'').replace(/\s/g,'');
+ if(!t)return 0;
+ if(!/^[\d.,]+$/.test(t))return NaN;
+ t=t.replace(/,\d{1,2}$/,'').replace(/^(\d+|\d{1,3}(,\d{3})+)\.\d{1,2}$/,'$1');
+ return +t.replace(/\D/g,'');
+}
+const F=id=>$('#f-'+id),num=id=>money(F(id).value)||0;
+const IDS=['title','co','city','mode','type','lo','hi','t1','t2','t3','contact'];
+function data(){
+ const v=id=>F(id).value.trim(),lo=num('lo'),hi=num('hi');
+ return{t:v('title'),c:v('co'),city:v('city'),mode:v('mode'),type:v('type'),lo,hi,tasks:[v('t1'),v('t2'),v('t3')].filter(Boolean),contact:v('contact')};
+}
+const sane=v=>v>=1e6&&v<=1e8;
+function preview(){
+ const d=data(),lo=sane(d.lo)?d.lo:0,hi=sane(d.hi)?d.hi:0;
+ const a=lo||hi,b=Math.max(hi||lo,a);
+ const j={t:d.t||'Posisi',c:d.c||'Nama perusahaan',city:d.city||'Kota',mode:d.mode,type:d.type,lo:a,hi:b,d:0};
+ const head=el('div','axis'),x=el('div','ax');ticks(x);head.append(x);
+ $('#pvBox').replaceChildren(head,row(j,true));
+ let msg='Isi gaji untuk melihat posisinya dibanding lowongan lain.';
+ if(lo&&hi&&hi>=lo){
+  const g=group(d.t),set=JOBS.filter(s=>!g||s.g===g),mid=(lo+hi)/2;
+  const below=set.filter(s=>(s.lo+s.hi)/2<mid).length;
+  const what=g?`lowongan ${GROUPS[g]}`:'lowongan contoh';
+  msg=below?`Nilai tengah gajimu di atas ${below} dari ${set.length} ${what} di halaman ini.`:`Nilai tengah gajimu belum di atas satu pun dari ${set.length} ${what} di halaman ini.`;
+ }
+ if($('#cmp').textContent!==msg)$('#cmp').textContent=msg;
+}
+const okContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||(/^[+\d][\d\s-]+$/.test(v)&&/^(62|0)8\d{7,12}$/.test(v.replace(/\D/g,'')));
+function check(id){
+ const d=data();let m='';
+ if(id==='title'&&d.t.length<3)m='Tulis nama posisinya, minimal 3 huruf.';
+ if(id==='co'&&d.c.length<2)m='Tulis nama perusahaan atau usahamu.';
+ if(id==='city'&&d.city.length<3)m='Tulis kota tempat kerjanya.';
+ if(id==='lo'||id==='hi'){
+  const v=id==='lo'?d.lo:d.hi,typed=money(F(id).value);
+  if(Number.isNaN(typed))m='Tulis angka saja, contoh 4.500.000.';
+  else if(!v)m='Gaji wajib diisi.';
+  else if(v<1e6)m='Paling sedikit Rp1.000.000 per bulan. Tulis angkanya penuh, contoh 4.500.000.';
+  else if(v>1e8)m='Paling banyak Rp100.000.000 per bulan. Cek lagi jumlah nolnya.';
+  else if(id==='hi'&&d.lo&&d.hi<d.lo)m='Angka ini lebih kecil dari gaji awal.';
+ }
+ if(id==='t1'&&!d.tasks.length)m='Tulis minimal satu tugas.';
+ if(id==='contact'&&!okContact(d.contact))m='Tulis nomor WhatsApp (diawali 08 atau 62) atau alamat email.';
+ const e=$('#e-'+id);if(e){e.textContent=m;F(id).setAttribute('aria-invalid',!!m)}
+ return!m;
+}
+const CHECKS=['title','co','city','lo','hi','t1','contact'];
+$('#form').addEventListener('input',e=>{
+ const id=e.target.id.slice(2);
+ if((id==='lo'||id==='hi')&&Number.isNaN(money(e.target.value)))check(id);
+ const bad=k=>F(k)&&F(k).getAttribute('aria-invalid')==='true';
+ (/^t\d$/.test(id)?['t1']:id==='lo'?['lo','hi']:[id]).forEach(k=>{if(bad(k))check(k)});
+ preview();
+});
+$('#form').addEventListener('change',e=>{
+ const id=e.target.id.slice(2);if(id!=='lo'&&id!=='hi')return;
+ const n=money(e.target.value);if(n)e.target.value=n.toLocaleString('id-ID');
+ if(e.target.value)check(id);
+ preview();
+});
+$('#form').onsubmit=e=>{
+ e.preventDefault();
+ const bad=CHECKS.filter(k=>!check(k));
+ if(bad.length){F(bad[0]).focus();return}
+ const d=data(),changed=!!editing,id=editing||'p'+(++seq);
+ const known=all().find(j=>j.city.toLowerCase()===d.city.toLowerCase());if(known)d.city=known.city;
+ const j={...d,id,own:true,d:0,g:group(d.t),req:[],ben:[]};
+ mine=[j,...mine.filter(x=>x.id!==id)];
+ if(changed)stopEdit();else{clearForm();preview()}
+ fillCities();S.sort='new';$('#sort').value='new';reset();tab(1);
+ const r=$('#r-'+id);r.classList.add('flash');r.scrollIntoView({block:'center'});$('#b-'+id).focus({preventScroll:true});
+ $('#count').textContent=(changed?'Perubahan disimpan. ':`Lowongan "${j.t}" sudah tayang di urutan teratas. `)+$('#count').textContent;
+};
+let draft=null;
+const values=()=>IDS.map(k=>F(k).value),fill=v=>IDS.forEach((k,i)=>F(k).value=v[i]);
+function clearForm(){
+ $('#form').reset();CHECKS.forEach(k=>{$('#e-'+k).textContent='';F(k).removeAttribute('aria-invalid')});
+}
+function stopEdit(){
+ clearForm();if(editing&&draft)fill(draft);
+ editing=null;draft=null;
+ $('#send').textContent='Tayangkan';$('#cancel').hidden=true;preview();
+}
+$('#cancel').onclick=()=>{stopEdit();$('#lowongan').scrollIntoView()};
+function edit(id){
+ const j=mine.find(x=>x.id===id);if(editing)stopEdit();draft=values();clearForm();editing=id;
+ const v={title:j.t,co:j.c,city:j.city,mode:j.mode,type:j.type,lo:j.lo.toLocaleString('id-ID'),hi:j.hi.toLocaleString('id-ID'),t1:j.tasks[0]||'',t2:j.tasks[1]||'',t3:j.tasks[2]||'',contact:j.contact};
+ fill(IDS.map(k=>v[k]));
+ $('#send').textContent='Simpan perubahan';$('#cancel').hidden=false;preview();tab(1);$('#alat').scrollIntoView();F('title').focus({preventScroll:true});
+}
+function remove(id){
+ mine=mine.filter(x=>x.id!==id);saved.delete(id);$('#nSaved').textContent=saved.size;
+ if(editing===id)stopEdit();fillCities();draw();
+ $('#count').textContent='Lowonganmu sudah dihapus. '+$('#count').textContent;
+ $('#sort').focus({preventScroll:true});
+}
+
+/* rincian */
+const dlg=$('#dlg');
+function show(){if(!dlg.open)dlg.showModal();$('#dBody').scrollTop=0;$('#close').focus()}
+function section(title,items){
+ if(!items||!items.length)return[];
+ const u=el('ul');items.forEach(x=>u.append(el('li','',x)));return[el('h3','',title),u];
+}
+function open(id,from){
+ const j=all().find(x=>x.id===id);if(!dlg.open)returnTo=from;opened=id;
+ $('#dTitle').textContent=j.t;$('#dSub').textContent=`${j.c}, ${j.city}`;
+ const body=[el('p','pay',range(j)+' per bulan'),el('p','',`${j.mode} · ${j.type} · dipasang ${ago(j.d)}`),...section('Tugas',j.tasks),...section('Syarat',j.req),...section('Jam kerja',j.hours&&[j.hours]),...section('Fasilitas',j.ben),...section('Mulai kerja',j.start&&[j.start])];
+ if(j.own)body.push(...section('Kontak pelamar',[j.contact]));
+ $('#dBody').replaceChildren(...body);
+ const msg=`Halo ${j.c}, saya mau melamar posisi ${j.t} di ${j.city} (${range(j)}) yang saya lihat di Masuk Senin. Nama saya: `;
+ const mail=j.own&&j.contact.includes('@');
+ const a=el('a','btn go',mail?'Lamar lewat email':'Lamar lewat WhatsApp');
+ a.href=mail?'mailto:'+encodeURIComponent(j.contact).replace('%40','@')+'?subject='+encodeURIComponent('Lamaran '+j.t)+'&body='+encodeURIComponent(msg):wa(msg,j.own?j.contact.replace(/\D/g,'').replace(/^0/,'62'):WA);
+ a.target='_blank';a.rel='noopener';
+ const s=el('button','btn',saved.has(id)?'Hapus simpanan':'Simpan');s.type='button';
+ s.onclick=()=>{saved.has(id)?saved.delete(id):saved.add(id);$('#nSaved').textContent=saved.size;s.textContent=saved.has(id)?'Hapus simpanan':'Simpan'};
+ $('#dFoot').hidden=false;$('#dFoot').replaceChildren(a,s);show();
+}
+$('#savedBtn').onclick=()=>{
+ returnTo='savedBtn';opened=null;$('#dTitle').textContent='Lowongan tersimpan';$('#dSub').textContent='Tersimpan selama halaman ini terbuka.';
+ $('#dFoot').hidden=true;
+ const L=all().filter(j=>saved.has(j.id));
+ if(!L.length){
+  const b=el('button','btn','Lihat daftar lowongan');b.type='button';b.onclick=()=>{returnTo=null;dlg.close();$('#lowongan').scrollIntoView()};
+  const p=el('p','','Belum ada yang kamu simpan. Buka satu lowongan lalu tekan Simpan.');p.style.margin='18px 0';
+  $('#dBody').replaceChildren(p,b);
+ }else{
+  const u=el('ul','saved');
+  L.forEach(j=>{const li=el('li'),b=el('button');b.type='button';b.append(el('b','',j.t),el('br'),`${j.c}, ${j.city} · ${range(j)}`);b.onclick=()=>open(j.id);li.append(b);u.append(li)});
+  $('#dBody').replaceChildren(u);
+ }
+ show();
+};
+$('#close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{const t=returnTo&&document.getElementById(returnTo);if(t)t.focus({preventScroll:true})});
+
+$('#hi').href=wa('Halo Masuk Senin, saya mau bertanya soal lowongan.');
+fillCities();setMin(MINV);preview();
+</script>
+</body>
+</html>
