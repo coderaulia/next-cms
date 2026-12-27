@@ -11,7 +11,7 @@ const pic = (name: string) => `/invitations/renda/${name}`;
 const copy = defineCopy({
   en: {
     wedding: 'The wedding of', families: 'With our families', dear: 'Dear', open: 'Open invitation',
-    couple: 'The couple', stories: ['From the beginning', 'Our Story'], questions: ['Get to know us', 'Little Things'], tap: 'Tap a card to open it.',
+    couple: 'The bride and groom', stories: ['From the beginning', 'Our Story'], questions: ['Get to know us', 'Little Things'], tap: 'Tap a card to open it.',
     events: ['Save the date', 'The Happy Day'], count: 'Counting down to the day', gallery: ['Our moments', 'Gallery'], rsvp: 'Attendance',
     dress: ['Attire', 'Dress Colours'], gifts: ['A token of love', 'Gifts'], film: ['Our story on film', 'Prewedding Film'],
     notes: ['Before you come', 'Good to Know'], booth: ['Keepsake', 'Photobooth'], love: 'With love', thanks: 'Thank You'
@@ -66,7 +66,7 @@ export const renderRenda: Design = (invitation, guest, wishes, preview = null, a
       `${card(`${frame(d.photo, 'drape.jpg', `<span>${letters}</span>`).replace('class="ph0', 'class="arch ph0')}<p class="ey">${c.wedding}</p><h1 style="${size(10, 40)}">${names}</h1><p class="date">${longDate(first.date, d.language)}${d.city ? `<br>${esc(d.city)}` : ''}</p>`)}<img class="orn" src="${pic('flower.webp')}" alt=""><p class="ey">${c.families}</p><p class="hello">${lines(d.welcome).replace(/\{tamu\}/g, () => who)}</p>${d.verse ? `<p class="verse">${lines(d.verse)}</p>${d.verseSource ? `<p class="ey src">${esc(d.verseSource)}</p>` : ''}` : ''}`,
       'first'
     ),
-    velvet('couple', `<p class="ey">${c.couple}</p><div class="pair">${oval(d.bride)}${oval(d.groom)}</div>`),
+    velvet('couple', `<p class="ey" data-fit="2">${esc(d.coupleTitle.trim() || c.couple)}</p><div class="pair">${oval(d.bride)}${oval(d.groom)}</div>`),
     d.stories.length &&
       linen(
         'stories',

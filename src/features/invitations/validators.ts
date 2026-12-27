@@ -21,6 +21,7 @@ const invitation = z.object({
   design: z.enum(invitationDesignIds),
   bride: person,
   groom: person,
+  coupleTitle: text(60),
   city: text(60),
   photo: picture,
   welcome: text(500),

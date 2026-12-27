@@ -23,6 +23,8 @@ export type InvitationData = {
   design: InvitationDesign;
   bride: InvitationPerson;
   groom: InvitationPerson;
+  /** Above the portraits, in the designs that have a heading there (Renda). Empty: our words */
+  coupleTitle: string;
   city: string;
   photo: string;
   /** `{tamu}` becomes the guest's name */
@@ -118,6 +120,7 @@ export const emptyInvitation: InvitationData = {
   design: 'renda',
   bride: person,
   groom: person,
+  coupleTitle: '',
   city: '',
   photo: '',
   welcome:

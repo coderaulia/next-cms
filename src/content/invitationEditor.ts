@@ -63,10 +63,11 @@ export const editorCopy = defineCopy({
       more: ['Film, livestream and notes', 'Links and practical information'],
       reply: ['Last day to answer', 'After this day guests can no longer reply'],
       fonts: ['Letters', 'How your names and titles are written'],
-      music: ['Music', 'Plays softly while guests read'],
+      music: ['Song and music', 'Choose a melody or upload your own song'],
       booth: ['Photobooth', 'Guests take photos at your invitation']
     },
     couple: {
+      heading: 'Heading above the portraits', headingHint: 'Leave empty to use ours', headingExample: 'The bride and groom',
       bride: 'Bride', groom: 'Groom', short: 'Nickname', shortHint: 'Shown in large letters on the cover',
       full: 'Full name with titles', parents: 'Parents', parentsExample: 'Daughter of Mr … & Mrs …', parentsExampleGroom: 'Son of Mr … & Mrs …', photo: 'Portrait'
     },
@@ -227,10 +228,11 @@ export const editorCopy = defineCopy({
       more: ['Film, siaran langsung, dan catatan', 'Tautan dan informasi praktis'],
       reply: ['Batas konfirmasi', 'Setelah hari ini tamu tidak bisa menjawab lagi'],
       fonts: ['Huruf', 'Bentuk tulisan nama dan judul'],
-      music: ['Musik', 'Mengalun pelan saat tamu membaca'],
+      music: ['Lagu dan musik', 'Pilih melodi atau unggah lagu sendiri'],
       booth: ['Photobooth', 'Tamu berfoto di undangan Anda']
     },
     couple: {
+      heading: 'Judul di atas foto mempelai', headingHint: 'Kosongkan untuk memakai judul dari kami', headingExample: 'Mempelai',
       bride: 'Mempelai wanita', groom: 'Mempelai pria', short: 'Nama panggilan', shortHint: 'Tampil besar di sampul',
       full: 'Nama lengkap dan gelar', parents: 'Orang tua', parentsExample: 'Putri dari Bapak … & Ibu …', parentsExampleGroom: 'Putra dari Bapak … & Ibu …', photo: 'Foto'
     },

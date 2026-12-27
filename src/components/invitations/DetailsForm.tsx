@@ -102,7 +102,13 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
         />
         <small>{t.languageHelp}</small>
       </div>
-      {section('couple', 'couple', problems.includes('names') ? 'todo' : 'done', <>{person('bride')}{person('groom')}</>)}
+      {section('couple', 'couple', problems.includes('names') ? 'todo' : 'done', (
+        <>
+          {data.design === 'renda' ? <Field label={t.couple.heading} hint={t.couple.headingHint} max={60} placeholder={examples.couple.headingExample} value={data.coupleTitle} onChange={(coupleTitle) => set({ coupleTitle })} /> : null}
+          {person('bride')}
+          {person('groom')}
+        </>
+      ))}
 
       {section('events', 'events', problems.includes('event') || problems.includes('map') ? 'todo' : 'done', (
         <>
@@ -144,6 +150,10 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
         </>
       ))}
 
+      {section('music', 'opening', data.music.kind !== 'own' || data.music.url ? 'done' : 'todo', (
+        <MusicFields music={data.music} change={(make) => change((old) => ({ ...old, music: make(old.music) }))} send={sendSong} t={t} />
+      ), data.music.kind === 'own' && !data.music.url ? t.music.missing : undefined)}
+
       {section('words', 'opening', problems.includes('welcome') ? 'todo' : 'done', (
         <>
           <div className="iw-field">
@@ -164,10 +174,6 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
       {section('fonts', 'opening', data.fonts === 'own' ? 'optional' : 'done', (
         <LetterCards data={data} onChange={(fonts) => { set({ fonts }); onPart('opening'); }} t={t} />
       ))}
-
-      {section('music', 'opening', data.music.kind !== 'own' || data.music.url ? 'done' : 'todo', (
-        <MusicFields music={data.music} change={(make) => change((old) => ({ ...old, music: make(old.music) }))} send={sendSong} t={t} />
-      ), data.music.kind === 'own' && !data.music.url ? t.music.missing : undefined)}
 
       {section('story', 'stories', optional(data.stories.length || data.questions.length), (
         <>
