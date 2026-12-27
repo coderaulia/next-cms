@@ -7,7 +7,7 @@ import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { servicePricesMillion } from '@/config/offers';
 import type { ServiceHelper, ServicePageConfig } from '@/config/service-pages';
 import type { ServiceDetailPageId } from '@/config/site-profile';
-import { spotlightDesigns } from '@/config/spotlight';
+import { spotlightDesigns, websiteDesigns } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
 import { demoVideos } from '@/config/videos';
 import { serviceDetailCopy } from '@/content/serviceDetail';
@@ -264,7 +264,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
         ) : null}
       </section>
 
-      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} /> : null}
+      {config.spotlight ? <TemplateSpotlight place={`Service ${trackNames.noun}`} first={config.spotlight} designs={websiteDesigns} /> : null}
 
       {pageId === 'service-website-development' ? <WebsiteDomain /> : null}
 

@@ -3,7 +3,7 @@
 import { useLocale } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
-import { spotlightClip, spotlightCopy, spotlightDesigns, type SpotlightSlug } from '@/config/spotlight';
+import { spotlightClip, spotlightCopy, spotlightDesigns, type SpotlightDesign, type SpotlightSlug } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -16,17 +16,18 @@ type TemplateSpotlightProps = {
   place: string;
   /** The design shown first. */
   first: SpotlightSlug;
+  designs?: readonly SpotlightDesign[];
   tone?: Tone;
 };
 
-/** Five designs to try. Each one plays a short clip once when it is picked, so nothing keeps moving on its own. */
-export function TemplateSpotlight({ place, first, tone = 'ink' }: TemplateSpotlightProps) {
+/** Designs to try, five unless the page brings its own list. Each one plays a short clip once when it is picked, so nothing keeps moving on its own. */
+export function TemplateSpotlight({ place, first, designs = spotlightDesigns, tone = 'ink' }: TemplateSpotlightProps) {
   const language: Locale = useLocale() === 'id' ? 'id' : 'en';
   const copy = spotlightCopy[language];
   const whatsApp = useWhatsApp();
   const [active, setActive] = useState<SpotlightSlug>(first);
   const video = useRef<HTMLVideoElement>(null);
-  const design = spotlightDesigns.find((item) => item.slug === active) ?? spotlightDesigns[0];
+  const design = designs.find((item) => item.slug === active) ?? designs[0];
 
   useEffect(() => {
     const element = video.current;
@@ -63,7 +64,7 @@ export function TemplateSpotlight({ place, first, tone = 'ink' }: TemplateSpotli
       </div>
       <div className="b-spot__body">
         <div role="group" aria-label={copy.choose} className="b-spot__list">
-          {spotlightDesigns.map((item) => (
+          {designs.map((item) => (
             <button key={item.slug} type="button" aria-pressed={item.slug === active} onClick={() => pick(item.slug)}>
               {item.trade[language]}
             </button>

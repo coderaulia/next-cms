@@ -56,7 +56,33 @@ export const spotlightDesigns = [
   }
 ] as const;
 
-export type SpotlightSlug = (typeof spotlightDesigns)[number]['slug'];
+/** On the website development page two larger sites join the five. */
+export const websiteDesigns = [
+  ...spotlightDesigns,
+  {
+    slug: 'masuk-senin',
+    name: 'Masuk Senin',
+    image: '/templates-static/previews/masuk-senin.jpg',
+    trade: { en: 'Job board', id: 'Portal lowongan' },
+    line: {
+      en: 'Compare every salary on one scale, post a job, and follow its applicants on a board.',
+      id: 'Bandingkan semua gaji pada satu skala, pasang lowongan, lalu pantau pelamarnya di satu papan.'
+    }
+  },
+  {
+    slug: 'adiwara',
+    name: 'Adiwara',
+    image: '/templates-static/previews/adiwara.jpg',
+    trade: { en: 'Headhunting firm', id: 'Jasa headhunter' },
+    line: {
+      en: 'Select the empty seat at the table and post the position, in confidence if needed.',
+      id: 'Pilih kursi yang kosong di meja direksi, lalu pasang posisinya, bisa tanpa nama perusahaan.'
+    }
+  }
+] as const;
+
+export type SpotlightDesign = (typeof websiteDesigns)[number];
+export type SpotlightSlug = SpotlightDesign['slug'];
 
 /** Five seconds of the design in use, without sound. */
 export const spotlightClip = (slug: SpotlightSlug) => `/templates-static/previews/${slug}.mp4`;
