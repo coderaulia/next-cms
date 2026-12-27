@@ -13,7 +13,7 @@ export async function GET(request: Request, { params }: Context) {
   const auth = await openProposals(request, 'content:read');
   if ('error' in auth) return auth.error;
   const [proposal, { general, contact }] = await Promise.all([getProposal((await params).id), getSettings()]);
-  return proposal ? NextResponse.json({ proposal, sender: { name: general.siteName, email: contact.emailValue } }) : gone();
+  return proposal ? NextResponse.json({ proposal, sender: { name: general.siteName, email: contact.emailValue, address: contact.addressLine1 } }) : gone();
 }
 
 export async function PUT(request: Request, { params }: Context) {

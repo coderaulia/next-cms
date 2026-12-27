@@ -7,13 +7,14 @@ import { useEffect, useState } from 'react';
 import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
-import { nextStatuses, proposalText, sendRefusal, splitFor } from '@/features/proposals/proposal';
-import { studioLink, type Sender } from '@/features/proposals/studio';
-import type { Proposal, ProposalData, ProposalRules, ProposalSettings, ProposalStatus } from '@/features/proposals/types';
+import { nextStatuses, proposalText, sendRefusal, splitFor, todayInJakarta } from '@/features/proposals/proposal';
+import { agreementLink, studioLink, type Sender } from '@/features/proposals/studio';
+import type { Proposal, ProposalData, ProposalSettings, ProposalStatus, Tax } from '@/features/proposals/types';
 
 import { callAdmin } from './api';
 import { ProposalPreview } from './ProposalPreview';
 import { ProposalStatusChip } from './ProposalStatusChip';
+import { TaxOptions } from './TaxOptions';
 import { SplitField } from './SplitField';
 
 type TextKey = 'summary' | 'understanding' | 'approach' | 'deliverables' | 'timeline' | 'about' | 'extra';
@@ -40,7 +41,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
   const router = useRouter();
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [data, setData] = useState<ProposalData | null>(null);
-  const [rules, setRules] = useState<ProposalRules | null>(null);
+  const [settings, setSettings] = useState<ProposalSettings | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -57,7 +58,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
       setSender(answer.sender);
       show(answer.proposal);
     });
-    void callAdmin<{ settings: ProposalSettings }>('proposals/settings').then((answer) => answer.ok && setRules(answer.settings.rules));
+    void callAdmin<{ settings: ProposalSettings }>('proposals/settings').then((answer) => answer.ok && setSettings(answer.settings));
   }, [id]);
 
   const changed = Boolean(proposal && data && JSON.stringify(proposal.data) !== JSON.stringify(data));
@@ -76,6 +77,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
     setNotice('');
     setData({ ...data, ...change });
   };
+  const rules = settings?.rules;
   const usual = rules && data.price ? splitFor(data.price, data.currency, data.monthly, rules) : data.split;
   const refusal = proposal.status === 'draft' ? sendRefusal(data, proposal.locale) : null;
 
@@ -119,6 +121,9 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
     window.open(studioLink({ ...proposal, data }, sender), '_blank', 'noopener');
     if (changed && !locked) void run(save);
   };
+  const openAgreement = () => {
+    if (sender && settings) window.open(agreementLink({ ...proposal, data }, sender, settings.agreement, todayInJakarta()), '_blank', 'noopener');
+  };
   const remove = async () => {
     if (!window.confirm(`Delete ${proposal.refNo} for good?`)) return;
     await run(async () => {
@@ -147,6 +152,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
           <span className="flex-1" />
           <AdminActionButton onClick={copy}>Copy text</AdminActionButton>
           <AdminActionButton disabled={busy} onClick={openStudio}>Design and PDF in Studio</AdminActionButton>
+          {proposal.status === 'sent' || proposal.status === 'accepted' ? <AdminActionButton disabled={busy || !settings} onClick={openAgreement}>Agreement in Studio</AdminActionButton> : null}
           {mayEdit ? (
             <>
               {proposal.status === 'draft' ? <AdminActionButton disabled={busy || !changed} onClick={() => run(save)}>{changed ? 'Save' : 'Saved'}</AdminActionButton> : null}
@@ -178,7 +184,13 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
               Currency
               <select value={data.currency} disabled={locked} onChange={(event) => set({ currency: event.target.value as ProposalData['currency'] })}>
                 <option value="IDR">Rupiah</option>
-                <option value="USD">US dollars</option>
+                <option value="USD">US dollars, for clients abroad</option>
+              </select>
+            </label>
+            <label>
+              Tax
+              <select value={data.tax ?? 0} disabled={locked} onChange={(event) => set({ tax: Number(event.target.value) as Tax })}>
+                <TaxOptions />
               </select>
             </label>
             <label>

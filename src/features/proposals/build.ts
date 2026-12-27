@@ -74,6 +74,7 @@ export function buildProposal({ page, plan: planId, locale, lead, settings, toda
     about: settings.about[locale],
     price,
     currency,
+    tax: rules.tax,
     monthly,
     split: splitFor(price, currency, monthly, rules),
     revisions: Math.min(rules.revisions, publishedRevisions[page.id] ?? rules.revisions),

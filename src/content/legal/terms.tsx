@@ -86,6 +86,7 @@ export const termsCopy = defineCopy<LegalCopy>({
               <li>Once published, names and dates are fixed. Contact us if one of them is wrong. You can still change the rest</li>
               <li>The invitation stays online for the period of your package</li>
               <li>Each guest link carries a fixed name and number of seats. Someone who receives a forwarded link can open it, so ask guests to keep theirs to themselves</li>
+              <li>If you cancel before we publish, we return everything you paid within 14 days. If a published invitation does not work as described, tell us: we repair it, and if we cannot, we return your money</li>
               <li>A draft that is not paid for and not changed for 12 months is deleted</li>
               <li>If you upload a song, you confirm that you may use it and you are responsible for it. We remove it after a justified complaint. The melodies we offer cost no licence fee</li>
               <li>Guests who send a photo from the photobooth send only photos of people who agree. Parents decide for their children. Photos that are unlawful or hurtful can be removed</li>
@@ -94,6 +95,13 @@ export const termsCopy = defineCopy<LegalCopy>({
               You are responsible for what you put in the invitation. Only add photos, names, telephone numbers and bank
               details that you may use and share. Tell your guests that you use our service for the guest list. We handle
               guest data only to run your invitation.
+            </p>
+            <p>
+              To carry out this agreement we use your name, email and WhatsApp number to run your account and reach you about
+              your order, and what you enter to make the invitation. Without these we cannot make it. What you put in the
+              invitation is seen by everyone who has a guest link. The companies that help us, how long we keep data and your
+              rights are in the <Link href="/privacy-policy">Privacy Policy</Link>. We guarantee that we handle your data and
+              your rights according to the law on personal data protection.
             </p>
             <p>
               We may take an invitation offline when it breaks the law, misleads people or uses someone else&apos;s work
@@ -155,6 +163,10 @@ export const termsCopy = defineCopy<LegalCopy>({
               not exceed the amount paid by you to us in the three months prior to the claim, or
               IDR 1,000,000 (one million rupiah), whichever is greater.
             </p>
+            <p>
+              These limits do not apply to intent, gross negligence or anything the law does not let us limit. If you are a
+              consumer, you keep all rights that consumer protection law gives you, including compensation and refunds.
+            </p>
           </>
         )
       },
@@ -186,9 +198,9 @@ export const termsCopy = defineCopy<LegalCopy>({
           <p>
             These Terms are governed by and construed in accordance with the laws of the Republic
             of Indonesia. Any disputes arising from these Terms or your use of our website shall
-            be subject to the exclusive jurisdiction of the courts of Indonesia, without
-            prejudice to any mandatory local consumer protection provisions that may apply in
-            your jurisdiction.
+            be subject to the exclusive jurisdiction of the courts of Indonesia. Consumers may also
+            use the ways consumer protection law gives them, such as the consumer dispute body (BPSK) or
+            the court where they live.
           </p>
         )
       },
@@ -196,10 +208,10 @@ export const termsCopy = defineCopy<LegalCopy>({
         heading: 'Changes to These Terms',
         content: (
           <p>
-            We may revise these Terms at any time by updating this page. The effective date will
-            be updated at the top of the page. Your continued use of our website following any
-            changes constitutes your acceptance of the revised Terms. We encourage you to review
-            this page periodically.
+            We may revise these Terms for the future by updating this page and the date at the top. What you
+            already ordered keeps the Terms that applied when you ordered it. If a change matters to your
+            account, we tell you by email or WhatsApp before it starts, and you can delete your account if you
+            do not agree.
           </p>
         )
       },
@@ -304,6 +316,7 @@ export const termsCopy = defineCopy<LegalCopy>({
               <li>Setelah terbit, nama dan tanggal tidak bisa diubah. Hubungi kami jika ada yang salah. Bagian lain tetap bisa Anda ubah</li>
               <li>Undangan online selama masa paket Anda</li>
               <li>Setiap tautan tamu memuat nama dan jumlah kursi yang tetap. Orang yang menerima terusan tautan bisa membukanya, jadi mintalah tamu tidak membagikannya</li>
+              <li>Jika Anda membatalkan sebelum undangan terbit, semua pembayaran Anda kami kembalikan dalam 14 hari. Jika undangan yang sudah terbit tidak berjalan seperti yang dijelaskan, beri tahu kami: kami perbaiki, dan jika tidak bisa, uang Anda kami kembalikan</li>
               <li>Draf yang belum dibayar dan tidak diubah selama 12 bulan akan dihapus</li>
               <li>Jika Anda mengunggah lagu, Anda menyatakan boleh memakainya dan bertanggung jawab atasnya. Kami menghapusnya setelah ada keluhan yang beralasan. Melodi yang kami sediakan tanpa biaya lisensi</li>
               <li>Tamu yang mengirim foto dari photobooth hanya mengirim foto orang yang setuju. Untuk anak, orang tuanya yang memutuskan. Foto yang melanggar hukum atau menyakiti orang lain dapat dihapus</li>
@@ -312,6 +325,13 @@ export const termsCopy = defineCopy<LegalCopy>({
               Anda bertanggung jawab atas isi undangan. Masukkan hanya foto, nama, nomor telepon, dan rekening yang boleh
               Anda pakai dan bagikan. Beri tahu tamu bahwa Anda memakai layanan kami untuk daftar tamu. Data tamu kami
               tangani hanya untuk menjalankan undangan Anda.
+            </p>
+            <p>
+              Untuk menjalankan perjanjian ini, kami memakai nama, email, dan nomor WhatsApp Anda untuk akun dan urusan
+              pesanan, serta yang Anda isi untuk membuat undangannya. Tanpa data itu kami tidak bisa membuatnya. Isi undangan
+              terlihat oleh semua orang yang memegang tautan tamu. Perusahaan yang membantu kami, masa penyimpanan, dan hak
+              Anda ada di <Link href="/privacy-policy">Kebijakan Privasi</Link>. Kami menjamin data dan hak Anda ditangani
+              sesuai dengan hukum pelindungan data pribadi.
             </p>
             <p>
               Kami dapat menurunkan undangan yang melanggar hukum, menyesatkan orang, atau memakai karya atau data orang
@@ -368,6 +388,11 @@ export const termsCopy = defineCopy<LegalCopy>({
               melebihi jumlah yang Anda bayarkan kepada kami dalam tiga bulan sebelum klaim, atau Rp1.000.000 (satu juta
               rupiah), mana pun yang lebih besar.
             </p>
+            <p>
+              Batas ini tidak berlaku untuk kesengajaan, kelalaian berat, atau hal lain yang menurut hukum tidak boleh kami
+              batasi. Jika Anda konsumen, semua hak Anda menurut hukum perlindungan konsumen tetap berlaku, termasuk ganti
+              rugi dan pengembalian uang.
+            </p>
           </>
         )
       },
@@ -396,8 +421,9 @@ export const termsCopy = defineCopy<LegalCopy>({
         content: (
           <p>
             Ketentuan ini diatur oleh dan ditafsirkan menurut hukum Republik Indonesia. Sengketa yang timbul dari
-            Ketentuan ini atau pemakaian website kami tunduk pada yurisdiksi eksklusif pengadilan di Indonesia, tanpa
-            mengurangi ketentuan perlindungan konsumen yang wajib berlaku di wilayah hukum Anda.
+            Ketentuan ini atau pemakaian website kami tunduk pada yurisdiksi eksklusif pengadilan di Indonesia. Konsumen
+            juga boleh memakai jalan yang diberikan hukum perlindungan konsumen, seperti BPSK atau pengadilan di tempat
+            tinggalnya.
           </p>
         )
       },
@@ -405,9 +431,10 @@ export const termsCopy = defineCopy<LegalCopy>({
         heading: 'Perubahan Ketentuan Ini',
         content: (
           <p>
-            Kami dapat mengubah Ketentuan ini kapan saja dengan memperbarui halaman ini. Tanggal berlaku di bagian atas
-            halaman akan ikut diperbarui. Jika Anda tetap memakai website kami setelah ada perubahan, Anda dianggap
-            menyetujui Ketentuan yang baru. Kami menyarankan Anda memeriksa halaman ini secara berkala.
+            Kami dapat mengubah Ketentuan ini untuk masa mendatang dengan memperbarui halaman ini dan tanggal di bagian
+            atasnya. Yang sudah Anda pesan tetap mengikuti Ketentuan yang berlaku saat Anda memesan. Jika perubahan penting
+            bagi akun Anda, kami memberi tahu Anda lewat email atau WhatsApp sebelum berlaku, dan Anda bisa menghapus akun
+            jika tidak setuju.
           </p>
         )
       },

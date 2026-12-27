@@ -32,7 +32,7 @@ The sidebar gives you access to everything:
 - **Media Library** — all uploaded images and files
 - **Categories** — organize posts
 - **Contact Leads** — form submissions from visitors, and leads you add yourself from WhatsApp or a call. "Create proposal" starts a proposal for that lead
-- **Documents** — proposals for clients. Replace the marked blanks, set the final price, then use **Mark as sent**, **Accepted** or **Declined**; the lead follows by itself. Your standard texts and payment terms are under **Templates and terms**. **Design and PDF in Studio** opens the proposal in Vanaila Studio with two designs, with a cover or compact, ready to export as PDF. Change the words here, not in Studio, so there is one correct version
+- **Documents** — proposals for clients. Replace the marked blanks, set the final price, then use **Mark as sent**, **Accepted** or **Declined**; the lead follows by itself. Your standard texts and payment terms are under **Templates and terms**. **Design and PDF in Studio** opens the proposal in Vanaila Studio with two designs, with a cover or compact, ready to export as PDF. Change the words here, not in Studio, so there is one correct version. After you mark it as sent, **Agreement in Studio** makes the agreement: fill in every [blank], delete the data appendix when it does not apply, and sign it with a meterai. Its text, including the refund rule, is under **Templates and terms**. Tax is 0% unless you choose PPN, which only a company registered as PKP may add
 - **Analytics** — traffic, conversions, referrers
 - **Audit Log** — history of every change made
 - **Team** — manage admin users

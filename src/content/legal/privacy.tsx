@@ -93,10 +93,19 @@ export const privacyCopy = defineCopy<LegalCopy>({
       {
         heading: 'Data outside Indonesia',
         content: (
-          <p>
-            Some of these companies have servers outside Indonesia, so your data may be stored or read there. We choose
-            providers that commit to protecting it. Ask us if you want to know where your data is.
-          </p>
+          <>
+            <p>
+              Some of these companies have servers outside Indonesia, so your data may be stored or read there. We use them
+              because they run the database, storage and server this website needs.
+            </p>
+            <ul>
+              <li><strong>Protection:</strong> the terms of these providers commit them to protect the data and to use it only for their service to us</li>
+              <li><strong>Risk:</strong> the rules in another country can differ from those in Indonesia, and an authority there may ask for data</li>
+              <li><strong>What we do about it:</strong> data travels encrypted, we send only what the service needs, and few people can open it</li>
+              <li><strong>Your rights stay the same:</strong> send your request to us, and we have it carried out there too</li>
+            </ul>
+            <p>Ask us if you want to know in which country your data is.</p>
+          </>
         )
       },
       {
@@ -162,7 +171,8 @@ export const privacyCopy = defineCopy<LegalCopy>({
         heading: 'Changes',
         content: (
           <p>
-            When this policy changes, the date at the top changes too. If we want to use data for something new, we ask for
+            When this policy changes, we announce it here before it starts, and customers with an account also get a message.
+            The date at the top changes too. If we want to use data for something new, we ask for
             your permission again first.
           </p>
         )
@@ -271,10 +281,19 @@ export const privacyCopy = defineCopy<LegalCopy>({
       {
         heading: 'Data di luar Indonesia',
         content: (
-          <p>
-            Sebagian perusahaan ini punya server di luar Indonesia, sehingga data Anda dapat disimpan atau dibaca di sana. Kami
-            memilih penyedia yang berkomitmen melindunginya. Tanyakan kepada kami jika Anda ingin tahu di mana data Anda.
-          </p>
+          <>
+            <p>
+              Sebagian perusahaan ini punya server di luar Indonesia, sehingga data Anda dapat disimpan atau dibaca di sana. Kami
+              memakainya karena mereka menjalankan database, penyimpanan, dan server yang diperlukan website ini.
+            </p>
+            <ul>
+              <li><strong>Pelindungan:</strong> ketentuan penyedia ini mewajibkan mereka melindungi data dan memakainya hanya untuk layanan mereka kepada kami</li>
+              <li><strong>Risiko:</strong> aturan di negara lain bisa berbeda dari aturan di Indonesia, dan lembaga di sana dapat meminta data</li>
+              <li><strong>Yang kami lakukan:</strong> data dikirim terenkripsi, kami hanya mengirim yang diperlukan layanan itu, dan hanya sedikit orang yang bisa membukanya</li>
+              <li><strong>Hak Anda tetap sama:</strong> kirim permintaan Anda kepada kami, dan kami menjalankannya di sana juga</li>
+            </ul>
+            <p>Tanyakan kepada kami jika Anda ingin tahu di negara mana data Anda berada.</p>
+          </>
         )
       },
       {
@@ -341,7 +360,8 @@ export const privacyCopy = defineCopy<LegalCopy>({
         heading: 'Perubahan',
         content: (
           <p>
-            Jika kebijakan ini berubah, tanggal di bagian atas ikut berubah. Jika kami ingin memakai data untuk hal baru, kami
+            Jika kebijakan ini berubah, kami mengumumkannya di sini sebelum berlaku, dan pelanggan yang punya akun juga menerima
+            pesan. Tanggal di bagian atas ikut berubah. Jika kami ingin memakai data untuk hal baru, kami
             meminta izin Anda lagi lebih dulu.
           </p>
         )

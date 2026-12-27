@@ -3,6 +3,8 @@ import type { ServiceDetailPageId } from '@/features/cms/types';
 export type ProposalLocale = 'id' | 'en';
 export type ProposalStatus = 'draft' | 'sent' | 'accepted' | 'declined';
 export type Currency = 'IDR' | 'USD';
+/** Only a company registered for VAT (PKP) may add it. 11 is what services pay in effect: 12% over 11/12 of the price. */
+export type Tax = 0 | 11;
 
 /** What the client reads. Texts are markdown: "- " and "1. " for lists, "> " for a quote, ** for bold. */
 export type ProposalData = {
@@ -19,6 +21,8 @@ export type ProposalData = {
   /** In whole rupiah or dollars. 0 = not decided yet. */
   price: number;
   currency: Currency;
+  /** VAT (PPN) in percent, on top of the price. Missing in proposals made before it could be chosen: none. */
+  tax?: Tax;
   /** The price is for each month, paid before the month starts. */
   monthly: boolean;
   /** Percentages of the payments, 100 together. */
@@ -53,6 +57,7 @@ export type ProposalRules = {
   revisions: number;
   fixDays: number;
   validDays: number;
+  tax: Tax;
 };
 
 /** The fixed words of one service. {client} and {plan} are filled in; "[…]" has to be replaced before sending. */
@@ -69,6 +74,8 @@ export type ProposalText = {
 export type ProposalSettings = {
   rules: ProposalRules;
   about: Record<ProposalLocale, string>;
+  /** The whole agreement, with {…} for what comes from the proposal. */
+  agreement: Record<ProposalLocale, string>;
   templates: Record<ServiceDetailPageId, Record<ProposalLocale, ProposalText>>;
 };
 

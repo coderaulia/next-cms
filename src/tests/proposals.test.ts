@@ -8,7 +8,8 @@ import type { LandingPage, ServiceDetailPageId } from '@/features/cms/types';
 import { validateContactSubmissionStatus, validateManualLead } from '@/features/cms/validators';
 import { buildProposal, serviceOptions } from '@/features/proposals/build';
 import { payments, priceSection, readPrice, sendRefusal, splitFor, validUntil } from '@/features/proposals/proposal';
-import { studioLink } from '@/features/proposals/studio';
+import { buildAgreement } from '@/features/proposals/agreement';
+import { agreementLink, studioLink } from '@/features/proposals/studio';
 import type { ProposalData, ProposalLocale } from '@/features/proposals/types';
 import { validateNewProposal, validateProposalData, validateProposalSettings } from '@/features/proposals/validators';
 
@@ -36,6 +37,54 @@ describe('prices', () => {
     expect(splitFor(15_000_000, 'IDR', false, defaultSettings.rules)).toEqual([40, 30, 30]);
     expect(splitFor(3500, 'USD', false, defaultSettings.rules)).toEqual([40, 30, 30]);
     expect(splitFor(20_000_000, 'IDR', true, defaultSettings.rules)).toEqual([100]);
+  });
+});
+
+describe('tax', () => {
+  const data = make('service-website-development', 'plan-1', 'id');
+
+  it('is 0% unless someone chooses PPN, also in proposals saved before it could be chosen', () => {
+    const { tax, ...older } = data;
+    expect(tax).toBe(0);
+    expect(priceSection(older, 'id')).toContain('Tidak ada PPN di atas harga ini.');
+    expect(validateProposalData(older)?.tax).toBe(0);
+    expect(validateProposalData({ ...data, tax: 12 })).toBeNull();
+    expect(validateProposalSettings({ rules: { tax: 5 } })).toBeNull();
+  });
+
+  it('is part of the total and of every payment', () => {
+    const text = priceSection({ ...data, tax: 11 }, 'id');
+    expect(text).toContain('Total: Rp3.885.000');
+    expect(text).toContain('PPN 11%: Rp3.500.000 + Rp385.000');
+    expect(text).toContain('50% (Rp1.942.500)');
+  });
+});
+
+describe('the agreement', () => {
+  const agreement = (locale: ProposalLocale) => buildAgreement({ refNo: 'P-2026-001', locale, data: make('service-website-development', 'plan-1', locale) }, defaultSettings.agreement, sender, '2026-12-28');
+
+  it('is in Indonesian, with the work and the price of the proposal', () => {
+    const { terms, translation } = agreement('id');
+    expect(translation).toBe('');
+    for (const part of ['28 Desember 2026', 'PT Vanaila Digital Vision', 'Jalan Contoh 1, Bogor', 'Budi, PT Maju', 'Rp3.500.000', 'Tidak ada PPN', '- 5 halaman', 'P-2026-001']) expect(terms).toContain(part);
+    expect(terms).not.toMatch(/\{\w+\}|berlaku sampai/);
+  });
+
+  it('has both languages for an English proposal, and asks us to write the scope in Indonesian', () => {
+    const { terms, translation } = agreement('en');
+    expect(terms).toContain('[Tulis daftar pekerjaan dalam bahasa Indonesia]');
+    expect(terms).toContain('teks bahasa Indonesia yang berlaku');
+    expect(translation).toContain('the Indonesian text applies');
+    expect(translation).not.toMatch(/\{\w+\}/);
+    const articles = (text: string) => text.match(/^## /gm)?.length;
+    expect(articles(terms)).toBe(articles(translation));
+  });
+
+  it('opens in Studio as its own document', () => {
+    const data = make('service-website-development', 'plan-1', 'id');
+    const url = agreementLink({ id: 'b2f7c1d0-1111-4222-8333-444455556666', refNo: 'P-1', locale: 'id', data }, sender, defaultSettings.agreement, '2026-12-28');
+    const sent = JSON.parse(Buffer.from(url.split('#import=')[1], 'base64url').toString('utf8'));
+    expect(sent).toMatchObject({ id: 'b2f7c1d0-1111-4222-8333-444455556666-agreement', type: 'agreement', data: { refNo: 'P-1-A', senderName: 'PT Vanaila Digital Vision' } });
   });
 });
 
@@ -139,10 +188,12 @@ describe('leads', () => {
   });
 });
 
+const sender = { name: 'Vanaila', email: 'halo@vanaila.com', address: 'Jalan Contoh 1, Bogor' };
+
 describe('opening a proposal in Studio', () => {
   it('sends the texts and the written price after the #, never to a server', () => {
     const data = { ...make('service-website-development', 'plan-1', 'id'), about: 'Kami “Vanaila” 👋' };
-    const url = new URL(studioLink({ id: 'b2f7c1d0-1111-4222-8333-444455556666', refNo: 'VNL-1', locale: 'id', data }, { name: 'Vanaila', email: 'halo@vanaila.com' }));
+    const url = new URL(studioLink({ id: 'b2f7c1d0-1111-4222-8333-444455556666', refNo: 'VNL-1', locale: 'id', data }, sender));
     expect(url.origin + url.pathname + url.search).toBe('https://studio.vanaila.com/app/documents');
     const sent = JSON.parse(Buffer.from(url.hash.replace('#import=', ''), 'base64url').toString('utf8'));
     expect(sent).toMatchObject({ v: 1, type: 'proposal', data: { senderName: 'Vanaila', senderEmail: 'halo@vanaila.com', locale: 'id', refNo: 'VNL-1', about: 'Kami “Vanaila” 👋', investment: priceSection(data, 'id') } });

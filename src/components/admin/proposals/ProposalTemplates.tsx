@@ -6,10 +6,12 @@ import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import { getServiceLabel, serviceDetailPageIds } from '@/features/cms/servicePages';
-import type { ProposalLocale, ProposalRules, ProposalSettings, ProposalText } from '@/features/proposals/types';
+import type { ProposalLocale, ProposalRules, ProposalSettings, ProposalText, Tax } from '@/features/proposals/types';
+import { longAgreement } from '@/features/proposals/validators';
 
 import { callAdmin } from './api';
 import { SplitField } from './SplitField';
+import { TaxOptions } from './TaxOptions';
 
 const fields: Array<[keyof ProposalText, string, number]> = [
   ['title', 'Title', 1],
@@ -33,7 +35,7 @@ export function ProposalTemplates({ user }: { user: AdminSessionUser }) {
   if (!settings) return error ? <p className="error" role="alert">{error}</p> : <AdminLoading label="Loading templates..." />;
 
   const locked = !user.permissions.includes('settings:edit');
-  const { rules, about, templates } = settings;
+  const { rules, about, agreement, templates } = settings;
   const change = (next: Partial<ProposalSettings>) => {
     setNotice('');
     setSettings({ ...settings, ...next });
@@ -52,7 +54,7 @@ export function ProposalTemplates({ user }: { user: AdminSessionUser }) {
     setNotice('Saved. New proposals use this; the ones you already made stay as they are.');
   };
 
-  const number = (key: Exclude<keyof ProposalRules, 'split' | 'largeSplit'>, label: string, min = 0) => (
+  const number = (key: Exclude<keyof ProposalRules, 'split' | 'largeSplit' | 'tax'>, label: string, min = 0) => (
     <label>{label}<input type="number" min={min} step={1} value={rules[key]} disabled={locked} onChange={(event) => setRule({ [key]: Number(event.target.value) })} /></label>
   );
 
@@ -68,6 +70,10 @@ export function ProposalTemplates({ user }: { user: AdminSessionUser }) {
           {number('revisions', 'Rounds of revisions')}
           {number('fixDays', 'Free fixes, in days')}
           {number('validDays', 'Valid for, in days', 1)}
+          <label>
+            Tax
+            <select value={rules.tax} disabled={locked} onChange={(event) => setRule({ tax: Number(event.target.value) as Tax })}><TaxOptions /></select>
+          </label>
         </div>
         <p className="admin-subtle text-xs m-0">Marketing videos never get more than 1 round, because the service page says so. A monthly plan is paid before each month starts.</p>
       </section>
@@ -96,6 +102,15 @@ export function ProposalTemplates({ user }: { user: AdminSessionUser }) {
         <p className="admin-subtle text-xs m-0">
           {'{client}'} and {'{plan}'} are filled in for you. Words in [square brackets] have to be replaced before a proposal can be sent. Empty a field and save to get our first text back.
           The steps, the plans and their prices come from the service pages.
+        </p>
+      </section>
+
+      <section className="admin-card admin-form-wrap">
+        <h2 className="m-0">Agreement, {locale === 'id' ? 'Indonesian' : 'English'}</h2>
+        <label>Text of the agreement<textarea rows={24} value={agreement[locale]} maxLength={longAgreement} disabled={locked} onChange={(event) => change({ agreement: { ...agreement, [locale]: event.target.value } })} /></label>
+        <p className="admin-subtle text-xs m-0">
+          Choose the language above. Every client gets the Indonesian text, because the law requires it; an English proposal adds the English text. Change both together.
+          Words in {'{curly brackets}'} are filled in from the proposal. Let a lawyer read it once, and again after you change a rule.
         </p>
       </section>
 

@@ -37,6 +37,9 @@ export function validUntil({ date, validDays }: Pick<ProposalData, 'date' | 'val
   return day.toISOString().slice(0, 10);
 }
 
+/** YYYY-MM-DD, by the clock of our office. */
+export const todayInJakarta = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+
 export const showDate = (date: string, locale: ProposalLocale) =>
   new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(`${date}T00:00:00Z`)
@@ -46,6 +49,8 @@ const words = {
   id: {
     headings: { summary: 'Ringkasan', understanding: 'Kebutuhan Anda', approach: 'Cara kami bekerja', deliverables: 'Yang Anda terima', timeline: 'Waktu pengerjaan', investment: 'Biaya', about: 'Tentang kami' },
     noPrice: '[harga]',
+    noTax: 'Tidak ada PPN di atas harga ini.',
+    tax: (price: string, percent: number, amount: string) => `Sudah termasuk PPN ${percent}%: ${price} + ${amount}.`,
     total: (price: string) => `**Total: ${price}**`,
     perMonth: (price: string) => `**${price} per bulan**, dibayar sebelum setiap bulan dimulai.`,
     full: 'dibayar sebelum pekerjaan dimulai',
@@ -60,6 +65,8 @@ const words = {
   en: {
     headings: { summary: 'Summary', understanding: 'What you need', approach: 'How we work', deliverables: 'What you get', timeline: 'Timeline', investment: 'Price', about: 'About us' },
     noPrice: '[price]',
+    noTax: 'No VAT (PPN) is added to this price.',
+    tax: (price: string, percent: number, amount: string) => `This includes ${percent}% VAT (PPN): ${price} + ${amount}.`,
     total: (price: string) => `**Total: ${price}**`,
     perMonth: (price: string) => `**${price} a month**, paid before each month starts.`,
     full: 'paid before we start',
@@ -74,10 +81,12 @@ const words = {
 } satisfies Record<ProposalLocale, unknown>;
 
 /** Always written from the numbers, so the text cannot say something else than the price. */
-export function priceSection(data: ProposalData, locale: ProposalLocale) {
+export function paymentTerms(data: ProposalData, locale: ProposalLocale) {
   const t = words[locale];
-  const price = data.price ? money(data.price, data.currency) : t.noPrice;
-  const amounts = payments(data.price, data.split);
+  const tax = Math.round((data.price * (data.tax ?? 0)) / 100);
+  const total = data.price + tax;
+  const price = data.price ? money(total, data.currency) : t.noPrice;
+  const amounts = payments(total, data.split);
   const when = (index: number) => (index === 0 ? t.first : index === amounts.length - 1 ? t.last : t.middle);
   const terms = data.monthly
     ? [t.perMonth(price)]
@@ -86,12 +95,15 @@ export function priceSection(data: ProposalData, locale: ProposalLocale) {
       : [t.total(price), amounts.map((amount, index) => `- ${data.split[index]}% (${money(amount, data.currency)}) ${when(index)}`).join('\n')];
   return [
     ...terms,
+    tax ? t.tax(money(data.price, data.currency), data.tax ?? 0, money(tax, data.currency)) : t.noTax,
     `${t.revisions(data.revisions)} ${t.outside}`,
     data.fixDays ? t.fixes(data.fixDays) : '',
-    data.extra,
-    t.valid(showDate(validUntil(data), locale))
+    data.extra
   ].filter(Boolean).join('\n\n');
 }
+
+export const priceSection = (data: ProposalData, locale: ProposalLocale) =>
+  `${paymentTerms(data, locale)}\n\n${words[locale].valid(showDate(validUntil(data), locale))}`;
 
 export function sectionsOf(data: ProposalData, locale: ProposalLocale) {
   const texts = { ...data, investment: priceSection(data, locale) };

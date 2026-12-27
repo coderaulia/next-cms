@@ -1,3 +1,4 @@
+import { defaultAgreement } from '@/content/agreement';
 import type { ProposalSettings } from '@/features/proposals/types';
 
 // Our own words and terms for proposals, used until someone changes them in Admin → Documents → Templates and terms.
@@ -10,7 +11,8 @@ const weeks = {
 };
 
 export const defaultSettings: ProposalSettings = {
-  rules: { split: [50, 50], largeSplit: [40, 30, 30], largeIdr: 15_000_000, largeUsd: 3500, revisions: 2, fixDays: 30, validDays: 14 },
+  rules: { split: [50, 50], largeSplit: [40, 30, 30], largeIdr: 15_000_000, largeUsd: 3500, revisions: 2, fixDays: 30, validDays: 14, tax: 0 },
+  agreement: defaultAgreement,
   about: {
     id: 'Vanaila adalah perusahaan software di Bogor, dijalankan oleh PT Vanaila Digital Vision. Kami membuat produk sendiri untuk rekrutmen, HR, dan pelatihan, dan membangun website serta software khusus untuk bisnis.\n\nAnda bicara langsung dengan pendiri kami, yang membalas dalam 24 jam kerja. Hasil pekerjaan yang kami buat khusus untuk Anda menjadi milik Anda.',
     en: 'Vanaila is a software company in Bogor, Indonesia, run by PT Vanaila Digital Vision. We make our own products for hiring, HR and training, and we build websites and custom software for businesses.\n\nYou talk directly to a founder, who replies within 24 business hours. What we build specially for you belongs to you.'

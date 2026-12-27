@@ -4,6 +4,7 @@ import { getContactSubmission } from '@/features/cms/contactSubmissionsStore';
 import { getPageById } from '@/features/cms/contentStore';
 import { logProposal, openProposals, readInput, refuse } from '@/features/proposals/access';
 import { buildProposal } from '@/features/proposals/build';
+import { todayInJakarta } from '@/features/proposals/proposal';
 import { createProposal, getProposalSettings, listProposals } from '@/features/proposals/store';
 import { validateNewProposal } from '@/features/proposals/validators';
 
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   const [page, lead, settings] = await Promise.all([getPageById(service), leadId ? getContactSubmission(leadId) : null, getProposalSettings()]);
   if (leadId && !lead) return refuse('This lead no longer exists.', 404);
   // The day in Bogor, whatever clock the server has.
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+  const today = todayInJakarta();
   const data = page && buildProposal({ page: { ...page, id: service }, plan, locale, lead, settings, today });
   if (!data) return refuse('This plan is no longer on the service page.', 409);
 

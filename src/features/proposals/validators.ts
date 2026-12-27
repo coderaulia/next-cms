@@ -3,13 +3,17 @@ import { isServiceDetailPageId, serviceDetailPageIds } from '@/features/cms/serv
 import { asString, isObject } from '@/lib/utils';
 
 import { isSplit, nextStatuses } from './proposal';
-import type { ProposalData, ProposalLocale, ProposalRules, ProposalSettings, ProposalStatus, ProposalText } from './types';
+import type { ProposalData, ProposalLocale, ProposalRules, ProposalSettings, ProposalStatus, ProposalText, Tax } from './types';
 
 const isLocale = (value: unknown): value is ProposalLocale => value === 'id' || value === 'en';
 
 const whole = (value: unknown, max: number, min = 0) => (Number.isInteger(value) && (value as number) >= min && (value as number) <= max ? (value as number) : null);
 const isDate = (value: string) => /^20\d\d-\d\d-\d\d$/.test(value) && new Date(`${value}T00:00:00Z`).toJSON()?.slice(0, 10) === value;
 const longText = 8000;
+/** An agreement is longer than any other text. */
+export const longAgreement = 20_000;
+
+const taxOf = (value: unknown): Tax | null => (value === 0 || value === 11 ? value : null);
 
 export function validateProposalData(input: unknown): ProposalData | null {
   if (!isObject(input)) return null;
@@ -29,6 +33,7 @@ export function validateProposalData(input: unknown): ProposalData | null {
     about: text('about'),
     price: whole(input.price, 100_000_000_000),
     currency: input.currency === 'IDR' || input.currency === 'USD' ? input.currency : null,
+    tax: input.tax === undefined ? 0 : taxOf(input.tax),
     monthly: input.monthly === true,
     split: isSplit(input.split) ? input.split : null,
     revisions: whole(input.revisions, 20),
@@ -67,22 +72,25 @@ export function validateProposalSettings(input: unknown): ProposalSettings | nul
     largeUsd: whole(rules.largeUsd, 100_000_000, 1),
     revisions: whole(rules.revisions, 20),
     fixDays: whole(rules.fixDays, 730),
-    validDays: whole(rules.validDays, 365, 1)
+    validDays: whole(rules.validDays, 365, 1),
+    tax: taxOf(rules.tax)
   };
   if (!isSplit(rules.split) || !isSplit(rules.largeSplit) || Object.values(numbers).includes(null)) return null;
 
   let tooLong = false;
-  const textOr = (value: unknown, fallback: string) => {
+  const textOr = (value: unknown, fallback: string, max = longText) => {
     const text = asString(value).trim();
-    if (text.length > longText) tooLong = true;
+    if (text.length > max) tooLong = true;
     return text || fallback;
   };
   const about = isObject(source.about) ? source.about : {};
+  const agreement = isObject(source.agreement) ? source.agreement : {};
   const templates = isObject(source.templates) ? source.templates : {};
   const perLocale = <T,>(make: (locale: ProposalLocale) => T) => ({ id: make('id'), en: make('en') });
   const settings: ProposalSettings = {
     rules: { ...(numbers as Omit<ProposalRules, 'split' | 'largeSplit'>), split: rules.split, largeSplit: rules.largeSplit },
     about: perLocale((locale) => textOr(about[locale], defaultSettings.about[locale])),
+    agreement: perLocale((locale) => textOr(agreement[locale], defaultSettings.agreement[locale], longAgreement)),
     templates: Object.fromEntries(
       serviceDetailPageIds.map((service) => {
         const saved = isObject(templates[service]) ? templates[service] : {};
