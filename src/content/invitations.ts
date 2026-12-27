@@ -32,7 +32,7 @@ export const invitationsCopy = defineCopy({
     steps: [
       ['Fill it in', 'Create an account, then add names, date and photos. You see the result on a phone while you type.'],
       ['Choose a package', 'Order when you are happy with it.'],
-      ['Pay', 'We send the payment details on WhatsApp and publish your invitation after payment.'],
+      ['Pay', 'You see how to pay after ordering. We publish your invitation after payment.'],
       ['Send it', 'One tap opens WhatsApp with the guest’s name and link already written.']
     ],
     plansHeading: 'One payment. No subscription.', plansCta: 'Start for free',
@@ -48,7 +48,7 @@ export const invitationsCopy = defineCopy({
     closing: 'Your guests are waiting for the date.', ask: 'Ask us on WhatsApp', askMessage: 'Hello Vanaila, I have a question about the wedding invitations.',
     account: {
       heading: 'My invitations', register: 'Create your account', registerText: 'So your invitation is saved and only you can change it.', login: 'Log in',
-      name: 'Your name', email: 'Email', phone: 'WhatsApp number', phoneHint: 'We send the payment details here', password: 'Password', passwordHint: 'At least 8 characters',
+      name: 'Your name', email: 'Email', phone: 'WhatsApp number', phoneHint: 'We reach you here about your order', password: 'Password', passwordHint: 'At least 8 characters',
       create: 'Create account', busy: 'One moment…', toLogin: 'I already have an account', toRegister: 'I am new here', forgot: 'Forgot your password?',
       forgotMessage: 'Hello Vanaila, I forgot the password of my invitation account. My email: ',
       deleteAccount: 'Delete my account', deleteText: 'This deletes your account, invitations, guest lists and photos for good. Links you sent to guests stop working, also those of a paid invitation.', deleteGo: 'Delete everything', deleteKeep: 'Keep my account', deleteWrong: 'The password is not right.',
@@ -87,7 +87,7 @@ export const invitationsCopy = defineCopy({
     steps: [
       ['Isi undangan', 'Buat akun, lalu masukkan nama, tanggal, dan foto. Hasilnya langsung terlihat di layar ponsel.'],
       ['Pilih paket', 'Pesan setelah Anda cocok dengan hasilnya.'],
-      ['Bayar', 'Kami kirim cara pembayaran lewat WhatsApp, lalu menerbitkan undangan setelah dibayar.'],
+      ['Bayar', 'Cara pembayaran tampil setelah Anda memesan. Undangan kami terbitkan setelah dibayar.'],
       ['Kirim', 'Sekali ketuk, WhatsApp terbuka dengan nama dan tautan tamu yang sudah tertulis.']
     ],
     plansHeading: 'Sekali bayar. Tanpa langganan.', plansCta: 'Mulai gratis',
@@ -103,7 +103,7 @@ export const invitationsCopy = defineCopy({
     closing: 'Tamu Anda menunggu tanggalnya.', ask: 'Tanya lewat WhatsApp', askMessage: 'Halo Vanaila, saya ingin bertanya tentang undangan pernikahan.',
     account: {
       heading: 'Undangan saya', register: 'Buat akun Anda', registerText: 'Supaya undangan Anda tersimpan dan hanya Anda yang bisa mengubahnya.', login: 'Masuk',
-      name: 'Nama Anda', email: 'Email', phone: 'Nomor WhatsApp', phoneHint: 'Cara pembayaran kami kirim ke sini', password: 'Kata sandi', passwordHint: 'Minimal 8 karakter',
+      name: 'Nama Anda', email: 'Email', phone: 'Nomor WhatsApp', phoneHint: 'Kami menghubungi Anda di sini tentang pesanan', password: 'Kata sandi', passwordHint: 'Minimal 8 karakter',
       create: 'Buat akun', busy: 'Sebentar…', toLogin: 'Saya sudah punya akun', toRegister: 'Saya baru di sini', forgot: 'Lupa kata sandi?',
       forgotMessage: 'Halo Vanaila, saya lupa kata sandi akun undangan saya. Email saya: ',
       deleteAccount: 'Hapus akun saya', deleteText: 'Akun, undangan, daftar tamu, dan foto Anda dihapus selamanya. Tautan yang sudah dikirim ke tamu tidak berlaku lagi, termasuk untuk undangan yang sudah dibayar.', deleteGo: 'Hapus semuanya', deleteKeep: 'Batal', deleteWrong: 'Kata sandinya salah.',

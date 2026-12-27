@@ -2,6 +2,7 @@ import { revalidatePath, revalidateTag, unstable_cache } from 'next/cache';
 
 import type { LandingPage, PageId } from './types';
 import * as contentStore from './contentStore';
+import { withoutPayment } from './payment';
 import { isPageLive } from './publicationState';
 
 export const cmsPublicCacheTags = {
@@ -139,7 +140,7 @@ const getCachedPublishedPortfolioProjectBySlug = unstable_cache(
 );
 
 export function getCachedPublicSiteSettings() {
-  return withCacheFallback(getCachedSiteSettings, () => contentStore.getSettings());
+  return withCacheFallback(getCachedSiteSettings, () => contentStore.getSettings()).then(withoutPayment);
 }
 
 export function getCachedPublicPages() {

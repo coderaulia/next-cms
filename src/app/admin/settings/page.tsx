@@ -10,6 +10,7 @@ import { ContentRevisionPanel } from '@/components/admin/ContentRevisionPanel';
 import { GeneralLocaleFields } from '@/components/admin/GeneralLocaleFields';
 import { MediaPickerField } from '@/components/admin/MediaPickerField';
 import { NavigationLinksEditor } from '@/components/admin/NavigationLinksEditor';
+import { PaymentAccountsEditor } from '@/components/admin/PaymentAccountsEditor';
 import { cleanTrackingValue } from '@/features/cms/tracking';
 import type { Category, LandingPage, SiteSettings, TrackingSettings } from '@/features/cms/types';
 import { AdminLoading } from '@/components/admin/AdminLoading';
@@ -32,6 +33,7 @@ import {
   BookOpen as ReadingIcon,
   MessageSquare as DiscussionIcon,
   Image as MediaIcon,
+  Landmark as PaymentIcon,
   Link2 as PermalinksIcon,
   Search as SeoIcon,
   Network as SitemapIcon
@@ -46,6 +48,7 @@ type SettingsTab =
   | 'permalinks'
   | 'seo'
   | 'tracking'
+  | 'payment'
   | 'sitemap';
 
 type TabConfig = {
@@ -57,6 +60,7 @@ type TabConfig = {
 
 const tabs: TabConfig[] = [
   { id: 'general', label: 'General', icon: GeneralIcon, description: 'Brand identity, localization, navigation, and contact info' },
+  { id: 'payment', label: 'Payment', icon: PaymentIcon, description: 'Bank accounts and e-wallets customers pay to' },
   { id: 'writing', label: 'Writing', icon: WritingIcon, description: 'Default category, formatting, and content defaults' },
   { id: 'reading', label: 'Reading', icon: ReadingIcon, description: 'Homepage display, posts page, and feed rules' },
   { id: 'discussion', label: 'Discussion', icon: DiscussionIcon, description: 'Comments, moderation, and notifications' },
@@ -1420,6 +1424,10 @@ function SettingsEditor() {
               />
             </label>
           </div>
+        ) : null}
+
+        {activeTab === 'payment' ? (
+          <PaymentAccountsEditor payment={settings.payment} onChange={(payment) => setSettings({ ...settings, payment })} />
         ) : null}
 
         {activeTab === 'tracking' ? (

@@ -10,6 +10,7 @@ import { orderCode, type Invitation, type InvitationData } from '@/features/invi
 import { invitationProblems } from '@/features/invitations/validators';
 
 import { call } from './api';
+import { PaymentDetails } from './PaymentDetails';
 
 export function planPoints(plan: InvitationPlan, t: EditorCopy['order']) {
   return [t.guests(plan.guests), t.photos(plan.photos, plan.photoMb), t.months(plan.months), t.album(plan.album), t.links, t.wishes, ...(plan.door ? [t.door] : [])];
@@ -58,14 +59,7 @@ export function OrderPanel({ invitation, data, lastDay, admin, t, choose, save, 
 
   return (
     <div className="iw-form">
-      {invitation.status === 'waiting' && !admin ? (
-        <section className="iw-card iw-pad iw-big">
-          <h3>{words.waiting}</h3>
-          <p>{words.waitingText}</p>
-          <p><strong>{plan.name}, {rupiah(plan.price)}</strong><br />{words.code}: <strong>{code}</strong></p>
-          <a className="iw-btn" href={whatsApp(words.message(invitation.title, code, plan.name, rupiah(plan.price)))} target="_blank" rel="noopener noreferrer">{words.send}</a>
-        </section>
-      ) : null}
+      {invitation.status === 'waiting' && !admin ? <PaymentDetails invitation={invitation} plan={plan} t={t} locale={locale} /> : null}
       {invitation.status === 'live' && !admin ? (
         <section className="iw-card iw-pad iw-big">
           <h3>{words.live}</h3>

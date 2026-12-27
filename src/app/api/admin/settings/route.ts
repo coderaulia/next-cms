@@ -29,7 +29,20 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: 'Invalid settings payload' }, { status: 400 });
   }
 
+  const before = (await getSettings()).payment;
+  // A settings page that was open before accounts existed does not send them; that must not delete them.
+  if (!body.payment) payload.payment = before;
   const settings = await updateSettings(payload);
+  if (JSON.stringify(before) !== JSON.stringify(settings.payment)) {
+    // Customers send money to these numbers, so who changed them can always be found.
+    await logAdminAuditEvent(request, {
+      action: 'settings.payment',
+      entityType: 'site_settings',
+      entityId: 'payment',
+      userId: session.user.id,
+      metadata: { before: before.accounts, after: settings.payment.accounts }
+    });
+  }
 
   try {
     await captureContentRevision({

@@ -15,6 +15,7 @@ import type {
   SiteSettings
 } from './types';
 import { isServiceDetailPageId } from './servicePages';
+import { asPaymentSettings } from './payment';
 import { asTrackingSettings } from './tracking';
 import { asBoolean, asString, isObject } from '@/lib/utils';
 
@@ -762,6 +763,7 @@ export function validateSiteSettings(payload: unknown): SiteSettings | null {
       defaultNoIndex: asBoolean(seo.defaultNoIndex)
     },
     tracking: asTrackingSettings(tracking),
+    payment: asPaymentSettings(payload.payment),
     sitemap: {
       enabled: asBoolean(sitemap.enabled),
       includePages: asBoolean(sitemap.includePages),

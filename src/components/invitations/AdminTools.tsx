@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { planOf, rupiah } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
 import { LeadNotes } from '@/components/admin/LeadNotes';
 import { orderCode } from '@/features/invitations/types';
 import { invitationProblems } from '@/features/invitations/validators';
+
+import type { PaymentAccount } from '@/features/cms/types';
 
 import { call } from './api';
 import type { AdminTools as Tools } from './Workspace';
@@ -19,6 +21,10 @@ export function AdminTools({ invitation, data, customer, lead, lastDay, update }
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState(customer?.blocked ?? false);
   const [resetLink, setResetLink] = useState('');
+  const [accounts, setAccounts] = useState<PaymentAccount[]>([]);
+  useEffect(() => {
+    void call<{ payment: { accounts: PaymentAccount[] } }>(`/${invitation.id}/payment`, true).then((answer) => { if (answer.ok) setAccounts(answer.payment.accounts); });
+  }, [invitation.id]);
   const plan = planOf(invitation.plan);
   const live = invitation.status === 'live';
   const problems = invitationProblems(data).map((problem) => t.order.problems[problem]);
@@ -74,7 +80,7 @@ export function AdminTools({ invitation, data, customer, lead, lastDay, update }
           <p><strong>{customer.name}</strong>, {customer.email}, +{customer.phone}{blocked ? ' (account blocked)' : ''}</p>
           <LeadNotes lead={lead} />
           <div className="iw-btns">
-            <a className="iw-btn iw-btn--soft" target="_blank" rel="noopener noreferrer" href={chat(live ? `Halo ${customer.name}, undangan ${invitation.title} sudah online. Silakan kirim tautan tamu dari akun Anda.` : `Halo ${customer.name}, terima kasih sudah memesan undangan ${invitation.title} (${plan.name}, ${rupiah(plan.price)}).`)}>WhatsApp customer</a>
+            <a className="iw-btn iw-btn--soft" target="_blank" rel="noopener noreferrer" href={chat(live ? `Halo ${customer.name}, undangan ${invitation.title} sudah online. Silakan kirim tautan tamu dari akun Anda.` : `Halo ${customer.name}, terima kasih sudah memesan undangan ${invitation.title} (${plan.name}, ${rupiah(plan.price)}).${accounts.length ? `\n\nPembayaran bisa ditransfer ke:\n${accounts.map((account) => `${account.bank} ${account.number} a.n. ${account.name}`).join('\n')}\n\nKode pesanan: ${orderCode(invitation.id)}\nSetelah transfer, mohon kirim buktinya di sini.` : ''}`)}>WhatsApp customer</a>
             <button type="button" className="iw-btn iw-btn--text" onClick={() => account({ reset: true })}>New password link</button>
             <button type="button" className="iw-btn iw-btn--text" onClick={() => { if (blocked || window.confirm('Block this account? The customer is logged out and cannot log in. Published invitations stay online.')) void account({ blocked: !blocked }); }}>{blocked ? 'Unblock account' : 'Block account'}</button>
             <button type="button" className="iw-btn iw-btn--text iw-error" onClick={remove}>Delete account</button>

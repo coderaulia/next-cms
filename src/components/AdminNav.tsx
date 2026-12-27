@@ -20,6 +20,7 @@ import {
   Inbox,
   KeyRound,
   LayoutDashboard,
+  Landmark,
   Link2,
   LogOut,
   Map,
@@ -67,6 +68,7 @@ const siteManagementLinks: NavItem[] = [
 ];
 
 const seoLinks: NavItem[] = [
+  { href: '/admin/settings?tab=payment', label: 'Payment', icon: Landmark, permission: 'settings:edit' },
   { href: '/admin/settings?tab=permalinks', label: 'Permalinks', icon: Link2, permission: 'settings:edit' },
   { href: '/admin/settings?tab=seo', label: 'Meta Tags', icon: Code2, permission: 'settings:edit' },
   { href: '/admin/settings?tab=sitemap', label: 'Sitemaps', icon: Map, permission: 'settings:edit' },

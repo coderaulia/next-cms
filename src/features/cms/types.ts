@@ -397,6 +397,10 @@ export type SitemapSettings = {
   includeLastModified: boolean;
 };
 
+export type PaymentAccount = { bank: string; number: string; name: string; enabled: boolean };
+/** Where customers pay for a wedding invitation. */
+export type PaymentSettings = { accounts: PaymentAccount[]; noteId: string; noteEn: string };
+
 export type SiteSettings = {
   general: GeneralSettings;
   navigation: NavigationSettings;
@@ -409,6 +413,7 @@ export type SiteSettings = {
   media: MediaSettings;
   permalinks: PermalinkSettings;
   tracking: TrackingSettings;
+  payment: PaymentSettings;
   seo: SeoGlobalSettings;
   sitemap: SitemapSettings;
 

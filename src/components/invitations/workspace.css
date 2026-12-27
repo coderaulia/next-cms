@@ -234,3 +234,7 @@ html:has(.iw), html:has(.iw) body { overflow-x: clip; overflow-y: visible; }
 
 @media (max-width: 460px) { .iw .iw-tabs button { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .iw .iw-switch input, .iw .iw-switch input::after { transition: none; } }
+.iw-pay{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
+.iw-pay li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:14px;padding:12px 14px}
+.iw-pay span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.iw-pay strong{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.iw-lines{white-space:pre-line}

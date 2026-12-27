@@ -82,7 +82,7 @@ export const termsCopy = defineCopy<LegalCopy>({
           <>
             <ul>
               <li>Filling in and previewing an invitation is free. The price of each package is shown before you order</li>
-              <li>We publish the invitation after we have received your payment. Payment is arranged on WhatsApp</li>
+              <li>We publish the invitation after we have received your payment. You see how to pay after ordering, or we arrange it on WhatsApp</li>
               <li>Once published, names and dates are fixed. Contact us if one of them is wrong. You can still change the rest</li>
               <li>The invitation stays online for the period of your package</li>
               <li>Each guest link carries a fixed name and number of seats. Someone who receives a forwarded link can open it, so ask guests to keep theirs to themselves</li>
@@ -300,7 +300,7 @@ export const termsCopy = defineCopy<LegalCopy>({
           <>
             <ul>
               <li>Mengisi dan melihat pratinjau undangan gratis. Harga setiap paket tampil sebelum Anda memesan</li>
-              <li>Kami menerbitkan undangan setelah pembayaran Anda kami terima. Pembayaran diatur lewat WhatsApp</li>
+              <li>Kami menerbitkan undangan setelah pembayaran Anda kami terima. Cara pembayaran tampil setelah Anda memesan, atau diatur lewat WhatsApp</li>
               <li>Setelah terbit, nama dan tanggal tidak bisa diubah. Hubungi kami jika ada yang salah. Bagian lain tetap bisa Anda ubah</li>
               <li>Undangan online selama masa paket Anda</li>
               <li>Setiap tautan tamu memuat nama dan jumlah kursi yang tetap. Orang yang menerima terusan tautan bisa membukanya, jadi mintalah tamu tidak membagikannya</li>

@@ -265,6 +265,11 @@
       "googleSiteVerification": "",
       "bingSiteVerification": ""
     },
+    "payment": {
+      "accounts": [],
+      "noteId": "",
+      "noteEn": ""
+    },
     "sitemap": {
       "enabled": true,
       "includePages": true,

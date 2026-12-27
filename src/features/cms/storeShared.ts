@@ -1,4 +1,5 @@
 import { getDefaultContent } from './defaultContent';
+import { asPaymentSettings } from './payment';
 import type {
   BlogPost,
   CmsContent,
@@ -116,6 +117,7 @@ export function normalizeSettings(input: unknown): SiteSettings {
     permalinks: { ...defaults.permalinks, ...permalinks },
     seo: { ...defaults.seo, ...seo },
     tracking: { ...defaults.tracking, ...tracking },
+    payment: asPaymentSettings(source.payment),
     sitemap: { ...defaults.sitemap, ...sitemap }
   } as SiteSettings;
 
