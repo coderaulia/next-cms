@@ -12,6 +12,17 @@ export const invitationsCopy = defineCopy({
     designs: {
       melati: 'Strings of jasmine that your guest sweeps aside.', truntum: 'Indigo batik with the star that parents wear on the day.', temu: 'Two circles with your names. Your guest brings them together.', renda: 'Burgundy velvet, lace and a wax seal.', mawar: 'A dusty rose curtain, a moss green envelope and a cream seal.'
     },
+    tour: {
+      heading: 'Go through it as your guest.', text: 'From the message on WhatsApp to the code at the door. Tap a step, or do it yourself in the phone.',
+      steps: [
+        ['The message', 'Your guest gets their name, the date, the place and their own link.'],
+        ['The cover', 'The link opens a cover with their name on it. They open it, and the music starts.'],
+        ['The invitation', 'It scrolls by itself, with every animation. Touch it to scroll on your own, from the date and map to the gifts.'],
+        ['The answer', 'They say how many are coming, up to the seats you gave them, and leave a wish.'],
+        ['The code for the door', 'After a yes, they get their own QR code. With Celebration and Signature, it is scanned at the entrance.']
+      ],
+      open: 'Open the invitation', design: 'Design', frame: 'Example of an invitation', full: 'Open it full screen', note: 'The couples are made up. Your answer here is not kept.'
+    },
     lockHeading: 'The guest list stays yours.', lockText: 'Most online invitations put the guest’s name in the address, so anyone can type another one. Ours holds a random code. The name and number of seats stay with us.',
     lockPoints: ['A changed address opens nothing', 'One answer per guest, never for more people than you invited', 'A link sent to the wrong person can be replaced', 'With Celebration and Signature, each code opens the door once'],
     lockNote: 'A guest can still forward their own link. It then keeps showing their name, and the seats do not grow.',
@@ -66,6 +77,17 @@ export const invitationsCopy = defineCopy({
     designsHeading: 'Lima desain. Coba buka satu per satu.', designsText: 'Desain bisa diganti kapan saja. Teks, foto, dan daftar tamu Anda tetap tersimpan.', designTry: 'Buka', designPick: 'Pakai desain ini', designChosen: 'Dipilih', designAlt: (name: string) => `Sampul desain ${name}`,
     designs: {
       melati: 'Untaian melati yang disibak tamu Anda.', truntum: 'Batik nila dengan motif yang dikenakan orang tua di hari pernikahan.', temu: 'Dua lingkaran berisi nama Anda berdua. Tamu yang mempertemukannya.', renda: 'Beludru merah anggur, renda, dan segel lilin.', mawar: 'Tirai merah muda lembut, amplop hijau lumut, dan segel krem.'
+    },
+    tour: {
+      heading: 'Coba sebagai tamu Anda.', text: 'Dari pesan WhatsApp sampai kode di pintu masuk. Ketuk satu langkah, atau jalani sendiri di layar ponsel.',
+      steps: [
+        ['Pesan undangan', 'Tamu menerima namanya, tanggal, tempat, dan tautannya sendiri.'],
+        ['Sampul', 'Tautan membuka sampul bertuliskan nama tamu. Setelah dibuka, musik mulai terdengar.'],
+        ['Isi undangan', 'Bergulir sendiri lengkap dengan animasinya. Sentuh untuk menggulir sendiri, dari tanggal dan peta sampai tanda kasih.'],
+        ['Konfirmasi', 'Tamu mengisi jumlah yang hadir, paling banyak sesuai kursinya, dan menulis ucapan.'],
+        ['Kode di pintu masuk', 'Setelah menjawab hadir, tamu mendapat kode QR sendiri. Di paket Celebration dan Signature, kode ini dipindai di pintu masuk.']
+      ],
+      open: 'Buka undangan', design: 'Desain', frame: 'Contoh undangan', full: 'Buka satu layar penuh', note: 'Semua pasangan ini rekaan. Jawaban Anda di sini tidak disimpan.'
     },
     lockHeading: 'Daftar tamu tetap di tangan Anda.', lockText: 'Banyak undangan online menaruh nama tamu di alamat tautannya, jadi siapa pun bisa mengetik nama lain. Tautan kami hanya berisi kode acak. Nama dan jumlah kursi tersimpan di sistem kami.',
     lockPoints: ['Alamat yang diubah tidak membuka apa pun', 'Satu jawaban per tamu, tidak bisa melebihi jumlah yang Anda undang', 'Tautan yang salah kirim bisa diganti', 'Di paket Celebration dan Signature, setiap kode hanya bisa masuk sekali'],

@@ -1,8 +1,11 @@
-import type { InvitationDesign } from '@/config/invitation-designs';
+import type { ExampleMessages } from '@/components/pages/GuestTour';
+import { designExample, invitationDesigns, type InvitationDesign } from '@/config/invitation-designs';
 import { fontSetIds, type FontSetId } from '@/config/invitation-options';
-import { greetings, readyTexts } from '@/content/invitationEditor';
+import { fillMessage, greetings, messageFor, readyTexts } from '@/content/invitationEditor';
+import { wordsFor } from '@/content/invitationPage';
+import { env } from '@/services/env';
 
-import type { Guest } from './page';
+import { longDate, type Guest } from './page';
 import { renderInvitation } from './render';
 import { html } from './respond';
 import type { Wish } from './store';
@@ -132,12 +135,29 @@ const english: Record<string, string> = {
 const translate = <T>(value: T): T =>
   JSON.parse(JSON.stringify(value), (_key, item) => (typeof item === 'string' && Object.hasOwn(english, item) ? english[item] : item)) as T;
 
+const exampleIn = (design: InvitationDesign, language: 'en' | 'id') => (language === 'en' ? translate(example(design)) : example(design));
+
+/** What the guest of each example gets on WhatsApp, for the page that sells the invitations. */
+export function exampleMessages(locale: string) {
+  const language = locale === 'en' ? 'en' : 'id';
+  const w = wordsFor(language);
+  return Object.fromEntries(invitationDesigns.map(({ id }) => {
+    const made = exampleIn(id, language);
+    const data = { ...withNewChoices(made.data), language } as const;
+    return [id, {
+      text: fillMessage(messageFor(data), data, made.guest, new URL(designExample(id), env.siteUrl).href),
+      title: `${w.wedding} ${data.bride.short} & ${data.groom.short}`,
+      about: `${w.forGuest} ${made.guest}. ${longDate(data.events[0].date, language)}, ${data.city}.`,
+      picture: `/invitations/${id}/share.jpg`
+    }];
+  })) as ExampleMessages;
+}
+
 /** `?lang=en` shows the example in English and `?font=romantis` in another font set. */
 export function exampleResponse(design: InvitationDesign, request: Request) {
   const query = new URL(request.url).searchParams;
-  const made = example(design);
   const language = query.get('lang') === 'en' ? 'en' : 'id';
-  const { data, guest, wish } = language === 'en' ? translate(made) : made;
+  const { data, guest, wish } = exampleIn(design, language);
   const fonts = fontSetIds.find((id) => id === query.get('font')) ?? ('own' satisfies FontSetId);
-  return html(renderInvitation({ data: { ...withNewChoices(data), language, fonts }, plan: 'signature' }, guestOf(guest), [wish], 'closed'));
+  return html(renderInvitation({ data: { ...withNewChoices(data), language, fonts }, plan: 'signature' }, language === 'en' ? translate(guestOf(guest)) : guestOf(guest), [wish], 'closed'));
 }

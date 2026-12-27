@@ -97,8 +97,11 @@ html:has(.iw), html:has(.iw) body { overflow-x: clip; overflow-y: visible; }
 .iw-phone iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; }
 .iw-phone iframe.is-shown { opacity: 1; pointer-events: auto; }
 .iw-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.is-open .iw-phone { width: 100%; height: 100dvh; }
-.is-open .iw-preview > :not(.iw-phone) { display: none; }
+.is-open .iw-phone { width: 100%; height: calc(100dvh - 78px); }
+.is-open .iw-preview > small { display: none; }
+.iw .is-open .iw-btn--soft { position: fixed; z-index: 210; bottom: 16px; left: calc(50% + 4px); box-shadow: 0 12px 28px -8px rgba(29, 19, 51, .6); }
+.iw .is-open + .iw-look { left: auto; right: calc(50% + 4px); transform: none; }
+.iw .is-open .iw-btn--soft, .iw .is-open + .iw-look { padding-inline: 14px; font-size: 14px; white-space: nowrap; }
 
 .iw-totals { display: flex; flex-wrap: wrap; gap: 10px 34px; }
 .iw-totals dd { font-size: 30px; font-weight: 600; line-height: 1.1; }

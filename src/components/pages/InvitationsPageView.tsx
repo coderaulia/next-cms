@@ -12,9 +12,10 @@ import { invitationsCopy, startKey } from '@/content/invitations';
 import { useRouter } from '@/i18n/navigation';
 import { useCopy } from '@/i18n/pageCopy';
 
+import { GuestTour, type ExampleMessages } from './GuestTour';
 import './invitations.css';
 
-export function InvitationsPageView() {
+export function InvitationsPageView({ messages }: { messages: ExampleMessages }) {
   const t = useCopy(invitationsCopy);
   const words = useCopy(editorCopy).order;
   const whatsApp = useWhatsApp();
@@ -79,6 +80,10 @@ export function InvitationsPageView() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="b-sec" data-tone="plum" id="guest">
+        <GuestTour design={design} onDesign={setDesign} messages={messages} english={english} />
       </section>
 
       <section className="b-sec" data-tone="lilac">

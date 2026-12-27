@@ -82,11 +82,13 @@
     } else all.push(line('p', w.wishes));
     if (inv.canReply) {
       const again = line('button', w.change, 'again'); again.type = 'button';
-      again.onclick = () => { pass.hidden = true; form.hidden = false; form.scrollIntoView({ block: 'start' }); };
+      again.onclick = () => { pass.hidden = true; form.hidden = false; scrollToSee(form); };
       all.push(again);
     }
     pass.replaceChildren(...all); form.hidden = true; pass.hidden = false;
   }
+  // Not scrollIntoView: in a frame that also moves the page around it.
+  const scrollToSee = (e, middle) => { const r = e.getBoundingClientRect(); scrollTo({ top: r.top + scrollY - (middle ? Math.max(0, (innerHeight - r.height) / 2) : 0) }); };
   if (inv.reply) showPass(inv.reply === 'yes', inv.coming);
 
   let mine = null;
@@ -103,7 +105,7 @@
       mine ??= $$('li', list).find((li) => $('b', li).textContent === inv.name && $('p', li).textContent === inv.wish);
       mine?.remove(); mine = null;
       if (wish) { mine = document.createElement('li'); mine.append(line('b', inv.name), line('p', wish)); list.prepend(mine); }
-      showPass(yes, n); pass.scrollIntoView({ block: 'center' });
+      showPass(yes, n); scrollToSee(pass, true); document.dispatchEvent(new Event('inv:answered'));
     } catch (error) {
       oops.textContent = error.message && !/fetch|network|load/i.test(error.message) ? error.message : w.failed;
       oops.hidden = false;

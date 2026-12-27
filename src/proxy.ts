@@ -190,6 +190,16 @@ export function proxy(request: NextRequest) {
     response.headers.set('Cache-Control', 'private, no-store');
     response.headers.set('Referrer-Policy', 'same-origin');
     response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
+    // The examples hold nobody's data. The page about the invitations shows them in a phone.
+    if (/^\/inv\/contoh(\/|$)/.test(pathname)) {
+      response.headers.set('X-Frame-Options', 'SAMEORIGIN');
+      response.headers.set('Content-Security-Policy', csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'"));
+    }
+  }
+
+  // Both pages show an invitation in a frame, with its photobooth.
+  if (/^\/(id\/)?(wedding-invitations|my-invitations)(\/|$)/.test(pathname)) {
+    response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
   }
 
   // Photos of invitations are kept in shared caches, which must not hold someone's cookie.

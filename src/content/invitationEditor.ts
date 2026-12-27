@@ -42,7 +42,7 @@ export const editorCopy = defineCopy({
     preview: 'See invitation',
     closePreview: 'Back to the form',
     design: 'Design',
-    fromEnvelope: 'Play from the cover',
+    fromEnvelope: 'Play with animation',
     insideOnly: 'Show the inside',
     previewNote: (guest: string) => `Updates by itself. “${guest}” becomes the name of each guest.`,
     language: 'Language of the invitation',
@@ -211,7 +211,7 @@ export const editorCopy = defineCopy({
     preview: 'Lihat undangan',
     closePreview: 'Kembali mengisi',
     design: 'Desain',
-    fromEnvelope: 'Putar dari sampul',
+    fromEnvelope: 'Putar dengan animasi',
     insideOnly: 'Lihat isinya saja',
     previewNote: (guest: string) => `Berubah otomatis. “${guest}” akan menjadi nama setiap tamu.`,
     language: 'Bahasa undangan',
@@ -494,9 +494,12 @@ const messages = {
 export const greetingStyles = ['islamic', 'general', 'christian'] as const;
 export const readyMessage = (language: InvitationLanguage, style: GreetingStyle): string => messages[language][style];
 
-/** The couple's own message, or ours in the style of the greeting they chose. */
-export const messageFor = (data: InvitationData) =>
-  data.message.trim() ? data.message : readyMessage(data.language, greetingStyles.find((style) => data.welcome === greetings[data.language][style].welcome) ?? 'islamic');
+/** The style of the greeting they chose. A couple who wrote their own greeting may still have the verse of that style. */
+const styleOf = ({ language, welcome, verse }: InvitationData) =>
+  greetingStyles.find((style) => welcome === greetings[language][style].welcome) ?? greetingStyles.find((style) => verse === greetings[language][style].verse) ?? 'islamic';
+
+/** The couple's own message, or ours in the style of their greeting. */
+export const messageFor = (data: InvitationData) => (data.message.trim() ? data.message : readyMessage(data.language, styleOf(data)));
 
 /** The message for one guest, with the words between { } filled in from the invitation. */
 export function fillMessage(message: string, data: InvitationData, guest: string, link: string) {

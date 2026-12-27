@@ -74,6 +74,9 @@ describe('the album', () => {
   it('lets guest pages use the camera', () => {
     const header = (path: string) => proxy(new NextRequest(`https://example.com${path}`)).headers.get('Permissions-Policy');
     expect(header('/inv/abc')).toContain('camera=(self), microphone=()');
-    expect(header('/my-invitations')).toContain('camera=()');
+    // These two show an invitation, with its photobooth, in a frame.
+    expect(header('/my-invitations')).toContain('camera=(self)');
+    expect(header('/id/wedding-invitations')).toContain('camera=(self)');
+    expect(header('/id/contact')).toContain('camera=()');
   });
 });

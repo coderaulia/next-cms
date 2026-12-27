@@ -39,6 +39,14 @@ describe('guest links', () => {
     expect(response.headers.get('Referrer-Policy')).toBe('same-origin');
     expect(response.headers.get('Permissions-Policy')).toBe('camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
     expect(proxy(new NextRequest('https://example.com/id/about')).headers.get('Permissions-Policy')).toContain('camera=()');
+    // Only the examples may be shown in a frame, and only on our own pages.
+    expect(response.headers.get('X-Frame-Options')).toBe('DENY');
+    expect(response.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'");
+    for (const path of ['/inv/contoh', '/inv/contoh/melati']) {
+      const example = proxy(new NextRequest(`https://example.com${path}`)).headers;
+      expect(example.get('X-Frame-Options')).toBe('SAMEORIGIN');
+      expect(example.get('Content-Security-Policy')).toContain("frame-ancestors 'self'");
+    }
     expect(response.headers.get('location')).toBeNull();
     expect(proxy(new NextRequest(`https://example.com/inv/pintu/${guest.key}`)).headers.get('Permissions-Policy')).toContain('camera=(self)');
   });
@@ -225,6 +233,8 @@ describe('the WhatsApp message', () => {
   it('follows the greeting and the language, and keeps what the couple wrote', () => {
     const general = { ...wedding, welcome: greetings.id.general.welcome };
     expect(messageFor(general)).toBe(readyMessage('id', 'general'));
+    // Their own greeting with the Bible verse: the message must not become an Islamic one.
+    expect(messageFor({ ...wedding, ...greetings.id.christian, welcome: 'Halo {tamu}' })).toBe(readyMessage('id', 'christian'));
     expect(messageFor(inLanguage(general, 'en'))).toBe(readyMessage('en', 'general'));
     expect(inLanguage({ ...wedding, message: readyMessage('id', 'christian') }, 'en').message).toBe(readyMessage('en', 'christian'));
     expect(messageFor(inLanguage({ ...wedding, message: 'Halo {tamu} {link}' }, 'en'))).toBe('Halo {tamu} {link}');
