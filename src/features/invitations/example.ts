@@ -90,7 +90,9 @@ function example(design: InvitationDesign): { data: InvitationData; guest: strin
             ...laras,
             questions: [{ question: 'Siapa yang jatuh cinta duluan?', answer: 'Bima' }, { question: 'Siapa yang paling sering telat?', answer: 'Laras' }],
             dressText: 'Kami akan senang bila Anda mengenakan warna berikut.',
-            dressColors: [{ name: 'Burgundy', color: '#6b1626' }, { name: 'Gading', color: '#efe6d6' }, { name: 'Emas', color: '#b99354' }]
+            dressColors: design === 'mawar'
+              ? [{ name: 'Mawar', color: '#a57d80' }, { name: 'Zaitun', color: '#72715f' }, { name: 'Gading', color: '#efe6d6' }]
+              : [{ name: 'Burgundy', color: '#6b1626' }, { name: 'Gading', color: '#efe6d6' }, { name: 'Emas', color: '#b99354' }]
           }
   };
 }
@@ -121,7 +123,7 @@ const english: Record<string, string> = {
   'Siapa yang jatuh cinta duluan?': 'Who fell in love first?',
   'Kami akan senang bila Anda mengenakan batik atau warna berikut.': 'We would love to see you in batik or one of these colours.',
   'Kami akan senang bila Anda mengenakan warna berikut.': 'We would love to see you in one of these colours.',
-  Nila: 'Indigo', Sogan: 'Sogan brown', Gading: 'Ivory', Emas: 'Gold',
+  Mawar: 'Dusty rose', Zaitun: 'Olive', Nila: 'Indigo', Sogan: 'Sogan brown', Gading: 'Ivory', Emas: 'Gold',
   'Kehadiran kalian sudah cukup. Kalau tetap ingin memberi:': 'Having you there is enough. If you still want to give something:',
   'Sampai ketemu di Bandung.': 'See you in Bandung.', Parkir: 'Parking', 'Tersedia di halaman pendopo, masuk dari gerbang timur.': 'In the yard of the pendopo, use the east gate.',
   'Semoga selalu rukun, Ayu dan Raka.': 'Wishing you a lifetime of harmony, Ayu and Raka.', 'Akhirnya! Sampai ketemu di Bandung.': 'Finally! See you in Bandung.',

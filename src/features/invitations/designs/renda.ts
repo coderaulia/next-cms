@@ -5,9 +5,14 @@ import { boothPart } from '../booth';
 import { calendarLink, esc, hours, invitationPage, lines, longDate, mapLink, nameSize, noAlbum, out, ready, reply, type Design } from '../page';
 import type { InvitationEvent } from '../types';
 
-/** "Renda": burgundy velvet, linen, lace and a wax seal. */
+/** "Renda": burgundy velvet, linen, lace and a wax seal. "Mawar" is the same invitation in dusty rose, olive and moss green. */
 
-const pic = (name: string) => `/invitations/renda/${name}`;
+type Look = 'renda' | 'mawar';
+const pictures = {
+  renda: { linen: 'renda/linen.jpg', drape: 'renda/drape.jpg', cloth: 'renda/wine.jpg', seal: 'renda/seal.webp' },
+  mawar: { linen: 'mawar/linen.jpg', drape: 'mawar/drape.jpg', cloth: 'mawar/olive.jpg', seal: 'mawar/seal.webp' }
+} satisfies Record<Look, Record<string, string>>;
+const pic = (file: string) => `/invitations/${file}`;
 const copy = defineCopy({
   en: {
     wedding: 'The wedding of', families: 'With our families', dear: 'Dear', open: 'Open invitation',
@@ -29,8 +34,9 @@ const copy = defineCopy({
 const frame = (url: string, cloth: string, inside = '', attrs = '') =>
   `<div class="ph0${url ? ' has' : ''}" style="background-image:url('${esc(url || pic(cloth))}')"${attrs}>${url ? '' : inside}</div>`;
 
-export const renderRenda: Design = (invitation, guest, wishes, preview = null, album) => {
+const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = null, album) => {
   const d = ready(invitation.data);
+  const own = pictures[look];
   const w = wordsFor(d.language);
   const c = copyFor(copy, d.language);
   const couple = `${d.bride.short} & ${d.groom.short}`;
@@ -51,19 +57,19 @@ export const renderRenda: Design = (invitation, guest, wishes, preview = null, a
   const card = (inside: string) => `<div class="card"><div>${inside}</div></div>`;
 
   const oval = (p: typeof d.bride) =>
-    `<div><div class="oval">${frame(p.photo, 'linen.jpg', `<span>${esc([...p.short][0])}</span>`)}<img src="${pic('oval.webp')}" alt=""></div><h2 data-fit="${p.short.includes(' ') ? 2 : 1}">${esc(p.short)}</h2><p><b>${esc(p.full)}</b>${lines(p.parents)}</p></div>`;
+    `<div><div class="oval">${frame(p.photo, own.linen, `<span>${esc([...p.short][0])}</span>`)}<img src="${pic('renda/oval.webp')}" alt=""></div><h2 data-fit="${p.short.includes(' ') ? 2 : 1}">${esc(p.short)}</h2><p><b>${esc(p.full)}</b>${lines(p.parents)}</p></div>`;
 
   const event = (e: InvitationEvent) =>
     card(
       `<h2 data-fit="3">${esc(e.title)}</h2><p class="date">${longDate(e.date, d.language)}</p><p>${hours(e, d.language)}</p><h3 data-fit="2">${esc(e.place)}</h3><p>${esc(e.address)}</p><div class="row">${out(mapLink(e), w.map)}${out(calendarLink(e, couple), w.save)}</div>`
     );
 
-  const cloths = ['silk.jpg', 'drape.jpg', 'wine.jpg'];
+  const cloths = ['renda/silk.jpg', own.drape, own.cloth];
   const booth = boothPart({ ...invitation, data: d }, guest, preview, album ?? noAlbum);
   const sections = [
     linen(
       'opening',
-      `${card(`${frame(d.photo, 'drape.jpg', `<span>${letters}</span>`).replace('class="ph0', 'class="arch ph0')}<p class="ey">${c.wedding}</p><h1 style="${size(10, 40)}">${names}</h1><p class="date">${longDate(first.date, d.language)}${d.city ? `<br>${esc(d.city)}` : ''}</p>`)}<img class="orn" src="${pic('flower.webp')}" alt=""><p class="ey">${c.families}</p><p class="hello">${lines(d.welcome).replace(/\{tamu\}/g, () => who)}</p>${d.verse ? `<p class="verse">${lines(d.verse)}</p>${d.verseSource ? `<p class="ey src">${esc(d.verseSource)}</p>` : ''}` : ''}`,
+      `${card(`${frame(d.photo, own.drape, `<span>${letters}</span>`).replace('class="ph0', 'class="arch ph0')}<p class="ey">${c.wedding}</p><h1 style="${size(10, 40)}">${names}</h1><p class="date">${longDate(first.date, d.language)}${d.city ? `<br>${esc(d.city)}` : ''}</p>`)}<img class="orn" src="${pic('renda/flower.webp')}" alt=""><p class="ey">${c.families}</p><p class="hello">${lines(d.welcome).replace(/\{tamu\}/g, () => who)}</p>${d.verse ? `<p class="verse">${lines(d.verse)}</p>${d.verseSource ? `<p class="ey src">${esc(d.verseSource)}</p>` : ''}` : ''}`,
       'first'
     ),
     velvet('couple', `<p class="ey" data-fit="2">${esc(d.coupleTitle.trim() || c.couple)}</p><div class="pair">${oval(d.bride)}${oval(d.groom)}</div>`),
@@ -112,7 +118,7 @@ export const renderRenda: Design = (invitation, guest, wishes, preview = null, a
     d.film &&
       linen(
         'links',
-        `${title(c.film)}<a class="film" href="${esc(d.film)}" target="_blank" rel="noopener noreferrer" aria-label="${w.playFilm}"><img src="${pic('doily.webp')}" alt="">${frame(d.gallery[0] || d.photo, 'drape.jpg')}<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="29" fill="#0003" stroke="#fff" stroke-width="1.5"/><path d="M26 21l16 10-16 10z" fill="#fff"/></svg></a>`
+        `${title(c.film)}<a class="film" href="${esc(d.film)}" target="_blank" rel="noopener noreferrer" aria-label="${w.playFilm}"><img src="${pic('renda/doily.webp')}" alt="">${frame(d.gallery[0] || d.photo, own.drape)}<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="29" fill="#0003" stroke="#fff" stroke-width="1.5"/><path d="M26 21l16 10-16 10z" fill="#fff"/></svg></a>`
       ),
     (d.notes.length > 0 || d.live) &&
       linen(
@@ -121,10 +127,13 @@ export const renderRenda: Design = (invitation, guest, wishes, preview = null, a
       ),
     linen(
       'links',
-      `<div class="ring"><img src="${pic('doily.webp')}" alt=""><div><p class="ey">${c.love}</p><h2 data-fit="2">${c.thanks}</h2><p>${names}</p></div></div>${d.thanks ? `<p class="bye">${lines(d.thanks)}</p>` : ''}<p class="note by">${w.madeBy}</p>`,
+      `<div class="ring"><img src="${pic('renda/doily.webp')}" alt=""><div><p class="ey">${c.love}</p><h2 data-fit="2">${c.thanks}</h2><p>${names}</p></div></div>${d.thanks ? `<p class="bye">${lines(d.thanks)}</p>` : ''}<p class="note by">${w.madeBy}</p>`,
       'end'
     )
   ];
 
-  return invitationPage({ design: 'renda', data: d, plan: invitation.plan, guest, preview, sections, gate: `<div class="gate"><div><p class="ey">${c.wedding}</p><h1 style="${size(12.4, 52)}">${names}</h1></div><div class="env" aria-hidden="true"><div class="bk"></div><div class="cd"><div style="${size(8.4, 34)}">${names}</div></div><div class="pk"></div><div class="fl"><i></i></div><div class="bd"></div><div class="sl"><img src="${pic('seal.webp')}" alt=""><span>${letters}</span></div></div><div class="to"><p>${c.dear}<b data-fit="2">${esc(guest.name)}</b></p><button class="btn" type="button" data-open>${c.open}</button></div></div>` });
+  return invitationPage({ design: look, data: d, plan: invitation.plan, guest, preview, sections, gate: `<div class="gate"><div><p class="ey">${c.wedding}</p><h1 style="${size(12.4, 52)}">${names}</h1></div><div class="env" aria-hidden="true"><div class="bk"></div><div class="cd"><div style="${size(8.4, 34)}">${names}</div></div><div class="pk"></div><div class="fl"><i></i></div><div class="bd"></div><div class="sl"><img src="${pic(own.seal)}" alt=""><span>${letters}</span></div></div><div class="to"><p>${c.dear}<b data-fit="2">${esc(guest.name)}</b></p><button class="btn" type="button" data-open>${c.open}</button></div></div>` });
 };
+
+export const renderRenda = drawnAs('renda');
+export const renderMawar = drawnAs('mawar');

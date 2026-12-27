@@ -23,7 +23,7 @@ export type InvitationData = {
   design: InvitationDesign;
   bride: InvitationPerson;
   groom: InvitationPerson;
-  /** Above the portraits, in the designs that have a heading there (Renda). Empty: our words */
+  /** Above the portraits, in the designs that have a heading there (Renda, Mawar). Empty: our words */
   coupleTitle: string;
   city: string;
   photo: string;

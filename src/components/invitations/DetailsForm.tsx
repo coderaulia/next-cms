@@ -105,7 +105,7 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
       </div>
       {section('couple', 'couple', problems.includes('names') ? 'todo' : 'done', (
         <>
-          {data.design === 'renda' ? <Field label={t.couple.heading} hint={t.couple.headingHint} max={60} placeholder={examples.couple.headingExample} value={data.coupleTitle} onChange={(coupleTitle) => set({ coupleTitle })} /> : null}
+          {data.design === 'renda' || data.design === 'mawar' ? <Field label={t.couple.heading} hint={t.couple.headingHint} max={60} placeholder={examples.couple.headingExample} value={data.coupleTitle} onChange={(coupleTitle) => set({ coupleTitle })} /> : null}
           {person('bride')}
           {person('groom')}
         </>

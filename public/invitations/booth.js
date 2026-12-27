@@ -133,12 +133,15 @@
 
   /* ---------- drawing the frames ---------- */
   const css = (name, other) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || other;
-  const sizes = { renda: 150, melati: 100, truntum: 100, temu: 90 };
+  const lacy = data.design === 'renda' || data.design === 'mawar';
+  const waxes = data.design === 'mawar' ? ['#f7efe4', '#cdbda8', '#8a745f4d', '#7a5648'] : ['#96303f', '#5c101f', '#3f08134d', '#f3d9cf'];
+  const sizes = { renda: 150, mawar: 150, melati: 100, truntum: 100, temu: 90 };
   const looks = {
     renda: { light: ['#f8f2e4', '#651a2c', '#651a2c'], dark: ['#54121f', '#fbf1df', '#d9bc93'], plain: ['#fffdf9', '#33262a', '#33262a'] },
     melati: { light: ['#f5f5ee', '#22362c', '#5d7a5f'], dark: ['#22362c', '#f1f4ea', '#a9c0a2'], plain: ['#fffefb', '#22362c', '#22362c'] },
     truntum: { dark: ['#121a31', '#e6cf9d', '#d8bf8a'], light: ['#efe9dc', '#18203a', '#9a7b3f'], plain: ['#0e1220', '#f2efe6', '#f2efe6'] },
-    temu: { light: ['#fbfbfd', '#2d2440', '#2d2440'], dark: ['#2d2440', '#ffffff', '#ffe4e6'], plain: ['#ffffff', '#2d2440', '#2d2440'] }
+    temu: { light: ['#fbfbfd', '#2d2440', '#2d2440'], dark: ['#2d2440', '#ffffff', '#ffe4e6'], plain: ['#ffffff', '#2d2440', '#2d2440'] },
+    mawar: { light: ['#f3ebe7', '#7a4e55', '#7a4e55'], dark: ['#5c5b44', '#fff6f2', '#eabfc6'], plain: ['#fffdfb', '#3a3531', '#3a3531'] }
   }[data.design];
   frame = Object.keys(looks)[0];
 
@@ -146,7 +149,7 @@
   const dot = (x, cx, cy, r, color) => { x.beginPath(); circle(x, cx, cy, r); x.fillStyle = color; x.fill(); };
   const rect = (x, color, width, a, b, c, d) => { x.strokeStyle = color; x.lineWidth = width; x.strokeRect(a, b, c, d); };
 
-  /** Renda: a scalloped lace hem with eyelets along one edge. `down` is 1 at the top and -1 at the bottom. */
+  /** Renda and Mawar: a scalloped lace hem with eyelets along one edge. `down` is 1 at the top and -1 at the bottom. */
   function lace(x, W, y, down, color, paper) {
     const step = W / 30;
     x.save(); x.translate(0, y); x.scale(1, down);
@@ -161,7 +164,7 @@
     }
     x.restore();
   }
-  /** Renda: the couple's initials pressed into wax. */
+  /** Renda and Mawar: the couple's initials pressed into wax. */
   function seal(x, cx, cy, r, font) {
     x.save(); x.shadowColor = '#2b060f66'; x.shadowBlur = 14; x.shadowOffsetY = 6;
     x.beginPath();
@@ -170,10 +173,10 @@
       x.lineTo(cx + Math.cos(a) * k, cy + Math.sin(a) * k);
     }
     const wax = x.createRadialGradient(cx - r / 3, cy - r / 3, r / 8, cx, cy, r * 1.1);
-    wax.addColorStop(0, '#96303f'); wax.addColorStop(1, '#5c101f');
+    wax.addColorStop(0, waxes[0]); wax.addColorStop(1, waxes[1]);
     x.fillStyle = wax; x.fill(); x.restore();
-    x.strokeStyle = '#3f08134d'; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, r * 0.72, 0, Math.PI * 2); x.stroke();
-    x.fillStyle = '#f3d9cf'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.strokeStyle = waxes[2]; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, r * 0.72, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = waxes[3]; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.font = font(r * 0.7);
     x.fillText(data.names.map((name) => [...name][0]).join('').toUpperCase(), cx, cy + r * 0.04, r * 1.2);
   }
@@ -300,8 +303,8 @@
     out.width = W; out.height = H;
     const [paper, ink, accent] = looks[frame], plain = frame === 'plain', dark = frame === 'dark';
     x.fillStyle = paper; x.fillRect(0, 0, W, H);
-    const m = strip ? 70 : 84, top = strip ? (data.design === 'renda' && !plain ? 92 : 70) : data.design === 'renda' && !plain ? 100 : 84;
-    const wide = W - m * 2, side = data.design === 'renda' && !plain ? 960 : wide, high = strip ? Math.round(wide * 0.75) : side, gap = 34;
+    const m = strip ? 70 : 84, top = strip ? (lacy && !plain ? 92 : 70) : lacy && !plain ? 100 : 84;
+    const wide = W - m * 2, side = lacy && !plain ? 960 : wide, high = strip ? Math.round(wide * 0.75) : side, gap = 34;
     const round = data.design === 'temu' && !plain ? 34 : 0;
     const places = [...Array(count()).keys()].map((i) => [strip ? m : (W - side) / 2, top + i * (high + gap), strip ? wide : side, high]);
     const bottom = top + count() * (high + gap) - gap, foot = H - bottom;
@@ -325,13 +328,13 @@
         x.globalAlpha = 0.55; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = made.small(120); x.fillText(String(i + 1), a + wd / 2, b + hg / 2); x.restore();
       }
       if (plain) return;
-      if (data.design === 'renda') { rect(x, accent, 2, a - 10, b - 10, wd + 20, hg + 20); }
+      if (lacy) { rect(x, accent, 2, a - 10, b - 10, wd + 20, hg + 20); }
       if (data.design === 'melati') rect(x, accent, 1.5, a - 9, b - 9, wd + 18, hg + 18);
       if (data.design === 'truntum') { rect(x, paper, 16, a - 8, b - 8, wd + 16, hg + 16); rect(x, accent, 3, a - 9, b - 9, wd + 18, hg + 18); rect(x, accent, 1, a - 17, b - 17, wd + 34, hg + 34); }
     });
 
     let textTop = bottom + 30, textHigh = foot - 70, textWide = W - 190;
-    if (!plain && data.design === 'renda') {
+    if (!plain && lacy) {
       lace(x, W, 0, 1, dark ? '#efe3cc' : accent, paper);
       lace(x, W, H, -1, dark ? '#efe3cc' : accent, paper);
       rect(x, accent, 4, 30, 54, W - 60, H - 108);

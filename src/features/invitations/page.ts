@@ -51,15 +51,17 @@ export const out = (href: string, label: string) =>
   `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
 /** Fonts of each design, as Google Fonts asks for them. */
+const rendaFonts = 'Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500';
 const ownFonts: Record<InvitationDesign, string> = {
-  renda: 'Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500',
+  renda: rendaFonts,
+  mawar: rendaFonts,
   melati: 'Italiana&family=Albert+Sans:wght@350;450;500',
   truntum: 'Bellefair&family=Instrument+Sans:wght@400;450;500',
   temu: 'Urbanist:wght@300;450;550;650'
 };
 
 /** How large the letters of each design's own title font look: another font is scaled to look the same. */
-const ownScale: Record<InvitationDesign, number> = { renda: 1.1, melati: 1, truntum: 1, temu: 0.9 };
+const ownScale: Record<InvitationDesign, number> = { renda: 1.1, mawar: 1.1, melati: 1, truntum: 1, temu: 0.9 };
 
 /**
  * A chosen font set replaces the design's variables. `--hs` scales titles, `--hi` is their font-style; every design's
@@ -72,17 +74,20 @@ function lettersOf(design: InvitationDesign, fonts: FontSetId): { query: string;
   return { query: set.google, attrs: ` data-fonts="${fonts}" style="${esc(style)}"` };
 }
 
+/** Mawar is Renda with other colours: its stylesheet only changes those. */
+const stylesOf = (design: InvitationDesign) => (design === 'mawar' ? ['renda.css', 'mawar.css'] : [`${design}.css`]);
+
 type Look = { design: InvitationDesign; fonts?: FontSetId; language?: InvitationLanguage; styles?: string[] };
 const head = ({ design, fonts = 'own', language = 'id', styles = [] }: Look, title: string, extra = '') => `<!DOCTYPE html><html lang="${language}"${lettersOf(design, fonts).attrs}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>${esc(title)}</title>${extra}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${lettersOf(design, fonts).query.replace(/&/g, '&amp;')}&amp;display=swap">
-<link rel="stylesheet" href="${invitationAsset('base.css')}"><link rel="stylesheet" href="${invitationAsset(`${design}.css`)}">${styles.map((file) => `<link rel="stylesheet" href="${invitationAsset(file)}">`).join('')}</head>`;
+${['base.css', ...stylesOf(design), ...styles].map((file) => `<link rel="stylesheet" href="${invitationAsset(file)}">`).join('')}</head>`;
 
 /** What people see instead of an invitation: a changed link, or one that is not open yet or no longer. */
 export function renderClosed(title: string, text: string, look: Look = { design: 'renda' }) {
-  const seal = look.design === 'renda' ? '<img src="/invitations/renda/seal.webp" alt="">' : '';
+  const seal = look.design === 'renda' || look.design === 'mawar' ? `<img src="/invitations/${look.design}/seal.webp" alt="">` : '';
   return `${head(look, title)}<body class="bad"><div class="lost">${seal}<h1>${esc(title)}</h1><p>${esc(text)}</p></div></body></html>`;
 }
 

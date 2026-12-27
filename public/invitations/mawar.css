@@ -1,0 +1,9 @@
+/* The "Mawar" design: "Renda" (renda.css loads first) in dusty rose, moss green, olive and blush. */
+:root{--ink:#3a3531;--wine:#7a4e55;--out:#ddd4cf;--act:#7a4e55;--on:#fff7f4;--line:#7a4e5570;--field:#fffdfb;
+--linen:url(mawar/linen.jpg);--cloth:url(mawar/olive.jpg);--drape:url(mawar/drape.jpg);--paper:url(mawar/moss.jpg);--card:url(mawar/card.webp);--fold:#1f22124d;--rim:#23271599;--flap:#1f221240;--glow:#ffffff1c;--deep:#22261480;
+--small:#76595a;--light:#f8f2ec;--light-h:#fff9f5;--light-s:#f9e1e2;--gate:#fff8f5;--gate-h:#fffdfb;--gate-s:#fbe6e4;--open:#f0ccd1;--open-on:#3f342f;--send:#f0ccd1;--send-on:#3f342f;--thin:#7a4e5538;--oops:#ffdcd6;
+--press:#8d6a5c;--press-shadow:0 1px 0 #fffdf8,0 -1px 1px #7d6350;--wax:none}
+/* the curtain has light folds behind the names */
+.gate .ey,.gate h1,.gate .to p{text-shadow:0 1px 10px #4d3233b3}
+/* on green the whole hem of the lace shows, so it has to end in its scallops */
+.env .bd{height:62px;background-size:56px auto}

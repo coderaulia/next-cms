@@ -117,7 +117,7 @@ describe('the invitation', () => {
     expect(page).not.toContain('<img src=x');
     expect(page).not.toContain('</textarea>&lt;/textarea>');
     // The settings, the shared files (codes, music, page, photobooth) and those of the design itself; nothing a guest or couple added.
-    expect(page.match(/<\/script>/g)).toHaveLength(design === 'renda' ? 5 : 7);
+    expect(page.match(/<\/script>/g)).toHaveLength(design === 'renda' || design === 'mawar' ? 5 : 7);
     expect(page).toContain('$&amp; &lt;img');
   });
 

@@ -8,9 +8,9 @@ export const invitationsCopy = defineCopy({
     lead: 'An online invitation where every guest’s name and number of seats are locked. Nobody can change the name and pass it on.',
     start: { heading: 'Start with your names', bride: 'Bride’s nickname', groom: 'Groom’s nickname', date: 'Wedding date', design: 'Design', go: 'Make my invitation', note: 'Free to fill in and preview. You pay only when you publish.' },
     example: 'Open an example', examplePhone: 'Example invitation: names of the couple between strings of jasmine', exampleInside: 'Example invitation: batik stars around the names of the couple', exampleReply: 'Example invitation: the couple and their parents',
-    designsHeading: 'Four designs. Open each one.', designsText: 'You can switch at any time. Your texts, photos and guests stay.', designTry: 'Open', designPick: 'Use this design', designChosen: 'Chosen', designAlt: (name: string) => `Cover of the ${name} design`,
+    designsHeading: 'Five designs. Open each one.', designsText: 'You can switch at any time. Your texts, photos and guests stay.', designTry: 'Open', designPick: 'Use this design', designChosen: 'Chosen', designAlt: (name: string) => `Cover of the ${name} design`,
     designs: {
-      melati: 'Strings of jasmine that your guest sweeps aside.', truntum: 'Indigo batik with the star that parents wear on the day.', temu: 'Two circles with your names. Your guest brings them together.', renda: 'Burgundy velvet, lace and a wax seal.'
+      melati: 'Strings of jasmine that your guest sweeps aside.', truntum: 'Indigo batik with the star that parents wear on the day.', temu: 'Two circles with your names. Your guest brings them together.', renda: 'Burgundy velvet, lace and a wax seal.', mawar: 'A dusty rose curtain, a moss green envelope and a cream seal.'
     },
     lockHeading: 'The guest list stays yours.', lockText: 'Most online invitations put the guest’s name in the address, so anyone can type another one. Ours holds a random code. The name and number of seats stay with us.',
     lockPoints: ['A changed address opens nothing', 'One answer per guest, never for more people than you invited', 'A link sent to the wrong person can be replaced', 'With Celebration and Signature, each code opens the door once'],
@@ -63,9 +63,9 @@ export const invitationsCopy = defineCopy({
     lead: 'Undangan online dengan nama dan jumlah kursi yang terkunci untuk setiap tamu. Tidak ada yang bisa mengganti nama lalu meneruskannya.',
     start: { heading: 'Mulai dari nama Anda berdua', bride: 'Panggilan mempelai wanita', groom: 'Panggilan mempelai pria', date: 'Tanggal pernikahan', design: 'Desain', go: 'Buat undangan saya', note: 'Gratis mengisi dan melihat hasilnya. Bayar hanya saat diterbitkan.' },
     example: 'Buka contoh', examplePhone: 'Contoh undangan: nama mempelai di antara untaian melati', exampleInside: 'Contoh undangan: bintang batik mengelilingi nama mempelai', exampleReply: 'Contoh undangan: kedua mempelai dan orang tuanya',
-    designsHeading: 'Empat desain. Coba buka satu per satu.', designsText: 'Desain bisa diganti kapan saja. Teks, foto, dan daftar tamu Anda tetap tersimpan.', designTry: 'Buka', designPick: 'Pakai desain ini', designChosen: 'Dipilih', designAlt: (name: string) => `Sampul desain ${name}`,
+    designsHeading: 'Lima desain. Coba buka satu per satu.', designsText: 'Desain bisa diganti kapan saja. Teks, foto, dan daftar tamu Anda tetap tersimpan.', designTry: 'Buka', designPick: 'Pakai desain ini', designChosen: 'Dipilih', designAlt: (name: string) => `Sampul desain ${name}`,
     designs: {
-      melati: 'Untaian melati yang disibak tamu Anda.', truntum: 'Batik nila dengan motif yang dikenakan orang tua di hari pernikahan.', temu: 'Dua lingkaran berisi nama Anda berdua. Tamu yang mempertemukannya.', renda: 'Beludru merah anggur, renda, dan segel lilin.'
+      melati: 'Untaian melati yang disibak tamu Anda.', truntum: 'Batik nila dengan motif yang dikenakan orang tua di hari pernikahan.', temu: 'Dua lingkaran berisi nama Anda berdua. Tamu yang mempertemukannya.', renda: 'Beludru merah anggur, renda, dan segel lilin.', mawar: 'Tirai merah muda lembut, amplop hijau lumut, dan segel krem.'
     },
     lockHeading: 'Daftar tamu tetap di tangan Anda.', lockText: 'Banyak undangan online menaruh nama tamu di alamat tautannya, jadi siapa pun bisa mengetik nama lain. Tautan kami hanya berisi kode acak. Nama dan jumlah kursi tersimpan di sistem kami.',
     lockPoints: ['Alamat yang diubah tidak membuka apa pun', 'Satu jawaban per tamu, tidak bisa melebihi jumlah yang Anda undang', 'Tautan yang salah kirim bisa diganti', 'Di paket Celebration dan Signature, setiap kode hanya bisa masuk sekali'],
