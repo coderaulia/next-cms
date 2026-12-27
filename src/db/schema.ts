@@ -503,3 +503,46 @@ export const invitationGuestsTable = pgTable(
     invitationIdx: index('invitation_guests_invitation_idx').on(table.invitationId)
   })
 ).enableRLS();
+
+/** Photos that guests sent from the photobooth. */
+export const invitationAlbumTable = pgTable(
+  'invitation_album',
+  {
+    id: text('id').primaryKey(),
+    invitationId: text('invitation_id')
+      .notNull()
+      .references(() => invitationsTable.id, { onDelete: 'cascade' }),
+    guestId: text('guest_id')
+      .notNull()
+      .references(() => invitationGuestsTable.id, { onDelete: 'cascade' }),
+    url: text('url').notNull(),
+    storageKey: text('storage_key').notNull(),
+    storageProvider: text('storage_provider').notNull(),
+    kind: text('kind').notNull(),
+    hidden: boolean('hidden').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    invitationIdx: index('invitation_album_invitation_idx').on(table.invitationId),
+    guestIdx: index('invitation_album_guest_idx').on(table.guestId)
+  })
+).enableRLS();
+
+/** A couple's own songs, with who said they may use the song; created_at is when. */
+export const invitationSongsTable = pgTable(
+  'invitation_songs',
+  {
+    id: text('id').primaryKey(),
+    invitationId: text('invitation_id')
+      .notNull()
+      .references(() => invitationsTable.id, { onDelete: 'cascade' }),
+    url: text('url').notNull(),
+    storageKey: text('storage_key').notNull(),
+    storageProvider: text('storage_provider').notNull(),
+    confirmedBy: text('confirmed_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    invitationIdx: index('invitation_songs_invitation_idx').on(table.invitationId)
+  })
+).enableRLS();

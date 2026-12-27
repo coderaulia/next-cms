@@ -17,13 +17,17 @@ export const invitationsCopy = defineCopy({
     lockNote: 'A guest can still forward their own link. It then keeps showing their name, and the seats do not grow.',
     insideHeading: 'What your guests see.',
     inside: [
-      ['A cover to open', 'Every design opens in its own way, with soft music.'],
+      ['A cover to open', 'Every design opens in its own way, with your own song or one of six melodies.'],
       ['Date, place and countdown', 'With a map and a button that saves the date in their calendar.'],
-      ['Photos and your story', 'Your gallery, how you met, and small facts about you both.'],
+      ['Photos and your story', 'Your gallery, a timeline of how you met, with or without photos, and small facts about you both.'],
       ['Answers and wishes', 'They say who is coming and leave you a message.'],
       ['Dress code and gifts', 'Colours to wear and an account number they can copy.'],
-      ['Film and livestream', 'For family who cannot be there.']
+      ['Film and livestream', 'For family who cannot be there.'],
+      ['Photobooth and polaroid', 'Guests make a picture with your names on it, on their own phone, and download it.'],
+      ['Indonesian or English', 'Choose the language of the invitation and one of five letter styles.']
     ],
+    album: (sizes: string, without: string) => `Guests can send their pictures to your album: ${sizes}. With ${without}, they make and download them only.`,
+    albumSize: (photos: number, plan: string) => `${photos} photos with ${plan}`,
     stepsHeading: 'Ready in four steps.',
     steps: [
       ['Fill it in', 'Create an account, then add names, date and photos. You see the result on a phone while you type.'],
@@ -37,7 +41,8 @@ export const invitationsCopy = defineCopy({
       ['Can I try it before paying?', 'Yes. You can fill in everything and see the full invitation. Guests can open it once you have paid and we have published it.'],
       ['Can I change it after it is published?', 'Texts, photos, times, places and guests: yes, at any time. The names of the couple and the dates are fixed, because one payment is for one wedding.'],
       ['Can one invitation be for a whole family?', 'Yes. You set the number of people per link, from 1 to 20.'],
-      ['Which language is the invitation in?', 'The invitation is in Indonesian. You can change most of the texts yourself.'],
+      ['Which language is the invitation in?', 'Indonesian or English, you choose. What you type yourself stays as you wrote it.'],
+      ['Can we use our own song?', 'Yes. Upload one MP3 that you may use. Or choose one of six melodies, or no music.'],
       ['Can you set it up for me?', 'Yes. Send us your details on WhatsApp and we will tell you what we need.']
     ],
     closing: 'Your guests are waiting for the date.', ask: 'Ask us on WhatsApp', askMessage: 'Hello Vanaila, I have a question about the wedding invitations.',
@@ -67,13 +72,17 @@ export const invitationsCopy = defineCopy({
     lockNote: 'Tamu tetap bisa meneruskan tautannya sendiri. Namanya tetap nama tamu itu, dan jumlah kursinya tidak bertambah.',
     insideHeading: 'Yang dilihat tamu Anda.',
     inside: [
-      ['Sampul yang dibuka', 'Setiap desain punya cara membuka sendiri, diiringi musik lembut.'],
+      ['Sampul yang dibuka', 'Setiap desain punya cara membuka sendiri, diiringi lagu Anda atau salah satu dari enam melodi.'],
       ['Tanggal, tempat, dan hitung mundur', 'Lengkap dengan peta dan tombol simpan ke kalender.'],
-      ['Foto dan kisah Anda', 'Galeri, awal bertemu, dan hal kecil tentang Anda berdua.'],
+      ['Foto dan kisah Anda', 'Galeri, linimasa kisah Anda dengan atau tanpa foto, dan hal kecil tentang Anda berdua.'],
       ['Konfirmasi dan ucapan', 'Tamu mengabari siapa yang hadir dan meninggalkan pesan.'],
       ['Busana dan tanda kasih', 'Warna pakaian dan nomor rekening yang bisa disalin.'],
-      ['Film dan siaran langsung', 'Untuk keluarga yang tidak bisa hadir.']
+      ['Film dan siaran langsung', 'Untuk keluarga yang tidak bisa hadir.'],
+      ['Photobooth dan polaroid', 'Tamu membuat foto berbingkai nama Anda berdua di ponselnya sendiri, lalu mengunduhnya.'],
+      ['Indonesia atau Inggris', 'Pilih bahasa undangan dan satu dari lima gaya huruf.']
     ],
+    album: (sizes: string, without: string) => `Tamu juga bisa mengirim fotonya ke album Anda: ${sizes}. Di paket ${without}, tamu hanya membuat dan mengunduhnya.`,
+    albumSize: (photos: number, plan: string) => `${photos} foto di ${plan}`,
     stepsHeading: 'Siap dalam empat langkah.',
     steps: [
       ['Isi undangan', 'Buat akun, lalu masukkan nama, tanggal, dan foto. Hasilnya langsung terlihat di layar ponsel.'],
@@ -87,7 +96,8 @@ export const invitationsCopy = defineCopy({
       ['Bisa dicoba dulu sebelum bayar?', 'Bisa. Anda dapat mengisi semuanya dan melihat undangan lengkapnya. Tamu baru bisa membukanya setelah Anda membayar dan kami menerbitkannya.'],
       ['Bisa diubah setelah terbit?', 'Teks, foto, jam, tempat, dan tamu bisa diubah kapan saja. Nama mempelai dan tanggal tidak bisa, karena satu pembayaran untuk satu pernikahan.'],
       ['Bisa satu undangan untuk satu keluarga?', 'Bisa. Anda menentukan jumlah orang di setiap tautan, dari 1 sampai 20.'],
-      ['Undangannya berbahasa apa?', 'Bahasa Indonesia. Sebagian besar teksnya bisa Anda ubah sendiri.'],
+      ['Undangannya berbahasa apa?', 'Indonesia atau Inggris, Anda yang memilih. Yang Anda tulis sendiri tetap seperti aslinya.'],
+      ['Bisa memakai lagu sendiri?', 'Bisa. Unggah satu MP3 yang boleh Anda pakai. Atau pilih salah satu dari enam melodi, atau tanpa musik.'],
       ['Bisa dibantu mengisinya?', 'Bisa. Kirim data Anda lewat WhatsApp, lalu kami beri tahu apa saja yang diperlukan.']
     ],
     closing: 'Tamu Anda menunggu tanggalnya.', ask: 'Tanya lewat WhatsApp', askMessage: 'Halo Vanaila, saya ingin bertanya tentang undangan pernikahan.',

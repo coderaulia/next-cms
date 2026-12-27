@@ -17,14 +17,16 @@ export type InvitationPlan = {
   guests: number | null;
   /** Entry codes and the guest book at the door */
   door: boolean;
+  /** Photos that all guests together can send from the photobooth. 0: they can only make and download them */
+  album: number;
   recommended?: boolean;
 };
 
 export const invitationPlans: InvitationPlan[] = [
-  { id: 'mini', name: 'Mini', price: 59_000, months: 1, photos: 10, photoMb: 1, guests: 50, door: false },
-  { id: 'essential', name: 'Essential', price: 129_000, months: 3, photos: 15, photoMb: 1, guests: 150, door: false },
-  { id: 'celebration', name: 'Celebration', price: 219_000, months: 12, photos: 20, photoMb: 1.5, guests: 500, door: true, recommended: true },
-  { id: 'signature', name: 'Signature', price: 349_000, months: null, photos: 30, photoMb: 2, guests: null, door: true }
+  { id: 'mini', name: 'Mini', price: 59_000, months: 1, photos: 10, photoMb: 1, guests: 50, door: false, album: 0 },
+  { id: 'essential', name: 'Essential', price: 129_000, months: 3, photos: 15, photoMb: 1, guests: 150, door: false, album: 50 },
+  { id: 'celebration', name: 'Celebration', price: 219_000, months: 12, photos: 20, photoMb: 1.5, guests: 500, door: true, album: 200, recommended: true },
+  { id: 'signature', name: 'Signature', price: 349_000, months: null, photos: 30, photoMb: 2, guests: null, door: true, album: 500 }
 ];
 
 export const defaultPlan: InvitationPlanId = 'celebration';

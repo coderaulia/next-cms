@@ -117,8 +117,9 @@
     });
     drawOn('[data-draw=way]', (c, x, w, h) => {
       const at = (y) => 42 + Math.sin(y / 90) * 7;
+      // A small flower on the string marks each moment.
       paint(x, buds(curve((t) => [at(t * h), t * h], 300), 6));
-      paint(x, [...document.querySelectorAll('.way li')].map((li, i) => { const y = li.offsetTop + li.offsetParent.offsetTop * (li.offsetParent !== c.offsetParent) + 16; return [i % 2 ? 'f2' : 'f1', at(y), y, i * 1.3, 42 + Math.min(i, 2) * 12]; }), 0.26);
+      paint(x, [...document.querySelectorAll('.way li')].map((li, i) => { const y = li.offsetTop + li.offsetParent.offsetTop * (li.offsetParent !== c.offsetParent) + 15; return [i % 2 ? 'f2' : 'f1', at(y), y, i * 1.3, 30]; }), 0.26);
     });
     drawOn('[data-draw=hem]', (c, x, w) => {
       const n = 4, back = [], front = [];

@@ -4,6 +4,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Copy, Download, MoreHorizontal, Send } from 'lucide-react';
 
 import { planOf } from '@/config/invitation-plans';
+import type { InvitationLanguage } from '@/config/invitation-options';
 import { whatsAppMessage, type EditorCopy } from '@/content/invitationEditor';
 import { readGuestList } from '@/features/invitations/guestList';
 import { maxSeats, type Invitation, type InvitationGuest } from '@/features/invitations/types';
@@ -17,6 +18,7 @@ type Props = {
   setGuests: (make: (guests: InvitationGuest[]) => InvitationGuest[]) => void;
   setInvitation: (invitation: Invitation) => void;
   admin: boolean;
+  language: InvitationLanguage;
   t: EditorCopy;
 };
 
@@ -36,7 +38,7 @@ const byGroupAndName = (a: InvitationGuest, b: InvitationGuest) => a.groupName.l
 /** A cell that starts with = or + would run as a formula when the file is opened in a spreadsheet. */
 const cell = (value: string | number) => `"${String(value).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`;
 
-export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admin, t }: Props) {
+export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admin, language, t }: Props) {
   const words = t.guests;
   const plan = planOf(invitation.plan);
   const live = invitation.status === 'live';
@@ -51,7 +53,7 @@ export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admi
   const [copied, setCopied] = useState('');
   const [editing, setEditing] = useState<{ id: string; guest: typeof blank } | null>(null);
   const messageKey = `invitation-message-${invitation.id}`;
-  const [message, setMessage] = useState(() => localStorage.getItem(messageKey) ?? whatsAppMessage(invitation.title));
+  const [message, setMessage] = useState(() => localStorage.getItem(messageKey) ?? whatsAppMessage(invitation.title, language));
 
   const read = useMemo(() => readGuestList(paste), [paste]);
   const names = useMemo(() => new Set(guests.map((guest) => guest.name.toLowerCase())), [guests]);

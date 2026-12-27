@@ -9,4 +9,4 @@ import type { Design } from './page';
 const designs: Record<InvitationDesign, Design> = { renda: renderRenda, melati: renderMelati, truntum: renderTruntum, temu: renderTemu };
 
 /** Draws an invitation in the design the couple chose. */
-export const renderInvitation: Design = (invitation, guest, wishes, preview = null) => designs[invitation.data.design](invitation, guest, wishes, preview);
+export const renderInvitation: Design = (invitation, guest, wishes, preview = null, album) => designs[invitation.data.design](invitation, guest, wishes, preview, album);

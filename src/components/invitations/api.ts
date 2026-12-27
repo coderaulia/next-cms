@@ -1,3 +1,4 @@
+import { songMb } from '@/config/invitation-options';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 export type Answer<T> = ({ ok: true } & T) | { ok: false; error: string };
@@ -52,4 +53,12 @@ export async function sendPhoto(invitationId: string, admin: boolean, file: File
     return { ok: false, error: 'picture' };
   }
   return call<{ url: string }>(`/${invitationId}/photos`, admin, 'POST', form);
+}
+
+export async function sendSong(invitationId: string, admin: boolean, file: File): Promise<Answer<{ url: string }>> {
+  if (file.size > songMb * 1024 * 1024) return { ok: false, error: 'songSize' };
+  const form = new FormData();
+  form.set('file', file);
+  form.set('allowed', 'yes');
+  return call<{ url: string }>(`/${invitationId}/song`, admin, 'POST', form);
 }

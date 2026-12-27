@@ -36,7 +36,8 @@ describe('guest links', () => {
     expect(response.headers.get('X-Robots-Tag')).toContain('noindex');
     expect(response.headers.get('Cache-Control')).toContain('no-store');
     expect(response.headers.get('Referrer-Policy')).toBe('same-origin');
-    expect(response.headers.get('Permissions-Policy')).toContain('camera=()');
+    expect(response.headers.get('Permissions-Policy')).toBe('camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
+    expect(proxy(new NextRequest('https://example.com/id/about')).headers.get('Permissions-Policy')).toContain('camera=()');
     expect(response.headers.get('location')).toBeNull();
     expect(proxy(new NextRequest(`https://example.com/inv/pintu/${guest.key}`)).headers.get('Permissions-Policy')).toContain('camera=(self)');
   });
@@ -114,8 +115,8 @@ describe('the invitation', () => {
     );
     expect(page).not.toContain('<img src=x');
     expect(page).not.toContain('</textarea>&lt;/textarea>');
-    // The settings, the two shared files and those of the design itself; nothing a guest or couple added.
-    expect(page.match(/<\/script>/g)).toHaveLength(design === 'renda' ? 3 : 5);
+    // The settings, the shared files (codes, music, page, photobooth) and those of the design itself; nothing a guest or couple added.
+    expect(page.match(/<\/script>/g)).toHaveLength(design === 'renda' ? 5 : 7);
     expect(page).toContain('$&amp; &lt;img');
   });
 
@@ -136,8 +137,9 @@ describe('the invitation', () => {
     expect(editing).toContain('data-part="gallery"');
     const full = renderInvitation({ ...invitation, data: { ...data, design, photo: '/a.jpg', gallery: ['/b.jpg'], dressText: 'Batik' } }, guest, []);
     expect(full).toContain('data-part="dress"');
-    // The gallery is the last part before the thanks.
-    expect([...full.matchAll(/data-part="(\w+)"/g)].map((part) => part[1]).slice(-3).filter((part) => part !== 'by')).toEqual(expect.arrayContaining(['gallery', 'end']));
+    // The gallery and the photobooth are the last parts before the thanks.
+    const order = [...full.matchAll(/data-part="(\w+)"/g)].map((part) => part[1]).filter((part) => part !== 'by');
+    expect(order.slice(-3)).toEqual(['gallery', 'booth', 'end']);
   });
 
   it('has the files of every design', () => {

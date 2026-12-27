@@ -12,7 +12,7 @@ import { invitationProblems } from '@/features/invitations/validators';
 import { call } from './api';
 
 export function planPoints(plan: InvitationPlan, t: EditorCopy['order']) {
-  return [t.guests(plan.guests), t.photos(plan.photos, plan.photoMb), t.months(plan.months), t.links, t.wishes, ...(plan.door ? [t.door] : [])];
+  return [t.guests(plan.guests), t.photos(plan.photos, plan.photoMb), t.months(plan.months), t.album(plan.album), t.links, t.wishes, ...(plan.door ? [t.door] : [])];
 }
 
 /** Choosing a package, ordering it, and what happens after that. */

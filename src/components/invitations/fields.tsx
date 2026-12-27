@@ -45,6 +45,37 @@ export function Field({ label, value, onChange, max, hint, error, area, type = '
   );
 }
 
+/** A few clear choices, one of them chosen. */
+export function Choices<T extends string>({ legend, name, value, options, onChange, two }: {
+  legend: string; name: string; value: T; onChange: (value: T) => void; two?: boolean;
+  options: { value: T; label: string; help?: string; lang?: string }[];
+}) {
+  return (
+    <fieldset className="iw-choices">
+      <legend>{legend}</legend>
+      <div className={two ? 'is-two' : undefined}>
+        {options.map((option) => (
+          <label key={option.value}>
+            <input type="radio" name={name} checked={value === option.value} onChange={() => onChange(option.value)} />
+            <span lang={option.lang}><strong>{option.label}</strong>{option.help ? <small>{option.help}</small> : null}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** On or off, with one line about what it does. */
+export function Switch({ label, help, checked, onChange }: { label: string; help: string; checked: boolean; onChange: (checked: boolean) => void }) {
+  const id = useId();
+  return (
+    <label className="iw-switch">
+      <span><strong>{label}</strong><small id={id}>{help}</small></span>
+      <input type="checkbox" role="switch" aria-label={label} aria-describedby={id} checked={checked} onChange={(event) => onChange(event.target.checked)} />
+    </label>
+  );
+}
+
 /** A list the couple can add to, such as events or bank accounts. */
 export function Rows<T>({ items, onChange, blank, max, addLabel, removeLabel, name, locked, children }: {
   items: T[];

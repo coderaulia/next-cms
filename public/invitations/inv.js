@@ -2,50 +2,37 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const inv = JSON.parse($('#inv').textContent);
+  const w = inv.words, people = (n) => (n === 1 ? w.person : w.people).replace('{n}', n);
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const send = (what, body) =>
     fetch(`/inv/${inv.key}/${what}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
 
-  // Pachelbel's Canon, long out of copyright, played by soft bells made here, so there is no song licence to pay.
-  let ctx, out, playing = false, pos = 0, nextAt = 0, timer;
-  const bass = [50, 45, 47, 42, 43, 38, 43, 45];
-  const chord = [[62, 66, 69], [61, 64, 69], [59, 62, 66], [57, 61, 66], [59, 62, 67], [57, 62, 66], [59, 62, 67], [61, 64, 69]];
-  const air = [78, 76, 74, 73, 71, 69, 71, 73], air2 = [74, 73, 71, 69, 67, 66, 67, 64];
-  function bell(n, t, d, v) {
-    for (const [m, k] of [[1, 1], [2, 0.28], [3, 0.07]]) {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = 440 * 2 ** ((n - 69) / 12) * m;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + 0.1);
+  // music.js makes the button and plays; the couple may have chosen no music at all.
+  const music = (on) => window.invMusic?.play(on);
+
+  /* Text that always fits its box: `data-fit="2"` shrinks an element until it needs at most two lines and no word sticks
+     out. Under 58% of its size it stops, because nobody could read it; then words break and the box grows. */
+  function fit() {
+    for (const e of $$('[data-fit]')) {
+      e.dataset.size ??= e.style.fontSize;
+      e.style.fontSize = e.dataset.size;
+      const box = e.parentElement;
+      if (!e.offsetWidth || !box) continue;
+      const full = parseFloat(getComputedStyle(e).fontSize), most = +e.dataset.fit || 1;
+      const room = () => { const c = getComputedStyle(box); return box.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + 1; };
+      const over = () => {
+        const c = getComputedStyle(e), line = parseFloat(c.lineHeight) || parseFloat(c.fontSize) * 1.2;
+        return e.scrollWidth > e.clientWidth + 1 || e.offsetWidth > room() || e.scrollHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) > line * (most + 0.6);
+      };
+      for (let k = 1; over() && k > 0.58; ) { k -= 0.03; e.style.fontSize = `${(full * k).toFixed(2)}px`; }
+      e.classList.toggle('tight', over());
     }
   }
-  function plan() {
-    while (nextAt < ctx.currentTime + 1.2) {
-      const b = Math.floor(pos / 4) % 8, k = pos % 4, turn = Math.floor(pos / 32) % 4;
-      if (!k) { bell(bass[b], nextAt, 3.4, 0.11); if (turn) bell(air[b], nextAt, 3.2, 0.085); if (turn > 1) bell(air2[b], nextAt + 0.02, 3, 0.05); }
-      bell(chord[b][[0, 2, 1, 2][k]], nextAt, 2.2, 0.045);
-      pos++; nextAt += 0.52;
-    }
-  }
-  function sound() {
-    ctx = new AudioContext();
-    const room = ctx.createConvolver(), n = Math.floor(ctx.sampleRate * 2.6), b = ctx.createBuffer(2, n, ctx.sampleRate), wet = ctx.createGain(), low = ctx.createBiquadFilter();
-    for (let h = 0; h < 2; h++) { const d = b.getChannelData(h); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; }
-    room.buffer = b; wet.gain.value = 0.35; low.type = 'lowpass'; low.frequency.value = 2400;
-    out = ctx.createGain(); out.gain.value = 0.8; out.connect(low); low.connect(ctx.destination); low.connect(room); room.connect(wet); wet.connect(ctx.destination);
-  }
-  document.body.insertAdjacentHTML('beforeend', '<button class="sound" type="button" aria-label="Musik" aria-pressed="false"><i></i><i></i><i></i><i></i></button>');
-  async function music(on) {
-    try {
-      clearInterval(timer);
-      if (on) { if (!ctx) sound(); await ctx.resume(); nextAt = ctx.currentTime + 0.1; plan(); timer = setInterval(plan, 400); } else await ctx?.suspend();
-      playing = on;
-    } catch { playing = false; }
-    document.body.classList.toggle('playing', playing);
-    $('.sound').setAttribute('aria-pressed', playing);
-  }
-  $('.sound').onclick = () => music(!playing);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) music(false); });
+  let width = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; fit(); } });
+  document.addEventListener('inv:open', fit);
+  document.addEventListener('inv:fit', fit);
+  fit(); document.fonts?.ready.then(fit);
 
   // The preview beside the form is drawn again after every change: no opening scene, no fading in.
   const editing = document.body.classList.contains('open');
@@ -63,15 +50,15 @@
   $('[data-open]').addEventListener('click', (e) => {
     document.body.classList.add('opening'); music(true);
     // Opened by dragging: a browser only allows sound once the finger is lifted.
-    if (!e.isTrusted) addEventListener('pointerup', () => { if (!playing) music(true); }, { once: true });
+    if (!e.isTrusted) addEventListener('pointerup', () => { if (!window.invMusic?.playing) music(true); }, { once: true });
     // Counted here and not when the page loads, because WhatsApp also loads the page to draw its link card.
     if (!inv.preview) send('dibuka').catch(() => {});
     setTimeout(() => { document.body.classList.add('open'); scrollTo(0, 0); document.dispatchEvent(new Event('inv:open')); }, still ? 0 : inv.opening);
   }, { once: true });
   $$('[data-flip]').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Tersalin'; } catch { b.textContent = 'Tahan nomor'; }
-    setTimeout(() => { b.textContent = 'Salin'; }, 1800);
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = w.copied; } catch { b.textContent = w.hold; }
+    setTimeout(() => { b.textContent = w.copy; }, 1800);
   }));
 
   const form = $('form.rsvp'), pass = $('.pass');
@@ -86,15 +73,15 @@
 
   const line = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
   function showPass(yes, count) {
-    const all = [line('h3', yes ? 'Sampai jumpa di hari bahagia kami' : 'Terima kasih atas kabarnya')];
-    if (yes && !inv.door) all.push(line('p', `${inv.name}, ${count} orang`));
+    const all = [line('h3', yes ? w.seeYou : w.thanks)];
+    if (yes && !inv.door) all.push(line('p', `${inv.name}, ${people(count)}`));
     else if (yes) {
       const q = qrcode(0, 'M'), code = line('div', '', 'qr');
       q.addData(inv.url); q.make(); code.innerHTML = q.createSvgTag({ scalable: true, margin: 0 });
-      all.push(code, line('b', inv.name), line('p', `${count} orang${inv.group ? `, ${inv.group}` : ''}`), line('p', 'Tunjukkan kode ini di pintu masuk. Hanya berlaku satu kali.', 'note'));
-    } else all.push(line('p', 'Doa Anda sangat berarti bagi kami.'));
+      all.push(code, line('b', inv.name), line('p', `${people(count)}${inv.group ? `, ${inv.group}` : ''}`), line('p', w.showCode, 'note'));
+    } else all.push(line('p', w.wishes));
     if (inv.canReply) {
-      const again = line('button', 'Ubah jawaban', 'again'); again.type = 'button';
+      const again = line('button', w.change, 'again'); again.type = 'button';
       again.onclick = () => { pass.hidden = true; form.hidden = false; form.scrollIntoView({ block: 'start' }); };
       all.push(again);
     }
@@ -106,7 +93,7 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const yes = $('#yes').checked, wish = $('#wish').value.trim();
-    oops.hidden = true; go.disabled = true; go.textContent = 'Mengirim…';
+    oops.hidden = true; go.disabled = true; go.textContent = w.sending;
     try {
       if (!inv.preview) {
         const r = await send('jawab', { yes, coming: yes ? n : 0, wish });
@@ -118,9 +105,9 @@
       if (wish) { mine = document.createElement('li'); mine.append(line('b', inv.name), line('p', wish)); list.prepend(mine); }
       showPass(yes, n); pass.scrollIntoView({ block: 'center' });
     } catch (error) {
-      oops.textContent = error.message && !/fetch|network|load/i.test(error.message) ? error.message : 'Belum terkirim. Periksa koneksi Anda, lalu coba lagi.';
+      oops.textContent = error.message && !/fetch|network|load/i.test(error.message) ? error.message : w.failed;
       oops.hidden = false;
     }
-    go.disabled = false; go.textContent = 'Kirim';
+    go.disabled = false; go.textContent = w.send;
   });
 })();

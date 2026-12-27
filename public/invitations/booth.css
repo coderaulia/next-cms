@@ -1,0 +1,42 @@
+/* The photobooth inside a wedding invitation (src/features/invitations/booth.ts). Colours and fonts come from the design. */
+.pb{display:grid;gap:18px;margin-top:28px;text-align:center}
+.pb>[data-view]{display:grid;gap:16px;justify-items:center}
+.pb-lab{font:500 13px/1.5 var(--caps);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.pb-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.pb-choice{display:grid;justify-items:center;align-content:start;gap:8px;padding:22px 10px 18px;border:1px solid var(--line);border-radius:min(var(--r),18px);line-height:1.35}
+.pb-choice svg{width:60px;height:76px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;transition:transform .4s}
+.pb-choice:hover svg{transform:translateY(-3px)}
+.pb-choice b{font-weight:500;font-size:19px}.pb-choice span{font-size:15px;opacity:.82;text-wrap:balance}
+.pb-title{font:500 20px/1.3 var(--body);letter-spacing:0;font-style:normal;outline:0;margin:0}
+.pb-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.pb .btn{min-height:48px;padding:6px 22px;white-space:normal;text-align:center}
+.pb .btn.pb-alt{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+.pb .btn:disabled{opacity:.55;cursor:default}
+.pb-cam{position:relative;width:100%;max-width:360px;aspect-ratio:4/3;overflow:hidden;background:#111;border-radius:min(var(--r),14px)}
+.pb-cam.square{aspect-ratio:1}
+.pb-cam video{width:100%;height:100%;object-fit:cover;display:block}.pb-cam.front video{transform:scaleX(-1)}
+.pb-num{position:absolute;inset:0;display:grid;place-items:center;font:300 120px/1 var(--body);font-variant-numeric:lining-nums;color:#fff;text-shadow:0 2px 24px #000a;pointer-events:none}
+.pb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.pb-flash.on{animation:pb-flash .7s ease-out}@keyframes pb-flash{15%{opacity:.85}}
+.pb-hint{min-height:1.55em;font-size:16px}
+.pb canvas.pb-out{width:100%;max-width:320px;height:auto;box-shadow:0 2px 4px #0002,0 14px 34px #0004}
+.pb canvas.pb-out.strip{max-width:230px}
+.pb-edit,.pb-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pb-chip{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);font:500 15px/1.2 var(--body);gap:8px}
+.pb-chip i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #8888}
+.pb-chip[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.pb-slots{display:flex;gap:8px;justify-content:center}
+.pb-slot{width:86px;height:66px;min-height:66px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:14px}
+.pb-slot canvas{width:100%;height:100%;object-fit:cover}
+.pb-slot[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+.pb-send{display:grid;gap:10px;justify-items:center;border-top:1px solid var(--line);padding-top:16px;width:100%}
+.pb-send p,.pb-full{font-size:15px;line-height:1.45;max-width:320px;margin:0 auto}
+.pb-send a{display:inline-block;padding:2px 4px}
+.pb-msg{font-size:16px;line-height:1.45}.pb-msg:empty{display:none}
+.pb-link{justify-self:center;min-height:44px;padding:0 4px;font:500 16px/1.3 var(--body);text-decoration:underline;text-underline-offset:4px}
+.pb-mine,.pb-album{display:grid;gap:12px;margin-top:10px}
+.pb .pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;align-items:start;margin:0;padding:0;list-style:none;columns:auto}
+.pb .pb-grid li{display:grid;gap:6px;justify-items:center;margin:0;padding:0;border:0;background:none;border-radius:0}
+.pb-grid a{display:block;width:100%;aspect-ratio:3/4;background:#8882;border-radius:6px;overflow:hidden}
+.pb-grid img{width:100%;height:100%;object-fit:contain}
+.pb-grid span{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.pb-grid button{min-height:44px;padding:0 10px;font:500 14px/1.2 var(--body);border:1px solid var(--line);border-radius:var(--r)}

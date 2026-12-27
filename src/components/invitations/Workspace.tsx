@@ -10,7 +10,8 @@ import { picturesOf, type Invitation, type InvitationCustomer, type InvitationDa
 import type { LeadDetails } from '@/features/privacy/store';
 import { useCopy } from '@/i18n/pageCopy';
 
-import { call, sendPhoto } from './api';
+import { AlbumPanel } from './AlbumPanel';
+import { call, sendPhoto, sendSong } from './api';
 import { DetailsForm } from './DetailsForm';
 import { GuestsPanel } from './GuestsPanel';
 import { OrderPanel } from './OrderPanel';
@@ -52,7 +53,7 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
   const [lastDay, setLastDay] = useState(start.lastDay);
   const [guests, setGuests] = useState(start.guests);
   const [data, setData] = useState(start.invitation.data);
-  const [tab, setTab] = useState<'details' | 'guests' | 'order'>('details');
+  const [tab, setTab] = useState<'details' | 'guests' | 'album' | 'order'>('details');
   const [saving, setSaving] = useState<'saved' | 'unsaved' | 'saving' | 'failed'>('saved');
   const [problem, setProblem] = useState('');
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -137,7 +138,7 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
       </header>
       {admin?.({ invitation, customer: start.customer, lead: start.lead, lastDay, update })}
       <nav className="iw-tabs">
-        {(['details', 'guests', 'order'] as const).map((name) => (
+        {(['details', 'guests', 'album', 'order'] as const).map((name) => (
           <button key={name} type="button" aria-current={tab === name ? 'page' : undefined} onClick={() => setTab(name)}>
             {t.tabs[name]}{name === 'guests' && guests.length ? ` ${guests.length}` : ''}
           </button>
@@ -146,7 +147,7 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
       {tab === 'details' ? (
         <div className="iw-split">
           <DetailsForm
-            data={data} change={change} send={(file) => sendPhoto(id, isAdmin, file, plan.photoMb)} room={plan.photos - used} used={used} photosAllowed={plan.photos}
+            data={data} change={change} send={(file) => sendPhoto(id, isAdmin, file, plan.photoMb)} room={plan.photos - used} used={used} plan={plan} sendSong={(file) => sendSong(id, isAdmin, file)}
             fixed={Boolean(invitation.publishedAt) && !isAdmin} t={t} onPart={(name) => setPart({ name, at: Date.now() })}
           />
           <aside className={previewOpen && !isWide ? 'is-open' : ''}>
@@ -157,7 +158,9 @@ function Editor({ start, onBack, admin }: { start: Loaded; onBack: () => void; a
           </button>
         </div>
       ) : tab === 'guests' ? (
-        <GuestsPanel invitation={invitation} guests={guests} setGuests={setGuests} setInvitation={setInvitation} admin={isAdmin} t={t} />
+        <GuestsPanel invitation={invitation} guests={guests} setGuests={setGuests} setInvitation={setInvitation} admin={isAdmin} language={data.language} t={t} />
+      ) : tab === 'album' ? (
+        <AlbumPanel id={id} admin={isAdmin} plan={plan} booth={data.booth} t={t} locale={locale} toPlans={() => setTab('order')} />
       ) : (
         <OrderPanel
           invitation={invitation} data={data} lastDay={lastDay} admin={isAdmin} t={t} locale={locale} save={save} setInvitation={setInvitation}

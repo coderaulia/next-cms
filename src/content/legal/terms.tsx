@@ -87,6 +87,8 @@ export const termsCopy = defineCopy<LegalCopy>({
               <li>The invitation stays online for the period of your package</li>
               <li>Each guest link carries a fixed name and number of seats. Someone who receives a forwarded link can open it, so ask guests to keep theirs to themselves</li>
               <li>A draft that is not paid for and not changed for 12 months is deleted</li>
+              <li>If you upload a song, you confirm that you may use it and you are responsible for it. We remove it after a justified complaint. The melodies we offer cost no licence fee</li>
+              <li>Guests who send a photo from the photobooth send only photos of people who agree. Parents decide for their children. Photos that are unlawful or hurtful can be removed</li>
             </ul>
             <p>
               You are responsible for what you put in the invitation. Only add photos, names, telephone numbers and bank
@@ -303,6 +305,8 @@ export const termsCopy = defineCopy<LegalCopy>({
               <li>Undangan online selama masa paket Anda</li>
               <li>Setiap tautan tamu memuat nama dan jumlah kursi yang tetap. Orang yang menerima terusan tautan bisa membukanya, jadi mintalah tamu tidak membagikannya</li>
               <li>Draf yang belum dibayar dan tidak diubah selama 12 bulan akan dihapus</li>
+              <li>Jika Anda mengunggah lagu, Anda menyatakan boleh memakainya dan bertanggung jawab atasnya. Kami menghapusnya setelah ada keluhan yang beralasan. Melodi yang kami sediakan tanpa biaya lisensi</li>
+              <li>Tamu yang mengirim foto dari photobooth hanya mengirim foto orang yang setuju. Untuk anak, orang tuanya yang memutuskan. Foto yang melanggar hukum atau menyakiti orang lain dapat dihapus</li>
             </ul>
             <p>
               Anda bertanggung jawab atas isi undangan. Masukkan hanya foto, nama, nomor telepon, dan rekening yang boleh

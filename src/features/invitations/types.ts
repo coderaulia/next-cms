@@ -1,4 +1,5 @@
 import type { InvitationDesign } from '@/config/invitation-designs';
+import type { AlbumKind, FontSetId, InvitationLanguage, TuneId } from '@/config/invitation-options';
 import type { InvitationPlanId } from '@/config/invitation-plans';
 
 export const timeZones = { WIB: 'Asia/Jakarta', WITA: 'Asia/Makassar', WIT: 'Asia/Jayapura' } as const;
@@ -43,7 +44,19 @@ export type InvitationData = {
   thanks: string;
   /** Last day guests can answer. Empty means no limit. */
   replyUntil: string;
+  /** Of every word we write on the page. What the couple typed stays as it is. */
+  language: InvitationLanguage;
+  fonts: FontSetId;
+  /** Photos in the story. Without them it is a timeline of texts. */
+  storyPhotos: boolean;
+  /** shared: guests see each other's photos too, not only the couple */
+  booth: { on: boolean; shared: boolean };
+  /** ours: `tune`; own: the MP3 at `url`, called `name`, from second `start`; none: no music and no button */
+  music: { kind: 'ours' | 'own' | 'none'; tune: TuneId; url: string; name: string; start: number };
 };
+
+/** A photo that a guest sent from the photobooth. */
+export type AlbumPhoto = { id: string; url: string; name: string; kind: AlbumKind; hidden: boolean; createdAt: string };
 
 /** draft: being filled in; waiting: ordered, not paid yet; live: paid and published by an admin */
 export type InvitationStatus = 'draft' | 'waiting' | 'live';
@@ -123,8 +136,23 @@ export const emptyInvitation: InvitationData = {
   live: '',
   notes: [],
   thanks: 'Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.',
-  replyUntil: ''
+  replyUntil: '',
+  language: 'id',
+  fonts: 'own',
+  storyPhotos: false,
+  booth: { on: true, shared: false },
+  music: { kind: 'ours', tune: 'canon', url: '', name: '', start: 0 }
 };
+
+/** Invitations from before these choices existed stay as they were. */
+export function withNewChoices(data: Partial<InvitationData>): InvitationData {
+  return {
+    ...emptyInvitation,
+    booth: { on: false, shared: false },
+    storyPhotos: Boolean(data.stories?.some((story) => story.photo)),
+    ...data
+  };
+}
 
 /** The short code in the WhatsApp message of an order, and in the admin. */
 export const orderCode = (id: string) => id.slice(0, 8).toUpperCase();

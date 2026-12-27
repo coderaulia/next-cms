@@ -14,6 +14,7 @@ import {
   updateInvitation,
   type InvitationChange
 } from '@/features/invitations/store';
+import { cleanSongs, listSongs } from '@/features/invitations/song';
 import { picturesOf } from '@/features/invitations/types';
 import { leadDetails } from '@/features/privacy/store';
 import { invitationProblems, sameWedding, validateInvitation } from '@/features/invitations/validators';
@@ -74,6 +75,8 @@ export async function PUT(request: Request, { params }: Context) {
     if (!admin && invitation.publishedAt && !sameWedding(invitation.data, data)) return refuse('fixed', 409);
     const owned = new Set((await listPhotos(invitation.id)).map((photo) => photo.url));
     if (picturesOf(data).some((url) => !owned.has(url))) return refuse('fields', 400);
+    // A song too: only one that was uploaded for this invitation.
+    if (data.music.url && !(await listSongs(invitation.id)).some((song) => song.url === data.music.url)) return refuse('fields', 400);
     change.data = data;
   }
   if (body.newDoorKey === true) change.newDoorKey = true;
@@ -87,7 +90,10 @@ export async function PUT(request: Request, { params }: Context) {
 
   const saved = await updateInvitation(invitation.id, change);
   if (!saved) return change.plan ? refuse('guests', 409) : refuse('missing', 404);
-  if (change.data) await cleanPhotos(saved.id, picturesOf(saved.data));
+  if (change.data) {
+    await cleanPhotos(saved.id, picturesOf(saved.data));
+    await cleanSongs(saved.id, saved.data.music.url);
+  }
   return NextResponse.json({ invitation: saved, lastDay: lastDayOnline(saved) });
 }
 

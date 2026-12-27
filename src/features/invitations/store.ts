@@ -3,9 +3,11 @@ import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, ne, sql } from 'dr
 import { accountLimits, defaultPlan, planOf } from '@/config/invitation-plans';
 import { getDb } from '@/db/client';
 import {
+  invitationAlbumTable as album,
   invitationCustomersTable as customers,
   invitationGuestsTable as guests,
   invitationPhotosTable as photos,
+  invitationSongsTable as songs,
   invitationsTable as invitations
 } from '@/db/schema';
 import { nowIso } from '@/features/cms/storeShared';
@@ -16,6 +18,7 @@ import { isKey, newKey, newPhotoName } from './keys';
 import {
   picturesOf,
   timeZones,
+  withNewChoices,
   type GuestInput,
   type Invitation,
   type InvitationCustomer,
@@ -123,12 +126,65 @@ async function makeTables() {
   });
 }
 
+/**
+ * The photobooth album and the couples' own songs came later, so a database that already has invitations gets these
+ * two tables on first use. Also in line with src/db/schema.ts.
+ */
+let extra: Promise<void> | null = null;
+export function ensureExtraTables() {
+  extra ??= makeExtraTables().catch((error) => {
+    extra = null;
+    throw error;
+  });
+  return extra;
+}
+
+async function makeExtraTables() {
+  await ensureInvitationTables();
+  await getDb().transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(724503)`);
+    const found = await tx.execute<{ name: string | null }>(sql`select to_regclass('public.invitation_songs')::text as name`);
+    if (found.rows[0]?.name) return;
+    await tx.execute(sql`
+      create table public.invitation_album (
+        id text primary key not null,
+        invitation_id text not null constraint invitation_album_invitation_id_invitations_id_fk
+          references public.invitations(id) on delete cascade,
+        guest_id text not null constraint invitation_album_guest_id_invitation_guests_id_fk
+          references public.invitation_guests(id) on delete cascade,
+        url text not null,
+        storage_key text not null,
+        storage_provider text not null,
+        kind text not null,
+        hidden boolean not null default false,
+        created_at timestamptz not null
+      )`);
+    await tx.execute(sql`create index invitation_album_invitation_idx on public.invitation_album using btree (invitation_id)`);
+    await tx.execute(sql`create index invitation_album_guest_idx on public.invitation_album using btree (guest_id)`);
+    await tx.execute(sql`
+      create table public.invitation_songs (
+        id text primary key not null,
+        invitation_id text not null constraint invitation_songs_invitation_id_invitations_id_fk
+          references public.invitations(id) on delete cascade,
+        url text not null,
+        storage_key text not null,
+        storage_provider text not null,
+        confirmed_by text not null,
+        created_at timestamptz not null
+      )`);
+    await tx.execute(sql`create index invitation_songs_invitation_idx on public.invitation_songs using btree (invitation_id)`);
+    await tx.execute(sql`alter table public.invitation_album enable row level security`);
+    await tx.execute(sql`alter table public.invitation_songs enable row level security`);
+  });
+}
+
 // Postgres answers "2027-06-12 08:00:00+00", which Safari cannot read.
 const iso = (value: string) => new Date(value).toISOString();
 const isoOrNull = (value: string | null) => (value ? iso(value) : null);
 
 const toInvitation = (row: typeof invitations.$inferSelect): Invitation => ({
   ...row,
+  data: withNewChoices(row.data),
   status: row.status === 'live' || row.status === 'waiting' ? row.status : 'draft',
   plan: planOf(row.plan).id,
   orderedAt: isoOrNull(row.orderedAt),
@@ -264,12 +320,22 @@ export async function updateInvitation(id: string, change: InvitationChange): Pr
   return row ? toInvitation(row) : null;
 }
 
-/** Deletes the invitation with its guests, and its photo files. */
+/** Deletes the invitation with its guests, and every file it has: photos, the guests' album and songs. */
 export async function deleteInvitation(id: string) {
-  const files = await listPhotos(id);
-  const rows = await getDb().delete(invitations).where(eq(invitations.id, id)).returning({ id: invitations.id });
-  if (rows.length) await removeFiles(files);
-  return rows.length > 0;
+  await ensureExtraTables();
+  const files = await getDb().transaction(async (tx) => {
+    // Uploads lock this row too, so no file can be added between reading the list and deleting.
+    const [row] = await tx.select({ id: invitations.id }).from(invitations).where(eq(invitations.id, id)).for('update');
+    if (!row) return null;
+    const owned: StoredFile[] = [];
+    for (const table of [photos, album, songs]) {
+      owned.push(...(await tx.select({ storageKey: table.storageKey, storageProvider: table.storageProvider }).from(table).where(eq(table.invitationId, id))));
+    }
+    await tx.delete(invitations).where(eq(invitations.id, id));
+    return owned;
+  });
+  if (files) await removeFiles(files);
+  return files !== null;
 }
 
 export async function deleteInvitationsOf(customerId: string) {
@@ -277,9 +343,19 @@ export async function deleteInvitationsOf(customerId: string) {
   for (const { id } of rows) await deleteInvitation(id);
 }
 
-async function removeFiles(files: { storageKey: string; storageProvider: string }[]) {
+type StoredFile = { storageKey: string; storageProvider: string };
+
+export async function removeFiles(files: StoredFile[]) {
   // A file that stays behind is a small waste, not a reason to fail.
   await Promise.allSettled(files.map((file) => deleteUploadedMedia(file.storageKey, file.storageProvider)));
+}
+
+export async function storeFile(file: File, extension: string, song = false) {
+  // The name of the file says nothing: guests see this address.
+  const stored = await saveUploadedMedia(file, { storageKey: `media/invitations/${newPhotoName()}.${extension}`, shownBySite: true, song });
+  // Files this website shows itself get an address without the domain, which also works while testing.
+  const site = env.siteUrl.replace(/\/+$/, '');
+  return { ...stored, url: stored.url.startsWith(`${site}/`) ? stored.url.slice(site.length) : stored.url };
 }
 
 const uploadsFor = (plan: string) => planOf(plan).photos + accountLimits.sparePhotos;
@@ -292,11 +368,8 @@ export async function addPhoto(invitation: Invitation, file: File): Promise<stri
     if ((await listPhotos(invitation.id)).length >= uploadsFor(invitation.plan)) return null;
   }
   const extension = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type] ?? 'jpg';
-  // The name of the file says nothing: guests see this address.
-  const stored = await saveUploadedMedia(file, { storageKey: `media/invitations/${newPhotoName()}.${extension}`, shownBySite: true });
-  // Files this website shows itself get an address without the domain, which also works while testing.
-  const site = env.siteUrl.replace(/\/+$/, '');
-  const url = stored.url.startsWith(`${site}/`) ? stored.url.slice(site.length) : stored.url;
+  const stored = await storeFile(file, extension);
+  const { url } = stored;
   // Counted again one at a time: many photos sent at the same moment all saw room above.
   const added = await getDb().transaction(async (tx) => {
     const [row] = await tx.select({ plan: invitations.plan }).from(invitations).where(eq(invitations.id, invitation.id)).for('update');
@@ -361,11 +434,22 @@ export async function updateGuest(invitationId: string, id: string, change: Gues
 }
 
 export async function deleteGuest(invitationId: string, id: string) {
-  const rows = await getDb()
-    .delete(guests)
-    .where(and(eq(guests.id, id), eq(guests.invitationId, invitationId)))
-    .returning({ id: guests.id });
-  return rows.length > 0;
+  await ensureExtraTables();
+  const files = await getDb().transaction(async (tx) => {
+    // The same lock as an upload to the album, so none of the guest's photos is missed.
+    await tx.select({ id: invitations.id }).from(invitations).where(eq(invitations.id, invitationId)).for('update');
+    const owned = await tx
+      .select({ storageKey: album.storageKey, storageProvider: album.storageProvider })
+      .from(album)
+      .where(and(eq(album.guestId, id), eq(album.invitationId, invitationId)));
+    const rows = await tx
+      .delete(guests)
+      .where(and(eq(guests.id, id), eq(guests.invitationId, invitationId)))
+      .returning({ id: guests.id });
+    return rows.length ? owned : null;
+  });
+  if (files) await removeFiles(files);
+  return files !== null;
 }
 
 // --- guests --------------------------------------------------------------------------------------------------------

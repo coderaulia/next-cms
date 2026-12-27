@@ -1,3 +1,4 @@
+import { wordsFor } from '@/content/invitationPage';
 import { openInvitation, readBody, refuse } from '@/features/invitations/access';
 import { renderInvitation } from '@/features/invitations/render';
 import { html } from '@/features/invitations/respond';
@@ -13,7 +14,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if ('error' in read) return read.error;
   const data = validateInvitation(read.body.data);
   if (!data || picturesOf(data).length > 100) return refuse('fields', 400);
-  const guest = { key: 'contoh', name: 'Nama Tamu', seats: 2, groupName: '', reply: null, coming: 0, wish: '', arrivedAt: null };
+  const guest = { key: 'contoh', name: wordsFor(data.language).guestName, seats: 2, groupName: '', reply: null, coming: 0, wish: '', arrivedAt: null };
   const { invitation } = asked;
   return html(renderInvitation({ data, plan: invitation.plan }, guest, await listWishes(invitation.id), read.body.open === true ? 'open' : 'closed'));
 }

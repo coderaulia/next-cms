@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useState, type FormEvent } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
@@ -18,6 +19,11 @@ export function InvitationsPageView() {
   const words = useCopy(editorCopy).order;
   const whatsApp = useWhatsApp();
   const router = useRouter();
+  // The examples open in the language of this page.
+  const english = useLocale() === 'en';
+  const exampleOf = (id: InvitationDesign) => designExample(id) + (english ? '?lang=en' : '');
+  const sizes = invitationPlans.filter((plan) => plan.album).map((plan) => t.albumSize(plan.album, plan.name)).join(', ');
+  const without = invitationPlans.filter((plan) => !plan.album).map((plan) => plan.name).join(', ');
   const [names, setNames] = useState({ bride: '', groom: '', date: '' });
   const [design, setDesign] = useState<InvitationDesign>('melati');
 
@@ -44,7 +50,7 @@ export function InvitationsPageView() {
               <p className="b-note">{t.start.note}</p>
             </form>
           </div>
-          <a className="ivp-phones" href={designExample('melati')} target="_blank" rel="noopener noreferrer">
+          <a className="ivp-phones" href={exampleOf('melati')} target="_blank" rel="noopener noreferrer">
             <img src="/invitations/screens/melati.webp" alt={t.examplePhone} width={390} height={800} fetchPriority="high" />
             <img src="/invitations/screens/truntum-open.webp" alt={t.exampleInside} width={390} height={800} />
             <span className="b-btn b-btn--line">{t.example}</span>
@@ -61,14 +67,14 @@ export function InvitationsPageView() {
         <ul className="ivp-designs">
           {invitationDesigns.map(({ id, name }) => (
             <li key={id}>
-              <a href={designExample(id)} target="_blank" rel="noopener noreferrer" data-cursor="view" data-analytics-event="cta_click" data-analytics-label={`Invitation example ${name}`}>
+              <a href={exampleOf(id)} target="_blank" rel="noopener noreferrer" data-cursor="view" data-analytics-event="cta_click" data-analytics-label={`Invitation example ${name}`}>
                 <img src={designPicture(id)} alt={t.designAlt(name)} width={390} height={800} loading="lazy" />
               </a>
               <h3 className="b-h4">{name}</h3>
               <p>{t.designs[id]}</p>
               <div>
                 <button type="button" className={design === id ? 'b-btn' : 'b-btn b-btn--line'} aria-pressed={design === id} onClick={() => { setDesign(id); document.getElementById('start')?.scrollIntoView({ block: 'center' }); }}>{design === id ? t.designChosen : t.designPick}</button>
-                <a className="b-link" href={designExample(id)} target="_blank" rel="noopener noreferrer" aria-label={`${t.designTry} ${name}`}>{t.designTry}</a>
+                <a className="b-link" href={exampleOf(id)} target="_blank" rel="noopener noreferrer" aria-label={`${t.designTry} ${name}`}>{t.designTry}</a>
               </div>
             </li>
           ))}
@@ -94,6 +100,7 @@ export function InvitationsPageView() {
           <div className="b-stack">
             <h2 className="b-h2--big">{t.insideHeading}</h2>
             <dl className="ivp-parts">{t.inside.map(([title, text]) => <div key={title}><dt className="b-h4">{title}</dt><dd>{text}</dd></div>)}</dl>
+            <p className="b-note">{t.album(sizes, without)}</p>
           </div>
         </div>
       </section>

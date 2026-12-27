@@ -7,7 +7,7 @@
  * The day the privacy pages last changed. Every visitor is asked again after it changes, so change it when we start
  * to collect something else or use data for something new, not for a corrected typo.
  */
-export const policyVersion = '2026-12-26';
+export const policyVersion = '2026-12-27';
 
 export const consentCookie = 'vanaila_consent';
 export const consentDays = 365;

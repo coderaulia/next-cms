@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import type { EditorCopy } from '@/content/invitationEditor';
+import { wordsFor } from '@/content/invitationPage';
 import type { InvitationData } from '@/features/invitations/types';
 import { csrfFetch } from '@/lib/clientCsrf';
 
@@ -72,7 +73,7 @@ export function Preview({ id, admin, data, plan, part, t }: { id: string; admin:
         ))}
       </div>
       <button type="button" className="iw-btn iw-btn--soft" onClick={() => setEnvelope(!envelope)}>{envelope ? t.insideOnly : t.fromEnvelope}</button>
-      <small>{failed ? t.errors.server : t.previewNote}</small>
+      <small>{failed ? t.errors.server : t.previewNote(wordsFor(data.language).guestName)}</small>
     </div>
   );
 }

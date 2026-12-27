@@ -19,6 +19,8 @@ type SaveUploadedMediaOptions = {
   upsert?: boolean;
   /** The website has a route that shows this file, so an R2 bucket without a public address will do. */
   shownBySite?: boolean;
+  /** An MP3 of a couple's invitation. Only that upload asks for it: the media library stays pictures and video. */
+  song?: boolean;
 };
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
@@ -175,14 +177,16 @@ export async function saveUploadedMedia(file: File, options: SaveUploadedMediaOp
     throw new Error('Invalid file size');
   }
 
-  if (!isAllowedMimeType(file)) {
+  const song = Boolean(options.song) && file.type === 'audio/mpeg';
+  if (!song && !isAllowedMimeType(file)) {
     throw new Error('Unsupported file type');
   }
 
   const storageKey = normalizeStorageKey(options.storageKey || generateStorageKey(file));
   const buffer = Buffer.from(await file.arrayBuffer());
 
-  if (!validateMagicBytes(buffer, file.type)) {
+  // A song starts with the header of its first MPEG frame.
+  if (song ? !(buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0) : !validateMagicBytes(buffer, file.type)) {
     throw new Error('File content does not match declared type');
   }
 
@@ -248,9 +252,16 @@ export async function saveUploadedMedia(file: File, options: SaveUploadedMediaOp
   } as StoredMedia;
 }
 
-/** A file from the R2 bucket, or null when it is not there. */
+/** A file from the R2 bucket (without one: from the public folder), or null when it is not there. */
 export async function readStoredMedia(storageKey: string): Promise<ReadableStream | null> {
-  if (!hasR2Bucket()) return null;
+  if (!hasR2Bucket()) {
+    try {
+      return new Response(await readFile(safeJoin(join(process.cwd(), 'public'), normalizeStorageKey(storageKey)))).body;
+    } catch (error) {
+      if (isNotFoundError(error)) return null;
+      throw error;
+    }
+  }
   try {
     const { Body } = await getR2Client().send(
       new GetObjectCommand({ Bucket: env.r2Bucket, Key: normalizeStorageKey(storageKey) })

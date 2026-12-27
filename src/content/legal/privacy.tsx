@@ -28,8 +28,8 @@ export const privacyCopy = defineCopy<LegalCopy>({
             <ul>
               <li><strong>What you send us:</strong> name, email, company and message in the contact form, or what you write on WhatsApp or by email</li>
               <li><strong>Your account:</strong> name, email, WhatsApp number and password, if you make a wedding invitation</li>
-              <li><strong>Your invitation:</strong> names, parents, photos, dates, places, texts and gift accounts</li>
-              <li><strong>Wedding guests:</strong> what the couple enters about them, and their answers</li>
+              <li><strong>Your invitation:</strong> names, parents, photos, dates, places, texts, gift accounts and a song, if you upload one</li>
+              <li><strong>Wedding guests:</strong> what the couple enters about them, their answers, and the photos they choose to send from the photobooth</li>
               <li><strong>Your visit:</strong> pages, clicks, device, language, country and where you came from. Only if you allow it</li>
               <li><strong>Security data:</strong> your IP address, for a short time</li>
             </ul>
@@ -47,6 +47,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
               ['Purpose', 'Legal ground'],
               ['Answer your message and prepare a project', 'Your request, before a contract'],
               ['Run your account, invitation and guest list', 'Our agreement with you'],
+              ['Keep the photos guests send for the couple', 'The guest’s choice to send them'],
               ['Statistics about visits', 'Your permission'],
               ['Learn which ads and links bring customers, and advertise', 'Your permission'],
               ['Send you news and offers', 'Your permission, by a box you tick yourself'],
@@ -76,8 +77,8 @@ export const privacyCopy = defineCopy<LegalCopy>({
           <>
             <p>We do not sell personal data. These companies handle some of it for us, only to provide their service:</p>
             <ul>
-              <li><strong>Supabase:</strong> our database and the storage of pictures</li>
-              <li><strong>Cloudflare:</strong> the storage of photos in wedding invitations</li>
+              <li><strong>Supabase:</strong> our database and the storage of pictures and songs</li>
+              <li><strong>Cloudflare:</strong> the storage of photos and songs in wedding invitations, including the photos guests send</li>
               <li><strong>Hostinger:</strong> the server the website runs on</li>
               {google ? <li><strong>Google:</strong> Analytics and Ads, only if you allow them, under <a href="https://policies.google.com/technologies/partner-sites">Google&apos;s own terms</a></li> : null}
               <li><strong>Services that alert our team</strong> to a new message, if we use one</li>
@@ -108,6 +109,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
               ['Data', 'Kept for'],
               ['Contact messages', 'Up to 3 years after our last contact'],
               ['Accounts, invitations and guest lists', 'Until you delete them'],
+              ['Songs and guests’ photos', 'Until they are deleted, at the latest with the invitation'],
               ['Drafts that are never paid for', '12 months after the last change'],
               ['Statistics', '12 months, or until you withdraw your permission'],
               ['Proof of your cookie choice', '24 months'],
@@ -148,7 +150,9 @@ export const privacyCopy = defineCopy<LegalCopy>({
         content: (
           <p>
             Our services are for adults, and you must be 18 to create an account. Children may appear on a guest list or in
-            photos that a couple adds, and the couple needs the parents&apos; permission for that. If you think we have data of
+            photos that a couple adds, and the couple needs the parents&apos; permission for that. Guests who
+            send a photo from the photobooth should only send pictures of people who agree, and parents decide for their
+            children. If you think we have data of
             a child that should not be here, tell us and we remove it.
           </p>
         )
@@ -201,8 +205,8 @@ export const privacyCopy = defineCopy<LegalCopy>({
             <ul>
               <li><strong>Yang Anda kirim:</strong> nama, email, perusahaan, dan pesan di formulir kontak, atau yang Anda tulis lewat WhatsApp atau email</li>
               <li><strong>Akun Anda:</strong> nama, email, nomor WhatsApp, dan kata sandi, jika Anda membuat undangan pernikahan</li>
-              <li><strong>Undangan Anda:</strong> nama, orang tua, foto, tanggal, tempat, teks, dan rekening hadiah</li>
-              <li><strong>Tamu undangan:</strong> yang diisi mempelai tentang mereka, dan jawaban mereka</li>
+              <li><strong>Undangan Anda:</strong> nama, orang tua, foto, tanggal, tempat, teks, rekening hadiah, dan lagu jika Anda mengunggahnya</li>
+              <li><strong>Tamu undangan:</strong> yang diisi mempelai tentang mereka, jawaban mereka, dan foto yang mereka pilih untuk dikirim dari photobooth</li>
               <li><strong>Kunjungan Anda:</strong> halaman, klik, perangkat, bahasa, negara, dan asal kunjungan. Hanya jika Anda mengizinkan</li>
               <li><strong>Data keamanan:</strong> alamat IP Anda, untuk waktu singkat</li>
             </ul>
@@ -220,6 +224,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
               ['Tujuan', 'Dasar hukum'],
               ['Membalas pesan Anda dan menyiapkan proyek', 'Permintaan Anda, sebelum ada kontrak'],
               ['Menjalankan akun, undangan, dan daftar tamu', 'Perjanjian kami dengan Anda'],
+              ['Menyimpan foto kiriman tamu untuk mempelai', 'Pilihan tamu untuk mengirimnya'],
               ['Statistik kunjungan', 'Izin Anda'],
               ['Mengetahui iklan dan tautan yang mendatangkan pelanggan, dan beriklan', 'Izin Anda'],
               ['Mengirim kabar dan penawaran', 'Izin Anda, lewat kotak yang Anda centang sendiri'],
@@ -249,8 +254,8 @@ export const privacyCopy = defineCopy<LegalCopy>({
           <>
             <p>Kami tidak menjual data pribadi. Perusahaan berikut menangani sebagian data untuk kami, hanya untuk menyediakan layanannya:</p>
             <ul>
-              <li><strong>Supabase:</strong> database kami dan penyimpanan gambar</li>
-              <li><strong>Cloudflare:</strong> penyimpanan foto undangan pernikahan</li>
+              <li><strong>Supabase:</strong> database kami dan penyimpanan gambar serta lagu</li>
+              <li><strong>Cloudflare:</strong> penyimpanan foto dan lagu undangan pernikahan, termasuk foto kiriman tamu</li>
               <li><strong>Hostinger:</strong> server tempat website berjalan</li>
               {google ? <li><strong>Google:</strong> Analytics dan Ads, hanya jika Anda mengizinkan, menurut <a href="https://policies.google.com/technologies/partner-sites?hl=id">ketentuan Google sendiri</a></li> : null}
               <li><strong>Layanan pemberi tahu tim kami</strong> saat ada pesan baru, jika kami memakainya</li>
@@ -281,6 +286,7 @@ export const privacyCopy = defineCopy<LegalCopy>({
               ['Data', 'Disimpan selama'],
               ['Pesan kontak', 'Paling lama 3 tahun setelah kontak terakhir'],
               ['Akun, undangan, dan daftar tamu', 'Sampai Anda menghapusnya'],
+              ['Lagu dan foto kiriman tamu', 'Sampai dihapus, paling lambat bersama undangannya'],
               ['Draf yang tidak pernah dibayar', '12 bulan setelah perubahan terakhir'],
               ['Statistik', '12 bulan, atau sampai Anda menarik izin'],
               ['Bukti pilihan cookie Anda', '24 bulan'],
@@ -322,7 +328,9 @@ export const privacyCopy = defineCopy<LegalCopy>({
         content: (
           <p>
             Layanan kami untuk orang dewasa, dan Anda harus berusia 18 tahun untuk membuat akun. Anak bisa saja ada di daftar
-            tamu atau foto yang ditambahkan mempelai, dan untuk itu mempelai memerlukan izin orang tuanya. Jika menurut Anda
+            tamu atau foto yang ditambahkan mempelai, dan untuk itu mempelai memerlukan izin orang tuanya. Tamu yang mengirim
+            foto dari photobooth hendaknya hanya mengirim foto orang yang setuju, dan untuk anak orang tuanya yang memutuskan.
+            Jika menurut Anda
             ada data anak yang tidak seharusnya di sini, beri tahu kami dan kami menghapusnya.
           </p>
         )

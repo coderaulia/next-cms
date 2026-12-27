@@ -4,11 +4,13 @@ import { useState, type ReactNode } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
 import { designPicture, invitationDesigns } from '@/config/invitation-designs';
-import { firstEvent, greetings, type EditorCopy } from '@/content/invitationEditor';
+import type { InvitationPlan } from '@/config/invitation-plans';
+import { editorCopy, firstEvent, greetings, inLanguage, readyTexts, type EditorCopy, type GreetingStyle } from '@/content/invitationEditor';
 import type { InvitationData, InvitationPerson, Zone } from '@/features/invitations/types';
 import { invitationProblems, safeLink } from '@/features/invitations/validators';
 
-import { Field, Gallery, PhotoField, Rows, type SendPhoto } from './fields';
+import { BoothFields, LetterCards, MusicFields, type SendSong } from './choices';
+import { Choices, Field, Gallery, PhotoField, Rows, Switch, type SendPhoto } from './fields';
 
 type Props = {
   data: InvitationData;
@@ -17,7 +19,8 @@ type Props = {
   /** Photos that still fit in the package */
   room: number;
   used: number;
-  photosAllowed: number;
+  plan: InvitationPlan;
+  sendSong: SendSong;
   /** Published: names and dates can no longer change */
   fixed: boolean;
   t: EditorCopy;
@@ -27,14 +30,18 @@ type Props = {
 
 type SectionId = keyof EditorCopy['sections'];
 
-export function DetailsForm({ data, change, send, room, used, photosAllowed, fixed, t, onPart }: Props) {
+export function DetailsForm({ data, change, send, room, used, plan, sendSong, fixed, t, onPart }: Props) {
   const [open, setOpen] = useState<SectionId | null>('couple');
   const set = (patch: Partial<InvitationData>) => change((old) => ({ ...old, ...patch }));
   const setPerson = (who: 'bride' | 'groom', patch: Partial<InvitationPerson>) => change((old) => ({ ...old, [who]: { ...old[who], ...patch } }));
   const photo = { send, room, t };
   const problems = invitationProblems(data);
+  // Ready-made words and examples follow the language of the invitation, not that of the editor.
+  const ready = readyTexts[data.language];
+  const examples = editorCopy[data.language];
+  const style = (['general', 'christian'] as const).find((name) => data.welcome === greetings[data.language][name].welcome) ?? 'islamic';
 
-  const section = (id: SectionId, part: string, state: 'done' | 'todo' | 'optional', children: ReactNode) => (
+  const section = (id: SectionId, part: string, state: 'done' | 'todo' | 'optional', children: ReactNode, note?: string) => (
     <section className="iw-card" key={id}>
       <h3>
         <button type="button" className="iw-head" aria-expanded={open === id} aria-controls={`iw-${id}`} onClick={() => { setOpen(open === id ? null : id); onPart(part); }}>
@@ -43,7 +50,7 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
             <strong>{t.sections[id][0]}</strong>
             <small>{t.sections[id][1]}</small>
           </span>
-          <em>{state === 'done' ? t.done : state === 'todo' ? t.required : t.optional}</em>
+          <em>{note ?? (state === 'done' ? t.done : state === 'todo' ? t.required : t.optional)}</em>
           <ChevronDown size={20} aria-hidden="true" />
         </button>
       </h3>
@@ -59,18 +66,18 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
         <Field label={t.couple.short} hint={t.couple.shortHint} max={30} value={data[who].short} disabled={fixed} onChange={(short) => setPerson(who, { short })} />
         <Field label={t.couple.full} max={80} value={data[who].full} disabled={fixed} onChange={(full) => setPerson(who, { full })} />
       </div>
-      <Field label={t.couple.parents} max={160} placeholder={t.couple.parentsExample} value={data[who].parents} onChange={(parents) => setPerson(who, { parents })} />
+      <Field label={t.couple.parents} max={160} placeholder={who === 'bride' ? examples.couple.parentsExample : examples.couple.parentsExampleGroom} value={data[who].parents} onChange={(parents) => setPerson(who, { parents })} />
       <PhotoField label={t.couple.photo} url={data[who].photo} onChange={(url) => setPerson(who, { photo: url })} {...photo} />
     </fieldset>
   );
 
-  const pickGreeting = (style: keyof typeof greetings) =>
+  const pickGreeting = (style: GreetingStyle) =>
     change((old) => ({
       ...old,
-      ...greetings[style],
+      ...greetings[old.language][style],
       // Only a name we filled in ourselves is replaced.
       events: old.events.map((event, index) =>
-        index === 0 && (Object.values(firstEvent) as string[]).includes(event.title) ? { ...event, title: firstEvent[style] } : event)
+        index === 0 && (Object.values(firstEvent[old.language]) as string[]).includes(event.title) ? { ...event, title: firstEvent[old.language][style] } : event)
     }));
 
   return (
@@ -88,13 +95,20 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
           ))}
         </div>
       </fieldset>
+      <div className="iw-card iw-pad">
+        <Choices
+          legend={t.language} name="language" two value={data.language} onChange={(language) => change((old) => inLanguage(old, language))}
+          options={[{ value: 'id', label: 'Bahasa Indonesia', lang: 'id' }, { value: 'en', label: 'English', lang: 'en' }]}
+        />
+        <small>{t.languageHelp}</small>
+      </div>
       {section('couple', 'couple', problems.includes('names') ? 'todo' : 'done', <>{person('bride')}{person('groom')}</>)}
 
       {section('events', 'events', problems.includes('event') || problems.includes('map') ? 'todo' : 'done', (
         <>
           <Rows
             items={data.events} onChange={(events) => set({ events })} max={6} name={t.events.one} addLabel={t.events.add} removeLabel={t.remove} locked={fixed}
-            blank={{ title: data.events.length ? 'Resepsi' : 'Akad Nikah', date: data.events[0]?.date ?? '', from: '11:00', to: '14:00', zone: data.events[0]?.zone ?? 'WIB', place: data.events[0]?.place ?? '', address: data.events[0]?.address ?? '', map: data.events[0]?.map ?? '' }}
+            blank={{ title: data.events.length ? ready.reception : firstEvent[data.language][style], date: data.events[0]?.date ?? '', from: '11:00', to: '14:00', zone: data.events[0]?.zone ?? 'WIB', place: data.events[0]?.place ?? '', address: data.events[0]?.address ?? '', map: data.events[0]?.map ?? '' }}
           >
             {(event, setEvent) => (
               <>
@@ -124,7 +138,7 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
 
       {section('photos', 'gallery', optional(data.photo || data.gallery.length), (
         <>
-          <p className="iw-count">{t.photos.count(used, photosAllowed)}</p>
+          <p className="iw-count">{t.photos.count(used, plan.photos)}</p>
           <PhotoField label={t.photos.main} hint={t.photos.mainHint} url={data.photo} onChange={(url) => set({ photo: url })} {...photo} />
           <Gallery urls={data.gallery} change={(make) => change((old) => ({ ...old, gallery: make(old.gallery) }))} {...photo} />
         </>
@@ -136,7 +150,7 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
             <span className="iw-label">{t.words.style}</span>
             <div className="iw-chips">
               {(['islamic', 'general', 'christian'] as const).map((style) => (
-                <button key={style} type="button" className="iw-chip" aria-pressed={data.welcome === greetings[style].welcome} onClick={() => pickGreeting(style)}>{t.words[style]}</button>
+                <button key={style} type="button" className="iw-chip" aria-pressed={data.welcome === greetings[data.language][style].welcome} onClick={() => pickGreeting(style)}>{t.words[style]}</button>
               ))}
             </div>
           </div>
@@ -147,8 +161,17 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
         </>
       ))}
 
+      {section('fonts', 'opening', data.fonts === 'own' ? 'optional' : 'done', (
+        <LetterCards data={data} onChange={(fonts) => { set({ fonts }); onPart('opening'); }} t={t} />
+      ))}
+
+      {section('music', 'opening', data.music.kind !== 'own' || data.music.url ? 'done' : 'todo', (
+        <MusicFields music={data.music} change={(make) => change((old) => ({ ...old, music: make(old.music) }))} send={sendSong} t={t} />
+      ), data.music.kind === 'own' && !data.music.url ? t.music.missing : undefined)}
+
       {section('story', 'stories', optional(data.stories.length || data.questions.length), (
         <>
+          <Switch label={t.story.photos} help={t.story.photosHelp} checked={data.storyPhotos} onChange={(storyPhotos) => set({ storyPhotos })} />
           <Rows items={data.stories} onChange={(stories) => set({ stories })} max={12} name={t.story.moments} addLabel={t.story.addMoment} removeLabel={t.remove} blank={{ year: '', title: '', text: '', photo: '' }}>
             {(story, setStory) => (
               <>
@@ -157,14 +180,14 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
                   <Field label={t.story.title} max={60} value={story.title} onChange={(title) => setStory({ title })} />
                 </div>
                 <Field label={t.story.text} area={2} max={300} value={story.text} onChange={(text) => setStory({ text })} />
-                <PhotoField label={t.story.photo} url={story.photo} onChange={(url) => setStory({ photo: url })} {...photo} />
+                {data.storyPhotos ? <PhotoField label={t.story.photo} url={story.photo} onChange={(url) => setStory({ photo: url })} {...photo} /> : null}
               </>
             )}
           </Rows>
           <Rows items={data.questions} onChange={(questions) => set({ questions })} max={8} name={t.story.facts} addLabel={t.story.addFact} removeLabel={t.remove} blank={{ question: '', answer: '' }}>
             {(item, setItem) => (
               <div className="iw-two">
-                <Field label={t.story.question} max={90} placeholder={t.story.questionExample} value={item.question} onChange={(question) => setItem({ question })} />
+                <Field label={t.story.question} max={90} placeholder={examples.story.questionExample} value={item.question} onChange={(question) => setItem({ question })} />
                 <Field label={t.story.answer} max={60} value={item.answer} onChange={(answer) => setItem({ answer })} />
               </div>
             )}
@@ -174,7 +197,7 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
 
       {section('dress', 'dress', optional(data.dressText.trim() || data.dressColors.length), (
         <>
-          <Field label={t.dress.text} area={2} max={300} placeholder={t.dress.textExample} value={data.dressText} onChange={(dressText) => set({ dressText })} />
+          <Field label={t.dress.text} area={2} max={300} placeholder={examples.dress.textExample} value={data.dressText} onChange={(dressText) => set({ dressText })} />
           <Rows items={data.dressColors} onChange={(dressColors) => set({ dressColors })} max={6} name={t.dress.colors} addLabel={t.dress.addColor} removeLabel={t.remove} blank={{ name: 'Burgundy', color: '#6b1626' }}>
             {(color, setColor) => (
               <div className="iw-color">
@@ -211,12 +234,16 @@ export function DetailsForm({ data, change, send, room, used, photosAllowed, fix
           <Rows items={data.notes} onChange={(notes) => set({ notes })} max={10} name={t.more.notes} addLabel={t.more.addNote} removeLabel={t.remove} blank={{ title: '', text: '' }}>
             {(note, setNote) => (
               <>
-                <Field label={t.more.noteTitle} max={40} placeholder={t.more.noteTitleExample} value={note.title} onChange={(title) => setNote({ title })} />
+                <Field label={t.more.noteTitle} max={40} placeholder={examples.more.noteTitleExample} value={note.title} onChange={(title) => setNote({ title })} />
                 <Field label={t.more.noteText} area={2} max={200} value={note.text} onChange={(text) => setNote({ text })} />
               </>
             )}
           </Rows>
         </>
+      ))}
+
+      {section('booth', 'booth', data.booth.on ? 'done' : 'optional', (
+        <BoothFields booth={data.booth} plan={plan} onChange={(booth) => { set({ booth }); onPart('booth'); }} t={t} />
       ))}
 
       {section('reply', 'rsvp', optional(data.replyUntil), (

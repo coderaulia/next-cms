@@ -1,4 +1,5 @@
 import { LegalRows } from '@/components/pages/LegalPageLayout';
+import { albumPhotoMb, albumPhotosPerGuest } from '@/config/invitation-options';
 import { Link } from '@/i18n/navigation';
 import { defineCopy } from '@/i18n/pageCopy';
 
@@ -24,6 +25,7 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
               ['You allow marketing', 'Which ad or link brought you here', 'Yes, and you can withdraw it'],
               ['You send a form', 'What you fill in', 'You send it yourself'],
               ['You make an invitation', 'Your account, the invitation and the guest list', 'You accept the terms and this policy'],
+              ['You send a photo from an invitation', 'The photo and your name', 'You send it yourself'],
               ['Always', 'Your IP address, briefly, for security and to pick a language', 'Needed to run a safe website']
             ]}
           />
@@ -61,12 +63,13 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
                 ['Name, email, WhatsApp number', 'Your account, your order and help with it', 'Until you delete your account'],
                 ['Password', 'Logging in. We store only a scrambled form that we cannot read', 'Until you delete your account'],
                 ['Names, parents, photos, dates, places and texts', 'To make and show the invitation', 'Until you delete the invitation or account'],
+                ['Your own song (MP3), and your confirmation that you may use it', 'Played in your invitation', 'Until you replace it or delete the invitation or account'],
                 ['Bank or e-wallet numbers you add for gifts', 'Shown to your guests in the invitation', 'Until you remove them'],
                 ['Package, order and publishing dates', 'Your order, and our records', 'Until you delete your account. Payment records as long as tax law requires'],
                 ['Drafts that are never paid for', 'So you can continue later', '12 months after the last change']
               ]}
             />
-            <p>Photos have a long random address, but anyone who has that address can open the photo.</p>
+            <p>Photos and songs have a long random address, but anyone who has that address can open the file.</p>
           </>
         )
       },
@@ -88,11 +91,25 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
                 ['When the link was sent and first opened', 'The couple'],
                 ['Attendance and number of people', 'The couple and the people at the door'],
                 ['Good wishes, with your name', 'Everyone who opens that invitation, unless the couple hides it'],
-                ['Time of arrival', 'The couple and the people at the door']
+                ['Time of arrival', 'The couple and the people at the door'],
+                ['Photos you send from the photobooth, with your name', 'The couple, and our team for support. All invited guests if the couple allows it']
               ]}
             />
             <p>All of this is deleted with the invitation. Our own team can see it when needed to help the couple.</p>
           </>
+        )
+      },
+      {
+        heading: 'Photobooth',
+        content: (
+          <ul>
+            <li>Guests can take photos with their camera or choose them from their phone. The camera is only used while the photobooth is open</li>
+            <li>The picture is put together on your own phone. Nothing is sent until you press send</li>
+            <li>A sent photo (up to {albumPhotoMb} MB, up to {albumPhotosPerGuest} per guest) goes to the couple’s album with your name. Location data is removed</li>
+            <li>You can delete your photo on your own invitation page. The couple can hide or delete it too</li>
+            <li>It is stored with the same provider as the invitation photos and deleted with the invitation at the latest</li>
+            <li>Only send photos of people who agree. Parents decide for their children</li>
+          </ul>
         )
       },
       {
@@ -190,6 +207,7 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
               ['Anda mengizinkan pemasaran', 'Iklan atau tautan yang membawa Anda ke sini', 'Ya, dan bisa ditarik'],
               ['Anda mengirim formulir', 'Yang Anda isi', 'Anda sendiri yang mengirim'],
               ['Anda membuat undangan', 'Akun, undangan, dan daftar tamu', 'Anda menyetujui ketentuan dan kebijakan ini'],
+              ['Anda mengirim foto dari undangan', 'Foto dan nama Anda', 'Anda sendiri yang mengirim'],
               ['Selalu', 'Alamat IP Anda, sebentar, untuk keamanan dan memilih bahasa', 'Diperlukan agar website aman']
             ]}
           />
@@ -227,12 +245,13 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
                 ['Nama, email, nomor WhatsApp', 'Akun, pesanan, dan bantuan untuk Anda', 'Sampai Anda menghapus akun'],
                 ['Kata sandi', 'Untuk masuk. Kami hanya menyimpan bentuk teracak yang tidak bisa kami baca', 'Sampai Anda menghapus akun'],
                 ['Nama, orang tua, foto, tanggal, tempat, dan teks', 'Untuk membuat dan menampilkan undangan', 'Sampai Anda menghapus undangan atau akun'],
+                ['Lagu Anda (MP3), dan pernyataan bahwa Anda boleh memakainya', 'Diputar di undangan Anda', 'Sampai Anda menggantinya atau menghapus undangan atau akun'],
                 ['Nomor rekening atau e-wallet untuk hadiah', 'Tampil kepada tamu di undangan', 'Sampai Anda menghapusnya'],
                 ['Paket, tanggal pesan, dan tanggal terbit', 'Pesanan Anda dan catatan kami', 'Sampai Anda menghapus akun. Catatan pembayaran selama diwajibkan aturan pajak'],
                 ['Draf yang tidak pernah dibayar', 'Supaya Anda bisa melanjutkannya', '12 bulan setelah perubahan terakhir']
               ]}
             />
-            <p>Foto punya alamat acak yang panjang, tetapi siapa pun yang memiliki alamat itu bisa membuka fotonya.</p>
+            <p>Foto dan lagu punya alamat acak yang panjang, tetapi siapa pun yang memiliki alamat itu bisa membuka berkasnya.</p>
           </>
         )
       },
@@ -254,11 +273,25 @@ export const dataCollectionCopy = defineCopy<LegalCopy>({
                 ['Kapan tautan dikirim dan pertama dibuka', 'Mempelai'],
                 ['Kehadiran dan jumlah orang', 'Mempelai dan penerima tamu'],
                 ['Ucapan, dengan nama Anda', 'Semua yang membuka undangan itu, kecuali disembunyikan mempelai'],
-                ['Waktu datang', 'Mempelai dan penerima tamu']
+                ['Waktu datang', 'Mempelai dan penerima tamu'],
+                ['Foto yang Anda kirim dari photobooth, dengan nama Anda', 'Mempelai, dan tim kami untuk bantuan. Semua tamu undangan jika mempelai mengizinkan']
               ]}
             />
             <p>Semua ini terhapus bersama undangannya. Tim kami bisa melihatnya jika perlu membantu mempelai.</p>
           </>
+        )
+      },
+      {
+        heading: 'Photobooth',
+        content: (
+          <ul>
+            <li>Tamu bisa memotret dengan kamera atau memilih foto dari ponsel. Kamera hanya dipakai selama photobooth dibuka</li>
+            <li>Hasil foto disusun di ponsel Anda sendiri. Tidak ada yang terkirim sebelum Anda menekan kirim</li>
+            <li>Foto yang dikirim (maksimal {albumPhotoMb} MB, paling banyak {albumPhotosPerGuest} per tamu) masuk ke album mempelai dengan nama Anda. Data lokasinya dihapus</li>
+            <li>Anda bisa menghapus foto Anda di halaman undangan Anda sendiri. Mempelai juga bisa menyembunyikan atau menghapusnya</li>
+            <li>Disimpan di penyedia yang sama dengan foto undangan, dan terhapus paling lambat bersama undangannya</li>
+            <li>Kirim hanya foto orang yang setuju. Untuk anak, orang tuanya yang memutuskan</li>
+          </ul>
         )
       },
       {

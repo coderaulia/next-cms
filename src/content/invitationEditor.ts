@@ -1,3 +1,5 @@
+import { songMb, type InvitationLanguage } from '@/config/invitation-options';
+import type { InvitationData } from '@/features/invitations/types';
 import { defineCopy } from '@/i18n/pageCopy';
 
 /** Words of the invitation editor. Customers see both languages; the admin always sees the English ones. */
@@ -21,6 +23,9 @@ export const editorCopy = defineCopy({
       picture: 'This photo cannot be opened. Use a JPG or PNG.',
       big: 'This photo is too large.',
       upload: 'The photo could not be saved. Please try again.',
+      song: 'This file is not an MP3 we can play. Choose another one.',
+      songSize: `The song is too large. Choose an MP3 of at most ${songMb} MB.`,
+      allowed: 'Please tick the box first: we are allowed to use this song.',
       taken: 'This email already has an account. Log in instead.',
       wrong: 'The email or password is not right.',
       expired: 'This link has expired or was already used. Ask us for a new one.'
@@ -30,14 +35,16 @@ export const editorCopy = defineCopy({
     saving: 'Saving…',
     unsaved: 'Not saved yet',
     retry: 'Try again',
-    tabs: { details: 'Invitation', guests: 'Guests', order: 'Package' },
+    tabs: { details: 'Invitation', guests: 'Guests', album: 'Album', order: 'Package' },
     back: 'All invitations',
     preview: 'See invitation',
     closePreview: 'Back to the form',
     design: 'Design',
     fromEnvelope: 'Play from the cover',
     insideOnly: 'Show the inside',
-    previewNote: 'Updates by itself. “Nama Tamu” becomes the name of each guest.',
+    previewNote: (guest: string) => `Updates by itself. “${guest}” becomes the name of each guest.`,
+    language: 'Language of the invitation',
+    languageHelp: 'Everything we write on the invitation changes. What you typed stays as it is.',
     required: 'Required',
     optional: 'Optional',
     done: 'Done',
@@ -53,18 +60,21 @@ export const editorCopy = defineCopy({
       dress: ['Dress code', 'Colours for your guests'],
       gifts: ['Gifts', 'Bank accounts or e-wallets'],
       more: ['Film, livestream and notes', 'Links and practical information'],
-      reply: ['Last day to answer', 'After this day guests can no longer reply']
+      reply: ['Last day to answer', 'After this day guests can no longer reply'],
+      fonts: ['Letters', 'How your names and titles are written'],
+      music: ['Music', 'Plays softly while guests read'],
+      booth: ['Photobooth', 'Guests take photos at your invitation']
     },
     couple: {
       bride: 'Bride', groom: 'Groom', short: 'Nickname', shortHint: 'Shown in large letters on the cover',
-      full: 'Full name with titles', parents: 'Parents', parentsExample: 'Putri dari Bapak … & Ibu …', photo: 'Portrait'
+      full: 'Full name with titles', parents: 'Parents', parentsExample: 'Daughter of Mr … & Mrs …', parentsExampleGroom: 'Son of Mr … & Mrs …', photo: 'Portrait'
     },
     events: {
       one: 'Event', title: 'Name of the event', date: 'Date', from: 'Starts', to: 'Ends', zone: 'Time zone',
       place: 'Place', address: 'Address', map: 'Google Maps link', mapHint: 'Leave empty and we search for the address', city: 'City on the cover', add: 'Add another event'
     },
     photos: {
-      main: 'Main photo', mainHint: 'The large photo of the two of you. A standing (portrait) photo works best.',
+      main: 'Main photo', mainHint: 'The large photo of the two of you. A standing (portrait) photo works best. It does not appear in the gallery again.',
       gallery: 'Gallery', galleryHint: 'Choose several at once, or drag them here. Photos that are too large are made smaller by themselves.',
       choose: 'Choose photos', chooseOne: 'Choose photo', replace: 'Replace', busy: (n: number) => `Sending ${n} photo${n === 1 ? '' : 's'}…`,
       count: (used: number, all: number) => `${used} of ${all} photos used`,
@@ -77,15 +87,39 @@ export const editorCopy = defineCopy({
     },
     story: {
       moments: 'Moments', year: 'Year', title: 'Title', text: 'What happened', photo: 'Photo', addMoment: 'Add a moment',
-      facts: 'Get to know us', question: 'Question', questionExample: 'Siapa yang jatuh cinta duluan?', answer: 'Answer', addFact: 'Add a question'
+      facts: 'Get to know us', question: 'Question', questionExample: 'Who fell in love first?', answer: 'Answer', addFact: 'Add a question',
+      photos: 'Show photos in our story', photosHelp: 'Without photos your story is shown as a timeline.'
     },
-    dress: { text: 'Text', textExample: 'Kami akan senang bila Anda mengenakan warna berikut.', colors: 'Colours', name: 'Name of the colour', addColor: 'Add a colour', note: 'Small note' },
+    dress: { text: 'Text', textExample: 'We would love to see you in these colours.', colors: 'Colours', name: 'Name of the colour', addColor: 'Add a colour', note: 'Small note' },
     gifts: { text: 'Text', bank: 'Bank or e-wallet', number: 'Account number', name: 'Account holder', add: 'Add an account' },
     more: {
       film: 'Film link', filmHint: 'YouTube, Vimeo, Google Drive, Instagram or TikTok', live: 'Livestream link', liveHint: 'YouTube, Instagram, TikTok, Facebook, Zoom or Google Meet',
-      notes: 'Good to know', noteTitle: 'Title', noteTitleExample: 'Parkir', noteText: 'Text', addNote: 'Add a note'
+      notes: 'Good to know', noteTitle: 'Title', noteTitleExample: 'Parking', noteText: 'Text', addNote: 'Add a note'
     },
     replyUntil: 'Last day to answer',
+    fonts: { own: 'From the design', sample: ['Laras', 'Bima'] },
+    music: {
+      which: 'Which music?', ours: 'A melody from us', oursHelp: 'Free of charge, ready to use', own: 'Our own song', ownHelp: 'You upload one MP3', none: 'No music', noneHelp: 'The invitation stays quiet',
+      pick: 'Choose a melody', listen: 'Listen', stop: 'Stop', allow: 'We are allowed to use this song', allowNote: 'Songs by known artists normally need permission.',
+      upload: 'Choose an MP3', replace: 'Choose another MP3', uploading: 'Uploading…', limit: `One MP3, at most ${songMb} MB.`, player: 'Listen to your song',
+      start: 'Start at (minutes:seconds)', startHint: 'For example 0:45 skips a long opening.', startHere: 'Start where the player is now',
+      missing: 'No song yet', fallback: 'Until you upload a song, our melody plays.'
+    },
+    booth: {
+      on: 'Photobooth in our invitation', onHelp: 'Guests take photos with their phone, in the frame of your design, and download them.',
+      stores: (plan: string, n: number, each: number) => `Your ${plan} package keeps ${n} guest photos, up to ${each} from each guest. You find them in the Album tab.`,
+      noStore: (plan: string) => `Your ${plan} package does not keep the photos: guests can make and download them.`,
+      seen: 'Guest photos are seen by', us: 'Only us', usHelp: 'You see them in the Album tab', all: 'All guests', allHelp: 'Guests also see each other’s photos'
+    },
+    album: {
+      heading: 'Guest photos', count: (n: number, all: number) => (all ? `${n} of ${all} photos` : `${n} photos`), refresh: 'Refresh',
+      none: 'No photos yet. What your guests send from the photobooth appears here.',
+      notInPlan: (plan: string, from: string) => `Your ${plan} package has no album. Guests can still make and download photos. The album comes with ${from} and larger.`,
+      off: 'The photobooth is switched off. You can switch it on in the Invitation tab.', toPlans: 'See packages',
+      open: (name: string) => `See the photo from ${name}`, noName: 'A guest', hidden: 'Hidden', hide: 'Hide from guests', show: 'Show to guests',
+      download: 'Download', downloadAll: 'Download all', downloading: (n: number, all: number) => `Downloading ${n} of ${all}…`, failed: 'Some photos could not be downloaded. Please try again.',
+      remove: 'Delete', removeSure: (name: string) => `Delete this photo from ${name}? This cannot be undone.`, close: 'Close', previous: 'Previous photo', next: 'Next photo'
+    },
     badLink: 'This link is not one of the services we allow.',
     guests: {
       heading: 'Guest list', used: (n: number, all: string) => `${n} of ${all} guests`,
@@ -114,7 +148,7 @@ export const editorCopy = defineCopy({
       heading: 'Choose your package', lead: 'One payment. You can fill in everything first and pay when you are happy with it.',
       popular: 'Recommended', months: (n: number | null) => (n === null ? 'Online for good' : `Online until ${n} month${n === 1 ? '' : 's'} after the wedding`),
       photos: (n: number, mb: number) => `${n} photos, up to ${mb} MB each`, guests: (n: number | null) => (n === null ? 'Unlimited guests' : `Up to ${n} guests`),
-      links: 'A locked link for every guest', wishes: 'Answers and wishes', door: 'Codes scanned at the door', noDoor: 'No codes at the door',
+      album: (n: number) => (n ? `Guest photo album: ${n} photos` : 'Photobooth, guests download their photos'), links: 'A locked link for every guest', wishes: 'Answers and wishes', door: 'Codes scanned at the door', noDoor: 'No codes at the door',
       missing: 'Still needed before you can order', problems: {
         names: 'Names of the couple', welcome: 'Greeting', event: 'Name, date and place of every event', map: 'A Google Maps or Waze link that works',
         gift: 'Bank, number and holder of every account', film: 'A film link that works', live: 'A livestream link that works'
@@ -147,6 +181,9 @@ export const editorCopy = defineCopy({
       picture: 'Foto ini tidak bisa dibuka. Gunakan JPG atau PNG.',
       big: 'Ukuran foto ini terlalu besar.',
       upload: 'Foto gagal disimpan. Silakan coba lagi.',
+      song: 'File ini bukan MP3 yang bisa diputar. Pilih file lain.',
+      songSize: `Ukuran lagu terlalu besar. Pilih MP3 maksimal ${songMb} MB.`,
+      allowed: 'Centang dulu kotaknya: kami boleh memakai lagu ini.',
       taken: 'Email ini sudah punya akun. Silakan masuk.',
       wrong: 'Email atau kata sandi salah.',
       expired: 'Tautan ini sudah kedaluwarsa atau sudah dipakai. Minta tautan baru kepada kami.'
@@ -156,14 +193,16 @@ export const editorCopy = defineCopy({
     saving: 'Menyimpan…',
     unsaved: 'Belum tersimpan',
     retry: 'Coba lagi',
-    tabs: { details: 'Isi undangan', guests: 'Tamu', order: 'Paket' },
+    tabs: { details: 'Isi undangan', guests: 'Tamu', album: 'Album', order: 'Paket' },
     back: 'Semua undangan',
     preview: 'Lihat undangan',
     closePreview: 'Kembali mengisi',
     design: 'Desain',
     fromEnvelope: 'Putar dari sampul',
     insideOnly: 'Lihat isinya saja',
-    previewNote: 'Berubah otomatis. “Nama Tamu” akan menjadi nama setiap tamu.',
+    previewNote: (guest: string) => `Berubah otomatis. “${guest}” akan menjadi nama setiap tamu.`,
+    language: 'Bahasa undangan',
+    languageHelp: 'Semua tulisan dari kami ikut berganti. Yang Anda ketik sendiri tetap.',
     required: 'Wajib',
     optional: 'Opsional',
     done: 'Lengkap',
@@ -179,18 +218,21 @@ export const editorCopy = defineCopy({
       dress: ['Busana', 'Warna pakaian untuk tamu'],
       gifts: ['Tanda kasih', 'Rekening bank atau dompet digital'],
       more: ['Film, siaran langsung, dan catatan', 'Tautan dan informasi praktis'],
-      reply: ['Batas konfirmasi', 'Setelah hari ini tamu tidak bisa menjawab lagi']
+      reply: ['Batas konfirmasi', 'Setelah hari ini tamu tidak bisa menjawab lagi'],
+      fonts: ['Huruf', 'Bentuk tulisan nama dan judul'],
+      music: ['Musik', 'Mengalun pelan saat tamu membaca'],
+      booth: ['Photobooth', 'Tamu berfoto di undangan Anda']
     },
     couple: {
       bride: 'Mempelai wanita', groom: 'Mempelai pria', short: 'Nama panggilan', shortHint: 'Tampil besar di sampul',
-      full: 'Nama lengkap dan gelar', parents: 'Orang tua', parentsExample: 'Putri dari Bapak … & Ibu …', photo: 'Foto'
+      full: 'Nama lengkap dan gelar', parents: 'Orang tua', parentsExample: 'Putri dari Bapak … & Ibu …', parentsExampleGroom: 'Putra dari Bapak … & Ibu …', photo: 'Foto'
     },
     events: {
       one: 'Acara', title: 'Nama acara', date: 'Tanggal', from: 'Mulai', to: 'Selesai', zone: 'Zona waktu',
       place: 'Tempat', address: 'Alamat', map: 'Tautan Google Maps', mapHint: 'Boleh kosong, kami carikan dari alamatnya', city: 'Kota di sampul', add: 'Tambah acara'
     },
     photos: {
-      main: 'Foto utama', mainHint: 'Foto besar Anda berdua. Paling bagus foto tegak.',
+      main: 'Foto utama', mainHint: 'Foto besar Anda berdua. Paling bagus foto tegak. Foto ini tidak muncul lagi di galeri.',
       gallery: 'Galeri', galleryHint: 'Pilih beberapa sekaligus, atau seret ke sini. Foto yang terlalu besar otomatis dikecilkan.',
       choose: 'Pilih foto', chooseOne: 'Pilih foto', replace: 'Ganti', busy: (n: number) => `Mengirim ${n} foto…`,
       count: (used: number, all: number) => `${used} dari ${all} foto terpakai`,
@@ -203,7 +245,8 @@ export const editorCopy = defineCopy({
     },
     story: {
       moments: 'Momen', year: 'Tahun', title: 'Judul', text: 'Ceritanya', photo: 'Foto', addMoment: 'Tambah momen',
-      facts: 'Mengenal kami', question: 'Pertanyaan', questionExample: 'Siapa yang jatuh cinta duluan?', answer: 'Jawaban', addFact: 'Tambah pertanyaan'
+      facts: 'Mengenal kami', question: 'Pertanyaan', questionExample: 'Siapa yang jatuh cinta duluan?', answer: 'Jawaban', addFact: 'Tambah pertanyaan',
+      photos: 'Tampilkan foto di kisah kami', photosHelp: 'Tanpa foto, kisah Anda tampil sebagai garis waktu.'
     },
     dress: { text: 'Teks', textExample: 'Kami akan senang bila Anda mengenakan warna berikut.', colors: 'Warna', name: 'Nama warna', addColor: 'Tambah warna', note: 'Catatan kecil' },
     gifts: { text: 'Teks', bank: 'Bank atau dompet digital', number: 'Nomor rekening', name: 'Atas nama', add: 'Tambah rekening' },
@@ -212,6 +255,29 @@ export const editorCopy = defineCopy({
       notes: 'Perlu diketahui', noteTitle: 'Judul', noteTitleExample: 'Parkir', noteText: 'Teks', addNote: 'Tambah catatan'
     },
     replyUntil: 'Hari terakhir konfirmasi',
+    fonts: { own: 'Dari desain', sample: ['Laras', 'Bima'] },
+    music: {
+      which: 'Musik yang mana?', ours: 'Melodi dari kami', oursHelp: 'Gratis, siap pakai', own: 'Lagu kami sendiri', ownHelp: 'Anda unggah satu MP3', none: 'Tanpa musik', noneHelp: 'Undangan tampil tanpa suara',
+      pick: 'Pilih melodi', listen: 'Dengar', stop: 'Berhenti', allow: 'Kami boleh memakai lagu ini', allowNote: 'Lagu dari penyanyi terkenal biasanya perlu izin.',
+      upload: 'Pilih MP3', replace: 'Ganti MP3', uploading: 'Mengunggah…', limit: `Satu MP3, maksimal ${songMb} MB.`, player: 'Dengarkan lagu Anda',
+      start: 'Mulai dari (menit:detik)', startHint: 'Misalnya 0:45 untuk melewati intro yang panjang.', startHere: 'Mulai dari posisi pemutar sekarang',
+      missing: 'Belum ada lagu', fallback: 'Selama belum ada lagu, melodi dari kami yang diputar.'
+    },
+    booth: {
+      on: 'Photobooth di undangan kami', onHelp: 'Tamu berfoto dengan ponsel, dalam bingkai desain Anda, lalu bisa mengunduhnya.',
+      stores: (plan: string, n: number, each: number) => `Paket ${plan} menyimpan ${n} foto tamu, maksimal ${each} dari tiap tamu. Lihat di tab Album.`,
+      noStore: (plan: string) => `Paket ${plan} tidak menyimpan fotonya: tamu bisa membuat dan mengunduhnya.`,
+      seen: 'Foto tamu dilihat oleh', us: 'Hanya kami', usHelp: 'Anda melihatnya di tab Album', all: 'Semua tamu', allHelp: 'Tamu juga melihat foto tamu lain'
+    },
+    album: {
+      heading: 'Foto dari tamu', count: (n: number, all: number) => (all ? `${n} dari ${all} foto` : `${n} foto`), refresh: 'Muat ulang',
+      none: 'Belum ada foto. Foto yang dikirim tamu dari photobooth muncul di sini.',
+      notInPlan: (plan: string, from: string) => `Paket ${plan} tidak punya album. Tamu tetap bisa membuat dan mengunduh foto. Album ada mulai paket ${from}.`,
+      off: 'Photobooth sedang dimatikan. Nyalakan lewat tab Isi undangan.', toPlans: 'Lihat paket',
+      open: (name: string) => `Lihat foto dari ${name}`, noName: 'Tamu', hidden: 'Disembunyikan', hide: 'Sembunyikan dari tamu', show: 'Tampilkan ke tamu',
+      download: 'Unduh', downloadAll: 'Unduh semua', downloading: (n: number, all: number) => `Mengunduh ${n} dari ${all}…`, failed: 'Ada foto yang gagal diunduh. Silakan coba lagi.',
+      remove: 'Hapus', removeSure: (name: string) => `Hapus foto dari ${name}? Ini tidak bisa dibatalkan.`, close: 'Tutup', previous: 'Foto sebelumnya', next: 'Foto berikutnya'
+    },
     badLink: 'Tautan ini bukan dari layanan yang bisa dipakai.',
     guests: {
       heading: 'Daftar tamu', used: (n: number, all: string) => `${n} dari ${all} tamu`,
@@ -240,7 +306,7 @@ export const editorCopy = defineCopy({
       heading: 'Pilih paket Anda', lead: 'Sekali bayar. Isi semuanya dulu, bayar setelah Anda puas dengan hasilnya.',
       popular: 'Paling disarankan', months: (n: number | null) => (n === null ? 'Online selamanya' : `Online sampai ${n} bulan setelah acara`),
       photos: (n: number, mb: number) => `${n} foto, maksimal ${String(mb).replace('.', ',')} MB per foto`, guests: (n: number | null) => (n === null ? 'Tamu tanpa batas' : `Sampai ${n} tamu`),
-      links: 'Tautan terkunci untuk setiap tamu', wishes: 'Konfirmasi kehadiran dan ucapan', door: 'Pindai kode di pintu masuk', noDoor: 'Tanpa kode di pintu masuk',
+      album: (n: number) => (n ? `Album foto tamu: ${n} foto` : 'Photobooth, tamu mengunduh hasilnya'), links: 'Tautan terkunci untuk setiap tamu', wishes: 'Konfirmasi kehadiran dan ucapan', door: 'Pindai kode di pintu masuk', noDoor: 'Tanpa kode di pintu masuk',
       missing: 'Yang masih perlu diisi sebelum memesan', problems: {
         names: 'Nama kedua mempelai', welcome: 'Salam pembuka', event: 'Nama, tanggal, dan tempat setiap acara', map: 'Tautan Google Maps atau Waze yang benar',
         gift: 'Bank, nomor, dan nama pemilik setiap rekening', film: 'Tautan film yang benar', live: 'Tautan siaran langsung yang benar'
@@ -258,27 +324,86 @@ export const editorCopy = defineCopy({
 
 export type EditorCopy = (typeof editorCopy)['en'];
 
-/** Ready-made texts. The invitation itself is in Indonesian. */
+/** Ready-made texts, in the language of the invitation. */
 export const greetings = {
-  islamic: {
-    welcome: 'Dengan memohon rahmat Allah, kami mengundang {tamu} untuk hadir di hari kami memulai hidup bersama.',
-    verse: '“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya.”',
-    verseSource: 'Ar-Rum 21'
+  id: {
+    islamic: {
+      welcome: 'Dengan memohon rahmat Allah, kami mengundang {tamu} untuk hadir di hari kami memulai hidup bersama.',
+      verse: '“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya.”',
+      verseSource: 'Ar-Rum 21'
+    },
+    general: {
+      welcome: 'Dengan penuh sukacita, kami mengundang {tamu} untuk hadir di hari kami memulai hidup bersama.',
+      verse: '',
+      verseSource: ''
+    },
+    christian: {
+      welcome: 'Dengan penuh syukur atas kasih Tuhan, kami mengundang {tamu} untuk hadir di hari pernikahan kami.',
+      verse: '“Kasih tidak berkesudahan.”',
+      verseSource: '1 Korintus 13:8'
+    }
   },
-  general: {
-    welcome: 'Dengan penuh sukacita, kami mengundang {tamu} untuk hadir di hari kami memulai hidup bersama.',
-    verse: '',
-    verseSource: ''
+  en: {
+    islamic: {
+      welcome: 'With the blessing of Allah, we invite {tamu} to join us on the day we begin our life together.',
+      verse: '“And of His signs is this: He created for you helpmates from yourselves that ye might find rest in them.”',
+      verseSource: 'Ar-Rum 21'
+    },
+    general: {
+      welcome: 'With great joy, we invite {tamu} to join us on the day we begin our life together.',
+      verse: '',
+      verseSource: ''
+    },
+    christian: {
+      welcome: 'With thanks to God for His love, we invite {tamu} to join us on our wedding day.',
+      verse: '“Love never fails.”',
+      verseSource: '1 Corinthians 13:8'
+    }
+  }
+} as const;
+export type GreetingStyle = keyof (typeof greetings)['id'];
+
+export const firstEvent = {
+  id: { islamic: 'Akad Nikah', general: 'Pernikahan', christian: 'Pemberkatan Nikah' },
+  en: { islamic: 'Akad Nikah', general: 'Wedding Ceremony', christian: 'Holy Matrimony' }
+} as const;
+
+/** The other texts we fill in beforehand. When the couple changes the language, texts they did not touch change along. */
+export const readyTexts = {
+  id: {
+    giftText: 'Kehadiran dan doa Anda adalah hadiah terindah. Apabila ingin mengirim tanda kasih:',
+    thanks: 'Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.',
+    reception: 'Resepsi'
   },
-  christian: {
-    welcome: 'Dengan penuh syukur atas kasih Tuhan, kami mengundang {tamu} untuk hadir di hari pernikahan kami.',
-    verse: '“Kasih tidak berkesudahan.”',
-    verseSource: '1 Korintus 13:8'
+  en: {
+    giftText: 'Your presence and your wishes are the greatest gift. If you would like to send something:',
+    thanks: 'It would make us very happy to have you with us.',
+    reception: 'Reception'
   }
 } as const;
 
-export const firstEvent = { islamic: 'Akad Nikah', general: 'Pernikahan', christian: 'Pemberkatan Nikah' } as const;
+/** The same invitation in another language. Only texts we filled in ourselves change along; typed ones stay. */
+export function inLanguage(data: InvitationData, language: InvitationLanguage): InvitationData {
+  const from = data.language;
+  if (from === language) return data;
+  const styles = ['islamic', 'general', 'christian'] as const;
+  const swap = (value: string, pairs: (readonly [string, string])[]) => pairs.find(([ready]) => ready === value)?.[1] ?? value;
+  const greeting = (key: 'welcome' | 'verse' | 'verseSource') => swap(data[key], styles.map((style) => [greetings[from][style][key], greetings[language][style][key]]));
+  const titles = [...styles.map((style) => [firstEvent[from][style], firstEvent[language][style]] as const), [readyTexts[from].reception, readyTexts[language].reception] as const];
+  return {
+    ...data,
+    language,
+    welcome: greeting('welcome'),
+    verse: greeting('verse'),
+    verseSource: greeting('verseSource'),
+    giftText: swap(data.giftText, [[readyTexts[from].giftText, readyTexts[language].giftText]]),
+    thanks: swap(data.thanks, [[readyTexts[from].thanks, readyTexts[language].thanks]]),
+    events: data.events.map((event) => ({ ...event, title: swap(event.title, titles) }))
+  };
+}
 
 /** What the couple sends to each guest; they can change it. */
-export const whatsAppMessage = (couple: string) =>
-  `Yth. {tamu},\n\nDengan hormat, kami mengundang Anda ke pernikahan kami.\nUndangan lengkap dan konfirmasi kehadiran ada di sini:\n{link}\n\nTautan ini khusus untuk Anda.\n\nTerima kasih,\n${couple}`;
+export const whatsAppMessage = (couple: string, language: InvitationLanguage) =>
+  language === 'en'
+    ? `Dear {tamu},\n\nWe would be so happy to have you at our wedding.\nThe full invitation and your reply are here:\n{link}\n\nThis link is just for you.\n\nThank you,\n${couple}`
+    : `Yth. {tamu},\n\nDengan hormat, kami mengundang Anda ke pernikahan kami.\nUndangan lengkap dan konfirmasi kehadiran ada di sini:\n{link}\n\nTautan ini khusus untuk Anda.\n\nTerima kasih,\n${couple}`;

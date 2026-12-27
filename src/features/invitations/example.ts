@@ -1,11 +1,12 @@
 import type { InvitationDesign } from '@/config/invitation-designs';
-import { greetings } from '@/content/invitationEditor';
+import { fontSetIds, type FontSetId } from '@/config/invitation-options';
+import { greetings, readyTexts } from '@/content/invitationEditor';
 
 import type { Guest } from './page';
 import { renderInvitation } from './render';
 import { html } from './respond';
 import type { Wish } from './store';
-import { emptyInvitation, type InvitationData, type InvitationEvent } from './types';
+import { emptyInvitation, withNewChoices, type InvitationData, type InvitationEvent } from './types';
 
 const guestOf = (name: string): Guest => ({ key: 'contoh', name, seats: 4, groupName: 'Keluarga', reply: null, coming: 0, wish: '', arrivedAt: null });
 
@@ -48,7 +49,7 @@ function example(design: InvitationDesign): { data: InvitationData; guest: strin
       guest: 'Rania & Keluarga',
       wish: { name: 'Dimas', text: 'Akhirnya! Sampai ketemu di Bandung.' },
       data: {
-        ...emptyInvitation, design, ...greetings.christian,
+        ...emptyInvitation, design, ...greetings.id.christian,
         bride: { short: 'Nadia', full: 'Nadia Christabel', parents: 'Putri pertama Bapak Yohan & Ibu Merry', photo: '' },
         groom: { short: 'Evan', full: 'Evander Tirtana', parents: 'Putra kedua Bapak Daniel & Ibu Grace', photo: '' },
         city: 'Bandung',
@@ -94,7 +95,47 @@ function example(design: InvitationDesign): { data: InvitationData; guest: strin
   };
 }
 
-export function exampleResponse(design: InvitationDesign) {
-  const { data, guest, wish } = example(design);
-  return html(renderInvitation({ data, plan: 'signature' }, guestOf(guest), [wish], 'closed'));
+/** The English of everything in the examples; what is not here (names, addresses) stays the same. */
+const english: Record<string, string> = {
+  [greetings.id.islamic.welcome]: greetings.en.islamic.welcome, [greetings.id.islamic.verse]: greetings.en.islamic.verse,
+  [greetings.id.christian.welcome]: greetings.en.christian.welcome, [greetings.id.christian.verse]: greetings.en.christian.verse,
+  [greetings.id.christian.verseSource]: greetings.en.christian.verseSource,
+  [readyTexts.id.giftText]: readyTexts.en.giftText, [readyTexts.id.thanks]: readyTexts.en.thanks,
+  Keluarga: 'Family', Resepsi: 'Reception', Pemberkatan: 'Holy Matrimony', 'Makan malam': 'Dinner',
+  'Keluarga Bapak Hendra': 'Mr Hendra & Family', 'Bapak Hendra & Keluarga': 'Mr Hendra & Family', 'Rania & Keluarga': 'Rania & Family',
+  'Putri dari Bapak Wiryo & Ibu Lestari': 'Daughter of Mr Wiryo & Mrs Lestari', 'Putra dari Bapak Broto & Ibu Sekar': 'Son of Mr Broto & Mrs Sekar',
+  'Putri pertama Bapak Yohan & Ibu Merry': 'First daughter of Mr Yohan & Mrs Merry', 'Putra kedua Bapak Daniel & Ibu Grace': 'Second son of Mr Daniel & Mrs Grace',
+  'Putri dari Bapak Surya & Ibu Ratna': 'Daughter of Mr Surya & Mrs Ratna', 'Putra dari Bapak Hendra & Ibu Dewi': 'Son of Mr Hendra & Mrs Dewi',
+  'Dengan restu kedua orang tua, kami mengundang {tamu} ke pernikahan kami.': 'With the blessing of our parents, we invite {tamu} to our wedding.',
+  '{tamu}, kami menikah. Datang, ya. Rasanya kurang lengkap tanpa kalian.': '{tamu}, we are getting married. Please come. It would not be the same without you.',
+  'Satu kelompok KKN, satu motor pinjaman.': 'One student project, one borrowed motorbike.', 'Dua kota, telepon setiap malam.': 'Two cities, a phone call every night.',
+  'Raka datang bersama orang tuanya.': 'Raka came with his parents.',
+  'Satu kantor, beda lantai. Cuma kenal lewat email.': 'One office, two floors. We only knew each other by email.',
+  'Makan siang pertama. Dua jam, padahal istirahatnya satu.': 'The first lunch. Two hours, though the break was one.',
+  'Evan bertanya di parkiran. Nadia bilang iya sebelum selesai.': 'Evan asked in the car park. Nadia said yes before the end.',
+  Bertemu: 'We met', Bersama: 'Together', Lamaran: 'The proposal',
+  'Duduk bersebelahan di kereta pagi menuju Jakarta.': 'Side by side on the morning train to Jakarta.',
+  'Dari teman seperjalanan menjadi teman hidup sehari-hari.': 'From fellow travellers to everyday companions.',
+  'Di teras rumah, disaksikan kedua keluarga.': 'On the porch at home, with both families there.',
+  'Siapa yang lebih sering telat?': 'Who is late more often?', 'Siapa yang paling sering telat?': 'Who is late more often?', 'Siapa yang masak?': 'Who cooks?', Aplikasi: 'An app',
+  'Siapa yang jatuh cinta duluan?': 'Who fell in love first?',
+  'Kami akan senang bila Anda mengenakan batik atau warna berikut.': 'We would love to see you in batik or one of these colours.',
+  'Kami akan senang bila Anda mengenakan warna berikut.': 'We would love to see you in one of these colours.',
+  Nila: 'Indigo', Sogan: 'Sogan brown', Gading: 'Ivory', Emas: 'Gold',
+  'Kehadiran kalian sudah cukup. Kalau tetap ingin memberi:': 'Having you there is enough. If you still want to give something:',
+  'Sampai ketemu di Bandung.': 'See you in Bandung.', Parkir: 'Parking', 'Tersedia di halaman pendopo, masuk dari gerbang timur.': 'In the yard of the pendopo, use the east gate.',
+  'Semoga selalu rukun, Ayu dan Raka.': 'Wishing you a lifetime of harmony, Ayu and Raka.', 'Akhirnya! Sampai ketemu di Bandung.': 'Finally! See you in Bandung.',
+  'Selamat menempuh hidup baru, Laras dan Bima.': 'Congratulations on your new life together, Laras and Bima.'
+};
+const translate = <T>(value: T): T =>
+  JSON.parse(JSON.stringify(value), (_key, item) => (typeof item === 'string' && Object.hasOwn(english, item) ? english[item] : item)) as T;
+
+/** `?lang=en` shows the example in English and `?font=romantis` in another font set. */
+export function exampleResponse(design: InvitationDesign, request: Request) {
+  const query = new URL(request.url).searchParams;
+  const made = example(design);
+  const language = query.get('lang') === 'en' ? 'en' : 'id';
+  const { data, guest, wish } = language === 'en' ? translate(made) : made;
+  const fonts = fontSetIds.find((id) => id === query.get('font')) ?? ('own' satisfies FontSetId);
+  return html(renderInvitation({ data: { ...withNewChoices(data), language, fonts }, plan: 'signature' }, guestOf(guest), [wish], 'closed'));
 }

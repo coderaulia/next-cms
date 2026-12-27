@@ -5,6 +5,7 @@ import { NextRequest } from 'next/server';
 import { clientSiteAt, clientSiteFile, type ClientSite } from '@/config/client-sites';
 import { routing } from '@/i18n/routing';
 import { visitsFromIndonesia } from '@/i18n/visitorCountry';
+import { env } from '@/services/env';
 import { CSRF_COOKIE_NAME } from '@/services/securityConstants';
 
 const intlMiddleware = createMiddleware(routing);
@@ -62,6 +63,7 @@ const contentSecurityPolicyBase = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' https://fonts.gstatic.com data:",
+  'media-src REPLACE_ME_MEDIA',
   "connect-src 'self' https:",
   "frame-src 'self'",
   "worker-src 'self' blob:",
@@ -81,6 +83,18 @@ const clientSiteSecurityPolicy = [
   "media-src 'self'",
   "font-src https://fonts.gstatic.com data:"
 ].join('; ');
+
+/** Our own files, and the storage a couple's song may be served from. */
+function mediaSources() {
+  const stores = [env.r2PublicUrl, env.supabaseUrl].flatMap((address) => {
+    try {
+      return [new URL(address).origin];
+    } catch {
+      return [];
+    }
+  });
+  return ["'self'", ...new Set(stores)].join(' ');
+}
 
 /** Websites we host for businesses without a domain, at /w/<slug>. */
 function clientSite(request: NextRequest, site: ClientSite) {
@@ -144,7 +158,8 @@ export function proxy(request: NextRequest) {
       return rule.startsWith('frame-src ') ? `${rule} ${googleFrames}` : rule;
     })
     .join('; ')
-    .replace(/REPLACE_ME_NONCE/g, nonce);
+    .replace(/REPLACE_ME_NONCE/g, nonce)
+    .replace('REPLACE_ME_MEDIA', mediaSources());
 
   // Public pages go through next-intl routing; everything else passes through.
   // Security headers + CSRF below are applied to whichever response we return.
@@ -169,14 +184,12 @@ export function proxy(request: NextRequest) {
   }
 
   // Wedding invitations: the address is the guest's own key, so it stays out of search engines, caches and the
-  // referrer that other sites receive. The page at the door needs the camera to read the guests' codes.
+  // referrer that other sites receive. The camera is for the photobooth, and at the door for the guests' codes.
   if (pathname.startsWith('/inv/')) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     response.headers.set('Cache-Control', 'private, no-store');
     response.headers.set('Referrer-Policy', 'same-origin');
-    if (pathname.startsWith('/inv/pintu/')) {
-      response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
-    }
+    response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), payment=(), usb=()');
   }
 
   // Photos of invitations are kept in shared caches, which must not hold someone's cookie.

@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
 import { invitationDesignIds } from '@/config/invitation-designs';
+import { fontSetIds, invitationLanguages, tuneIds } from '@/config/invitation-options';
 
-import { maxSeats, type GuestInput, type InvitationData } from './types';
+import { maxSeats, withNewChoices, type GuestInput, type InvitationData } from './types';
 
 const text = (max: number) => z.string().max(max);
 /** Pictures go into the page's styles, so only plain addresses are let through. */
@@ -45,11 +46,17 @@ const invitation = z.object({
   live: text(600),
   notes: z.array(z.object({ title: text(40), text: text(200) })).max(10),
   thanks: text(300),
-  replyUntil: date
+  replyUntil: date,
+  language: z.enum(invitationLanguages),
+  fonts: z.enum(fontSetIds),
+  storyPhotos: z.boolean(),
+  booth: z.object({ on: z.boolean(), shared: z.boolean() }),
+  music: z.object({ kind: z.enum(['ours', 'own', 'none']), tune: z.enum(tuneIds), url: picture, name: text(120), start: z.number().int().min(0).max(1200) })
 });
 
 export function validateInvitation(value: unknown): InvitationData | null {
-  const result = invitation.safeParse(value);
+  // A form that was open before an update of the website does not send the newer choices.
+  const result = invitation.safeParse(value && typeof value === 'object' ? withNewChoices(value) : value);
   return result.success ? result.data : null;
 }
 

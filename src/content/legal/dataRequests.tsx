@@ -31,7 +31,8 @@ export const dataRequestsCopy = defineCopy<LegalCopy>({
             <ul>
               <li><strong>Stop statistics and marketing cookies.</strong> We then delete the visits we recorded for you</li>
               <li><strong>Delete your invitation account</strong> with all invitations, guest lists and photos, under <Link href="/my-invitations">My invitations</Link></li>
-              <li><strong>Correct an invitation or a guest</strong> in the same place</li>
+              <li><strong>Correct an invitation or a guest</strong> in the same place. Couples can also hide or delete guests’ photos there</li>
+              <li><strong>Delete a photo you sent</strong> from a photobooth, on your own invitation page</li>
             </ul>
             <CookieSettingsButton />
           </>
@@ -117,7 +118,8 @@ export const dataRequestsCopy = defineCopy<LegalCopy>({
             <ul>
               <li><strong>Menghentikan cookie statistik dan pemasaran.</strong> Catatan kunjungan Anda lalu kami hapus</li>
               <li><strong>Menghapus akun undangan</strong> beserta semua undangan, daftar tamu, dan foto, di <Link href="/my-invitations">Undangan saya</Link></li>
-              <li><strong>Memperbaiki undangan atau data tamu</strong> di tempat yang sama</li>
+              <li><strong>Memperbaiki undangan atau data tamu</strong> di tempat yang sama. Mempelai juga bisa menyembunyikan atau menghapus foto tamu di sana</li>
+              <li><strong>Menghapus foto yang Anda kirim</strong> dari photobooth, di halaman undangan Anda sendiri</li>
             </ul>
             <CookieSettingsButton />
           </>

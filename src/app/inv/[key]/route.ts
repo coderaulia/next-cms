@@ -1,4 +1,6 @@
-import { renderClosed } from '@/features/invitations/page';
+import { wordsFor } from '@/content/invitationPage';
+import { guestAlbum } from '@/features/invitations/album';
+import { noAlbum, renderClosed } from '@/features/invitations/page';
 import { renderInvitation } from '@/features/invitations/render';
 import { html } from '@/features/invitations/respond';
 import { findGuest, isOnline, listWishes } from '@/features/invitations/store';
@@ -17,10 +19,18 @@ export async function GET(_request: Request, { params }: { params: Promise<{ key
     );
   }
   const { invitation, guest } = found;
+  const { language } = invitation.data;
+  const look = { design: invitation.data.design, fonts: invitation.data.fonts, language };
+  const w = wordsFor(language);
   if (!isOnline(invitation)) {
     return invitation.status !== 'live'
-      ? html(renderClosed('Undangan belum dibuka', 'Kedua mempelai masih menyiapkan undangan ini. Silakan kembali lagi nanti.', invitation.data.design), 404)
-      : html(renderClosed('Terima kasih', 'Undangan ini telah berakhir. Terima kasih atas doa dan kehadiran Anda.', invitation.data.design), 410);
+      ? html(renderClosed(w.notOpen[0], w.notOpen[1], look), 404)
+      : html(renderClosed(w.ended[0], w.ended[1], look), 410);
   }
-  return html(renderInvitation(invitation, guest, await listWishes(invitation.id)));
+  // The invitation is shown also when the album cannot be read.
+  const album = await guestAlbum(invitation, guest.id).catch((error) => {
+    console.error('[invitations] album could not be read:', error);
+    return noAlbum;
+  });
+  return html(renderInvitation(invitation, guest, await listWishes(invitation.id), null, album));
 }
