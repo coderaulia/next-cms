@@ -46,6 +46,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [sender, setSender] = useState<Sender | null>(null);
+  const [checklistId, setChecklistId] = useState('');
   const [splitKey, setSplitKey] = useState(0);
 
   const show = (next: Proposal) => {
@@ -100,9 +101,10 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
   const move = async (status: ProposalStatus) => {
     const problem = changed ? await save() : null;
     if (problem) return problem;
-    const answer = await callAdmin<{ proposal: Proposal }>(`proposals/${id}`, 'PATCH', { status });
+    const answer = await callAdmin<{ proposal: Proposal; checklistId: string | null }>(`proposals/${id}`, 'PATCH', { status });
     if (!answer.ok) return answer.error;
     show(answer.proposal);
+    setChecklistId(answer.checklistId ?? '');
     setNotice(answer.proposal.leadId && status !== 'draft' ? 'Status saved. The lead was updated too.' : 'Status saved.');
     return null;
   };
@@ -149,6 +151,7 @@ export function ProposalEditor({ id, user }: { id: string; user: AdminSessionUse
           <strong>{proposal.refNo}</strong>
           <ProposalStatusChip status={proposal.status} />
           {proposal.leadId ? <Link href="/admin/contact-submissions" className="text-xs text-blue-700 hover:underline">Contact Leads</Link> : null}
+          {checklistId ? <Link href={`/admin/sops/checklist/${checklistId}`} className="text-xs font-semibold text-blue-700 hover:underline">Open the project checklist</Link> : null}
           <span className="flex-1" />
           <AdminActionButton onClick={copy}>Copy text</AdminActionButton>
           <AdminActionButton disabled={busy} onClick={openStudio}>Design and PDF in Studio</AdminActionButton>

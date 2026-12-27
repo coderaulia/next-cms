@@ -3,6 +3,7 @@ import { createContactSubmission, listContactSubmissions } from '@/features/cms/
 import { validateManualLead } from '@/features/cms/validators';
 import { leadDetails } from '@/features/privacy/store';
 import { proposalsByLead } from '@/features/proposals/store';
+import { checklistsByLead } from '@/features/sops/store';
 import { readJsonWithLimit } from '@/services/requestSecurity';
 import { NextResponse } from 'next/server';
 
@@ -10,15 +11,17 @@ export async function GET(request: Request) {
   const result = await assertAdminPermission(request, 'content:read');
   if ('error' in result) return result.error;
 
-  const [list, leads, proposals] = await Promise.all([
+  const [list, leads, proposals, checklists] = await Promise.all([
     listContactSubmissions(),
     leadDetails('contact').catch(() => null),
-    proposalsByLead().catch(() => null)
+    proposalsByLead().catch(() => null),
+    checklistsByLead().catch(() => null)
   ]);
   const submissions = list.map((submission) => ({
     ...submission,
     lead: leads?.get(submission.id) ?? null,
-    proposals: proposals?.get(submission.id) ?? []
+    proposals: proposals?.get(submission.id) ?? [],
+    checklists: checklists?.get(submission.id) ?? []
   }));
   return NextResponse.json({ submissions });
 }
