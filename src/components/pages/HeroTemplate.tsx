@@ -3,12 +3,12 @@
 import { useEffect, useRef } from 'react';
 import { preload } from 'react-dom';
 
-import { spotlightClip, type spotlightDesigns } from '@/config/spotlight';
+import { spotlightClip, type SpotlightDesign } from '@/config/spotlight';
 import { templateAsset } from '@/config/template-asset';
 import { Link } from '@/i18n/navigation';
 
 /** One of the featured templates as the hero picture: it shows the design in use once, and opens the live one. */
-export function HeroTemplate({ design, alt }: { design: (typeof spotlightDesigns)[number]; alt: string }) {
+export function HeroTemplate({ design, alt }: { design: SpotlightDesign; alt: string }) {
   const video = useRef<HTMLVideoElement>(null);
   preload(templateAsset(design.image), { as: 'image', fetchPriority: 'high' });
 
