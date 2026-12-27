@@ -15,7 +15,7 @@ import { validateProposalSettings } from './validators';
  * Keep this in line with src/db/schema.ts.
  */
 let ready: Promise<void> | null = null;
-function ensureTables() {
+export function ensureProposalTables() {
   ready ??= makeTables().catch((error) => {
     ready = null;
     throw error;
@@ -58,7 +58,7 @@ async function makeTables() {
 const settingsId = 'proposals';
 
 export async function getProposalSettings(): Promise<ProposalSettings> {
-  await ensureTables();
+  await ensureProposalTables();
   const [row] = await getDb().select().from(settings).where(eq(settings.id, settingsId));
   const saved = validateProposalSettings(row?.data);
   if (!saved) throw new Error('The saved proposal settings cannot be read.');
@@ -73,19 +73,19 @@ function changesOnly(value: unknown, original: unknown): unknown {
 }
 
 export async function saveProposalSettings(input: ProposalSettings) {
-  await ensureTables();
+  await ensureProposalTables();
   const row = { data: changesOnly(input, defaultSettings) ?? {}, updatedAt: nowIso() };
   await getDb().insert(settings).values({ id: settingsId, ...row }).onConflictDoUpdate({ target: settings.id, set: row });
 }
 
 export async function listProposals(): Promise<Proposal[]> {
-  await ensureTables();
+  await ensureProposalTables();
   return getDb().select().from(proposals).orderBy(desc(proposals.createdAt));
 }
 
 export type LeadProposal = Pick<Proposal, 'id' | 'refNo' | 'status'>;
 export async function proposalsByLead() {
-  await ensureTables();
+  await ensureProposalTables();
   const rows = await getDb()
     .select({ id: proposals.id, refNo: proposals.refNo, status: proposals.status, leadId: proposals.leadId })
     .from(proposals)
@@ -97,13 +97,13 @@ export async function proposalsByLead() {
 }
 
 export async function getProposal(id: string): Promise<Proposal | null> {
-  await ensureTables();
+  await ensureProposalTables();
   const [row] = await getDb().select().from(proposals).where(eq(proposals.id, id));
   return row ?? null;
 }
 
 export async function createProposal(input: Pick<Proposal, 'leadId' | 'service' | 'plan' | 'locale' | 'data'>): Promise<Proposal> {
-  await ensureTables();
+  await ensureProposalTables();
   const now = nowIso();
   const series = `P-${input.data.date.slice(0, 4)}`;
   return getDb().transaction(async (tx) => {
@@ -126,7 +126,7 @@ export async function createProposal(input: Pick<Proposal, 'leadId' | 'service' 
 
 /** Only a draft can change. Null when it is not one (any more). */
 export async function updateProposal(id: string, data: ProposalData): Promise<Proposal | null> {
-  await ensureTables();
+  await ensureProposalTables();
   const [row] = await getDb()
     .update(proposals)
     .set({ data, updatedAt: nowIso() })
@@ -139,7 +139,7 @@ const leadStatusFor: Partial<Record<ProposalStatus, ContactSubmissionStatus>> = 
 
 /** Moves the lead along too. Null when the proposal cannot get this status from the one it has. */
 export async function setProposalStatus(id: string, status: ProposalStatus): Promise<Proposal | null> {
-  await ensureTables();
+  await ensureProposalTables();
   const from = (Object.keys(nextStatuses) as ProposalStatus[]).filter((old) => nextStatuses[old].includes(status));
   return getDb().transaction(async (tx) => {
     const now = nowIso();
@@ -167,7 +167,7 @@ export async function setProposalStatus(id: string, status: ProposalStatus): Pro
 }
 
 export async function deleteProposal(id: string) {
-  await ensureTables();
+  await ensureProposalTables();
   const rows = await getDb().delete(proposals).where(eq(proposals.id, id)).returning({ id: proposals.id });
   return rows.length > 0;
 }

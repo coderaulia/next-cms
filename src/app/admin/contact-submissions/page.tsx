@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Clock, FileSignature, Inbox, Mail, MessageCircle, Search, Sparkles } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Clock, FileSignature, Inbox, ListChecks, Mail, MessageCircle, Search, Sparkles } from 'lucide-react';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 import { AdminShell } from '@/components/AdminShell';
@@ -10,13 +11,16 @@ import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { AddLead } from '@/components/admin/AddLead';
 import { LeadNotes } from '@/components/admin/LeadNotes';
 import { ProposalStatusChip } from '@/components/admin/proposals/ProposalStatusChip';
+import { callAdmin } from '@/components/admin/proposals/api';
+import type { Checklist } from '@/features/sops/sop';
 import { leadStatuses } from '@/features/cms/leads';
 import type { LeadProposal } from '@/features/proposals/store';
+import type { LeadChecklist } from '@/features/sops/store';
 import type { ContactSubmission, ContactSubmissionStatus } from '@/features/cms/types';
 import type { LeadDetails } from '@/features/privacy/store';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
-type Lead = ContactSubmission & { lead?: LeadDetails | null; proposals?: LeadProposal[] };
+type Lead = ContactSubmission & { lead?: LeadDetails | null; proposals?: LeadProposal[]; checklists?: LeadChecklist[] };
 
 type ContactSubmissionsResponse = {
   submissions: Lead[];
@@ -32,7 +36,11 @@ const statusLooks: Record<ContactSubmissionStatus, string> = {
   closed: 'bg-slate-100 text-slate-600 border border-slate-200'
 };
 
+const withChecklist = (list: LeadChecklist[] = [], added: LeadChecklist | null) =>
+  added && !list.some(({ id }) => id === added.id) ? [added, ...list] : list;
+
 function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
+  const router = useRouter();
   const [submissions, setSubmissions] = useState<Lead[]>([]);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ContactSubmissionStatus>('all');
@@ -94,14 +102,26 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
       return;
     }
 
-    const payload = (await response.json()) as { submission: ContactSubmission };
+    const payload = (await response.json()) as { submission: ContactSubmission; checklist: LeadChecklist | null };
     setSubmissions((current) =>
-      current.map((submission) => (submission.id === id ? { ...submission, ...payload.submission } : submission))
+      current.map((submission) => (submission.id === id ? { ...submission, ...payload.submission, checklists: withChecklist(submission.checklists, payload.checklist) } : submission))
     );
   };
 
-  const remove = async ({ id, name, proposals }: Lead) => {
-    const too = proposals?.length ? ` Its proposals go too: ${proposals.map(({ refNo }) => refNo).join(', ')}.` : '';
+  const startChecklist = async (id: string) => {
+    setSavingId(id);
+    setError('');
+    const answer = await callAdmin<{ checklist: Checklist }>('checklists', 'POST', { leadId: id });
+    setSavingId('');
+    if (!answer.ok) return setError(answer.error);
+    router.push(`/admin/sops/checklist/${answer.checklist.id}`);
+  };
+
+  const remove = async ({ id, name, proposals, checklists }: Lead) => {
+    const too = [
+      proposals?.length ? ` Its proposals go too: ${proposals.map(({ refNo }) => refNo).join(', ')}.` : '',
+      checklists?.length ? ' Its checklists go too.' : ''
+    ].join('');
     if (!window.confirm(`Delete the lead ${name} for good?${too}`)) return;
     setError('');
     const response = await csrfFetch(`/api/admin/contact-submissions/${id}`, { method: 'DELETE' });
@@ -253,6 +273,16 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
                             {refNo} <ProposalStatusChip status={status} />
                           </Link>
                         ))}
+                        {submission.checklists?.map(({ id, title, done, total }) => (
+                          <Link key={id} href={`/admin/sops/checklist/${id}`} className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline">
+                            <ListChecks className="w-3 h-3" /> {title}: {done} of {total} steps
+                          </Link>
+                        ))}
+                        {mayEdit && submission.status === 'won' && !submission.checklists?.length ? (
+                          <button type="button" disabled={savingId === submission.id} className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline" onClick={() => startChecklist(submission.id)}>
+                            <ListChecks className="w-3 h-3" /> Start project checklist
+                          </button>
+                        ) : null}
                         {mayEdit ? (
                           <Link href={`/admin/documents/new?lead=${submission.id}`} className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
                             <FileSignature className="w-3 h-3" /> Create proposal

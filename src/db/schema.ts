@@ -17,6 +17,7 @@ import type { AnalyticsDetails } from '@/features/cms/analyticsStore';
 import type { InvitationData } from '@/features/invitations/types';
 import type { LeadSource } from '@/features/privacy/store';
 import type { ProposalData, ProposalLocale, ProposalStatus } from '@/features/proposals/types';
+import type { ChecklistPart, Repeat, Tick } from '@/features/sops/sop';
 
 export const siteSettingsTable = pgTable('site_settings', {
   id: text('id').primaryKey(),
@@ -226,6 +227,40 @@ export const documentSettingsTable = pgTable('document_settings', {
   data: jsonb('data').notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull()
 }).enableRLS();
+
+/** How we work, in our own words. Also made on first use, in src/features/sops/store.ts. */
+export const sopsTable = pgTable('sops', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  summary: text('summary').notNull(),
+  service: text('service').$type<ServiceDetailPageId>(),
+  onWin: boolean('on_win').notNull(),
+  repeat: text('repeat').$type<Repeat>().notNull(),
+  position: integer('position').notNull(),
+  text: text('text').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull()
+}).enableRLS();
+
+/** SOPs being followed. `startKey` keeps a won lead from starting the same project twice. */
+export const checklistsTable = pgTable(
+  'checklists',
+  {
+    id: text('id').primaryKey(),
+    title: text('title').notNull(),
+    leadId: text('lead_id').references(() => contactSubmissionsTable.id, { onDelete: 'cascade' }),
+    proposalId: text('proposal_id').references(() => proposalsTable.id, { onDelete: 'cascade' }),
+    startKey: text('start_key').unique(),
+    parts: jsonb('parts').$type<ChecklistPart[]>().notNull(),
+    done: jsonb('done').$type<Record<string, Tick>>().notNull().default({}),
+    note: text('note').notNull().default(''),
+    closedAt: timestamp('closed_at', { withTimezone: true, mode: 'string' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    leadIdx: index('checklists_lead_idx').on(table.leadId)
+  })
+).enableRLS();
 
 export const adminUsersTable = pgTable(
   'admin_users',

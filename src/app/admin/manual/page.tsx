@@ -427,6 +427,7 @@ export default function AdminManualPage() {
                   ['Categories', 'Taxonomy organization for blog posts'],
                   ['Contact Leads', 'Form inquiries, and leads you add from WhatsApp'],
                   ['Documents', 'Proposals from your plans and leads'],
+                  ['SOPs', 'How we work, as checklists you can tick'],
                   ['Analytics', 'Traffic trajectories & conversion funnels'],
                   ['Audit Log', 'Security audit events & change trail'],
                   ['Team', 'User provisioning & role permissions'],

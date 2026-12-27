@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 
 import { assertAdminPermission, logAdminAuditEvent } from '@/features/cms/adminAuth';
 import { deleteContactSubmission, updateContactSubmissionStatus } from '@/features/cms/contactSubmissionsStore';
+import { startQuietly } from '@/features/sops/access';
+import { progress } from '@/features/sops/sop';
+import { startForLead } from '@/features/sops/store';
 import { validateContactSubmissionStatus, validationFailed } from '@/features/cms/validators';
 
 export async function PATCH(
@@ -40,7 +43,8 @@ export async function PATCH(
     // swallow audit log failures
   }
 
-  return NextResponse.json({ submission });
+  const checklist = status === 'won' ? await startQuietly(startForLead(id)) : null;
+  return NextResponse.json({ submission, checklist: checklist && { id: checklist.id, title: checklist.title, ...progress(checklist) } });
 }
 
 /** For someone who asks us to delete their message. The log keeps that it happened, not whose it was. */

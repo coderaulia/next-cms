@@ -5,6 +5,8 @@ import { shownPayment } from '@/features/cms/payment';
 import { logProposal, openProposals, readInput, refuse } from '@/features/proposals/access';
 import { sendRefusal } from '@/features/proposals/proposal';
 import { deleteProposal, getProposal, setProposalStatus, updateProposal } from '@/features/proposals/store';
+import { startForProposal } from '@/features/sops/store';
+import { startQuietly } from '@/features/sops/access';
 import type { Sender } from '@/features/proposals/types';
 import { validateProposalData, validateProposalStatus } from '@/features/proposals/validators';
 
@@ -49,7 +51,8 @@ export async function PATCH(request: Request, { params }: Context) {
   const proposal = await setProposalStatus(id, status);
   if (!proposal) return refuse('The status was changed by someone else. Reload the page.', 409);
   await logProposal(request, auth.session.user.id, 'update_status', id, { refNo: proposal.refNo, status });
-  return NextResponse.json({ proposal });
+  const checklist = status === 'accepted' ? await startQuietly(startForProposal(id)) : null;
+  return NextResponse.json({ proposal, checklistId: checklist?.id ?? null });
 }
 
 export async function DELETE(request: Request, { params }: Context) {
