@@ -575,12 +575,9 @@ async function ensureDbBootstrap() {
     return;
   }
 
-  if (bootstrapPromise) {
-    await bootstrapPromise;
-    return;
-  }
-
-  bootstrapPromise = (async () => {
+  // Once for each start of the server, not for each read: it goes through all posts and projects and writes their
+  // tag links again. Every save and import keeps those links up to date itself.
+  bootstrapPromise ??= (async () => {
     const db = getDb();
     const defaults = getDefaultContent();
 
@@ -685,7 +682,6 @@ async function ensureDbBootstrap() {
 
   try {
     await bootstrapPromise;
-    bootstrapPromise = null; // Reset only on success
   } catch (error) {
     bootstrapPromise = null; // Reset on error to allow retry
     throw error;

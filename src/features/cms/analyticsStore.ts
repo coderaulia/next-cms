@@ -168,7 +168,10 @@ function isConversionEventType(value: string) {
 }
 
 /** Counts visitors, not pages, so one reader of many pages weighs as much as anyone else. */
-function countVisitors(rows: (typeof analyticsEventsTable.$inferSelect)[], label: (row: (typeof rows)[number]) => string | undefined) {
+/** A visit as the report reads it: without the columns it has no use for. */
+type SummaryRow = Omit<typeof analyticsEventsTable.$inferSelect, 'id' | 'userAgent' | 'os'>;
+
+function countVisitors(rows: (SummaryRow)[], label: (row: (typeof rows)[number]) => string | undefined) {
   const seen = new Map<string, Set<string>>();
   for (const row of rows) {
     const name = label(row);
@@ -295,18 +298,14 @@ export async function getViewCountsForPaths(paths: string[]): Promise<Map<string
   if (uniquePaths.length === 0) return new Map();
 
   try {
+    // Counted by the database: one line for each page comes back, not one for each visit.
     const rows = await getDb()
-      .select({ entityId: analyticsEventsTable.entityId })
+      .select({ entityId: analyticsEventsTable.entityId, views: sql<number>`count(*)::int` })
       .from(analyticsEventsTable)
-      .where(inArray(analyticsEventsTable.entityId, uniquePaths));
+      .where(inArray(analyticsEventsTable.entityId, uniquePaths))
+      .groupBy(analyticsEventsTable.entityId);
 
-    const counts = new Map<string, number>();
-    for (const row of rows) {
-      if (row.entityId) {
-        counts.set(row.entityId, (counts.get(row.entityId) ?? 0) + 1);
-      }
-    }
-    return counts;
+    return new Map(rows.flatMap((row) => (row.entityId ? [[row.entityId, row.views] as const] : [])));
   } catch (error) {
     if (isMissingAnalyticsSchemaError(error)) return new Map();
     throw error;
@@ -326,8 +325,14 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
   try {
     await ensurePrivacyTables();
     choices = await countChoices(cutoff);
+    // Only the columns the report uses; the browser's long description of itself stays in the database.
+    const e = analyticsEventsTable;
     rows = await getDb()
-      .select()
+      .select({
+        path: e.path, entityType: e.entityType, entityId: e.entityId, referrer: e.referrer, utmSource: e.utmSource,
+        utmMedium: e.utmMedium, utmCampaign: e.utmCampaign, visitorId: e.visitorId, sessionId: e.sessionId,
+        deviceType: e.deviceType, browser: e.browser, isInternal: e.isInternal, details: e.details, createdAt: e.createdAt
+      })
       .from(analyticsEventsTable)
       .where(gte(analyticsEventsTable.createdAt, cutoff))
       .orderBy(desc(analyticsEventsTable.createdAt))
