@@ -6,7 +6,7 @@ import { Plus } from 'lucide-react';
 
 import { useWhatsApp } from '@/components/brand';
 import { planOf } from '@/config/invitation-plans';
-import { isInvitationDesign } from '@/config/invitation-designs';
+import { isOfferedDesign } from '@/config/invitation-designs';
 import { editorCopy } from '@/content/invitationEditor';
 import { formConsentCopy } from '@/content/legal/formConsent';
 import { invitationsCopy, startKey } from '@/content/invitations';
@@ -14,6 +14,7 @@ import { emptyInvitation, type Invitation, type InvitationCustomer, type Invitat
 import { validateInvitation } from '@/features/invitations/validators';
 import { Link } from '@/i18n/navigation';
 import { useCopy } from '@/i18n/pageCopy';
+import { ACCOUNT_CREATED_EVENT } from '@/lib/tagClient';
 
 import { call } from './api';
 import { Field } from './fields';
@@ -27,7 +28,7 @@ function firstData(): { data: InvitationData; started: boolean } {
     const { bride = '', groom = '', date = '', design } = JSON.parse(localStorage.getItem(startKey) ?? '{}');
     const data = validateInvitation({
       ...emptyInvitation,
-      design: isInvitationDesign(design) ? design : emptyInvitation.design,
+      design: isOfferedDesign(design) ? design : emptyInvitation.design,
       bride: { ...emptyInvitation.bride, short: bride },
       groom: { ...emptyInvitation.groom, short: groom },
       events: [{ ...emptyInvitation.events[0], date }]
@@ -89,6 +90,7 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
   const [error, setError] = useState('');
   const set = (key: keyof typeof form) => (value: string) => setForm((old) => ({ ...old, [key]: value }));
 
+  const register = mode === 'register' && !resetToken;
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
@@ -99,11 +101,12 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
         ? call<{ customer: InvitationCustomer }>('/account', false, 'POST', { ...form, agree, offers })
         : call<{ customer: InvitationCustomer }>('/session', false, 'POST', { email: form.email, password: form.password }));
     setBusy(false);
-    if (answer.ok) onDone(answer.customer);
-    else setError(answer.error === 'fields' ? t.fields : (errors[answer.error] ?? errors.server));
+    if (answer.ok) {
+      if (register) window.dispatchEvent(new Event(ACCOUNT_CREATED_EVENT));
+      onDone(answer.customer);
+    } else setError(answer.error === 'fields' ? t.fields : (errors[answer.error] ?? errors.server));
   };
 
-  const register = mode === 'register' && !resetToken;
   return (
     <div className="iw iw-auth">
       <form className="iw-card iw-pad" onSubmit={submit}>

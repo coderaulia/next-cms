@@ -78,10 +78,10 @@ describe('registration', () => {
 describe('legal pages', () => {
   const facts = { companyName: 'Vanaila', email: 'a@b.c', address: 'Bogor' };
   it.each(Object.entries({ privacyCopy, cookiePolicyCopy, dataCollectionCopy, dataRequestsCopy, termsCopy }))(
-    '%s has the same parts in both languages, with and without Google',
+    '%s has the same parts in both languages, with and without Google and Meta',
     (_, copy) => {
       for (const google of [true, false]) {
-        const [en, id] = [copy.en, copy.id].map((page) => page.sections({ ...facts, google }));
+        const [en, id] = [copy.en, copy.id].map((page) => page.sections({ ...facts, google, meta: !google }));
         expect(id).toHaveLength(en.length);
         expect(new Set(id.map(({ heading }) => heading)).size).toBe(id.length);
       }

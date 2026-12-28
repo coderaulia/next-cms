@@ -15,7 +15,8 @@ export const cookieQuestionCopy = defineCopy({
     necessary: ['Necessary', 'Login, security, your language and this choice. Always on.'],
     statistics: ['Statistics', 'Pages you view, buttons you press, time on a page, device, language and country.'],
     marketing: ['Marketing', 'Which ad or link you came from, also when you later write to us or register.'],
-    google: { statistics: 'Also shared with Google Analytics.', marketing: 'Also shared with Google Ads.' }
+    google: { statistics: 'Also shared with Google Analytics.', marketing: 'Also shared with Google Ads.' },
+    meta: 'Also shared with Meta (Facebook and Instagram).'
   },
   id: {
     label: 'Cookie',
@@ -31,6 +32,7 @@ export const cookieQuestionCopy = defineCopy({
     necessary: ['Perlu', 'Login, keamanan, bahasa, dan pilihan ini. Selalu aktif.'],
     statistics: ['Statistik', 'Halaman yang dibuka, tombol yang ditekan, lama di halaman, perangkat, bahasa, dan negara.'],
     marketing: ['Pemasaran', 'Iklan atau tautan asal Anda, juga ketika Anda kemudian menulis kepada kami atau mendaftar.'],
-    google: { statistics: 'Juga dibagikan ke Google Analytics.', marketing: 'Juga dibagikan ke Google Ads.' }
+    google: { statistics: 'Juga dibagikan ke Google Analytics.', marketing: 'Juga dibagikan ke Google Ads.' },
+    meta: 'Juga dibagikan ke Meta (Facebook dan Instagram).'
   }
 });

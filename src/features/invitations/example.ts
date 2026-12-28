@@ -47,26 +47,26 @@ function example(design: InvitationDesign): { data: InvitationData; guest: strin
       }
     };
   }
-  if (design === 'temu') {
+  if (design === 'mutiara') {
     return {
-      guest: 'Rania & Keluarga',
-      wish: { name: 'Dimas', text: 'Akhirnya! Sampai ketemu di Bandung.' },
+      guest: 'Bapak Yohan & Keluarga',
+      wish: { name: 'Grace Natalia', text: 'Selamat berbahagia, Celine dan Adrian. Sampai jumpa di Surabaya.' },
       data: {
         ...emptyInvitation, design, ...greetings.id.christian,
-        bride: { short: 'Nadia', full: 'Nadia Christabel', parents: 'Putri pertama Bapak Yohan & Ibu Merry', photo: '' },
-        groom: { short: 'Evan', full: 'Evander Tirtana', parents: 'Putra kedua Bapak Daniel & Ibu Grace', photo: '' },
-        city: 'Bandung',
-        welcome: '{tamu}, kami menikah. Datang, ya. Rasanya kurang lengkap tanpa kalian.',
-        events: [at('Pemberkatan', '10:00', '11:30', 'Gereja Contoh', 'Jl. Contoh No. 5, Bandung'), at('Makan malam', '18:00', '21:00', 'Rumah Contoh', 'Jl. Contoh No. 21, Bandung')],
+        bride: { short: 'Celine', full: 'Celine Anastasia, S.E.', parents: 'Putri dari Bapak Daniel & Ibu Merry', photo: '' },
+        groom: { short: 'Adrian', full: 'Adrian Wibisono, S.H.', parents: 'Putra dari Bapak Markus & Ibu Lidia', photo: '' },
+        city: 'Surabaya',
+        events: [at('Pemberkatan', '10:00', '11:30', 'Gereja Contoh', 'Jl. Contoh No. 5, Surabaya'), at('Resepsi', '18:00', '21:00', 'Ballroom Contoh', 'Jl. Contoh No. 21, Surabaya')],
         stories: [
-          { year: '2020', title: '', text: 'Satu kantor, beda lantai. Cuma kenal lewat email.', photo: '' },
-          { year: '2022', title: '', text: 'Makan siang pertama. Dua jam, padahal istirahatnya satu.', photo: '' },
-          { year: '2026', title: '', text: 'Evan bertanya di parkiran. Nadia bilang iya sebelum selesai.', photo: '' }
+          { year: '2020', title: 'Bertemu', text: 'Di paduan suara gereja, pada latihan pertama Adrian.', photo: '' },
+          { year: '2023', title: 'Bersama', text: 'Dua kota, dan satu panggilan telepon setiap malam.', photo: '' },
+          { year: '2026', title: 'Lamaran', text: 'Di ruang keluarga, setelah makan malam hari Minggu.', photo: '' }
         ],
-        questions: [{ question: 'Siapa yang lebih sering telat?', answer: 'Evan' }, { question: 'Siapa yang masak?', answer: 'Aplikasi' }],
-        giftText: 'Kehadiran kalian sudah cukup. Kalau tetap ingin memberi:',
-        gifts: [{ bank: 'Bank Contoh', number: '0000 0000 00', name: 'Nadia Christabel' }],
-        thanks: 'Sampai ketemu di Bandung.'
+        questions: [{ question: 'Siapa yang jatuh cinta duluan?', answer: 'Adrian' }, { question: 'Siapa yang paling sering telat?', answer: 'Celine' }],
+        dressText: 'Kami akan senang bila Anda mengenakan warna berikut.',
+        dressColors: [{ name: 'Gading', color: '#efe6d6' }, { name: 'Sampanye', color: '#d8c3a0' }, { name: 'Cokelat muda', color: '#a88f72' }],
+        gifts: [{ bank: 'Bank Contoh', number: '0000 0000 00', name: 'Celine Anastasia' }],
+        notes: [{ title: 'Parkir', text: 'Tersedia di gedung resepsi, masuk dari pintu utara.' }]
       }
     };
   }
@@ -95,6 +95,8 @@ function example(design: InvitationDesign): { data: InvitationData; guest: strin
             dressText: 'Kami akan senang bila Anda mengenakan warna berikut.',
             dressColors: design === 'mawar'
               ? [{ name: 'Mawar', color: '#a57d80' }, { name: 'Zaitun', color: '#72715f' }, { name: 'Gading', color: '#efe6d6' }]
+              : design === 'zamrud'
+              ? [{ name: 'Zamrud', color: '#14503f' }, { name: 'Gading', color: '#efe6d6' }, { name: 'Emas', color: '#b99354' }]
               : [{ name: 'Burgundy', color: '#6b1626' }, { name: 'Gading', color: '#efe6d6' }, { name: 'Emas', color: '#b99354' }]
           }
   };
@@ -106,30 +108,28 @@ const english: Record<string, string> = {
   [greetings.id.christian.welcome]: greetings.en.christian.welcome, [greetings.id.christian.verse]: greetings.en.christian.verse,
   [greetings.id.christian.verseSource]: greetings.en.christian.verseSource,
   [readyTexts.id.giftText]: readyTexts.en.giftText, [readyTexts.id.thanks]: readyTexts.en.thanks,
-  Keluarga: 'Family', Resepsi: 'Reception', Pemberkatan: 'Holy Matrimony', 'Makan malam': 'Dinner',
-  'Keluarga Bapak Hendra': 'Mr Hendra & Family', 'Bapak Hendra & Keluarga': 'Mr Hendra & Family', 'Rania & Keluarga': 'Rania & Family',
+  Keluarga: 'Family', Resepsi: 'Reception', Pemberkatan: 'Holy Matrimony',
+  'Keluarga Bapak Hendra': 'Mr Hendra & Family', 'Bapak Hendra & Keluarga': 'Mr Hendra & Family', 'Bapak Yohan & Keluarga': 'Mr Yohan & Family',
   'Putri dari Bapak Wiryo & Ibu Lestari': 'Daughter of Mr Wiryo & Mrs Lestari', 'Putra dari Bapak Broto & Ibu Sekar': 'Son of Mr Broto & Mrs Sekar',
-  'Putri pertama Bapak Yohan & Ibu Merry': 'First daughter of Mr Yohan & Mrs Merry', 'Putra kedua Bapak Daniel & Ibu Grace': 'Second son of Mr Daniel & Mrs Grace',
+  'Putri dari Bapak Daniel & Ibu Merry': 'Daughter of Mr Daniel & Mrs Merry', 'Putra dari Bapak Markus & Ibu Lidia': 'Son of Mr Markus & Mrs Lidia',
   'Putri dari Bapak Surya & Ibu Ratna': 'Daughter of Mr Surya & Mrs Ratna', 'Putra dari Bapak Hendra & Ibu Dewi': 'Son of Mr Hendra & Mrs Dewi',
   'Dengan restu kedua orang tua, kami mengundang {tamu} ke pernikahan kami.': 'With the blessing of our parents, we invite {tamu} to our wedding.',
-  '{tamu}, kami menikah. Datang, ya. Rasanya kurang lengkap tanpa kalian.': '{tamu}, we are getting married. Please come. It would not be the same without you.',
   'Satu kelompok KKN, satu motor pinjaman.': 'One student project, one borrowed motorbike.', 'Dua kota, telepon setiap malam.': 'Two cities, a phone call every night.',
   'Raka datang bersama orang tuanya.': 'Raka came with his parents.',
-  'Satu kantor, beda lantai. Cuma kenal lewat email.': 'One office, two floors. We only knew each other by email.',
-  'Makan siang pertama. Dua jam, padahal istirahatnya satu.': 'The first lunch. Two hours, though the break was one.',
-  'Evan bertanya di parkiran. Nadia bilang iya sebelum selesai.': 'Evan asked in the car park. Nadia said yes before the end.',
+  'Di paduan suara gereja, pada latihan pertama Adrian.': 'In the church choir, at Adrian’s first practice.',
+  'Dua kota, dan satu panggilan telepon setiap malam.': 'Two cities, and one phone call every night.',
+  'Di ruang keluarga, setelah makan malam hari Minggu.': 'In the living room, after Sunday dinner.',
   Bertemu: 'We met', Bersama: 'Together', Lamaran: 'The proposal',
   'Duduk bersebelahan di kereta pagi menuju Jakarta.': 'Side by side on the morning train to Jakarta.',
   'Dari teman seperjalanan menjadi teman hidup sehari-hari.': 'From fellow travellers to everyday companions.',
   'Di teras rumah, disaksikan kedua keluarga.': 'On the porch at home, with both families there.',
-  'Siapa yang lebih sering telat?': 'Who is late more often?', 'Siapa yang paling sering telat?': 'Who is late more often?', 'Siapa yang masak?': 'Who cooks?', Aplikasi: 'An app',
+  'Siapa yang paling sering telat?': 'Who is late more often?',
   'Siapa yang jatuh cinta duluan?': 'Who fell in love first?',
   'Kami akan senang bila Anda mengenakan batik atau warna berikut.': 'We would love to see you in batik or one of these colours.',
   'Kami akan senang bila Anda mengenakan warna berikut.': 'We would love to see you in one of these colours.',
-  Mawar: 'Dusty rose', Zaitun: 'Olive', Nila: 'Indigo', Sogan: 'Sogan brown', Gading: 'Ivory', Emas: 'Gold',
-  'Kehadiran kalian sudah cukup. Kalau tetap ingin memberi:': 'Having you there is enough. If you still want to give something:',
-  'Sampai ketemu di Bandung.': 'See you in Bandung.', Parkir: 'Parking', 'Tersedia di halaman pendopo, masuk dari gerbang timur.': 'In the yard of the pendopo, use the east gate.',
-  'Semoga selalu rukun, Ayu dan Raka.': 'Wishing you a lifetime of harmony, Ayu and Raka.', 'Akhirnya! Sampai ketemu di Bandung.': 'Finally! See you in Bandung.',
+  Mawar: 'Dusty rose', Zaitun: 'Olive', Nila: 'Indigo', Sogan: 'Sogan brown', Gading: 'Ivory', Emas: 'Gold', Zamrud: 'Emerald', Sampanye: 'Champagne', 'Cokelat muda': 'Light brown',
+  'Tersedia di gedung resepsi, masuk dari pintu utara.': 'At the reception venue, use the north entrance.', Parkir: 'Parking', 'Tersedia di halaman pendopo, masuk dari gerbang timur.': 'In the yard of the pendopo, use the east gate.',
+  'Semoga selalu rukun, Ayu dan Raka.': 'Wishing you a lifetime of harmony, Ayu and Raka.', 'Selamat berbahagia, Celine dan Adrian. Sampai jumpa di Surabaya.': 'Congratulations, Celine and Adrian. See you in Surabaya.',
   'Selamat menempuh hidup baru, Laras dan Bima.': 'Congratulations on your new life together, Laras and Bima.'
 };
 const translate = <T>(value: T): T =>

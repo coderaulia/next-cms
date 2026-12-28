@@ -26,7 +26,7 @@
 .pg-invitations .ivp-chosen { grid-column: 1 / -1; }
 .pg-invitations .ivp-chosen a { color: inherit; text-underline-offset: 4px; }
 .pg-invitations #designs { scroll-margin-top: 80px; }
-.pg-invitations .ivp-designs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px clamp(18px, 2vw, 34px); }
+.pg-invitations .ivp-designs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px clamp(16px, 1.6vw, 28px); }
 .pg-invitations .ivp-designs li { display: flex; flex-direction: column; gap: 8px; }
 .pg-invitations .ivp-designs img { width: 100%; height: auto; margin-bottom: 14px; border-radius: 34px; border: 7px solid var(--b-ink); box-shadow: var(--b-frame); }
 .pg-invitations .ivp-designs p { margin-bottom: 8px; }

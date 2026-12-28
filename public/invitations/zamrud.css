@@ -1,0 +1,12 @@
+/* The "Zamrud" design: the page of "Renda" (renda.css loads first) in emerald velvet with fans of fine gold lines. */
+:root{--ink:#2d3a34;--wine:#124437;--out:#d9d6c6;--act:#124437;--on:#fbf5e4;--line:#12443766;--field:#fffdf6;
+--linen:url(zamrud/paper.jpg);--cloth:url(zamrud/velvet.jpg);--drape:url(zamrud/drape.jpg);--paper:url(zamrud/gold.jpg);--card:url(zamrud/card.webp);--edge:url(zamrud/edge.webp);--fold:#7a602a38;--rim:#8d703a80;--flap:#7a602a26;--glow:#fff5;--deep:#02110c;
+--small:#7a5c24;--light:#f3ecd9;--light-h:#ecd6a0;--light-s:#dcc189;--gate:#f6efdc;--gate-h:#f2dfb0;--gate-s:#dcc189;--open:#e4cd97;--open-on:#0c3329;--send:#e4cd97;--send-on:#0c3329;--thin:#12443733;--oops:#ffd9c7;
+--press:#d9bd80;--press-shadow:0 1px 0 #03130f,0 -1px 1px #f3e2b0;--wax:none}
+.env{filter:drop-shadow(0 16px 22px #010a0799)}
+/* a band of emerald with gold lines around the envelope */
+.env .bd{top:39%;height:46px;background:linear-gradient(#a9843f 1.5px,#0000 1.5px 4px,#a9843f 4px 5px,#0000 5px calc(100% - 5px),#a9843f calc(100% - 5px) calc(100% - 4px),#0000 calc(100% - 4px) calc(100% - 1.5px),#a9843f 0),var(--cloth) 0 0/260px;box-shadow:0 3px 6px #3d2a0a59}
+.arch{box-shadow:0 0 0 4px #fffdf6,0 0 0 5px #b48c46,0 0 0 9px #fffdf6,0 0 0 11px #b48c46;margin-bottom:36px}.first .arch{margin-top:14px}.arch span{color:#ecd6a0}
+.orn{width:180px}.velvet>h2{text-shadow:0 1px 6px #02110c80}.line li:after{background:#a9843f}
+/* the picture of the card is drawn in nine pieces: paper behind it hides the seams on some screens */
+.card,.tap button,.wish li{background:linear-gradient(#fffdf8,#fffdf8) center/calc(100% - 18px) calc(100% - 18px) no-repeat border-box}

@@ -67,7 +67,7 @@ const tabs: TabConfig[] = [
   { id: 'media', label: 'Media', icon: MediaIcon, description: 'Upload constraints, image sizing, and storage' },
   { id: 'permalinks', label: 'Permalinks', icon: PermalinksIcon, description: 'URL structure, route slugs, and canonical format' },
   { id: 'seo', label: 'Meta Tags', icon: SeoIcon, description: 'Site-wide SEO, social graph, and verification' },
-  { id: 'tracking', label: 'Google & Bing', icon: SeoIcon, description: 'Search Console, Bing, Google Ads and Analytics' },
+  { id: 'tracking', label: 'Google, Bing & Meta', icon: SeoIcon, description: 'Search Console, Bing, Google Ads, Analytics and the Meta Pixel' },
   { id: 'sitemap', label: 'Sitemaps', icon: SitemapIcon, description: 'XML sitemap settings, frequency, and indexing' }
 ];
 
@@ -107,6 +107,12 @@ const trackingFields: { key: keyof TrackingSettings; label: string; example: str
     label: 'Conversion label: contact form',
     example: 'AbC-D_efG123',
     help: 'The part after the slash in AW-…/label. Counts every contact form that was sent.'
+  },
+  {
+    key: 'metaPixelId',
+    label: 'Meta Pixel ID (Facebook and Instagram ads)',
+    example: '123456789012345',
+    help: 'From Meta Events Manager. Paste the number or the whole code. Loads only for visitors who allow marketing. Counts pages, WhatsApp clicks, sent forms and new invitation accounts.'
   }
 ];
 
@@ -1433,7 +1439,7 @@ function SettingsEditor() {
         {activeTab === 'tracking' ? (
           <div className="admin-grid-2">
             {trackingFields.map(({ key, label, example, help }) => {
-              const value = settings.tracking[key];
+              const value = settings.tracking[key] ?? '';
               const wrong = value.trim().length > 0 && !cleanTrackingValue(key, value);
               return (
                 <label key={key}>

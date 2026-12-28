@@ -382,7 +382,7 @@ export type SeoGlobalSettings = {
   defaultNoIndex: boolean;
 };
 
-/** Public ids that Google and Bing hand out. All are empty until the owner fills them in; nothing loads from Google before that. */
+/** Public ids that Google, Bing and Meta hand out. All are empty until the owner fills them in; nothing loads from Google or Meta before that. */
 export type TrackingSettings = {
   googleAdsId: string;
   googleAdsWhatsappLabel: string;
@@ -390,6 +390,7 @@ export type TrackingSettings = {
   googleAnalyticsId: string;
   googleSiteVerification: string;
   bingSiteVerification: string;
+  metaPixelId: string;
 };
 
 export type SitemapSettings = {

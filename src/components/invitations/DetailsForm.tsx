@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
-import { designPicture, invitationDesigns } from '@/config/invitation-designs';
+import { designPicture, invitationDesigns, isRendaLook } from '@/config/invitation-designs';
 import type { InvitationPlan } from '@/config/invitation-plans';
 import { editorCopy, firstEvent, greetings, inLanguage, readyTexts, type EditorCopy, type GreetingStyle } from '@/content/invitationEditor';
 import type { InvitationData, InvitationPerson, Zone } from '@/features/invitations/types';
@@ -87,7 +87,7 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
       <fieldset className="iw-card iw-pad iw-designs">
         <legend>{t.design}</legend>
         <div>
-          {invitationDesigns.map(({ id, name }) => (
+          {[...invitationDesigns, ...(data.design === 'temu' ? [{ id: data.design, name: 'Temu' }] : [])].map(({ id, name }) => (
             <label key={id}>
               <input type="radio" name="design" checked={data.design === id} onChange={() => { set({ design: id }); onPart('opening'); }} />
               <img src={designPicture(id)} alt="" width={390} height={800} loading="lazy" />
@@ -105,7 +105,7 @@ export function DetailsForm({ data, change, send, room, used, plan, sendSong, fi
       </div>
       {section('couple', 'couple', problems.includes('names') ? 'todo' : 'done', (
         <>
-          {data.design === 'renda' || data.design === 'mawar' ? <Field label={t.couple.heading} hint={t.couple.headingHint} max={60} placeholder={examples.couple.headingExample} value={data.coupleTitle} onChange={(coupleTitle) => set({ coupleTitle })} /> : null}
+          {isRendaLook(data.design) ? <Field label={t.couple.heading} hint={t.couple.headingHint} max={60} placeholder={examples.couple.headingExample} value={data.coupleTitle} onChange={(coupleTitle) => set({ coupleTitle })} /> : null}
           {person('bride')}
           {person('groom')}
         </>

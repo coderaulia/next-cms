@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react';
 
 import { Action, Closing, Corners, useWhatsApp } from '@/components/brand';
 import { planPoints } from '@/components/invitations/OrderPanel';
-import { designExample, designPicture, invitationDesigns, type InvitationDesign } from '@/config/invitation-designs';
+import { designExample, designPicture, invitationDesigns, type OfferedDesign } from '@/config/invitation-designs';
 import { invitationPlans, rupiah } from '@/config/invitation-plans';
 import { editorCopy } from '@/content/invitationEditor';
 import { invitationsCopy, startKey } from '@/content/invitations';
@@ -22,11 +22,11 @@ export function InvitationsPageView({ messages }: { messages: ExampleMessages })
   const router = useRouter();
   // The examples open in the language of this page.
   const english = useLocale() === 'en';
-  const exampleOf = (id: InvitationDesign) => designExample(id) + (english ? '?lang=en' : '');
+  const exampleOf = (id: OfferedDesign) => designExample(id) + (english ? '?lang=en' : '');
   const sizes = invitationPlans.filter((plan) => plan.album).map((plan) => t.albumSize(plan.album, plan.name)).join(', ');
   const without = invitationPlans.filter((plan) => !plan.album).map((plan) => plan.name).join(', ');
   const [names, setNames] = useState({ bride: '', groom: '', date: '' });
-  const [design, setDesign] = useState<InvitationDesign>('melati');
+  const [design, setDesign] = useState<OfferedDesign>('melati');
 
   const start = (event: FormEvent) => {
     event.preventDefault();

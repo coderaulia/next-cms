@@ -75,9 +75,11 @@ describe('proxy security guards', () => {
     expect((await visit('www.evil.com', '/about')).headers.get('location')).toBeNull();
   });
 
-  it('allows Google scripts on public pages only', async () => {
+  it('allows Google and Meta scripts on public pages only', async () => {
     expect((await visit('vanaila.com', '/about')).headers.get('Content-Security-Policy')).toContain('googletagmanager.com');
     expect((await visit('vanaila.com', '/admin/pages')).headers.get('Content-Security-Policy')).not.toContain('googletagmanager.com');
+    expect((await visit('vanaila.com', '/about')).headers.get('Content-Security-Policy')).toContain('https://connect.facebook.net');
+    expect((await visit('vanaila.com', '/admin/pages')).headers.get('Content-Security-Policy')).not.toContain('facebook');
   });
 
   it('keeps the demo businesses out of search results', async () => {
