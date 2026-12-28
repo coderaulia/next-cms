@@ -8,9 +8,9 @@ export const invitationsCopy = defineCopy({
     lead: 'An online invitation where every guest’s name and number of seats are locked. Nobody can change the name and pass it on.',
     start: { heading: 'Start with your names', bride: 'Bride’s nickname', groom: 'Groom’s nickname', date: 'Wedding date', design: 'Design', go: 'Make my invitation', note: 'Free to fill in and preview. You pay only when you publish.' },
     example: 'Open an example', examplePhone: 'Example invitation: names of the couple between strings of jasmine', exampleInside: 'Example invitation: batik stars around the names of the couple', exampleReply: 'Example invitation: the couple and their parents',
-    designsHeading: 'Five designs. Open each one.', designsText: 'You can switch at any time. Your texts, photos and guests stay.', designTry: 'Open', designPick: 'Use this design', designChosen: 'Chosen', designAlt: (name: string) => `Cover of the ${name} design`,
+    designsHeading: 'Six designs. Open each one.', designsText: 'You can switch at any time. Your texts, photos and guests stay.', designTry: 'Open', designPick: 'Use this design', designChosen: 'Chosen', designAlt: (name: string) => `Cover of the ${name} design`,
     designs: {
-      melati: 'Strings of jasmine that your guest sweeps aside.', truntum: 'Indigo batik with the star that parents wear on the day.', temu: 'Two circles with your names. Your guest brings them together.', renda: 'Burgundy velvet, lace and a wax seal.', mawar: 'A dusty rose curtain, a moss green envelope and a cream seal.'
+      melati: 'Strings of jasmine that your guest sweeps aside.', truntum: 'Indigo batik with the star that parents wear on the day.', mutiara: 'Ivory silk, strings of pearls and a champagne gold seal.', zamrud: 'Emerald velvet with fans of fine gold.', renda: 'Burgundy velvet, lace and a wax seal.', mawar: 'A dusty rose curtain, a moss green envelope and a cream seal.'
     },
     tour: {
       heading: 'Go through it as your guest.', text: 'From the message on WhatsApp to the code at the door. Tap a step, or do it yourself in the phone.',
@@ -74,9 +74,9 @@ export const invitationsCopy = defineCopy({
     lead: 'Undangan online dengan nama dan jumlah kursi yang terkunci untuk setiap tamu. Tidak ada yang bisa mengganti nama lalu meneruskannya.',
     start: { heading: 'Mulai dari nama Anda berdua', bride: 'Panggilan mempelai wanita', groom: 'Panggilan mempelai pria', date: 'Tanggal pernikahan', design: 'Desain', go: 'Buat undangan saya', note: 'Gratis mengisi dan melihat hasilnya. Bayar hanya saat diterbitkan.' },
     example: 'Buka contoh', examplePhone: 'Contoh undangan: nama mempelai di antara untaian melati', exampleInside: 'Contoh undangan: bintang batik mengelilingi nama mempelai', exampleReply: 'Contoh undangan: kedua mempelai dan orang tuanya',
-    designsHeading: 'Lima desain. Coba buka satu per satu.', designsText: 'Desain bisa diganti kapan saja. Teks, foto, dan daftar tamu Anda tetap tersimpan.', designTry: 'Buka', designPick: 'Pakai desain ini', designChosen: 'Dipilih', designAlt: (name: string) => `Sampul desain ${name}`,
+    designsHeading: 'Enam desain. Coba buka satu per satu.', designsText: 'Desain bisa diganti kapan saja. Teks, foto, dan daftar tamu Anda tetap tersimpan.', designTry: 'Buka', designPick: 'Pakai desain ini', designChosen: 'Dipilih', designAlt: (name: string) => `Sampul desain ${name}`,
     designs: {
-      melati: 'Untaian melati yang disibak tamu Anda.', truntum: 'Batik nila dengan motif yang dikenakan orang tua di hari pernikahan.', temu: 'Dua lingkaran berisi nama Anda berdua. Tamu yang mempertemukannya.', renda: 'Beludru merah anggur, renda, dan segel lilin.', mawar: 'Tirai merah muda lembut, amplop hijau lumut, dan segel krem.'
+      melati: 'Untaian melati yang disibak tamu Anda.', truntum: 'Batik nila dengan motif yang dikenakan orang tua di hari pernikahan.', mutiara: 'Sutra gading, untaian mutiara, dan segel emas sampanye.', zamrud: 'Beludru hijau zamrud dengan hiasan kipas emas yang halus.', renda: 'Beludru merah anggur, renda, dan segel lilin.', mawar: 'Tirai merah muda lembut, amplop hijau lumut, dan segel krem.'
     },
     tour: {
       heading: 'Coba sebagai tamu Anda.', text: 'Dari pesan WhatsApp sampai kode di pintu masuk. Ketuk satu langkah, atau jalani sendiri di layar ponsel.',

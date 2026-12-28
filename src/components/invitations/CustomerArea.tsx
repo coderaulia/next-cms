@@ -6,7 +6,7 @@ import { Plus } from 'lucide-react';
 
 import { useWhatsApp } from '@/components/brand';
 import { planOf } from '@/config/invitation-plans';
-import { isInvitationDesign } from '@/config/invitation-designs';
+import { isOfferedDesign } from '@/config/invitation-designs';
 import { editorCopy } from '@/content/invitationEditor';
 import { formConsentCopy } from '@/content/legal/formConsent';
 import { invitationsCopy, startKey } from '@/content/invitations';
@@ -28,7 +28,7 @@ function firstData(): { data: InvitationData; started: boolean } {
     const { bride = '', groom = '', date = '', design } = JSON.parse(localStorage.getItem(startKey) ?? '{}');
     const data = validateInvitation({
       ...emptyInvitation,
-      design: isInvitationDesign(design) ? design : emptyInvitation.design,
+      design: isOfferedDesign(design) ? design : emptyInvitation.design,
       bride: { ...emptyInvitation.bride, short: bride },
       groom: { ...emptyInvitation.groom, short: groom },
       events: [{ ...emptyInvitation.events[0], date }]

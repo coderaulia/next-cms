@@ -133,15 +133,17 @@
 
   /* ---------- drawing the frames ---------- */
   const css = (name, other) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || other;
-  const lacy = data.design === 'renda' || data.design === 'mawar';
-  const waxes = data.design === 'mawar' ? ['#f7efe4', '#cdbda8', '#8a745f4d', '#7a5648'] : ['#96303f', '#5c101f', '#3f08134d', '#f3d9cf'];
-  const sizes = { renda: 150, mawar: 150, melati: 100, truntum: 100, temu: 90 };
+  const lacy = ['renda', 'mawar', 'mutiara', 'zamrud'].includes(data.design);
+  const waxes = { mawar: ['#f7efe4', '#cdbda8', '#8a745f4d', '#7a5648'], mutiara: ['#f0dcae', '#b8945a', '#7a5a2b59', '#6b4d22'], zamrud: ['#2a7a65', '#0a3329', '#03130f66', '#e6cd92'] }[data.design] ?? ['#96303f', '#5c101f', '#3f08134d', '#f3d9cf'];
+  const sizes = { renda: 150, mawar: 150, mutiara: 150, zamrud: 150, melati: 100, truntum: 100, temu: 90 };
   const looks = {
     renda: { light: ['#f8f2e4', '#651a2c', '#651a2c'], dark: ['#54121f', '#fbf1df', '#d9bc93'], plain: ['#fffdf9', '#33262a', '#33262a'] },
     melati: { light: ['#f5f5ee', '#22362c', '#5d7a5f'], dark: ['#22362c', '#f1f4ea', '#a9c0a2'], plain: ['#fffefb', '#22362c', '#22362c'] },
     truntum: { dark: ['#121a31', '#e6cf9d', '#d8bf8a'], light: ['#efe9dc', '#18203a', '#9a7b3f'], plain: ['#0e1220', '#f2efe6', '#f2efe6'] },
     temu: { light: ['#fbfbfd', '#2d2440', '#2d2440'], dark: ['#2d2440', '#ffffff', '#ffe4e6'], plain: ['#ffffff', '#2d2440', '#2d2440'] },
-    mawar: { light: ['#f3ebe7', '#7a4e55', '#7a4e55'], dark: ['#5c5b44', '#fff6f2', '#eabfc6'], plain: ['#fffdfb', '#3a3531', '#3a3531'] }
+    mawar: { light: ['#f3ebe7', '#7a4e55', '#7a4e55'], dark: ['#5c5b44', '#fff6f2', '#eabfc6'], plain: ['#fffdfb', '#3a3531', '#3a3531'] },
+    mutiara: { light: ['#f4ecde', '#4b3b29', '#a8864c'], dark: ['#dccbb0', '#43351f', '#7a5a2b'], plain: ['#fffefb', '#3d3429', '#3d3429'] },
+    zamrud: { dark: ['#0c3329', '#f2dfb0', '#d9bd80'], light: ['#f8f2e4', '#124437', '#a9843f'], plain: ['#fffdf8', '#24332d', '#24332d'] }
   }[data.design];
   frame = Object.keys(looks)[0];
 
@@ -164,7 +166,37 @@
     }
     x.restore();
   }
-  /** Renda and Mawar: the couple's initials pressed into wax. */
+  /** Mutiara: a row of pearls with strands hanging from it. */
+  function pearls(x, W, y, down, line) {
+    const wide = W / 6;
+    x.save(); x.translate(0, y); x.scale(1, down);
+    x.fillStyle = line; x.fillRect(0, 0, W, 4); x.fillRect(0, 30, W, 2);
+    x.shadowColor = '#5b452b73'; x.shadowBlur = 5; x.shadowOffsetY = 3;
+    const pearl = (cx, cy, r) => {
+      const shine = x.createRadialGradient(cx - r * 0.3, cy - r * 0.35 * down, r * 0.1, cx, cy, r);
+      shine.addColorStop(0, '#ffffff'); shine.addColorStop(0.45, '#f6eee2'); shine.addColorStop(1, '#b39b7c');
+      dot(x, cx, cy, r, shine);
+    };
+    for (let cx = 8; cx < W; cx += W / Math.round(W / 16)) pearl(cx, 17, 7.6);
+    for (let i = 0; i < 6; i++) for (let k = 0; k <= 13; k++) { const t = k / 13; pearl(wide * (i + t), 38 + 96 * t * (1 - t), k % 13 ? 6.2 : 8.5); }
+    x.restore();
+  }
+  /** Zamrud: a row of fans in fine lines. */
+  function fans(x, W, y, down, line) {
+    const n = 10, r = W / n / 2;
+    x.save(); x.translate(0, y); x.scale(1, down);
+    x.strokeStyle = line; x.fillStyle = line; x.fillRect(0, 0, W, 4); x.fillRect(0, 9, W, 2);
+    for (let i = 0; i < n; i++) {
+      const cx = r * (2 * i + 1);
+      x.lineWidth = 2.4;
+      for (const k of [0.96, 0.84, 0.26]) { x.beginPath(); x.arc(cx, 11, r * k, 0, Math.PI); x.stroke(); }
+      x.lineWidth = 1.6; x.beginPath();
+      for (let a = 1; a < 10; a++) { const c = Math.cos((Math.PI * a) / 10), s = Math.sin((Math.PI * a) / 10); x.moveTo(cx + c * r * 0.26, 11 + s * r * 0.26); x.lineTo(cx + c * r * 0.84, 11 + s * r * 0.84); }
+      x.stroke();
+    }
+    x.restore();
+  }
+  /** Renda, Mawar, Mutiara and Zamrud: the couple's initials pressed into wax. */
   function seal(x, cx, cy, r, font) {
     x.save(); x.shadowColor = '#2b060f66'; x.shadowBlur = 14; x.shadowOffsetY = 6;
     x.beginPath();
@@ -272,7 +304,9 @@
     const step = px * 1.08, block = step * lines.length + px * 0.04 + under;
     let y = top + Math.max(0, (high - block) / 2) + px * 0.82;
     x.font = title(px); x.fillStyle = ink;
-    for (const line of lines) { x.fillText(line, cx, y); y += step; }
+    // The thin lines of Mutiara's letters would disappear in a small print.
+    x.strokeStyle = ink; x.lineWidth = px * 0.012;
+    for (const line of lines) { x.fillText(line, cx, y); if (data.design === 'mutiara') x.strokeText(line, cx, y); y += step; }
     y += 62 * scale - step + px * 0.3;
     const spaced = (text, size, at) => {
       const t = text.toUpperCase();
@@ -335,10 +369,15 @@
 
     let textTop = bottom + 30, textHigh = foot - 70, textWide = W - 190;
     if (!plain && lacy) {
-      lace(x, W, 0, 1, dark ? '#efe3cc' : accent, paper);
-      lace(x, W, H, -1, dark ? '#efe3cc' : accent, paper);
-      rect(x, accent, 4, 30, 54, W - 60, H - 108);
-      rect(x, accent, 1.5, 40, 64, W - 80, H - 128);
+      if (data.design !== 'mutiara') {
+        rect(x, accent, 4, 30, 54, W - 60, H - 108);
+        rect(x, accent, 1.5, 40, 64, W - 80, H - 128);
+      }
+      for (const [y, down] of [[0, 1], [H, -1]]) {
+        if (data.design === 'mutiara') pearls(x, W, y, down, accent);
+        else if (data.design === 'zamrud') { x.fillStyle = paper; x.fillRect(0, y - (down < 0 ? 68 : 0), W, 68); fans(x, W, y, down, accent); }
+        else lace(x, W, y, down, dark ? '#efe3cc' : accent, paper);
+      }
       const r = strip ? 62 : 70;
       seal(x, W / 2, bottom + 8, r, made.title);
       textTop = bottom + r + 12; textHigh = H - 80 - textTop;

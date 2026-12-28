@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { designExample, invitationDesigns, type InvitationDesign } from '@/config/invitation-designs';
+import { designExample, invitationDesigns, type OfferedDesign } from '@/config/invitation-designs';
 import { invitationsCopy } from '@/content/invitations';
 import { useCopy } from '@/i18n/pageCopy';
 
 /** What the guest of an example gets on WhatsApp: the message, and the card WhatsApp draws of the link. */
 export type ExampleMessage = { text: string; title: string; about: string; picture: string };
-export type ExampleMessages = Record<InvitationDesign, ExampleMessage>;
+export type ExampleMessages = Record<OfferedDesign, ExampleMessage>;
 
 type FrameWindow = Window & { invMusic?: { play: (on: boolean) => void } };
 const message = 0, cover = 1, inside = 2, answer = 3, code = 4;
@@ -17,7 +17,7 @@ const message = 0, cover = 1, inside = 2, answer = 3, code = 4;
  * An invitation the way a guest goes through it: the message, the cover, the page, the answer and the code for the
  * door. From the cover on it is the real example page in a frame, so the visitor may also do every step in the phone.
  */
-export function GuestTour({ design, onDesign, messages, english }: { design: InvitationDesign; onDesign: (design: InvitationDesign) => void; messages: ExampleMessages; english: boolean }) {
+export function GuestTour({ design, onDesign, messages, english }: { design: OfferedDesign; onDesign: (design: OfferedDesign) => void; messages: ExampleMessages; english: boolean }) {
   const t = useCopy(invitationsCopy).tour;
   const [step, setStep] = useState(message);
   const phone = useRef<HTMLDivElement>(null);
@@ -112,7 +112,7 @@ export function GuestTour({ design, onDesign, messages, english }: { design: Inv
     return () => { away.disconnect(); cut(); };
   }, [cut]);
 
-  const pick = (id: InvitationDesign) => {
+  const pick = (id: OfferedDesign) => {
     cut();
     onDesign(id);
     if (step > cover) { wanted.current = cover; setStep(cover); }

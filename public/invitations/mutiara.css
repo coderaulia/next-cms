@@ -1,0 +1,16 @@
+/* The "Mutiara" design: the page of "Renda" (renda.css loads first) in ivory silk, pearls and champagne gold, with an upright title font. */
+:root{--hs:.7;--head:"Bodoni Moda","Bodoni 72",Didot,serif;--ink:#4a4036;--wine:#4b3b29;--out:#e6dccb;--act:#4b3b29;--on:#fdf9f1;--line:#8a6d4270;--field:#fffefb;
+--linen:url(mutiara/paper.jpg);--cloth:url(mutiara/satin.jpg);--drape:url(mutiara/silk.jpg);--paper:url(mutiara/envelope.jpg);--card:url(mutiara/card.webp);--edge:url(mutiara/edge.webp);--fold:#8f74552e;--rim:#a48c6c70;--flap:#a58a682e;--glow:#fff8;--deep:#7a5f3a66;
+--small:#7b6038;--light:#4a4036;--light-h:#4b3b29;--light-s:#6b522e;--gate:#4a4036;--gate-h:#43351f;--gate-s:#76592f;--open:#4b3b29;--open-on:#fdf9f1;--send:#4b3b29;--send-on:#fdf9f1;--thin:#8a6d4238;--oops:#8c2f1f;
+--press:#8a6835;--press-shadow:0 1px 0 #fff3d2,0 -1px 1px #7a5a2b;--wax:none;
+/* the letters keep their thin lines readable on a phone */
+font-variation-settings:"opsz" 11}
+.velvet .rsvp{--line:#8a6d4290;--field:#fffc}
+.env{filter:drop-shadow(0 16px 22px #6b553066)}.env .sl{filter:drop-shadow(0 4px 5px #6b553073)}
+/* two strands of pearls around the envelope */
+.env .bd{top:43%;height:84px;background-size:78px auto}
+/* the couple's own photo in the frame of pearls */
+.first .arch{width:176px;height:246px;margin:56px auto 66px;border-radius:50%;box-shadow:none}.arch:after{content:"";position:absolute;inset:-21.8% -29.6%;background:url(mutiara/oval.webp) center/100% 100%}.arch span{color:var(--wine)}
+.orn{width:200px}.velvet{padding-top:142px;padding-bottom:142px}
+/* the picture of the card is drawn in nine pieces: paper behind it hides the seams on some screens */
+.card,.tap button,.wish li{background:linear-gradient(#fffdf8,#fffdf8) center/calc(100% - 18px) calc(100% - 18px) no-repeat border-box}

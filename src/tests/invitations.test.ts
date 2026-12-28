@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { readGuestList } from '@/features/invitations/guestList';
 import { isKey, newKey } from '@/features/invitations/keys';
 import { fillMessage, greetings, inLanguage, messageFor, readyMessage } from '@/content/invitationEditor';
-import { invitationDesignIds, invitationDesigns } from '@/config/invitation-designs';
+import { invitationDesignIds, invitationDesigns, isRendaLook } from '@/config/invitation-designs';
 import { calendarLink, longDate, startsAt } from '@/features/invitations/page';
 import { renderInvitation } from '@/features/invitations/render';
 import { isOnline, lastDayOnline, takesReplies } from '@/features/invitations/store';
@@ -125,7 +125,7 @@ describe('the invitation', () => {
     expect(page).not.toContain('<img src=x');
     expect(page).not.toContain('</textarea>&lt;/textarea>');
     // The settings, the shared files (codes, music, page, photobooth) and those of the design itself; nothing a guest or couple added.
-    expect(page.match(/<\/script>/g)).toHaveLength(design === 'renda' || design === 'mawar' ? 5 : 7);
+    expect(page.match(/<\/script>/g)).toHaveLength(isRendaLook(design) ? 5 : 7);
     expect(page).toContain('$&amp; &lt;img');
   });
 
@@ -152,8 +152,9 @@ describe('the invitation', () => {
   });
 
   it('has the files of every design', () => {
-    expect(invitationDesigns.map(({ id }) => id).sort()).toEqual([...invitationDesignIds].sort());
-    for (const { id } of invitationDesigns) {
+    // Temu is no longer offered, but the invitations that have it still need it.
+    expect([...invitationDesigns.map(({ id }) => id), 'temu'].sort()).toEqual([...invitationDesignIds].sort());
+    for (const id of invitationDesignIds) {
       expect(validateInvitation({ ...data, design: id })).not.toBeNull();
       const page = renderInvitation({ ...invitation, data: { ...data, design: id } }, guest, [], 'open');
       const files = [...page.matchAll(/\/invitations\/[\w/.-]+\.\w+/g)].map(([file]) => file);

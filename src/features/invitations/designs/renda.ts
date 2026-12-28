@@ -1,3 +1,4 @@
+import type { RendaLook } from '@/config/invitation-designs';
 import { wordsFor } from '@/content/invitationPage';
 import { copyFor, defineCopy } from '@/i18n/pageCopy';
 
@@ -5,13 +6,18 @@ import { boothPart } from '../booth';
 import { calendarLink, esc, hours, invitationPage, lines, longDate, mapLink, nameSize, noAlbum, out, ready, reply, type Design } from '../page';
 import type { InvitationEvent } from '../types';
 
-/** "Renda": burgundy velvet, linen, lace and a wax seal. "Mawar" is the same invitation in dusty rose, olive and moss green. */
+/**
+ * "Renda": burgundy velvet, linen, lace and a wax seal. The others are the same invitation:
+ * "Mawar" in dusty rose, olive and moss green, "Mutiara" in ivory silk with pearls, "Zamrud" in emerald with gold.
+ */
 
-type Look = 'renda' | 'mawar';
+const lace = { oval: 'renda/oval.webp', doily: 'renda/doily.webp', flower: 'renda/flower.webp' };
 const pictures = {
-  renda: { linen: 'renda/linen.jpg', drape: 'renda/drape.jpg', cloth: 'renda/wine.jpg', seal: 'renda/seal.webp' },
-  mawar: { linen: 'mawar/linen.jpg', drape: 'mawar/drape.jpg', cloth: 'mawar/olive.jpg', seal: 'mawar/seal.webp' }
-} satisfies Record<Look, Record<string, string>>;
+  renda: { linen: 'renda/linen.jpg', drape: 'renda/drape.jpg', cloth: 'renda/wine.jpg', seal: 'renda/seal.webp', ...lace },
+  mawar: { linen: 'mawar/linen.jpg', drape: 'mawar/drape.jpg', cloth: 'mawar/olive.jpg', seal: 'mawar/seal.webp', ...lace },
+  mutiara: { linen: 'mutiara/paper.jpg', drape: 'mutiara/silk.jpg', cloth: 'mutiara/satin.jpg', seal: 'mutiara/seal.webp', oval: 'mutiara/oval.webp', doily: 'mutiara/doily.webp', flower: 'mutiara/flower.webp' },
+  zamrud: { linen: 'zamrud/paper.jpg', drape: 'zamrud/drape.jpg', cloth: 'zamrud/velvet.jpg', seal: 'zamrud/seal.webp', oval: 'zamrud/oval.webp', doily: 'zamrud/doily.webp', flower: 'zamrud/flower.webp' }
+} satisfies Record<RendaLook, Record<string, string>>;
 const pic = (file: string) => `/invitations/${file}`;
 const copy = defineCopy({
   en: {
@@ -34,7 +40,7 @@ const copy = defineCopy({
 const frame = (url: string, cloth: string, inside = '', attrs = '') =>
   `<div class="ph0${url ? ' has' : ''}" style="background-image:url('${esc(url || pic(cloth))}')"${attrs}>${url ? '' : inside}</div>`;
 
-const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = null, album) => {
+const drawnAs = (look: RendaLook): Design => (invitation, guest, wishes, preview = null, album) => {
   const d = ready(invitation.data);
   const own = pictures[look];
   const w = wordsFor(d.language);
@@ -57,7 +63,7 @@ const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = nu
   const card = (inside: string) => `<div class="card"><div>${inside}</div></div>`;
 
   const oval = (p: typeof d.bride) =>
-    `<div><div class="oval">${frame(p.photo, own.linen, `<span>${esc([...p.short][0])}</span>`)}<img src="${pic('renda/oval.webp')}" alt=""></div><h2 data-fit="${p.short.includes(' ') ? 2 : 1}">${esc(p.short)}</h2><p><b>${esc(p.full)}</b>${lines(p.parents)}</p></div>`;
+    `<div><div class="oval">${frame(p.photo, own.linen, `<span>${esc([...p.short][0])}</span>`)}<img src="${pic(own.oval)}" alt=""></div><h2 data-fit="${p.short.includes(' ') ? 2 : 1}">${esc(p.short)}</h2><p><b>${esc(p.full)}</b>${lines(p.parents)}</p></div>`;
 
   const event = (e: InvitationEvent) =>
     card(
@@ -69,7 +75,7 @@ const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = nu
   const sections = [
     linen(
       'opening',
-      `${card(`${frame(d.photo, own.drape, `<span>${letters}</span>`).replace('class="ph0', 'class="arch ph0')}<p class="ey">${c.wedding}</p><h1 style="${size(10, 40)}">${names}</h1><p class="date">${longDate(first.date, d.language)}${d.city ? `<br>${esc(d.city)}` : ''}</p>`)}<img class="orn" src="${pic('renda/flower.webp')}" alt=""><p class="ey">${c.families}</p><p class="hello">${lines(d.welcome).replace(/\{tamu\}/g, () => who)}</p>${d.verse ? `<p class="verse">${lines(d.verse)}</p>${d.verseSource ? `<p class="ey src">${esc(d.verseSource)}</p>` : ''}` : ''}`,
+      `${card(`${frame(d.photo, own.drape, `<span>${letters}</span>`).replace('class="ph0', 'class="arch ph0')}<p class="ey">${c.wedding}</p><h1 style="${size(10, 40)}">${names}</h1><p class="date">${longDate(first.date, d.language)}${d.city ? `<br>${esc(d.city)}` : ''}</p>`)}<img class="orn" src="${pic(own.flower)}" alt=""><p class="ey">${c.families}</p><p class="hello">${lines(d.welcome).replace(/\{tamu\}/g, () => who)}</p>${d.verse ? `<p class="verse">${lines(d.verse)}</p>${d.verseSource ? `<p class="ey src">${esc(d.verseSource)}</p>` : ''}` : ''}`,
       'first'
     ),
     velvet('couple', `<p class="ey" data-fit="2">${esc(d.coupleTitle.trim() || c.couple)}</p><div class="pair">${oval(d.bride)}${oval(d.groom)}</div>`),
@@ -118,7 +124,7 @@ const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = nu
     d.film &&
       linen(
         'links',
-        `${title(c.film)}<a class="film" href="${esc(d.film)}" target="_blank" rel="noopener noreferrer" aria-label="${w.playFilm}"><img src="${pic('renda/doily.webp')}" alt="">${frame(d.gallery[0] || d.photo, own.drape)}<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="29" fill="#0003" stroke="#fff" stroke-width="1.5"/><path d="M26 21l16 10-16 10z" fill="#fff"/></svg></a>`
+        `${title(c.film)}<a class="film" href="${esc(d.film)}" target="_blank" rel="noopener noreferrer" aria-label="${w.playFilm}"><img src="${pic(own.doily)}" alt="">${frame(d.gallery[0] || d.photo, own.drape)}<svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="29" fill="#0003" stroke="#fff" stroke-width="1.5"/><path d="M26 21l16 10-16 10z" fill="#fff"/></svg></a>`
       ),
     (d.notes.length > 0 || d.live) &&
       linen(
@@ -127,7 +133,7 @@ const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = nu
       ),
     linen(
       'links',
-      `<div class="ring"><img src="${pic('renda/doily.webp')}" alt=""><div><p class="ey">${c.love}</p><h2 data-fit="2">${c.thanks}</h2><p>${names}</p></div></div>${d.thanks ? `<p class="bye">${lines(d.thanks)}</p>` : ''}<p class="note by">${w.madeBy}</p>`,
+      `<div class="ring"><img src="${pic(own.doily)}" alt=""><div><p class="ey">${c.love}</p><h2 data-fit="2">${c.thanks}</h2><p>${names}</p></div></div>${d.thanks ? `<p class="bye">${lines(d.thanks)}</p>` : ''}<p class="note by">${w.madeBy}</p>`,
       'end'
     )
   ];
@@ -137,3 +143,5 @@ const drawnAs = (look: Look): Design => (invitation, guest, wishes, preview = nu
 
 export const renderRenda = drawnAs('renda');
 export const renderMawar = drawnAs('mawar');
+export const renderMutiara = drawnAs('mutiara');
+export const renderZamrud = drawnAs('zamrud');
