@@ -27,6 +27,8 @@ import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import type { AnalyticsSummary as StoredSummary } from '@/features/cms/analyticsStore';
 import { AdminLoading } from '@/components/admin/AdminLoading';
+import { ShareLinks } from '@/components/admin/ShareLinks';
+import { isLead } from '@/features/cms/analyticsSources';
 
 type AnalyticsSummary = Pick<StoredSummary, 'choices' | 'countries' | 'timezones' | 'languages'> & {
   available: boolean;
@@ -35,6 +37,7 @@ type AnalyticsSummary = Pick<StoredSummary, 'choices' | 'countries' | 'timezones
   totals: {
     pageViews: number;
     uniqueVisitors: number;
+    leads: number;
     ctaClicks: number;
     contactLeads: number;
     internalViews: number;
@@ -44,7 +47,7 @@ type AnalyticsSummary = Pick<StoredSummary, 'choices' | 'countries' | 'timezones
     avgPagesPerSession: number;
     secondsOnPage: number | null;
   };
-  topPaths: Array<{ path: string; entityType: string; entityId: string | null; views: number; visitors: number }>;
+  topPaths: Array<{ path: string; entityType: string; entityId: string | null; views: number; visitors: number; seconds: number | null; scroll: number | null }>;
   topConversions: Array<{ eventType: string; label: string; path: string; count: number }>;
   referrers: Array<{ referrer: string; views: number }>;
   campaigns: Array<{ label: string; views: number }>;
@@ -598,7 +601,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
               onChange={(e) => setExcludeInternal(e.target.checked)}
               style={{ width: 'auto', cursor: 'pointer', margin: 0 }}
             />
-            <span>Filter own visits</span>
+            <span>Exclude my visits</span>
             {data && data.totals.internalViews > 0 ? (
               <span className="admin-chip admin-chip-muted" style={{ fontSize: '0.7rem' }}>
                 {data.totals.internalViews.toLocaleString()} filtered
@@ -614,6 +617,12 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
           ) : null}
         </div>
       </section>
+
+      <p className="admin-subtle" style={{ fontSize: 12, margin: 0 }}>
+        A browser that has been logged in here stays excluded, also after logging out. On each phone or computer of yours, open the admin once.
+      </p>
+
+      <ShareLinks />
 
       {data ? (
         <>
@@ -644,9 +653,9 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
               iconColor="#7c3aed"
             />
             <InsightBadge
-              label={`Contact leads (${days}d)`}
-              value={data.totals.contactLeads.toLocaleString()}
-              sub="submitted contact inquiries"
+              label={`Leads (${days}d)`}
+              value={data.totals.leads.toLocaleString()}
+              sub={`WhatsApp, invitation starts and ${data.totals.contactLeads} sent forms`}
               icon={Inbox}
               iconBg="#fffbeb"
               iconColor="#d97706"
@@ -654,7 +663,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
             <InsightBadge
               label="Conversion rate"
               value={`${data.insights.conversionRate}%`}
-              sub="(CTA + leads) / page views"
+              sub="visitors who became a lead"
               icon={Percent}
               iconBg="#e0f2fe"
               iconColor="#0284c7"
@@ -745,6 +754,8 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                     <th>Type</th>
                     <th>Views</th>
                     <th>Visitors</th>
+                    <th>Time</th>
+                    <th>Scrolled</th>
                     <th style={{ width: 150 }}>Traffic Share</th>
                   </tr>
                 </thead>
@@ -766,6 +777,8 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                         </td>
                         <td data-label="Views" style={{ fontWeight: 600 }}>{item.views.toLocaleString()}</td>
                         <td data-label="Visitors" style={{ color: '#64748b' }}>{item.visitors.toLocaleString()}</td>
+                        <td data-label="Time">{item.seconds === null ? '–' : `${item.seconds}s`}</td>
+                        <td data-label="Scrolled">{item.scroll === null ? '–' : `${item.scroll}%`}</td>
                         <td data-label="Traffic Share">
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             <div style={{ flex: 1, height: 6, borderRadius: 999, background: '#e2e8f0', overflow: 'hidden' }}>
@@ -789,7 +802,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                   })}
                   {data.topPaths.length === 0 ? (
                     <tr>
-                      <td colSpan={5} style={{ textAlign: 'center', padding: '24px 0', color: '#94a3b8' }}>
+                      <td colSpan={7} style={{ textAlign: 'center', padding: '24px 0', color: '#94a3b8' }}>
                         No tracked visits registered yet for this period.
                       </td>
                     </tr>
@@ -805,9 +818,9 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
               <div className="admin-inline-header" style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <Target size={18} color="#059669" />
-                  <h2 style={{ margin: 0 }}>Top conversions</h2>
+                  <h2 style={{ margin: 0 }}>Top clicks and forms</h2>
                 </div>
-                <span className="admin-chip admin-chip-muted">{data.topConversions.length} goals</span>
+                <span className="admin-chip admin-chip-muted">{data.topConversions.length} actions</span>
               </div>
               <ul className="admin-plain-list">
                 {data.topConversions.map((item) => (
@@ -815,7 +828,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                       <strong style={{ fontSize: '0.9rem', color: '#0f2240' }}>{item.label}</strong>
                       <span className="admin-chip admin-chip-success" style={{ fontSize: '0.72rem' }}>
-                        {item.count.toLocaleString()} conversions
+                        {item.count.toLocaleString()} {isLead(item.eventType, item.label) ? 'leads' : 'clicks'}
                       </span>
                     </div>
                     <span className="admin-subtle" style={{ fontSize: '0.8rem', display: 'block', marginTop: 4 }}>
@@ -833,7 +846,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
               <div className="admin-inline-header" style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <Compass size={18} color="#2563eb" />
-                  <h2 style={{ margin: 0 }}>Top referrers</h2>
+                  <h2 style={{ margin: 0 }}>Where they came from</h2>
                 </div>
                 <span className="admin-chip admin-chip-muted">{data.referrers.length} sources</span>
               </div>
@@ -852,7 +865,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
                   </li>
                 ))}
                 {data.referrers.length === 0 ? (
-                  <li style={{ textAlign: 'center', padding: '20px 0', color: '#94a3b8' }}>Direct traffic only &mdash; no external referrers.</li>
+                  <li style={{ textAlign: 'center', padding: '20px 0', color: '#94a3b8' }}>No visits yet.</li>
                 ) : null}
               </ul>
             </article>

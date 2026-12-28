@@ -35,12 +35,14 @@ const places = [
 
 export function SharePost({ title, url }: SharePostProps) {
   const t = useCopy(blogCopy).post;
+  // Says in our statistics where a reader of a shared post came from.
+  const tagged = (place: string) => `${url}?utm_source=${place.toLowerCase()}&utm_medium=share&utm_campaign=blog`;
   return (
     <div className="in-share" role="group" aria-labelledby="share-title">
       <h2 className="b-h4" id="share-title">{t.shareTitle}</h2>
       <div className="b-pills">
         {places.map(({ name, href, icon }) => (
-          <Action key={name} href={href(url, title)} track={`Share post: ${name}`} className="b-pill" aria-label={t.shareOn(name)}>
+          <Action key={name} href={href(tagged(name), title)} track={`Share post: ${name}`} className="b-pill" aria-label={t.shareOn(name)}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
               <path d={icon} />
             </svg>

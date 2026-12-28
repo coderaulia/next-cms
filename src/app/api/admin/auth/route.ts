@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { applyAdminSessionCookie, assertAdminRequest, clearAdminSessionCookie, logAdminAuditEvent, loginAdminUser, logoutAdminUser } from '@/features/cms/adminAuth';
 import type { AdminLoginPayload } from '@/features/cms/adminTypes';
+import { markTeamDevice } from '@/features/cms/teamDevice';
 import { assertCsrfToken, assertRateLimit, assertTrustedMutationRequest, countLogin, forgetLogins, readJsonWithLimit } from '@/services/requestSecurity';
 import { ADMIN_LOGIN_LOCK_THRESHOLD, ADMIN_LOGIN_LOCK_WINDOW_MS } from '@/services/securityConstants';
 
@@ -10,7 +11,7 @@ export async function GET(request: Request) {
   if (auth instanceof NextResponse) return auth;
   const session = auth;
 
-  return NextResponse.json({ ok: true, user: session.user });
+  return markTeamDevice(NextResponse.json({ ok: true, user: session.user }));
 }
 
 export async function POST(request: Request) {
@@ -66,7 +67,7 @@ export async function POST(request: Request) {
   }
 
   const response = NextResponse.json({ ok: true, user: session.user });
-  return applyAdminSessionCookie(response, session.sessionToken, session.expiresAt);
+  return markTeamDevice(applyAdminSessionCookie(response, session.sessionToken, session.expiresAt));
 }
 
 export async function DELETE(request: Request) {

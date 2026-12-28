@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 
 import { forgetAnalytics, trackClientAnalyticsEvent, trackPageView, trackTimeOnPage } from '@/lib/analyticsClient';
 import { onConsentChange } from '@/lib/consentClient';
+import { whatsAppLabel } from '@/features/cms/analyticsSources';
 
 /** Our own statistics. Everything here waits until the visitor has allowed it (src/lib/analyticsClient.ts). */
 export function AnalyticsTracker() {
@@ -54,12 +55,14 @@ export function AnalyticsTracker() {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
-      const trigger = target.closest<HTMLElement>('[data-analytics-event]');
+      // A chat with us, marked or not. A `wa.me` link without a number only shares something.
+      const chat = /^https:\/\/wa\.me\/\d/.test(target.closest('a')?.href ?? '');
+      const trigger = target.closest<HTMLElement>('[data-analytics-event]') ?? (chat ? target.closest<HTMLElement>('a') : null);
       if (!trigger) return;
 
-      const eventType = trigger.dataset.analyticsEvent;
-      const label = trigger.dataset.analyticsLabel || trigger.textContent?.trim() || 'Unknown CTA';
-      if (eventType !== 'cta_click') return;
+      const name = trigger.dataset.analyticsLabel || trigger.textContent?.trim() || 'Unknown CTA';
+      if (!chat && trigger.dataset.analyticsEvent !== 'cta_click') return;
+      const label = chat ? `${whatsAppLabel}${name}` : name;
 
       void trackClientAnalyticsEvent('cta_click', label, window.location.pathname || '/');
     };

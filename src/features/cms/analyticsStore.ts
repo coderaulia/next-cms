@@ -7,6 +7,7 @@ import { analyticsEventsTable } from '@/db/schema';
 import { countChoices, ensurePrivacyTables } from '@/features/privacy/store';
 import { env } from '@/services/env';
 
+import { isLead, sourceOf } from './analyticsSources';
 import { nowIso } from './storeShared';
 
 const MAX_ANALYTICS_SUMMARY_ROWS = 20_000;
@@ -70,6 +71,7 @@ export type AnalyticsSummary = {
   totals: {
     pageViews: number;
     uniqueVisitors: number;
+    leads: number;
     ctaClicks: number;
     contactLeads: number;
     internalViews: number;
@@ -85,7 +87,7 @@ export type AnalyticsSummary = {
   countries: Array<{ label: string; count: number }>;
   timezones: Array<{ label: string; count: number }>;
   languages: Array<{ label: string; count: number }>;
-  topPaths: Array<{ path: string; entityType: string; entityId: string | null; views: number; visitors: number }>;
+  topPaths: Array<{ path: string; entityType: string; entityId: string | null; views: number; visitors: number; seconds: number | null; scroll: number | null }>;
   topConversions: Array<{ eventType: string; label: string; path: string; count: number }>;
   referrers: Array<{ referrer: string; views: number }>;
   campaigns: Array<{ label: string; views: number }>;
@@ -122,7 +124,7 @@ function emptySummary(days: number, excludeInternal: boolean): AnalyticsSummary 
     available: false,
     days,
     excludeInternal,
-    totals: { pageViews: 0, uniqueVisitors: 0, ctaClicks: 0, contactLeads: 0, internalViews: 0 },
+    totals: { pageViews: 0, uniqueVisitors: 0, leads: 0, ctaClicks: 0, contactLeads: 0, internalViews: 0 },
     insights: { conversionRate: 0, avgPagesPerSession: 0, secondsOnPage: null },
     choices: { all: 0, some: 0, none: 0 },
     countries: [],
@@ -227,6 +229,13 @@ export async function trackAnalyticsPageView(input: AnalyticsPageViewInput) {
 
   try {
     await insertAnalyticsRow(input);
+    // What this browser did before we knew it is one of ours leaves the statistics too.
+    if (input.isInternal) {
+      await getDb()
+        .update(analyticsEventsTable)
+        .set({ isInternal: true })
+        .where(and(eq(analyticsEventsTable.visitorId, input.visitorId.trim()), eq(analyticsEventsTable.isInternal, false)));
+    }
   } catch (error) {
     if (isMissingAnalyticsSchemaError(error)) {
       return false;
@@ -338,7 +347,7 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
   const ctaRows = conversionRows.filter((r) => r.entityType === 'cta_click');
   const contactRows = conversionRows.filter((r) => r.entityType === 'contact_submit');
 
-  const pathMap = new Map<string, { path: string; entityType: string; entityId: string | null; views: number; visitors: Set<string> }>();
+  const pathMap = new Map<string, { path: string; entityType: string; entityId: string | null; views: number; visitors: Set<string>; seconds: number[]; scroll: number[] }>();
   const conversionMap = new Map<string, { eventType: string; label: string; path: string; count: number }>();
   const referrerMap = new Map<string, number>();
   const campaignMap = new Map<string, number>();
@@ -353,14 +362,18 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
       entityType: row.entityType,
       entityId: row.entityId ?? null,
       views: 0,
-      visitors: new Set<string>()
+      visitors: new Set<string>(),
+      seconds: [] as number[],
+      scroll: [] as number[]
     };
+    if (typeof row.details?.seconds === 'number') currentPath.seconds.push(row.details.seconds);
+    if (typeof row.details?.scroll === 'number') currentPath.scroll.push(row.details.scroll);
     currentPath.views += 1;
     currentPath.visitors.add(row.visitorId);
     pathMap.set(pathKey, currentPath);
 
-    const referrer = row.referrer.trim() || 'direct';
-    referrerMap.set(referrer, (referrerMap.get(referrer) ?? 0) + 1);
+    const referrer = sourceOf(row.utmSource, row.referrer, env.siteUrl);
+    if (referrer) referrerMap.set(referrer, (referrerMap.get(referrer) ?? 0) + 1);
 
     const campaignLabel = [row.utmSource, row.utmMedium, row.utmCampaign].filter(Boolean).join(' / ') || 'none';
     campaignMap.set(campaignLabel, (campaignMap.get(campaignLabel) ?? 0) + 1);
@@ -392,8 +405,11 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
   }
 
   const uniqueSessions = new Set(pageViewRows.map((r) => r.sessionId)).size;
-  const conversionCount = ctaRows.length + contactRows.length;
-  const conversionRate = pageViewRows.length > 0 ? Math.round((conversionCount / pageViewRows.length) * 1000) / 10 : 0;
+  const leadRows = conversionRows.filter((r) => isLead(r.entityType, r.entityId));
+  const visitorCount = new Set(pageViewRows.map((r) => r.visitorId)).size;
+  // Of the people who visited, how many asked for something. Playing a video is no lead.
+  const leadPeople = new Set(leadRows.map((r) => r.visitorId)).size;
+  const conversionRate = visitorCount > 0 ? Math.min(100, Math.round((leadPeople / visitorCount) * 1000) / 10) : 0;
   const avgPagesPerSession = uniqueSessions > 0 ? Math.round((pageViewRows.length / uniqueSessions) * 10) / 10 : 0;
 
   return {
@@ -402,7 +418,8 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
     excludeInternal,
     totals: {
       pageViews: pageViewRows.length,
-      uniqueVisitors: new Set(pageViewRows.map((r) => r.visitorId)).size,
+      uniqueVisitors: visitorCount,
+      leads: leadRows.length,
       ctaClicks: ctaRows.length,
       contactLeads: contactRows.length,
       internalViews: internalPageViews
@@ -422,7 +439,9 @@ export async function getAnalyticsSummary(days = 30, excludeInternal = true): Pr
         entityType: entry.entityType,
         entityId: entry.entityId,
         views: entry.views,
-        visitors: entry.visitors.size
+        visitors: entry.visitors.size,
+        seconds: middle(entry.seconds),
+        scroll: middle(entry.scroll)
       }))
       .sort((a, b) => b.views - a.views)
       .slice(0, 10),

@@ -5,6 +5,7 @@ import { visitsFromIndonesia } from '@/i18n/visitorCountry';
 import { readJsonWithLimit } from '@/services/requestSecurity';
 
 import { parseUserAgent, type AnalyticsDetails } from './analyticsStore';
+import { isTeamDevice } from './teamDevice';
 
 const cap = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
@@ -46,7 +47,7 @@ export async function readTracking(request: Request) {
       sessionId: cap(body.sessionId, 128) || 'unknown',
       userAgent,
       ...parseUserAgent(userAgent),
-      isInternal: admin !== null,
+      isInternal: admin !== null || isTeamDevice(request),
       details: readDetails(body.details, consent, request)
     },
     label: cap(body.label, 120)

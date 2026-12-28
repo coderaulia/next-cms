@@ -45,6 +45,7 @@ export const cookiePolicyCopy = defineCopy<LegalCopy>({
               ['NEXT_LOCALE', 'Remembers whether you read English or Indonesian', 'Until you close the browser'],
               ['vanaila_customer', 'Keeps you logged in to your invitations. Only after you log in', '30 days'],
               ['cms_admin_session', 'Login of our own team', '7 days'],
+              ['vanaila_team', 'Set only for our own team after logging in, so that our visits stay out of the statistics', '400 days'],
               ['Browser storage', 'The names and date you typed on the invitation page, your own WhatsApp text for guests, and technical notes to repair a page that failed to load', 'Until used, or until you clear it']
             ]}
           />
@@ -164,6 +165,7 @@ export const cookiePolicyCopy = defineCopy<LegalCopy>({
               ['NEXT_LOCALE', 'Mengingat apakah Anda membaca bahasa Inggris atau Indonesia', 'Sampai browser ditutup'],
               ['vanaila_customer', 'Menjaga Anda tetap masuk ke undangan Anda. Hanya setelah Anda masuk', '30 hari'],
               ['cms_admin_session', 'Login tim kami sendiri', '7 hari'],
+              ['vanaila_team', 'Hanya untuk tim kami sendiri setelah login, agar kunjungan kami tidak ikut dihitung', '400 hari'],
               ['Penyimpanan browser', 'Nama dan tanggal yang Anda ketik di halaman undangan, teks WhatsApp Anda untuk tamu, dan catatan teknis untuk memperbaiki halaman yang gagal dimuat', 'Sampai dipakai atau Anda hapus']
             ]}
           />
