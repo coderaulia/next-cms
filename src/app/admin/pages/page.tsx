@@ -9,7 +9,7 @@ import { ExternalLink, PenSquare } from 'lucide-react';
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import { filterAndSortPages, type PagesSortBy, type PagesStatusFilter } from '@/features/cms/adminPagesList';
-import { getLandingPagePublicationLabel } from '@/features/cms/publicationState';
+import { clearPassedSchedule, getLandingPagePublicationLabel, readStatusFilter } from '@/features/cms/publicationState';
 import type { LandingPage, PageId } from '@/features/cms/types';
 import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminLoading } from '@/components/admin/AdminLoading';
@@ -32,7 +32,7 @@ function PagesList({ user }: PagesListProps) {
   const [selectedIds, setSelectedIds] = useState<PageId[]>([]);
   const [q, setQ] = useState(searchParams.get('q') ?? '');
   const [status, setStatus] = useState<PagesStatusFilter>(
-    (searchParams.get('status') as PagesStatusFilter) ?? 'all'
+    readStatusFilter(searchParams.get('status'))
   );
   const [sortBy, setSortBy] = useState<PagesSortBy>(
     (searchParams.get('sort') as PagesSortBy) ?? 'title_asc'
@@ -101,7 +101,7 @@ function PagesList({ user }: PagesListProps) {
         csrfFetch(`/api/admin/pages/${page.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...page, published })
+          body: JSON.stringify({ ...clearPassedSchedule(page, published ? 'published' : 'draft'), published })
         })
       )
     );
@@ -150,6 +150,7 @@ function PagesList({ user }: PagesListProps) {
             >
               <option value="all">All pages</option>
               <option value="published">Published</option>
+              <option value="scheduled">Scheduled</option>
               <option value="draft">Draft</option>
             </select>
           </label>

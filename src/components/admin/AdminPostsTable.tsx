@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { PenSquare } from 'lucide-react';
 
-import { getBlogPostPublicationLabel } from '@/features/cms/publicationState';
+import { getBlogPostPublicationLabel, getPostDate } from '@/features/cms/publicationState';
 import type { BlogPost } from '@/features/cms/types';
+
+const formatDate = (date: string | null) => (date ? new Date(date).toLocaleDateString() : '—');
 
 type AdminPostsTableProps = {
   posts: BlogPost[];
@@ -90,7 +92,7 @@ export function AdminPostsTable({
                     </div>
                   </td>
                   <td data-label="Date" className="text-slate-600 text-sm" title={`Last updated: ${new Date(post.updatedAt).toLocaleDateString()}`}>
-                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : '—'}
+                    {formatDate(getPostDate(post))}
                   </td>
                   <td data-label="Status">
                     {(() => {

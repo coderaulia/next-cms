@@ -241,7 +241,7 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
   const [status, setStatus] = useState(searchParams.get('status') ?? 'all');
   const [tag, setTag] = useState(searchParams.get('tag') ?? '');
   const [featured, setFeatured] = useState(searchParams.get('featured') ?? 'all');
-  const [dateSort, setDateSort] = useState(searchParams.get('dateSort') ?? 'newest');
+  const [dateSort, setDateSort] = useState(searchParams.get('dateSort') ?? '');
   const [page, setPage] = useState(parsePositiveInt(searchParams.get('page'), 1));
   const [pageSize, setPageSize] = useState(parsePositiveInt(searchParams.get('pageSize'), 10));
 
@@ -258,14 +258,16 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
     if (status !== 'all') params.set('status', status);
     if (tag) params.set('tag', tag);
     if (featured !== 'all') params.set('featured', featured);
-    if (dateSort !== 'newest') params.set('dateSort', dateSort);
+    if (dateSort) params.set('dateSort', dateSort);
     if (page !== 1) params.set('page', String(page));
     if (pageSize !== 10) params.set('pageSize', String(pageSize));
     const next = params.toString();
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
   }, [q, status, tag, featured, dateSort, page, pageSize, pathname, router]);
 
+  const latest = useRef(0);
   const loadProjects = useCallback(async () => {
+    const request = (latest.current += 1);
     try {
       setLoading(true);
       const params = new URLSearchParams({
@@ -279,15 +281,18 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
         pageSize: String(pageSize)
       });
       const response = await fetch(`/api/admin/portfolio?${params.toString()}`);
+      // While typing, an older and slower answer must not replace the newest one.
+      if (request !== latest.current) return;
       if (!response.ok) {
         setError('Failed to load portfolio projects.');
         return;
       }
       const payload = (await response.json()) as PortfolioListPayload;
+      if (request !== latest.current) return;
       setData(payload);
       setError('');
     } finally {
-      setLoading(false);
+      if (request === latest.current) setLoading(false);
     }
   }, [dateSort, featured, page, pageSize, q, status, tag]);
 
@@ -375,13 +380,16 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
     await loadProjects();
   };
 
-  if (loading) return <AdminLoading label="Loading projects..." />;
+  // Only the first time: a list that disappears while it reloads takes the search box, and what is being typed, with it.
+  if (loading && !data) return <AdminLoading label="Loading projects..." />;
   if (error && !data) return <p className="error">{error}</p>;
   if (!data) return null;
 
+  const filtering = Boolean(q || status !== 'all' || tag || featured !== 'all');
+
   return (
     <div className="admin-form-wrap">
-      {data.meta.total === 0 ? (
+      {data.meta.total === 0 && !filtering ? (
         <section className="admin-card admin-empty-state">
           <h2>No portfolio projects yet</h2>
           <p className="admin-subtle">Create the first case study, add a managed cover image, and use scheduling when launches need a specific date.</p>
@@ -417,8 +425,9 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
               }}
             >
               <option value="all">All</option>
-              <option value="draft">Draft</option>
               <option value="published">Published</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="draft">Draft</option>
             </select>
           </label>
           <label>
@@ -453,7 +462,7 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
             </select>
           </label>
           <label>
-            Sort by date
+            Sort
             <select
               value={dateSort}
               onChange={(event) => {
@@ -461,8 +470,9 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
                 setPage(1);
               }}
             >
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
+              <option value="">Website order</option>
+              <option value="newest">Updated (newest)</option>
+              <option value="oldest">Updated (oldest)</option>
             </select>
           </label>
           <label>

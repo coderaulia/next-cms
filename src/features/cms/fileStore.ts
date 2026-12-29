@@ -11,11 +11,18 @@ import type {
 } from './types';
 import type { BlogQueryInput, PortfolioQueryInput } from './storeTypes';
 import {
+  clearPassedSchedule,
+  getBlogPostPublicationLabel,
+  getPortfolioProjectPublicationLabel,
   isBlogPostLive,
-  isPortfolioProjectLive
+  isPortfolioProjectLive,
+  matchesStatusFilter,
+  readStatusFilter
 } from './publicationState';
 import {
   compareByPublishedAtDesc,
+  comparePostsByDate,
+  compareProjects,
   mergeWithDefaults,
   normalizePageForWrite,
   normalizeSettings,
@@ -226,10 +233,7 @@ export async function queryBlogPosts(input: BlogQueryInput) {
   const content = await readContent();
   const query = (input.q ?? '').trim().toLowerCase();
   const category = (input.category ?? '').trim().toLowerCase();
-  const status =
-    input.status === 'draft' || input.status === 'published' || input.status === 'all'
-      ? input.status
-      : 'all';
+  const status = readStatusFilter(input.status);
   const dateSort = input.dateSort === 'oldest' ? 'oldest' : 'newest';
   const page = Number.isFinite(input.page) && (input.page ?? 0) > 0 ? Number(input.page) : 1;
   const pageSize =
@@ -243,7 +247,7 @@ export async function queryBlogPosts(input: BlogQueryInput) {
 
   let posts = content.blogPosts.filter((post) => {
     if (!input.includeDrafts && !isBlogPostLive(post)) return false;
-    if (status !== 'all' && post.status !== status) return false;
+    if (!matchesStatusFilter(getBlogPostPublicationLabel(post), status)) return false;
     if (query.length > 0) {
       const haystack = `${post.title} ${post.author}`.toLowerCase();
       if (!haystack.includes(query)) return false;
@@ -268,10 +272,7 @@ export async function queryBlogPosts(input: BlogQueryInput) {
     return true;
   });
 
-  posts = posts.sort((a, b) => {
-    if (dateSort === 'oldest') return a.updatedAt > b.updatedAt ? 1 : -1;
-    return a.updatedAt < b.updatedAt ? 1 : -1;
-  });
+  posts = posts.sort(comparePostsByDate(dateSort));
 
   const total = posts.length;
   const start = (page - 1) * pageSize;
@@ -393,8 +394,8 @@ export async function setPostStatus(id: string, status: 'draft' | 'published'): 
       ...existing,
       status,
       publishedAt: status === 'published' ? existing.publishedAt ?? nowIso() : null,
-      scheduledPublishAt: status === 'published' ? null : existing.scheduledPublishAt ?? null,
-      scheduledUnpublishAt: status === 'draft' ? null : existing.scheduledUnpublishAt ?? null,
+      scheduledPublishAt: status === 'published' ? null : clearPassedSchedule(existing, status).scheduledPublishAt ?? null,
+      scheduledUnpublishAt: status === 'draft' ? null : clearPassedSchedule(existing, status).scheduledUnpublishAt ?? null,
       updatedAt: nowIso()
     };
     content.blogPosts[index] = next;
@@ -420,15 +421,12 @@ export async function queryPortfolioProjects(input: PortfolioQueryInput) {
   const content = await readContent();
   const query = (input.q ?? '').trim().toLowerCase();
   const tag = (input.tag ?? '').trim().toLowerCase();
-  const status =
-    input.status === 'draft' || input.status === 'published' || input.status === 'all'
-      ? input.status
-      : 'all';
+  const status = readStatusFilter(input.status);
   const featured =
     input.featured === 'featured' || input.featured === 'standard' || input.featured === 'all'
       ? input.featured
       : 'all';
-  const dateSort = input.dateSort === 'oldest' ? 'oldest' : 'newest';
+  const dateSort = input.dateSort === 'oldest' || input.dateSort === 'newest' ? input.dateSort : undefined;
   const page = Number.isFinite(input.page) && (input.page ?? 0) > 0 ? Number(input.page) : 1;
   const pageSize =
     Number.isFinite(input.pageSize) && (input.pageSize ?? 0) > 0
@@ -446,7 +444,7 @@ export async function queryPortfolioProjects(input: PortfolioQueryInput) {
 
   let projects = content.portfolioProjects.filter((project) => {
     if (!input.includeDrafts && !isPortfolioProjectLive(project)) return false;
-    if (status !== 'all' && project.status !== status) return false;
+    if (!matchesStatusFilter(getPortfolioProjectPublicationLabel(project), status)) return false;
     if (featured === 'featured' && !project.featured) return false;
     if (featured === 'standard' && project.featured) return false;
 
@@ -463,12 +461,7 @@ export async function queryPortfolioProjects(input: PortfolioQueryInput) {
     return true;
   });
 
-  projects = projects.sort((a, b) => {
-    if (a.featured !== b.featured) return a.featured ? -1 : 1;
-    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
-    if (dateSort === 'oldest') return a.updatedAt > b.updatedAt ? 1 : -1;
-    return a.updatedAt < b.updatedAt ? 1 : -1;
-  });
+  projects = projects.sort(compareProjects(dateSort));
 
   const total = projects.length;
   const start = (page - 1) * pageSize;
@@ -609,8 +602,8 @@ export async function setPortfolioProjectStatus(
       ...existing,
       status,
       publishedAt: status === 'published' ? existing.publishedAt ?? nowIso() : null,
-      scheduledPublishAt: status === 'published' ? null : existing.scheduledPublishAt ?? null,
-      scheduledUnpublishAt: status === 'draft' ? null : existing.scheduledUnpublishAt ?? null,
+      scheduledPublishAt: status === 'published' ? null : clearPassedSchedule(existing, status).scheduledPublishAt ?? null,
+      scheduledUnpublishAt: status === 'draft' ? null : clearPassedSchedule(existing, status).scheduledUnpublishAt ?? null,
       updatedAt: nowIso()
     };
 

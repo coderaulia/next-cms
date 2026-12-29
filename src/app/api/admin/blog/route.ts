@@ -5,6 +5,7 @@ import { draftOnly, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { createBlogPost, queryBlogPosts } from '@/features/cms/contentStore';
 import { revalidateBlogCache } from '@/features/cms/publicCache';
 import { getViewCountsForPaths } from '@/features/cms/analyticsStore';
+import { readStatusFilter } from '@/features/cms/publicationState';
 import type { BlogPost } from '@/features/cms/types';
 
 export async function GET(request: Request) {
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const includeDrafts = searchParams.get('includeDrafts') === '1';
   const q = searchParams.get('q') ?? undefined;
-  const status = (searchParams.get('status') ?? 'all') as 'all' | 'draft' | 'published';
+  const status = readStatusFilter(searchParams.get('status'));
   const category = searchParams.get('category') ?? undefined;
   const dateSort = (searchParams.get('dateSort') ?? 'newest') as 'newest' | 'oldest';
   const page = Number(searchParams.get('page') ?? '1');

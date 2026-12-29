@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Plus } from 'lucide-react';
 
@@ -64,7 +64,9 @@ function BlogList({ user }: BlogListProps) {
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
   }, [q, status, category, dateSort, page, pageSize, pathname, router]);
 
+  const latest = useRef(0);
   const loadPosts = useCallback(async () => {
+    const request = (latest.current += 1);
     try {
       setLoading(true);
       const params = new URLSearchParams({
@@ -77,15 +79,18 @@ function BlogList({ user }: BlogListProps) {
         pageSize: String(pageSize)
       });
       const response = await fetch(`/api/admin/blog?${params.toString()}`);
+      // While typing, an older and slower answer must not replace the newest one.
+      if (request !== latest.current) return;
       if (!response.ok) {
         setError('Failed to load posts.');
         return;
       }
       const payload = (await response.json()) as BlogListPayload;
+      if (request !== latest.current) return;
       setData(payload);
       setError('');
     } finally {
-      setLoading(false);
+      if (request === latest.current) setLoading(false);
     }
   }, [category, dateSort, page, pageSize, q, status]);
 
@@ -136,13 +141,16 @@ function BlogList({ user }: BlogListProps) {
     await loadPosts();
   };
 
-  if (loading) return <AdminLoading label="Loading posts..." />;
+  // Only the first time: a list that disappears while it reloads takes the search box, and what is being typed, with it.
+  if (loading && !data) return <AdminLoading label="Loading posts..." />;
   if (error && !data) return <p className="error">{error}</p>;
   if (!data) return null;
 
+  const filtering = Boolean(q || status !== 'all' || category);
+
   return (
     <div className="admin-form-wrap">
-      {data.meta.total === 0 ? (
+      {data.meta.total === 0 && !filtering ? (
         <section className="admin-card admin-empty-state">
           <h2>Start the blog workflow</h2>
           <p className="admin-subtle">Create the first post, assign categories, and use draft preview before publishing client-facing content.</p>
@@ -178,8 +186,9 @@ function BlogList({ user }: BlogListProps) {
               }}
             >
               <option value="all">All</option>
-              <option value="draft">Draft</option>
               <option value="published">Published</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="draft">Draft</option>
             </select>
           </label>
           <label>

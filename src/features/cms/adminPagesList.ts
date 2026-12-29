@@ -1,6 +1,7 @@
+import { getLandingPagePublicationLabel, matchesStatusFilter, type StatusFilter } from '@/features/cms/publicationState';
 import type { LandingPage } from '@/features/cms/types';
 
-export type PagesStatusFilter = 'all' | 'published' | 'draft';
+export type PagesStatusFilter = StatusFilter;
 export type PagesSortBy = 'updated_desc' | 'updated_asc' | 'title_asc';
 
 export type PagesListQuery = {
@@ -13,8 +14,7 @@ export function filterAndSortPages(pages: LandingPage[], query: PagesListQuery) 
   const needle = query.q.trim().toLowerCase();
 
   const filtered = pages.filter((page) => {
-    if (query.status === 'published' && !page.published) return false;
-    if (query.status === 'draft' && page.published) return false;
+    if (!matchesStatusFilter(getLandingPagePublicationLabel(page), query.status)) return false;
 
     if (!needle) return true;
     const title = page.title.toLowerCase();
