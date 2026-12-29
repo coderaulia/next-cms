@@ -45,10 +45,6 @@ const KantorHukum = () => (
   <HtmlTemplateViewer src="/templates-static/kantor-hukum.html" title="Kantor Hukum" />
 );
 
-const Dcosta = () => (
-  <HtmlTemplateViewer src="/templates-static/dcosta.html" title="D'costa" />
-);
-
 const AuraProperty = () => (
   <HtmlTemplateViewer src="/templates-static/aura-property.html" title="AURA. Property" />
 );
@@ -97,6 +93,72 @@ const staticTemplate = (src: string, title: string) =>
 
 // Newest templates first: the /templates page lists entries in this order.
 export const templateRegistry: TemplateEntry[] = [
+  {
+    slug: 'selasar',
+    previewImage: '/templates-static/previews/selasar.jpg',
+    name: 'Selasar',
+    category: 'Facility services',
+    trade: 'Building services company',
+    group: 'Companies and law',
+    description: 'Drag the clock to see who is at work on each floor, then estimate the monthly cost. In Indonesian and English.',
+    tags: ['services', 'corporate', 'calculator', 'teal'],
+    component: staticTemplate('/templates-static/selasar.html', 'Selasar'),
+  },
+  {
+    slug: 'arungi',
+    previewImage: '/templates-static/previews/arungi.jpg',
+    name: 'Arungi',
+    category: 'Logistics',
+    trade: 'Freight forwarder',
+    group: 'Companies and law',
+    description: 'Choose two ports to see the route, the days and the price by sea and by air. In English.',
+    tags: ['logistics', 'corporate', 'map', 'blue'],
+    component: staticTemplate('/templates-static/arungi.html', 'Arungi'),
+  },
+  {
+    slug: 'ruang-periksa',
+    previewImage: '/templates-static/previews/ruang-periksa.jpg',
+    name: 'Ruang Periksa',
+    category: 'Healthcare',
+    trade: 'Medical check-up clinic',
+    group: 'Health and fitness',
+    description: 'Search a test or a complaint, get a package by age, and see what each result means.',
+    tags: ['clinic', 'healthcare', 'search', 'light'],
+    component: staticTemplate('/templates-static/ruang-periksa.html', 'Ruang Periksa'),
+  },
+  {
+    slug: 'atap-surya',
+    previewImage: '/templates-static/previews/atap-surya.jpg',
+    name: 'Atap Surya',
+    category: 'Energy',
+    trade: 'Solar panels for factories',
+    group: 'Companies and law',
+    description: 'Set the electricity bill and see the savings, the number of panels and the payback time.',
+    tags: ['energy', 'industrial', 'calculator', 'yellow'],
+    component: staticTemplate('/templates-static/atap-surya.html', 'Atap Surya'),
+  },
+  {
+    slug: 'dcosta',
+    previewImage: '/templates-static/previews/dcosta.jpg',
+    name: "D'costa",
+    category: 'FMCG',
+    trade: 'Body care brand',
+    group: 'Shops and brands',
+    description: 'A product range on the shelf, carton orders for shops with the profit, and a delivery map.',
+    tags: ['beauty', 'fmcg', 'wholesale', 'burgundy'],
+    component: staticTemplate('/templates-static/dcosta.html', "D'costa"),
+  },
+  {
+    slug: 'firma-hukum',
+    previewImage: '/templates-static/previews/firma-hukum.jpg',
+    name: 'Wibisono & Rekan',
+    category: 'Law Firm',
+    trade: 'Law firm',
+    group: 'Companies and law',
+    description: 'Say what you need in one sentence and get the first steps, the papers to bring and an appointment.',
+    tags: ['law', 'corporate', 'navy', 'serif'],
+    component: staticTemplate('/templates-static/firma-hukum.html', 'Wibisono & Rekan'),
+  },
   {
     slug: 'cuci-kilat',
     previewImage: '/templates-static/previews/cuci-kilat.jpg',
@@ -351,17 +413,6 @@ export const templateRegistry: TemplateEntry[] = [
     component: staticTemplate('/templates-static/rasa-nusantara.html', 'Rasa Nusantara'),
   },
   {
-    slug: 'firma-hukum',
-    previewImage: '/templates-static/previews/firma-hukum.jpg',
-    name: 'Wibisono & Rekan',
-    category: 'Law Firm',
-    trade: 'Law firm',
-    group: 'Companies and law',
-    description: 'Practice areas, the story of the firm and a consultation form.',
-    tags: ['law', 'corporate', 'navy', 'gold'],
-    component: staticTemplate('/templates-static/firma-hukum.html', 'Wibisono & Rekan'),
-  },
-  {
     slug: 'hotel-arunika',
     previewImage: '/templates-static/previews/hotel-arunika.jpg',
     name: 'Arunika',
@@ -481,17 +532,6 @@ export const templateRegistry: TemplateEntry[] = [
     description: 'Falling dominoes show how a legal problem grows and what stopping it costs.',
     tags: ['law', 'dominoes', '3d', 'interactive'],
     component: KantorHukum,
-  },
-  {
-    slug: 'dcosta',
-    previewImage: '/templates-static/previews/dcosta.jpg',
-    name: "D'costa",
-    category: 'FMCG',
-    trade: 'Beauty brand',
-    group: 'Shops and brands',
-    description: 'Pop a soap bubble to meet each product, with carton prices for shops.',
-    tags: ['beauty', 'fmcg', 'interactive', 'burgundy'],
-    component: Dcosta,
   },
   {
     slug: 'aura-property',

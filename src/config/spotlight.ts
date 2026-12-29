@@ -2,8 +2,18 @@ import type { Locale } from '@/i18n/routing';
 
 import { priceInMillions, servicePricesMillion } from './offers';
 
-/** The five designs shown on other pages to lead visitors to /templates. Slugs must exist in the template registry. */
+/** The designs shown on other pages to lead visitors to /templates; the first is our headline design. Slugs must exist in the template registry. */
 export const spotlightDesigns = [
+  {
+    slug: 'selasar',
+    name: 'Selasar',
+    image: '/templates-static/previews/selasar.jpg',
+    trade: { en: 'Service company', id: 'Perusahaan jasa' },
+    line: {
+      en: 'Drag the clock and see who is at work on which floor, then get a price for the building.',
+      id: 'Geser jamnya, lihat siapa bekerja di lantai mana, lalu hitung biaya untuk gedungnya.'
+    }
+  },
   {
     slug: 'kantor-hukum',
     name: 'Kantor Hukum',

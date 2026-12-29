@@ -20,7 +20,7 @@ type TemplateSpotlightProps = {
   tone?: Tone;
 };
 
-/** Designs to try, five unless the page brings its own list. Each one plays a short clip once when it is picked, so nothing keeps moving on its own. */
+/** Designs to try, the featured ones unless the page brings its own list. Each one plays a short clip once when it is picked, so nothing keeps moving on its own. */
 export function TemplateSpotlight({ place, first, designs = spotlightDesigns, tone = 'ink' }: TemplateSpotlightProps) {
   const language: Locale = useLocale() === 'id' ? 'id' : 'en';
   const copy = spotlightCopy[language];

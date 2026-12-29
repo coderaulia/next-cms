@@ -1,4 +1,4 @@
-/* Five designs to try, shown on pages other than /templates. */
+/* Designs to try, shown on pages other than /templates. */
 .b-spot__top { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(32px, 4vw, 60px); }
 .b-site .b-spot__top h2 { max-width: 11em; }
 .b-spot__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); grid-template-rows: auto 1fr; gap: 28px clamp(28px, 4vw, 64px); }

@@ -9,6 +9,7 @@ import { clientSites } from '@/config/client-sites';
 import { invitationPlans, rupiah } from '@/config/invitation-plans';
 import { priceInMillions, productPrices, servicePricesMillion } from '@/config/offers';
 import { serviceEstimator } from '@/config/service-estimator';
+import { templateAsset } from '@/config/template-asset';
 import type { LandingPage } from '@/features/cms/types';
 import { Link } from '@/i18n/navigation';
 import { ConceptSiteCards } from './ConceptSites';
@@ -26,7 +27,7 @@ type CardCopy = { name: string; text: string; link: string; alt: string };
 
 // Same order as service.cards in messages/*.json.
 const cardLooks: Array<{ tone: Tone; href: string; price: number | string; image?: string; position?: string; covers?: boolean }> = [
-  { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: '/portfolio/maza.jpg', position: 'center 40%' },
+  { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: templateAsset('/templates-static/previews/selasar.jpg'), position: 'top' },
   { tone: 'coral', href: '/secure-online-shops', price: servicePricesMillion['service-secure-online-shops'], image: '/portfolio/Greenretech.jpg', position: 'center 55%' },
   { tone: 'violet', href: '/custom-business-tools', price: servicePricesMillion['service-custom-business-tools'] },
   { tone: 'magenta', href: '/ai-for-business', price: servicePricesMillion['service-ai-for-business'] },
@@ -85,7 +86,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
         </div>
       </section>
 
-      <TemplateSpotlight place="Services" first="budi-mobil" />
+      <TemplateSpotlight place="Services" first="selasar" />
 
       <section className="b-sec b-stack" data-tone="white">
         <h2 className="b-h2">{t('stepsHeading')}</h2>
