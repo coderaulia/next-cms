@@ -5,13 +5,13 @@ import { priceInMillions, servicePricesMillion } from './offers';
 /** The designs shown on other pages to lead visitors to /templates; the first is our headline design. Slugs must exist in the template registry. */
 export const spotlightDesigns = [
   {
-    slug: 'selasar',
-    name: 'Selasar',
-    image: '/templates-static/previews/selasar.jpg',
-    trade: { en: 'Service company', id: 'Perusahaan jasa' },
+    slug: 'arungi',
+    name: 'Arungi',
+    image: '/templates-static/previews/arungi.jpg',
+    trade: { en: 'Freight company', id: 'Jasa pengiriman' },
     line: {
-      en: 'Drag the clock and see who is at work on which floor, then get a price for the building.',
-      id: 'Geser jamnya, lihat siapa bekerja di lantai mana, lalu hitung biaya untuk gedungnya.'
+      en: 'Pick two ports and see the route on the map, with the days and price by sea and air.',
+      id: 'Pilih dua pelabuhan, lihat rutenya di peta, lengkap dengan lama dan harga lewat laut dan udara.'
     }
   },
   {

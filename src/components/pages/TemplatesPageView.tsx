@@ -20,9 +20,9 @@ type TemplatesPageViewProps = {
 type Group = (typeof templateGroups)[number];
 
 const FIRST_SHOWN = 8;
-const SUGGESTED = 'selasar';
+const SUGGESTED = 'arungi';
 
-const heroPictures = ['ruang-periksa', 'selasar', 'atap-surya'];
+const heroPictures = ['ruang-periksa', 'arungi', 'atap-surya'];
 
 export function TemplatesPageView({ templates, initialGroup = null }: TemplatesPageViewProps) {
   const whatsApp = useWhatsApp();

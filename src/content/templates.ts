@@ -39,7 +39,7 @@ export const templatesCopy = defineCopy({
       `Choose from ${count} designs for websites and mobile apps. We build yours with your name, your words and your pictures, and you own the code.`,
     price: `Landing pages from ${en.landing}, apps from ${en.app}`,
     see: 'See the designs',
-    heroPictures: ['Website design for a check-up clinic', 'Website design for a building services company', 'Website design for a solar panel company'],
+    heroPictures: ['Website design for a check-up clinic', 'Website design for a freight company', 'Website design for a solar panel company'],
     filterHeading: 'What kind of business is it for?',
     filterLabel: 'Filter designs by business',
     groups: sameNames,
@@ -130,7 +130,7 @@ export const templatesCopy = defineCopy({
       `Ada ${count} desain website dan aplikasi mobile. Kami buatkan versi Anda, lengkap dengan nama, tulisan, dan foto usaha Anda. Kodenya milik Anda.`,
     price: `Landing page mulai ${id.landing}, aplikasi mulai ${id.app}`,
     see: 'Lihat desainnya',
-    heroPictures: ['Desain website untuk klinik medical check up', 'Desain website untuk jasa pengelola gedung', 'Desain website untuk perusahaan panel surya'],
+    heroPictures: ['Desain website untuk klinik medical check up', 'Desain website untuk jasa pengiriman kargo', 'Desain website untuk perusahaan panel surya'],
     filterHeading: 'Untuk usaha apa?',
     filterLabel: 'Saring desain menurut jenis usaha',
     groups: {

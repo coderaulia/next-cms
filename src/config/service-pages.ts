@@ -97,8 +97,8 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
     whyTone: 'violet',
     stepsTone: 'sky',
     heroImage: {
-      src: '/templates-static/previews/selasar.jpg',
-      alt: 'Website design for a building services company, with the staff shown on every floor',
+      src: '/templates-static/previews/arungi.jpg',
+      alt: 'Website design for a freight company, with a route and price finder',
       position: 'top',
       replaces: ['/templates-static/previews/kantor-hukum.jpg', '/templates-static/previews/masuk-senin.jpg']
     },

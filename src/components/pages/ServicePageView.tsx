@@ -27,7 +27,7 @@ type CardCopy = { name: string; text: string; link: string; alt: string };
 
 // Same order as service.cards in messages/*.json.
 const cardLooks: Array<{ tone: Tone; href: string; price: number | string; image?: string; position?: string; covers?: boolean }> = [
-  { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: templateAsset('/templates-static/previews/selasar.jpg'), position: 'top' },
+  { tone: 'mango', href: '/website-development', price: servicePricesMillion['service-website-development'], image: templateAsset('/templates-static/previews/arungi.jpg'), position: 'top' },
   { tone: 'coral', href: '/secure-online-shops', price: servicePricesMillion['service-secure-online-shops'], image: '/portfolio/Greenretech.jpg', position: 'center 55%' },
   { tone: 'violet', href: '/custom-business-tools', price: servicePricesMillion['service-custom-business-tools'] },
   { tone: 'magenta', href: '/ai-for-business', price: servicePricesMillion['service-ai-for-business'] },
@@ -86,7 +86,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
         </div>
       </section>
 
-      <TemplateSpotlight place="Services" first="selasar" />
+      <TemplateSpotlight place="Services" first="arungi" />
 
       <section className="b-sec b-stack" data-tone="white">
         <h2 className="b-h2">{t('stepsHeading')}</h2>

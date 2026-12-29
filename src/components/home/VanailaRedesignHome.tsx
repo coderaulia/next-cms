@@ -53,7 +53,7 @@ type ProblemLook = {
 
 // Same order as home.problems in messages/*.json. Without an href, the button opens WhatsApp with the problem written out.
 const problemLooks: ProblemLook[] = [
-  { tone: 'pink', image: templateAsset('/templates-static/previews/selasar.jpg'), page: '/website-development', href: '/website-development' },
+  { tone: 'pink', image: templateAsset('/templates-static/previews/arungi.jpg'), page: '/website-development', href: '/website-development' },
   { tone: 'violet', image: '/psikotest/psikotest-saas.png', page: '/psikotest', href: productLinks.psikotest, card: '/psikotest/dashboard.png' },
   { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', page: '/hris', card: '/hris/hris-kpi-management.jpeg' },
   { tone: 'ink', image: 'chat', page: '/ai-for-business', href: '/ai-for-business' },
@@ -332,7 +332,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
         <VideoCards slugs={videos} />
       </section>
 
-      <TemplateSpotlight place="Home" first="selasar" tone="ink" />
+      <TemplateSpotlight place="Home" first="arungi" tone="ink" />
 
       <section className="b-sec b-stack" data-tone="lilac" id="how">
         <div className="b-head">

@@ -94,17 +94,6 @@ const staticTemplate = (src: string, title: string) =>
 // Newest templates first: the /templates page lists entries in this order.
 export const templateRegistry: TemplateEntry[] = [
   {
-    slug: 'selasar',
-    previewImage: '/templates-static/previews/selasar.jpg',
-    name: 'Selasar',
-    category: 'Facility services',
-    trade: 'Building services company',
-    group: 'Companies and law',
-    description: 'Drag the clock to see who is at work on each floor, then estimate the monthly cost. In Indonesian and English.',
-    tags: ['services', 'corporate', 'calculator', 'teal'],
-    component: staticTemplate('/templates-static/selasar.html', 'Selasar'),
-  },
-  {
     slug: 'arungi',
     previewImage: '/templates-static/previews/arungi.jpg',
     name: 'Arungi',
@@ -114,6 +103,17 @@ export const templateRegistry: TemplateEntry[] = [
     description: 'Choose two ports to see the route, the days and the price by sea and by air. In English.',
     tags: ['logistics', 'corporate', 'map', 'blue'],
     component: staticTemplate('/templates-static/arungi.html', 'Arungi'),
+  },
+  {
+    slug: 'selasar',
+    previewImage: '/templates-static/previews/selasar.jpg',
+    name: 'Selasar',
+    category: 'Facility services',
+    trade: 'Building services company',
+    group: 'Companies and law',
+    description: 'Drag the clock to see who is at work on each floor, then estimate the monthly cost. In Indonesian and English.',
+    tags: ['services', 'corporate', 'calculator', 'teal'],
+    component: staticTemplate('/templates-static/selasar.html', 'Selasar'),
   },
   {
     slug: 'ruang-periksa',
