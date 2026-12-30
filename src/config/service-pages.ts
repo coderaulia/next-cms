@@ -43,8 +43,8 @@ export type ServicePageConfig = {
   tone: Tone;
   whyTone: Tone;
   stepsTone: Tone;
-  /** `replaces`: an earlier picture of ours that a database may still hold; it gives way to this one. */
-  heroImage?: { src: string; alt: string; position: string; replaces?: string };
+  /** `replaces`: earlier pictures of ours that a database may still hold; they give way to this one. */
+  heroImage?: { src: string; alt: string; position: string; replaces?: string[] };
   /** Replaces the hero picture with something the visitor can try. */
   tool?: 'app-check' | 'email-name' | 'ai-tasks' | 'videos';
   plansHeading: string;
@@ -97,10 +97,10 @@ export const servicePages: Record<ServiceDetailPageId, ServicePageConfig> = {
     whyTone: 'violet',
     stepsTone: 'sky',
     heroImage: {
-      src: '/templates-static/previews/masuk-senin.jpg',
-      alt: 'Job platform design with every salary on one scale',
+      src: '/templates-static/previews/arungi.jpg',
+      alt: 'Website design for a freight company, with a route and price finder',
       position: 'top',
-      replaces: '/templates-static/previews/kantor-hukum.jpg'
+      replaces: ['/templates-static/previews/kantor-hukum.jpg', '/templates-static/previews/masuk-senin.jpg']
     },
     plansHeading: 'What should your website do first?',
     plansIntro: 'Pick one. The plan that fits lights up.',

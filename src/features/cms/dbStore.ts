@@ -34,13 +34,21 @@ import type {
 } from './types';
 import type { BlogQueryInput, PortfolioQueryInput } from './storeTypes';
 import {
+  clearPassedSchedule,
+  getBlogPostPublicationLabel,
+  getPortfolioProjectPublicationLabel,
   isBlogPostLive,
-  isPortfolioProjectLive
+  isPortfolioProjectLive,
+  matchesStatusFilter,
+  readStatusFilter,
+  type StatusFilter
 } from './publicationState';
 import {
   mergeWithDefaults,
   normalizePageForWrite,
   compareByPublishedAtDesc,
+  comparePostsByDate,
+  compareProjects,
   normalizeSettings,
   normalizeSlug,
   nowIso,
@@ -878,13 +886,18 @@ export async function getBlogPosts(includeDrafts = false): Promise<BlogPost[]> {
   return filtered.sort(compareByPublishedAtDesc);
 }
 
+/** The rule of `matchesStatusFilter` in SQL. */
+function statusCondition(table: typeof blogPostsTable | typeof portfolioProjectsTable, filter: Exclude<StatusFilter, 'all'>, now: string) {
+  const notEnded = or(isNull(table.scheduledUnpublishAt), gt(table.scheduledUnpublishAt, now));
+  if (filter === 'published') return and(or(eq(table.status, 'published'), lte(table.scheduledPublishAt, now)), notEnded);
+  if (filter === 'scheduled') return and(eq(table.status, 'draft'), gt(table.scheduledPublishAt, now), notEnded);
+  return or(lte(table.scheduledUnpublishAt, now), and(eq(table.status, 'draft'), isNull(table.scheduledPublishAt)));
+}
+
 export async function queryBlogPosts(input: BlogQueryInput) {
   const queryText = (input.q ?? '').trim().toLowerCase();
   const category = (input.category ?? '').trim().toLowerCase();
-  const status =
-    input.status === 'draft' || input.status === 'published' || input.status === 'all'
-      ? input.status
-      : 'all';
+  const status = readStatusFilter(input.status);
   const dateSort = input.dateSort === 'oldest' ? 'oldest' : 'newest';
   const page = Number.isFinite(input.page) && (input.page ?? 0) > 0 ? Number(input.page) : 1;
   const pageSize =
@@ -911,9 +924,7 @@ export async function queryBlogPosts(input: BlogQueryInput) {
           )
         );
       }
-      if (status !== 'all') {
-        conditions.push(eq(blogPostsTable.status, status));
-      }
+      if (status !== 'all') conditions.push(statusCondition(blogPostsTable, status, now));
       if (queryText.length > 0) {
         const pattern = `%${queryText}%`;
         conditions.push(or(ilike(blogPostsTable.title, pattern), ilike(blogPostsTable.author, pattern)));
@@ -930,13 +941,14 @@ export async function queryBlogPosts(input: BlogQueryInput) {
       }
 
       const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
-      const orderClause = dateSort === 'oldest' ? asc(blogPostsTable.updatedAt) : desc(blogPostsTable.updatedAt);
+      const shownDate = sql`coalesce(${blogPostsTable.publishedAt}, ${blogPostsTable.scheduledPublishAt}, ${blogPostsTable.updatedAt})`;
+      const orderClause = [dateSort === 'oldest' ? asc(shownDate) : desc(shownDate), asc(blogPostsTable.id)];
       const offset = (page - 1) * pageSize;
 
       const [countResult, categoryRows, rows] = await Promise.all([
         db.select({ total: sql<number>`count(*)` }).from(blogPostsTable).where(whereClause),
         db.select({ slug: categoriesTable.slug }).from(categoriesTable).orderBy(asc(categoriesTable.slug)),
-        db.select().from(blogPostsTable).where(whereClause).orderBy(orderClause).limit(pageSize).offset(offset)
+        db.select().from(blogPostsTable).where(whereClause).orderBy(...orderClause).limit(pageSize).offset(offset)
       ]);
 
       const total = Number(countResult[0]?.total ?? 0);
@@ -956,7 +968,7 @@ export async function queryBlogPosts(input: BlogQueryInput) {
 
       let filtered = posts.filter((post) => {
         if (!input.includeDrafts && !isBlogPostLive(post)) return false;
-        if (status !== 'all' && post.status !== status) return false;
+        if (!matchesStatusFilter(getBlogPostPublicationLabel(post), status)) return false;
         if (queryText.length > 0) {
           const haystack = `${post.title} ${post.author}`.toLowerCase();
           if (!haystack.includes(queryText)) return false;
@@ -967,10 +979,7 @@ export async function queryBlogPosts(input: BlogQueryInput) {
         return true;
       });
 
-      filtered = filtered.sort((a, b) => {
-        if (dateSort === 'oldest') return a.updatedAt > b.updatedAt ? 1 : -1;
-        return a.updatedAt < b.updatedAt ? 1 : -1;
-      });
+      filtered = filtered.sort(comparePostsByDate(dateSort));
 
       const total = filtered.length;
       const start = (page - 1) * pageSize;
@@ -1107,8 +1116,8 @@ export async function setPostStatus(id: string, status: 'draft' | 'published'): 
     ...existing,
     status,
     publishedAt: status === 'published' ? existing.publishedAt ?? nowIso() : null,
-    scheduledPublishAt: status === 'published' ? null : existing.scheduledPublishAt ?? null,
-    scheduledUnpublishAt: status === 'draft' ? null : existing.scheduledUnpublishAt ?? null,
+    scheduledPublishAt: status === 'published' ? null : clearPassedSchedule(existing, status).scheduledPublishAt ?? null,
+    scheduledUnpublishAt: status === 'draft' ? null : clearPassedSchedule(existing, status).scheduledUnpublishAt ?? null,
     updatedAt: nowIso()
   };
 
@@ -1130,15 +1139,12 @@ export async function getPortfolioProjects(includeDrafts = false): Promise<Portf
 export async function queryPortfolioProjects(input: PortfolioQueryInput) {
   const queryText = (input.q ?? '').trim().toLowerCase();
   const tag = (input.tag ?? '').trim().toLowerCase();
-  const status =
-    input.status === 'draft' || input.status === 'published' || input.status === 'all'
-      ? input.status
-      : 'all';
+  const status = readStatusFilter(input.status);
   const featured =
     input.featured === 'featured' || input.featured === 'standard' || input.featured === 'all'
       ? input.featured
       : 'all';
-  const dateSort = input.dateSort === 'oldest' ? 'oldest' : 'newest';
+  const dateSort = input.dateSort === 'oldest' || input.dateSort === 'newest' ? input.dateSort : undefined;
   const page = Number.isFinite(input.page) && (input.page ?? 0) > 0 ? Number(input.page) : 1;
   const pageSize =
     Number.isFinite(input.pageSize) && (input.pageSize ?? 0) > 0
@@ -1174,9 +1180,7 @@ export async function queryPortfolioProjects(input: PortfolioQueryInput) {
                   )
                 );
               }
-              if (status !== 'all') {
-                conditions.push(eq(portfolioProjectsTable.status, status));
-              }
+              if (status !== 'all') conditions.push(statusCondition(portfolioProjectsTable, status, now));
               if (featured === 'featured') {
                 conditions.push(eq(portfolioProjectsTable.featured, true));
               } else if (featured === 'standard') {
@@ -1205,10 +1209,14 @@ export async function queryPortfolioProjects(input: PortfolioQueryInput) {
               }
 
               const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+              const newestFirst = desc(portfolioProjectsTable.updatedAt);
               const orderClause = [
-                desc(portfolioProjectsTable.featured),
-                asc(portfolioProjectsTable.sortOrder),
-                dateSort === 'oldest' ? asc(portfolioProjectsTable.updatedAt) : desc(portfolioProjectsTable.updatedAt)
+                ...(dateSort === 'oldest'
+                  ? [asc(portfolioProjectsTable.updatedAt)]
+                  : dateSort === 'newest'
+                    ? [newestFirst]
+                    : [desc(portfolioProjectsTable.featured), asc(portfolioProjectsTable.sortOrder), newestFirst]),
+                asc(portfolioProjectsTable.id)
               ];
               const offset = (page - 1) * pageSize;
 
@@ -1240,9 +1248,9 @@ function inMemoryQueryPortfolio(
   opts: {
     queryText: string;
     tag: string;
-    status: 'all' | 'draft' | 'published';
+    status: StatusFilter;
     featured: 'all' | 'featured' | 'standard';
-    dateSort: 'newest' | 'oldest';
+    dateSort?: 'newest' | 'oldest';
     page: number;
     pageSize: number;
     includeDrafts: boolean;
@@ -1256,7 +1264,7 @@ function inMemoryQueryPortfolio(
 
   let filtered = projects.filter((project) => {
     if (!includeDrafts && !isPortfolioProjectLive(project)) return false;
-    if (status !== 'all' && project.status !== status) return false;
+    if (!matchesStatusFilter(getPortfolioProjectPublicationLabel(project), status)) return false;
     if (featured === 'featured' && !project.featured) return false;
     if (featured === 'standard' && project.featured) return false;
     if (queryText.length > 0) {
@@ -1267,12 +1275,7 @@ function inMemoryQueryPortfolio(
     return true;
   });
 
-  filtered = filtered.sort((a, b) => {
-    if (a.featured !== b.featured) return a.featured ? -1 : 1;
-    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
-    if (dateSort === 'oldest') return a.updatedAt > b.updatedAt ? 1 : -1;
-    return a.updatedAt < b.updatedAt ? 1 : -1;
-  });
+  filtered = filtered.sort(compareProjects(dateSort));
 
   const total = filtered.length;
   const start = (page - 1) * pageSize;
@@ -1487,8 +1490,8 @@ export async function setPortfolioProjectStatus(
     ...existing,
     status,
     publishedAt: status === 'published' ? existing.publishedAt ?? nowIso() : null,
-    scheduledPublishAt: status === 'published' ? null : existing.scheduledPublishAt ?? null,
-    scheduledUnpublishAt: status === 'draft' ? null : existing.scheduledUnpublishAt ?? null,
+    scheduledPublishAt: status === 'published' ? null : clearPassedSchedule(existing, status).scheduledPublishAt ?? null,
+    scheduledUnpublishAt: status === 'draft' ? null : clearPassedSchedule(existing, status).scheduledUnpublishAt ?? null,
     updatedAt: nowIso()
   };
 

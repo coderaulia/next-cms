@@ -10,8 +10,8 @@ const inPublic = (path: string) => existsSync(join(process.cwd(), 'public', path
 
 describe('template spotlight', () => {
   it('features different templates that exist, each with a picture and a clip', () => {
-    expect(new Set(spotlightDesigns.map((design) => design.slug)).size).toBe(5);
-    expect(new Set(websiteDesigns.map((design) => design.slug)).size).toBe(7);
+    expect(new Set(spotlightDesigns.map((design) => design.slug)).size).toBe(6);
+    expect(new Set(websiteDesigns.map((design) => design.slug)).size).toBe(8);
     for (const design of websiteDesigns) {
       expect(getTemplateMetadata(design.slug)?.previewImage).toBe(design.image);
       expect(inPublic(design.image)).toBe(true);

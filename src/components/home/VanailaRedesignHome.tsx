@@ -7,6 +7,7 @@ import { Action, Closing, HeroCut, useWhatsApp, type Tone } from '@/components/b
 import { TemplateSpotlight } from '@/components/brand/TemplateSpotlight';
 import { priceInMillions, productLinks, servicePricesMillion } from '@/config/offers';
 import { homeVideos, videoCover } from '@/config/videos';
+import { templateAsset } from '@/config/template-asset';
 import { withNewServices } from '@/config/site-profile';
 import type {
   LandingPage,
@@ -52,8 +53,8 @@ type ProblemLook = {
 
 // Same order as home.problems in messages/*.json. Without an href, the button opens WhatsApp with the problem written out.
 const problemLooks: ProblemLook[] = [
+  { tone: 'pink', image: templateAsset('/templates-static/previews/arungi.jpg'), page: '/website-development', href: '/website-development' },
   { tone: 'violet', image: '/psikotest/psikotest-saas.png', page: '/psikotest', href: productLinks.psikotest, card: '/psikotest/dashboard.png' },
-  { tone: 'pink', image: '/portfolio/sawindra-lestari.jpg', page: '/website-development', href: '/website-development' },
   { tone: 'coral', image: '/hris/hris-kpi-management.jpeg', page: '/hris', card: '/hris/hris-kpi-management.jpeg' },
   { tone: 'ink', image: 'chat', page: '/ai-for-business', href: '/ai-for-business' },
   { tone: 'mango', image: '/flowraze/dashboard.png', page: '/flowraze', card: '/flowraze/deals.png' },
@@ -331,7 +332,7 @@ export function VanailaRedesignHome({ page, projects }: VanailaRedesignHomeProps
         <VideoCards slugs={videos} />
       </section>
 
-      <TemplateSpotlight place="Home" first="kantor-hukum" tone="ink" />
+      <TemplateSpotlight place="Home" first="arungi" tone="ink" />
 
       <section className="b-sec b-stack" data-tone="lilac" id="how">
         <div className="b-head">

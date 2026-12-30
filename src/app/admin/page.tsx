@@ -44,7 +44,8 @@ import type { DashboardSummary } from '@/features/cms/dashboardSummary';
 import {
   getBlogPostPublicationLabel,
   getLandingPagePublicationLabel,
-  getPortfolioProjectPublicationLabel
+  getPortfolioProjectPublicationLabel,
+  matchesStatusFilter
 } from '@/features/cms/publicationState';
 import { formatAdminRoleLabel } from '@/features/cms/adminPermissions';
 import type { AdminPermission } from '@/features/cms/types';
@@ -880,12 +881,12 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
 
   const metrics = useMemo(() => {
     if (!data) return null;
-    const publishedPages = data.pages.filter((page) => getLandingPagePublicationLabel(page) === 'published').length;
+    const publishedPages = data.pages.filter((page) => matchesStatusFilter(getLandingPagePublicationLabel(page), 'published')).length;
     const scheduledPages = data.pages.filter((page) => getLandingPagePublicationLabel(page) === 'scheduled').length;
-    const publishedPosts = data.blogPosts.filter((post) => getBlogPostPublicationLabel(post) === 'published').length;
+    const publishedPosts = data.blogPosts.filter((post) => matchesStatusFilter(getBlogPostPublicationLabel(post), 'published')).length;
     const scheduledPosts = data.blogPosts.filter((post) => getBlogPostPublicationLabel(post) === 'scheduled').length;
     const publishedPortfolio = data.portfolioProjects.filter(
-      (project) => getPortfolioProjectPublicationLabel(project) === 'published'
+      (project) => matchesStatusFilter(getPortfolioProjectPublicationLabel(project), 'published')
     ).length;
     const scheduledPortfolio = data.portfolioProjects.filter(
       (project) => getPortfolioProjectPublicationLabel(project) === 'scheduled'

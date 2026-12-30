@@ -68,7 +68,7 @@ export function ServiceDetailPageView({ pageId, page, config, trackNames, portfo
   const [title, accent] = halves(hero?.heading || page.title);
   const price = t.fromPrice(t.million(servicePricesMillion[pageId], pageId));
   // A database may still hold the picture we showed here before.
-  const picture = hero?.mediaImage && hero.mediaImage !== config.heroImage?.replaces
+  const picture = hero?.mediaImage && !config.heroImage?.replaces?.includes(hero.mediaImage)
     ? { src: hero.mediaImage, alt: hero.mediaAlt, position: config.heroImage?.src === hero.mediaImage ? config.heroImage.position : 'top' }
     : config.heroImage;
   // An editor can still put another picture in the hero.

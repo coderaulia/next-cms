@@ -299,7 +299,7 @@
         "name": "Website bisnis",
         "text": "Untuk calon pelanggan yang mencari Anda dulu sebelum menelepon.",
         "link": "Lihat paket website",
-        "alt": "Website Maza Adventure"
+        "alt": "Desain website untuk jasa pengiriman kargo"
       },
       {
         "name": "Toko online",
@@ -575,22 +575,6 @@
     "continue": "Lanjut ke WhatsApp",
     "problems": [
       {
-        "label": "Rekrutmen terlalu lama",
-        "product": "Psikotest",
-        "fix": "Kirim satu link tes ke semua kandidat, lalu bandingkan hasilnya di satu papan rekrutmen.",
-        "price": "Mulai Rp99 ribu per bulan",
-        "cta": "Coba Psikotest",
-        "before": "Tak perlu baca CV dua kali.",
-        "after": "21 tes siap pakai, skor otomatis, dan laporan yang bisa langsung diserahkan ke manajer.",
-        "ask": "Berapa besar tim Anda?",
-        "options": [
-          "1 sampai 10 orang",
-          "11 sampai 50 orang",
-          "Lebih dari 50"
-        ],
-        "message": "Halo Vanaila, rekrutmen kami terlalu lama. Saya mau coba Psikotest."
-      },
-      {
         "label": "Pelanggan sulit menemukan kami",
         "product": "Website baru",
         "fix": "Menjelaskan apa yang Anda jual dan mengarahkan pertanyaan ke WhatsApp Anda.",
@@ -605,6 +589,22 @@
           "Website lama"
         ],
         "message": "Halo Vanaila, pelanggan sulit menemukan kami secara online. Saya mau buat website."
+      },
+      {
+        "label": "Rekrutmen terlalu lama",
+        "product": "Psikotest",
+        "fix": "Kirim satu link tes ke semua kandidat, lalu bandingkan hasilnya di satu papan rekrutmen.",
+        "price": "Mulai Rp99 ribu per bulan",
+        "cta": "Coba Psikotest",
+        "before": "Tak perlu baca CV dua kali.",
+        "after": "21 tes siap pakai, skor otomatis, dan laporan yang bisa langsung diserahkan ke manajer.",
+        "ask": "Berapa besar tim Anda?",
+        "options": [
+          "1 sampai 10 orang",
+          "11 sampai 50 orang",
+          "Lebih dari 50"
+        ],
+        "message": "Halo Vanaila, rekrutmen kami terlalu lama. Saya mau coba Psikotest."
       },
       {
         "label": "Data tim masih di spreadsheet",

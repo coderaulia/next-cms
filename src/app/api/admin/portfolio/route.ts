@@ -4,6 +4,7 @@ import { assertAdminPermission, assertAdminRequest, logAdminAuditEvent } from '@
 import { draftOnly, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { createPortfolioProject, queryPortfolioProjects } from '@/features/cms/contentStore';
 import { revalidatePublicCmsCache } from '@/features/cms/publicCache';
+import { readStatusFilter } from '@/features/cms/publicationState';
 import type { PortfolioProject } from '@/features/cms/types';
 
 export async function GET(request: Request) {
@@ -15,10 +16,10 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const includeDrafts = searchParams.get('includeDrafts') === '1';
   const q = searchParams.get('q') ?? undefined;
-  const status = (searchParams.get('status') ?? 'all') as 'all' | 'draft' | 'published';
+  const status = readStatusFilter(searchParams.get('status'));
   const tag = searchParams.get('tag') ?? undefined;
   const featured = (searchParams.get('featured') ?? 'all') as 'all' | 'featured' | 'standard';
-  const dateSort = (searchParams.get('dateSort') ?? 'newest') as 'newest' | 'oldest';
+  const dateSort = (searchParams.get('dateSort') ?? undefined) as 'newest' | 'oldest' | undefined;
   const page = Number(searchParams.get('page') ?? '1');
   const pageSize = Number(searchParams.get('pageSize') ?? '10');
 

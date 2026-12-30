@@ -2,8 +2,18 @@ import type { Locale } from '@/i18n/routing';
 
 import { priceInMillions, servicePricesMillion } from './offers';
 
-/** The five designs shown on other pages to lead visitors to /templates. Slugs must exist in the template registry. */
+/** The designs shown on other pages to lead visitors to /templates; the first is our headline design. Slugs must exist in the template registry. */
 export const spotlightDesigns = [
+  {
+    slug: 'arungi',
+    name: 'Arungi',
+    image: '/templates-static/previews/arungi.jpg',
+    trade: { en: 'Freight company', id: 'Jasa pengiriman' },
+    line: {
+      en: 'Pick two ports and see the route on the map, with the days and price by sea and air.',
+      id: 'Pilih dua pelabuhan, lihat rutenya di peta, lengkap dengan lama dan harga lewat laut dan udara.'
+    }
+  },
   {
     slug: 'kantor-hukum',
     name: 'Kantor Hukum',

@@ -5,7 +5,10 @@ import * as contentStore from './contentStore';
 import {
   getBlogPostPublicationLabel,
   getLandingPagePublicationLabel,
-  getPortfolioProjectPublicationLabel
+  getPortfolioProjectPublicationLabel,
+  isBlogPostLive,
+  isPageLive,
+  isPortfolioProjectLive
 } from './publicationState';
 import type { BlogPost, ContentHealthReport, LandingPage, PortfolioProject, SiteSettings } from './types';
 
@@ -79,13 +82,17 @@ function buildChecklist(settings: SiteSettings, pages: LandingPage[], posts: Blo
     {
       id: 'first-publish',
       label: 'Publish at least one client-ready content item',
-      done: pages.some((page) => page.published) || posts.some((post) => post.status === 'published') || projects.some((project) => project.status === 'published'),
+      done: pages.some((page) => isPageLive(page)) || posts.some((post) => isBlogPostLive(post)) || projects.some((project) => isPortfolioProjectLive(project)),
       detail: 'Pages, posts, and portfolio items are still all in draft mode.'
     }
   ];
 }
 
-function buildScheduledItems(pages: LandingPage[], posts: BlogPost[], projects: PortfolioProject[]): ScheduledContentItem[] {
+/** What still has to happen: a schedule keeps its dates after they have passed, and is then no longer in the queue. */
+export function buildScheduledItems(pages: LandingPage[], posts: BlogPost[], projects: PortfolioProject[], now = Date.now()): ScheduledContentItem[] {
+  const next = (item: { publishAt: string | null; unpublishAt: string | null }) =>
+    Math.min(...[item.publishAt, item.unpublishAt].map((date) => (date ? new Date(date).getTime() : NaN)).filter((time) => time > now));
+
   return [
     ...pages
       .filter((page) => page.scheduledPublishAt || page.scheduledUnpublishAt)
@@ -120,11 +127,9 @@ function buildScheduledItems(pages: LandingPage[], posts: BlogPost[], projects: 
         unpublishAt: project.scheduledUnpublishAt ?? null,
         statusLabel: getPortfolioProjectPublicationLabel(project)
       }))
-  ].sort((a, b) => {
-    const aTime = a.publishAt || a.unpublishAt || '';
-    const bTime = b.publishAt || b.unpublishAt || '';
-    return aTime > bTime ? 1 : -1;
-  });
+  ]
+    .filter((item) => Number.isFinite(next(item)))
+    .sort((a, b) => next(a) - next(b));
 }
 
 export async function getDashboardSummary(): Promise<DashboardSummary> {

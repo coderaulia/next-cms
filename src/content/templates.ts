@@ -39,7 +39,7 @@ export const templatesCopy = defineCopy({
       `Choose from ${count} designs for websites and mobile apps. We build yours with your name, your words and your pictures, and you own the code.`,
     price: `Landing pages from ${en.landing}, apps from ${en.app}`,
     see: 'See the designs',
-    heroPictures: ['Website design for a dental clinic', 'Website design for a coffee roastery', 'Website design for a gym'],
+    heroPictures: ['Website design for a check-up clinic', 'Website design for a freight company', 'Website design for a solar panel company'],
     filterHeading: 'What kind of business is it for?',
     filterLabel: 'Filter designs by business',
     groups: sameNames,
@@ -130,7 +130,7 @@ export const templatesCopy = defineCopy({
       `Ada ${count} desain website dan aplikasi mobile. Kami buatkan versi Anda, lengkap dengan nama, tulisan, dan foto usaha Anda. Kodenya milik Anda.`,
     price: `Landing page mulai ${id.landing}, aplikasi mulai ${id.app}`,
     see: 'Lihat desainnya',
-    heroPictures: ['Desain website untuk klinik gigi', 'Desain website untuk kedai kopi', 'Desain website untuk gym'],
+    heroPictures: ['Desain website untuk klinik medical check up', 'Desain website untuk jasa pengiriman kargo', 'Desain website untuk perusahaan panel surya'],
     filterHeading: 'Untuk usaha apa?',
     filterLabel: 'Saring desain menurut jenis usaha',
     groups: {
@@ -227,6 +227,10 @@ export const templatesCopy = defineCopy({
 
 /** Indonesian words of each design, by slug. The English ones are in the template registry. */
 const templatesId: Record<string, { trade: string; description: string }> = {
+  selasar: { trade: 'Jasa pengelola gedung', description: 'Geser jam untuk melihat siapa bekerja di lantai mana, lalu hitung biaya sebulan. Dalam bahasa Indonesia dan Inggris.' },
+  arungi: { trade: 'Jasa pengiriman kargo', description: 'Pilih dua pelabuhan, lihat rute, lama, dan harga lewat laut dan udara. Dalam bahasa Inggris.' },
+  'ruang-periksa': { trade: 'Klinik medical check up', description: 'Cari tes atau keluhan, dapatkan paket sesuai umur, dan pahami arti setiap hasil.' },
+  'atap-surya': { trade: 'Panel surya untuk pabrik', description: 'Atur tagihan listrik, lihat penghematan, jumlah panel, dan kapan balik modal.' },
   'cuci-kilat': { trade: 'Aplikasi laundry', description: 'Putar tombol mesin cucinya, lalu ikuti pesanan dari dicuci sampai dibungkus.' },
   'rute-sales': { trade: 'Aplikasi sales lapangan', description: 'Kunjungi toko di sepanjang jalan, dan pesanan tetap tersimpan tanpa sinyal.' },
   giliran: { trade: 'Aplikasi antrean klinik', description: 'Tarik nomor antrean dari kertas dan lihat kapan waktunya berangkat dari rumah.' },
@@ -250,7 +254,7 @@ const templatesId: Record<string, { trade: string; description: string }> = {
   'distro-kota': { trade: 'Pakaian', description: 'Produk per kategori dan formulir pesanan yang menanyakan ukuran.' },
   'dapur-bunda': { trade: 'Katering', description: 'Harga paket, menu dalam tab, dan formulir untuk pesanan acara.' },
   'rasa-nusantara': { trade: 'Restoran', description: 'Menu bertahap per hidangan, ruang makan privat, dan pemesanan meja.' },
-  'firma-hukum': { trade: 'Kantor hukum', description: 'Bidang praktik, cerita kantornya, dan formulir konsultasi.' },
+  'firma-hukum': { trade: 'Kantor hukum', description: 'Sebutkan urusannya dalam satu kalimat, lalu lihat langkah pertama, dokumen yang dibawa, dan jadwalnya.' },
   'hotel-arunika': { trade: 'Resor', description: 'Kamar dan vila, pilihan tanggal di bagian atas, dan formulir reservasi.' },
   'semesta-yoga': { trade: 'Studio yoga', description: 'Jadwal kelas, paket kelas, dan formulir untuk kelas pertama.' },
   'bumi-skincare': { trade: 'Skincare', description: 'Produk dalam tab, rutinitas tiga langkah, dan formulir konsultasi.' },
@@ -262,7 +266,7 @@ const templatesId: Record<string, { trade: string; description: string }> = {
   'maritim-corp': { trade: 'Konsultan', description: 'Peta laut tempat kapal mencari rute aman ke setiap layanan.' },
   vela: { trade: 'Software', description: 'Produknya tampil di depan, disusul fitur dan tabel harga paket.' },
   'kantor-hukum': { trade: 'Kantor hukum', description: 'Domino yang berjatuhan menunjukkan masalah hukum merembet dan biaya menghentikannya.' },
-  dcosta: { trade: 'Merek kecantikan', description: 'Pecahkan gelembung sabun untuk mengenal produknya, lengkap dengan harga karton untuk toko.' },
+  dcosta: { trade: 'Merek perawatan tubuh', description: 'Jajaran produk di rak, pesanan karton untuk toko beserta untungnya, dan peta pengiriman.' },
   'aura-property': { trade: 'Properti', description: 'Satu foto besar di depan, lalu setiap rumah dengan gambar dan harganya.' },
   javanesa: { trade: 'Skincare', description: 'Belanja per kategori, produk dengan harga, dan cerita mereknya.' },
   'bdo-clth': { trade: 'Pakaian', description: 'Koleksi baru di depan, deretan produk yang sedang ramai, dan ulasan pembeli.' },

@@ -299,7 +299,7 @@
         "name": "Business websites",
         "text": "For people who look you up before they call.",
         "link": "See website plans",
-        "alt": "Maza Adventure website"
+        "alt": "Website design for a freight company"
       },
       {
         "name": "Online shops",
@@ -575,22 +575,6 @@
     "continue": "Continue on WhatsApp",
     "problems": [
       {
-        "label": "Hiring takes too long",
-        "product": "Psikotest",
-        "fix": "Send one test link to every candidate and compare them on one hiring board.",
-        "price": "From $6 a month",
-        "cta": "Try Psikotest",
-        "before": "Stop reading every CV twice.",
-        "after": "21 ready-made tests, automatic scoring and a report you can hand to the hiring manager.",
-        "ask": "How big is your team?",
-        "options": [
-          "1 to 10 people",
-          "11 to 50 people",
-          "More than 50"
-        ],
-        "message": "Hi Vanaila, hiring takes us too long. I want to try Psikotest."
-      },
-      {
         "label": "Customers can't find us online",
         "product": "A new website",
         "fix": "It says what you sell and brings the enquiry to your WhatsApp.",
@@ -605,6 +589,22 @@
           "An old website"
         ],
         "message": "Hi Vanaila, customers can't find us online. I want a website."
+      },
+      {
+        "label": "Hiring takes too long",
+        "product": "Psikotest",
+        "fix": "Send one test link to every candidate and compare them on one hiring board.",
+        "price": "From $6 a month",
+        "cta": "Try Psikotest",
+        "before": "Stop reading every CV twice.",
+        "after": "21 ready-made tests, automatic scoring and a report you can hand to the hiring manager.",
+        "ask": "How big is your team?",
+        "options": [
+          "1 to 10 people",
+          "11 to 50 people",
+          "More than 50"
+        ],
+        "message": "Hi Vanaila, hiring takes us too long. I want to try Psikotest."
       },
       {
         "label": "I manage my team in spreadsheets",

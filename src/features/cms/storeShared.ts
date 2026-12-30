@@ -1,5 +1,6 @@
 import { getDefaultContent } from './defaultContent';
 import { asPaymentSettings } from './payment';
+import { getPostDate } from './publicationState';
 import type {
   BlogPost,
   CmsContent,
@@ -23,6 +24,19 @@ export function compareByPublishedAtDesc(
   if (aKey === bKey) return 0;
   return aKey < bKey ? 1 : -1;
 }
+
+/** The order of the admin's posts table: by the date it shows, and by the last change for drafts without one. */
+export const comparePostsByDate = (sort: 'newest' | 'oldest') => (a: BlogPost, b: BlogPost) => {
+  const time = (post: BlogPost) => new Date(getPostDate(post) ?? post.updatedAt).getTime();
+  return (sort === 'oldest' ? time(a) - time(b) : time(b) - time(a)) || a.id.localeCompare(b.id);
+};
+
+/** By the last change, or without `sort` in the order of the website: featured first, then the order set by hand. */
+export const compareProjects = (sort?: 'newest' | 'oldest') => (a: PortfolioProject, b: PortfolioProject) => {
+  const newest = new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+  const order = sort ? 0 : Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder;
+  return order || (sort === 'oldest' ? -newest : newest) || a.id.localeCompare(b.id);
+};
 
 function isPlaceholderAssetUrl(value: string) {
   try {
