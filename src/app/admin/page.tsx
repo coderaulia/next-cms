@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 
 import { AdminShell } from '@/components/AdminShell';
+import { AppCards } from '@/components/admin/apps/AppCards';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import type { DashboardSummary } from '@/features/cms/dashboardSummary';
 import {
@@ -1121,6 +1122,8 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
           </div>
         </section>
       )}
+
+      {user.permissions.includes('apps:view') ? <AppCards /> : null}
 
       {orderedWidgets.map(renderWidget)}
     </div>

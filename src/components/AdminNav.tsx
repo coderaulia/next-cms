@@ -6,9 +6,11 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   Activity,
+  AppWindow,
   ArrowLeftRight,
   BarChart3,
   BookOpen,
+  Brain,
   Briefcase,
   Code2,
   Database,
@@ -53,6 +55,11 @@ const coreLinks: NavItem[] = [
   { href: '/admin/pages', label: 'Pages', icon: Files, permission: 'content:edit' },
   { href: '/admin/portfolio', label: 'Portfolio', icon: Briefcase, permission: 'content:edit' },
   { href: '/admin/invitations', label: 'Invitations', icon: Heart, permission: 'content:edit' }
+];
+
+const appLinks: NavItem[] = [
+  { href: '/admin/apps/studio', label: 'Studio', icon: AppWindow, permission: 'apps:view' },
+  { href: '/admin/apps/psikotest', label: 'Psikotest', icon: Brain, permission: 'apps:view' }
 ];
 
 const siteManagementLinks: NavItem[] = [
@@ -165,6 +172,30 @@ function AdminNavContent({ user, isOpen, onClose }: AdminNavProps) {
             );
           })}
         </ul>
+
+        {appLinks.some((item) => canAccess(item.permission)) ? (
+          <>
+            <p className="admin-side-title">Apps</p>
+            <ul className="admin-nav-list">
+              {appLinks.filter((item) => canAccess(item.permission)).map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href);
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className={`admin-nav-link ${active ? 'active' : ''}`}
+                      onClick={onClose}
+                    >
+                      <Icon size={18} className="admin-nav-icon" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : null}
 
         {siteManagementLinks.some((item) => canAccess(item.permission)) ? (
           <>

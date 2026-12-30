@@ -128,6 +128,9 @@ export function AdminShell({ title, description, actions, children }: AdminShell
                     <span key={crumb.href + idx} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       {crumb.isLast ? (
                         <span className="admin-breadcrumb-current">{crumb.label}</span>
+                      ) : crumb.href === '/admin/apps' ? (
+                        // A menu group without a page of its own.
+                        <span>{crumb.label}</span>
                       ) : (
                         <Link href={crumb.href} className="admin-breadcrumb-link">
                           {crumb.label}

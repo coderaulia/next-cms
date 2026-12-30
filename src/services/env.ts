@@ -101,6 +101,19 @@ export const env = {
     const val = parseInt(clean(process.env.TRUSTED_PROXY_COUNT) || '0', 10);
     return Number.isFinite(val) && val >= 0 ? val : 0;
   },
+  /** Keys for reading the numbers of our other apps (Admin -> Apps). Server only. */
+  get studioSummaryKey() {
+    return clean(process.env.STUDIO_SUMMARY_KEY);
+  },
+  get psikotestSummaryKey() {
+    return clean(process.env.PSIKOTEST_SUMMARY_KEY);
+  },
+  get studioApiUrl() {
+    return clean(process.env.STUDIO_API_URL) || 'https://vanaila-studio-api.pages.dev';
+  },
+  get psikotestApiUrl() {
+    return clean(process.env.PSIKOTEST_API_URL) || 'https://psikotest-api.coderaulia.workers.dev/api';
+  },
   /** Hex-encoded pepper XOR'd into scrypt-derived keys. Set a 32+ byte hex string in production. */
   get passwordPepper() {
     return clean(process.env.PASSWORD_PEPPER);

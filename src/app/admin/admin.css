@@ -2296,4 +2296,134 @@
   }
 }
 
+/* ─── Apps (numbers from Studio and Psikotest) ─── */
+.admin-app-tiles {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+/* An amount such as Rp187.500.000 must stay on one line. */
+.admin-app-tiles-wide {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+.admin-app-tiles > * {
+  min-width: 0;
+}
+
+.admin-app-value {
+  margin: 4px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.admin-app-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-app-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.admin-app-card:hover,
+a.admin-app-card:focus-visible {
+  border-color: #2563eb;
+}
+
+.admin-app-card dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.admin-app-card dt {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.admin-app-card dd {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.admin-app-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 140px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+/* The whole column is the target, so a short bar is as easy to point at as a tall one. */
+.admin-app-chart button {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.admin-app-chart button span {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: #2563eb;
+}
+
+.admin-app-chart button:hover,
+.admin-app-chart button:focus-visible {
+  background: #eff6ff;
+}
+
+.admin-app-chart button:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: -2px;
+}
+
+.admin-app-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.admin-app-table summary {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.admin-app-table[open] summary {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 680px) {
+  .admin-app-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-app-value {
+    font-size: 1.3rem;
+  }
+
+  .admin-app-chart {
+    gap: 1px;
+  }
+}
+
 @tailwind variants;

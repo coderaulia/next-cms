@@ -40,7 +40,8 @@ export type AdminPermission =
   | 'media:edit'
   | 'taxonomy:edit'
   | 'team:manage'
-  | 'data:manage';
+  | 'data:manage'
+  | 'apps:view';
 
 export type HomeThemeToken = 'light' | 'blue-soft' | 'mist';
 
