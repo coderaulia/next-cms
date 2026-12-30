@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpDown, ExternalLink, GripVertical, PenSquare, Plus } from 'lucide-react';
@@ -11,6 +11,7 @@ import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import { getPortfolioProjectPublicationLabel } from '@/features/cms/publicationState';
 import type { PortfolioProject } from '@/features/cms/types';
 import { csrfFetch } from '@/lib/clientCsrf';
+import { useListUrl } from '@/lib/useListUrl';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 type PortfolioListPayload = {
@@ -52,14 +53,20 @@ function ReorderPanel({ user, onClose, onSaved }: ReorderPanelProps) {
     async function load() {
       setLoading(true);
       try {
-        const params = new URLSearchParams({ includeDrafts: '1', pageSize: '200' });
-        const response = await fetch(`/api/admin/portfolio?${params.toString()}`);
-        if (!response.ok) {
-          setError('Failed to load projects for reordering.');
-          return;
+        // The API returns at most 50 projects at a time.
+        const all: PortfolioProject[] = [];
+        for (let page = 1; ; page += 1) {
+          const params = new URLSearchParams({ includeDrafts: '1', pageSize: '50', page: String(page) });
+          const response = await csrfFetch(`/api/admin/portfolio?${params.toString()}`);
+          if (!response.ok) {
+            setError('Failed to load projects for reordering.');
+            return;
+          }
+          const payload = (await response.json()) as PortfolioListPayload;
+          all.push(...payload.projects);
+          if (payload.projects.length === 0 || all.length >= payload.meta.total) break;
         }
-        const payload = (await response.json()) as PortfolioListPayload;
-        setProjects(payload.projects);
+        setProjects(all);
       } finally {
         setLoading(false);
       }
@@ -234,10 +241,11 @@ type PortfolioListProps = {
 
 function PortfolioList({ user, onReorder }: PortfolioListProps) {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
 
   const [q, setQ] = useState(searchParams.get('q') ?? '');
+  // What is in the search box. It becomes the search itself after a short pause in typing.
+  const [searchText, setSearchText] = useState(q);
+  const latestRequest = useRef(0);
   const [status, setStatus] = useState(searchParams.get('status') ?? 'all');
   const [tag, setTag] = useState(searchParams.get('tag') ?? '');
   const [featured, setFeatured] = useState(searchParams.get('featured') ?? 'all');
@@ -252,7 +260,7 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
   const [bulkPending, setBulkPending] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  useEffect(() => {
+  const urlQuery = useMemo(() => {
     const params = new URLSearchParams();
     if (q) params.set('q', q);
     if (status !== 'all') params.set('status', status);
@@ -261,13 +269,32 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
     if (dateSort) params.set('dateSort', dateSort);
     if (page !== 1) params.set('page', String(page));
     if (pageSize !== 10) params.set('pageSize', String(pageSize));
-    const next = params.toString();
-    router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
-  }, [q, status, tag, featured, dateSort, page, pageSize, pathname, router]);
+    return params.toString();
+  }, [q, status, tag, featured, dateSort, page, pageSize]);
 
-  const latest = useRef(0);
+  useListUrl(urlQuery, (params) => {
+    setQ(params.get('q') ?? '');
+    setSearchText(params.get('q') ?? '');
+    setStatus(params.get('status') ?? 'all');
+    setTag(params.get('tag') ?? '');
+    setFeatured(params.get('featured') ?? 'all');
+    setDateSort(params.get('dateSort') ?? '');
+    setPage(parsePositiveInt(params.get('page'), 1));
+    setPageSize(parsePositiveInt(params.get('pageSize'), 10));
+  });
+
+  useEffect(() => {
+    if (searchText === q) return;
+    const timer = window.setTimeout(() => {
+      setQ(searchText);
+      setPage(1);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [searchText, q]);
+
   const loadProjects = useCallback(async () => {
-    const request = (latest.current += 1);
+    // Answers can arrive out of order: only the newest one counts.
+    const request = ++latestRequest.current;
     try {
       setLoading(true);
       const params = new URLSearchParams({
@@ -280,19 +307,17 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
         page: String(page),
         pageSize: String(pageSize)
       });
-      const response = await fetch(`/api/admin/portfolio?${params.toString()}`);
-      // While typing, an older and slower answer must not replace the newest one.
-      if (request !== latest.current) return;
+      const response = await csrfFetch(`/api/admin/portfolio?${params.toString()}`);
+      if (request !== latestRequest.current) return;
       if (!response.ok) {
         setError('Failed to load portfolio projects.');
         return;
       }
       const payload = (await response.json()) as PortfolioListPayload;
-      if (request !== latest.current) return;
       setData(payload);
       setError('');
     } finally {
-      if (request === latest.current) setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
   }, [dateSort, featured, page, pageSize, q, status, tag]);
 
@@ -304,6 +329,13 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
     if (!data) return 1;
     return Math.max(1, Math.ceil(data.meta.total / data.meta.pageSize));
   }, [data]);
+
+  // The last page can disappear, for example after its items were published while filtering on drafts.
+  useEffect(() => {
+    if (data && !loading && page > totalPages) setPage(totalPages);
+  }, [data, loading, page, totalPages]);
+
+  const isFiltered = Boolean(q || status !== 'all' || tag || featured !== 'all');
 
   useEffect(() => {
     if (!data) return;
@@ -326,20 +358,21 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
       selectedIds.map((id) =>
         csrfFetch(`/api/admin/portfolio/${id}/${suffix}`, {
           method: 'POST'
-        })
+        }).catch(() => null)
       )
     );
 
-    const failed = responses.filter((response) => !response.ok).length;
+    const failed = responses.filter((response) => !response?.ok).length;
+    setSelectedIds([]);
+    await loadProjects();
+    setBulkPending(false);
+
+    // After the reload, which clears earlier messages.
     if (failed > 0) {
       setError(`Updated ${selectedIds.length - failed}/${selectedIds.length} projects. ${failed} failed.`);
     } else {
       setNotice(`Updated ${selectedIds.length} project(s) to ${target}.`);
     }
-
-    setSelectedIds([]);
-    setBulkPending(false);
-    await loadProjects();
   };
 
   const applyBulkFeatured = async (target: boolean) => {
@@ -364,32 +397,31 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
             ...project,
             featured: target
           })
-        });
+        }).catch(() => null);
       })
     );
 
-    const failed = responses.filter((response) => response && !response.ok).length;
+    const failed = responses.filter((response) => !response?.ok).length;
+    setSelectedIds([]);
+    await loadProjects();
+    setBulkPending(false);
+
+    // After the reload, which clears earlier messages.
     if (failed > 0) {
       setError(`Updated ${selectedIds.length - failed}/${selectedIds.length} projects. ${failed} failed.`);
     } else {
       setNotice(`${target ? 'Marked' : 'Unmarked'} ${selectedIds.length} project(s) as featured.`);
     }
-
-    setSelectedIds([]);
-    setBulkPending(false);
-    await loadProjects();
   };
 
-  // Only the first time: a list that disappears while it reloads takes the search box, and what is being typed, with it.
   if (loading && !data) return <AdminLoading label="Loading projects..." />;
   if (error && !data) return <p className="error">{error}</p>;
   if (!data) return null;
 
-  const filtering = Boolean(q || status !== 'all' || tag || featured !== 'all');
 
   return (
     <div className="admin-form-wrap">
-      {data.meta.total === 0 && !filtering ? (
+      {data.meta.total === 0 && !isFiltered && !loading ? (
         <section className="admin-card admin-empty-state">
           <h2>No portfolio projects yet</h2>
           <p className="admin-subtle">Create the first case study, add a managed cover image, and use scheduling when launches need a specific date.</p>
@@ -408,11 +440,8 @@ function PortfolioList({ user, onReorder }: PortfolioListProps) {
             Search
             <input
               placeholder="Search by title/client/service"
-              value={q}
-              onChange={(event) => {
-                setQ(event.target.value);
-                setPage(1);
-              }}
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
             />
           </label>
           <label>

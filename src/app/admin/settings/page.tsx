@@ -11,6 +11,7 @@ import { GeneralLocaleFields } from '@/components/admin/GeneralLocaleFields';
 import { MediaPickerField } from '@/components/admin/MediaPickerField';
 import { NavigationLinksEditor } from '@/components/admin/NavigationLinksEditor';
 import { PaymentAccountsEditor } from '@/components/admin/PaymentAccountsEditor';
+import { mergeEdits } from '@/features/cms/mergeEdits';
 import { cleanTrackingValue } from '@/features/cms/tracking';
 import type { Category, LandingPage, SiteSettings, TrackingSettings } from '@/features/cms/types';
 import { AdminLoading } from '@/components/admin/AdminLoading';
@@ -258,23 +259,23 @@ function SettingsEditor() {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(settings)
-    });
+    }).catch(() => null);
 
     setSaving(false);
 
-    if (!response.ok) {
-      setError('Failed to save settings.');
+    if (!response?.ok) {
+      setError('Failed to save settings. Your changes are still here, try again.');
       return;
     }
 
     const payload = (await response.json()) as SettingsResponse;
-    setSettings(payload.settings);
+    setSettings((current) => (current ? mergeEdits(settings, current, payload.settings) : payload.settings));
     setNotice('Settings saved.');
     setRevisionReloadKey((current) => current + 1);
   };
 
   if (loading) return <AdminLoading label="Loading settings..." />;
-  if (error) return <p className="error">{error}</p>;
+  if (error && !settings) return <p className="error">{error}</p>;
   if (!settings) return <p>Settings not available.</p>;
 
   return (

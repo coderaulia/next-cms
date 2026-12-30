@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { getDb } from '@/db/client';
 import { redirectsTable } from '@/db/schema';
 import { assertAdminPermission } from '@/features/cms/adminAuth';
+import { normalizeRedirectSource, normalizeRedirectTarget, repairRedirectTarget } from '@/features/cms/redirectPaths';
 import { nowIso } from '@/features/cms/storeShared';
 import { randomUUID } from 'node:crypto';
 
@@ -31,7 +32,7 @@ export async function GET(request: Request) {
   const redirects: Redirect[] = rows.map((row) => ({
     id: row.id,
     fromPath: row.fromPath,
-    toPath: row.toPath,
+    toPath: repairRedirectTarget(row.toPath),
     type: row.type,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt
@@ -51,8 +52,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'fromPath and toPath are required' }, { status: 400 });
   }
 
-  const fromPath = '/' + body.fromPath.replace(/^\/+|\/+$/g, '');
-  const toPath = body.toPath.startsWith('/') ? body.toPath : '/' + body.toPath.replace(/^\/+|\/+$/g, '');
+  const fromPath = normalizeRedirectSource(body.fromPath);
+  const toPath = normalizeRedirectTarget(body.toPath);
+  if (!toPath) {
+    return NextResponse.json({ error: 'The target must be a path or a full http(s) address' }, { status: 400 });
+  }
+  if (toPath === fromPath) {
+    return NextResponse.json({ error: 'A redirect cannot point to itself' }, { status: 400 });
+  }
   const type = ['301', '302', '307', '308'].includes(body.type || '') ? body.type! : '302';
 
   const db = getDb();

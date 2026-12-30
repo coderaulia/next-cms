@@ -14,6 +14,7 @@ import {
 
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
+import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 type ContentHealthItem = {
@@ -123,7 +124,7 @@ function LinkCheckerPanel({ user }: LinkCheckerPanelProps) {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch('/api/admin/health', { signal: controller.signal })
+    csrfFetch('/api/admin/health', { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error('Failed to load health report.');

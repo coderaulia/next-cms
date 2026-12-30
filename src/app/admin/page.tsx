@@ -109,7 +109,8 @@ const quickActions = [
     href: '/admin/contact-submissions',
     label: 'Review Leads',
     desc: 'Inquiries & form submissions',
-    icon: Inbox
+    icon: Inbox,
+    permission: 'content:read'
   },
   {
     href: '/admin/media',
@@ -157,7 +158,9 @@ type Metrics = {
   scheduledPortfolio: number;
 };
 
-function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics | null }) {
+type Can = (permission: AdminPermission) => boolean;
+
+function KpiWidget({ data, metrics, can }: { data: DashboardSummary; metrics: Metrics | null; can: Can }) {
   if (!metrics) return null;
 
   const totalPages = data.pages.length || 1;
@@ -204,9 +207,11 @@ function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics
           <div style={{ width: `${pagesPct}%`, height: '100%', background: '#2563eb', borderRadius: 999 }} />
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 4 }}>
-          <Link href="/admin/pages" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
-            Manage pages <ArrowRight size={13} />
-          </Link>
+          {can('content:edit') ? (
+            <Link href="/admin/pages" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
+              Manage pages <ArrowRight size={13} />
+            </Link>
+          ) : null}
         </div>
       </article>
 
@@ -243,9 +248,11 @@ function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics
           <div style={{ width: `${postsPct}%`, height: '100%', background: '#059669', borderRadius: 999 }} />
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 4 }}>
-          <Link href="/admin/blog" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
-            Manage posts <ArrowRight size={13} />
-          </Link>
+          {can('content:edit') ? (
+            <Link href="/admin/blog" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
+              Manage posts <ArrowRight size={13} />
+            </Link>
+          ) : null}
         </div>
       </article>
 
@@ -282,9 +289,11 @@ function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics
           <div style={{ width: `${portfolioPct}%`, height: '100%', background: '#7c3aed', borderRadius: 999 }} />
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 4 }}>
-          <Link href="/admin/portfolio" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
-            Manage portfolio <ArrowRight size={13} />
-          </Link>
+          {can('content:edit') ? (
+            <Link href="/admin/portfolio" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
+              Manage portfolio <ArrowRight size={13} />
+            </Link>
+          ) : null}
         </div>
       </article>
 
@@ -323,9 +332,11 @@ function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics
             : 'No automated publishing jobs pending'}
         </p>
         <div style={{ marginTop: 'auto', paddingTop: 4 }}>
-          <Link href="/admin/pages" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
-            View queue <ArrowRight size={13} />
-          </Link>
+          {can('content:edit') ? (
+            <Link href="/admin/pages" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
+              View queue <ArrowRight size={13} />
+            </Link>
+          ) : null}
         </div>
       </article>
 
@@ -373,9 +384,11 @@ function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics
             : `${data.health.errors} critical errors, ${data.health.warnings} warnings`}
         </p>
         <div style={{ marginTop: 'auto', paddingTop: 4 }}>
-          <Link href="/admin/audit" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
-            Audit health <ArrowRight size={13} />
-          </Link>
+          {can('analytics:view') ? (
+            <Link href="/admin/link-checker" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
+              Audit health <ArrowRight size={13} />
+            </Link>
+          ) : null}
         </div>
       </article>
 
@@ -414,9 +427,11 @@ function KpiWidget({ data, metrics }: { data: DashboardSummary; metrics: Metrics
             : 'Automatic analytics reporting'}
         </p>
         <div style={{ marginTop: 'auto', paddingTop: 4 }}>
-          <Link href="/admin/analytics" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
-            Full analytics <ArrowRight size={13} />
-          </Link>
+          {can('analytics:view') ? (
+            <Link href="/admin/analytics" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.82rem' }}>
+              Full analytics <ArrowRight size={13} />
+            </Link>
+          ) : null}
         </div>
       </article>
     </section>
@@ -656,7 +671,7 @@ function ScheduledWidget({ data }: { data: DashboardSummary }) {
   );
 }
 
-function AnalyticsWidget({ data }: { data: DashboardSummary }) {
+function AnalyticsWidget({ data, can }: { data: DashboardSummary; can: Can }) {
   return (
     <article className="admin-card">
       <div className="admin-inline-header" style={{ marginBottom: 12 }}>
@@ -677,9 +692,11 @@ function AnalyticsWidget({ data }: { data: DashboardSummary }) {
           </div>
           <h2 style={{ margin: 0 }}>Analytics snapshot</h2>
         </div>
-        <Link href="/admin/analytics" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          Full report <ArrowRight size={13} />
-        </Link>
+        {can('analytics:view') ? (
+          <Link href="/admin/analytics" className="admin-link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            Full report <ArrowRight size={13} />
+          </Link>
+        ) : null}
       </div>
 
       {data.analytics.available ? (
@@ -850,14 +867,21 @@ function AuditWidget({ data }: { data: DashboardSummary }) {
   );
 }
 
+/** The saved order, without unknown widgets and with new ones at the end. */
+function fullWidgetOrder(saved: string[]): WidgetId[] {
+  const known = saved.filter((id): id is WidgetId => (WIDGET_IDS as readonly string[]).includes(id));
+  return [...new Set([...known, ...WIDGET_IDS])];
+}
+
 function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPanelProps) {
   const [data, setData] = useState<DashboardSummary | null>(null);
   const [error, setError] = useState('');
   const [preferences, setPreferences] = useState<DashboardPreferences>({ widgetOrder: [], hiddenWidgets: [] });
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
 
   useEffect(() => {
-    fetch('/api/admin/dashboard')
+    csrfFetch('/api/admin/dashboard')
       .then(async (response) => {
         if (!response.ok) {
           throw new Error('Failed to load dashboard.');
@@ -868,7 +892,7 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
         setError(err instanceof Error ? err.message : 'Failed to load dashboard.');
       });
 
-    fetch('/api/admin/dashboard/preferences')
+    csrfFetch('/api/admin/dashboard/preferences')
       .then(async (response) => {
         if (!response.ok) return;
         const payload = (await response.json()) as { preferences: DashboardPreferences };
@@ -895,10 +919,11 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
   }, [data]);
 
   const orderedWidgets = useMemo(() => {
-    const order = preferences.widgetOrder.length > 0 ? preferences.widgetOrder : [...WIDGET_IDS];
     const hidden = new Set(preferences.hiddenWidgets);
-    return order.filter((id) => !hidden.has(id)) as WidgetId[];
-  }, [preferences]);
+    return fullWidgetOrder(preferences.widgetOrder).filter(
+      (id) => !hidden.has(id) && (id !== 'audit' || user.permissions.includes('audit:view'))
+    );
+  }, [preferences, user.permissions]);
 
   const toggleWidget = (widgetId: WidgetId) => {
     setPreferences((prev) => ({
@@ -911,7 +936,7 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
 
   const moveWidget = (widgetId: WidgetId, direction: 'up' | 'down') => {
     setPreferences((prev) => {
-      const order = prev.widgetOrder.length > 0 ? [...prev.widgetOrder] : [...WIDGET_IDS];
+      const order = fullWidgetOrder(prev.widgetOrder);
       const idx = order.indexOf(widgetId);
       if (idx === -1) return prev;
 
@@ -925,12 +950,17 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
 
   const savePreferences = async () => {
     setSaving(true);
-    await csrfFetch('/api/admin/dashboard/preferences', {
+    setSaveError('');
+    const response = await csrfFetch('/api/admin/dashboard/preferences', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(preferences)
-    });
+    }).catch(() => null);
     setSaving(false);
+    if (!response?.ok) {
+      setSaveError('Failed to save the layout. Try again.');
+      return;
+    }
     setIsCustomizing(false);
   };
 
@@ -941,28 +971,35 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
   if (error) return <p className="error">{error}</p>;
   if (!data || !metrics) return <AdminLoading label="Loading command center dashboard..." />;
 
+  const orderList = fullWidgetOrder(preferences.widgetOrder);
   const userInitials = (user.displayName || user.email)
     .split(/\s+|@/)[0]
     .slice(0, 2)
     .toUpperCase();
 
+  const can: Can = (permission) => user.permissions.includes(permission);
+
+  // Scheduled publishing and analytics share a row when they follow each other.
+  const halfWidth = new Set<WidgetId>(['scheduled', 'analytics']);
+  const widgetRows = orderedWidgets.reduce<WidgetId[][]>((rows, id) => {
+    const last = rows[rows.length - 1];
+    if (last?.length === 1 && halfWidth.has(last[0]) && halfWidth.has(id)) last.push(id);
+    else rows.push([id]);
+    return rows;
+  }, []);
+
   const renderWidget = (widgetId: WidgetId) => {
     switch (widgetId) {
       case 'kpi':
-        return <KpiWidget key="kpi" data={data} metrics={metrics} />;
+        return <KpiWidget key="kpi" data={data} metrics={metrics} can={can} />;
       case 'checklist':
         return <ChecklistWidget key="checklist" data={data} />;
       case 'quick-actions':
         return <QuickActionsWidget key="quick-actions" user={user} />;
       case 'scheduled':
-        return (
-          <section key="scheduled" className="admin-grid-2">
-            <ScheduledWidget data={data} />
-            <AnalyticsWidget data={data} />
-          </section>
-        );
+        return <ScheduledWidget key="scheduled" data={data} />;
       case 'analytics':
-        return null;
+        return <AnalyticsWidget key="analytics" data={data} can={can} />;
       case 'health':
         return <HealthWidget key="health" data={data} />;
       case 'audit':
@@ -1021,24 +1058,6 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
             </p>
           </div>
         </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button
-            type="button"
-            className={`v2-btn ${isCustomizing ? 'v2-btn-primary' : 'v2-btn-secondary'}`}
-            onClick={() => setIsCustomizing(!isCustomizing)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              fontSize: '0.85rem',
-              padding: '8px 14px'
-            }}
-          >
-            <SlidersHorizontal size={15} />
-            <span>{isCustomizing ? 'Close layout editor' : 'Customize layout'}</span>
-          </button>
-        </div>
       </div>
 
       {isCustomizing && (
@@ -1055,10 +1074,8 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
 
           <div className="admin-widget-settings">
             <div className="admin-widget-list">
-              {(preferences.widgetOrder.length > 0 ? preferences.widgetOrder : [...WIDGET_IDS]).map((widgetId) => {
-                const id = widgetId as WidgetId;
+              {orderList.map((id) => {
                 const isHidden = preferences.hiddenWidgets.includes(id);
-                const orderList = preferences.widgetOrder.length > 0 ? preferences.widgetOrder : [...WIDGET_IDS];
                 const currentIndex = orderList.indexOf(id);
 
                 return (
@@ -1120,13 +1137,22 @@ function DashboardPanel({ user, isCustomizing, setIsCustomizing }: DashboardPane
                 <span>Reset to default</span>
               </button>
             </div>
+            {saveError ? <p className="admin-error-text">{saveError}</p> : null}
           </div>
         </section>
       )}
 
       {user.permissions.includes('apps:view') ? <AppCards /> : null}
 
-      {orderedWidgets.map(renderWidget)}
+      {widgetRows.map((row) =>
+        row.length === 1 ? (
+          renderWidget(row[0])
+        ) : (
+          <section key={row.join('-')} className="admin-grid-2">
+            {row.map(renderWidget)}
+          </section>
+        )
+      )}
     </div>
   );
 }

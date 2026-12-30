@@ -6,6 +6,7 @@ import type { CtaStyleToken, HomeBlock, HomeBlockType, LandingPage, PageSection 
 import { fromDatetimeLocalValue, toDatetimeLocalValue } from '@/features/cms/editorSchedule';
 import { formatSavedAtLabel, toFieldErrorMap, validatePageEditor } from '@/features/cms/editorValidation';
 import { getLandingPagePublicationLabel } from '@/features/cms/publicationState';
+import { mergeEdits } from '@/features/cms/mergeEdits';
 import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { ContentRevisionPanel } from '@/components/admin/ContentRevisionPanel';
@@ -198,10 +199,10 @@ export function PageEditorForm({ initialPage, canPublish = true }: PageEditorFor
           'x-cms-save-mode': mode
         },
         body: JSON.stringify(page)
-      });
+      }).catch(() => null);
       setSaving(false);
 
-      if (!response.ok) {
+      if (!response?.ok) {
         setNotice('Failed to save page');
         if (mode === 'autosave') {
           setAutoSaveState('blocked');
@@ -210,7 +211,7 @@ export function PageEditorForm({ initialPage, canPublish = true }: PageEditorFor
       }
 
       const payload = (await response.json()) as { page: LandingPage };
-      setPage(payload.page);
+      setPage((current) => mergeEdits(page, current, payload.page));
       setBaseline(payload.page);
       setLastSavedAt(payload.page.updatedAt);
       setAutoSaveState('idle');

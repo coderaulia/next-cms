@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { ExternalLink, PenSquare } from 'lucide-react';
@@ -12,6 +12,7 @@ import { filterAndSortPages, type PagesSortBy, type PagesStatusFilter } from '@/
 import { clearPassedSchedule, getLandingPagePublicationLabel, readStatusFilter } from '@/features/cms/publicationState';
 import type { LandingPage, PageId } from '@/features/cms/types';
 import { csrfFetch } from '@/lib/clientCsrf';
+import { useListUrl } from '@/lib/useListUrl';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 type PagesListProps = {
@@ -20,8 +21,6 @@ type PagesListProps = {
 
 function PagesList({ user }: PagesListProps) {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
 
   const [pages, setPages] = useState<LandingPage[]>([]);
   const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
@@ -41,7 +40,7 @@ function PagesList({ user }: PagesListProps) {
   const loadPages = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/admin/pages');
+      const response = await csrfFetch('/api/admin/pages');
       if (!response.ok) {
         setError('Failed to load pages.');
         return;
@@ -59,14 +58,19 @@ function PagesList({ user }: PagesListProps) {
     void loadPages();
   }, [loadPages]);
 
-  useEffect(() => {
+  const urlQuery = useMemo(() => {
     const next = new URLSearchParams();
     if (q) next.set('q', q);
     if (status !== 'all') next.set('status', status);
     if (sortBy !== 'title_asc') next.set('sort', sortBy);
-    const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [q, status, sortBy, pathname, router]);
+    return next.toString();
+  }, [q, status, sortBy]);
+
+  useListUrl(urlQuery, (params) => {
+    setQ(params.get('q') ?? '');
+    setStatus((params.get('status') as PagesStatusFilter) ?? 'all');
+    setSortBy((params.get('sort') as PagesSortBy) ?? 'title_asc');
+  });
 
   const visiblePages = useMemo(
     () =>
@@ -102,20 +106,21 @@ function PagesList({ user }: PagesListProps) {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...clearPassedSchedule(page, published ? 'published' : 'draft'), published })
-        })
+        }).catch(() => null)
       )
     );
 
-    const failed = responses.filter((response) => !response.ok).length;
+    const failed = responses.filter((response) => !response?.ok).length;
+    setSelectedIds([]);
+    await loadPages();
+    setBulkPending(false);
+
+    // After the reload, which clears earlier messages.
     if (failed > 0) {
       setError(`Updated ${selectedPages.length - failed}/${selectedPages.length} pages. ${failed} failed.`);
     } else {
       setNotice(`Updated ${selectedPages.length} page(s) to ${published ? 'published' : 'draft'}.`);
     }
-
-    setSelectedIds([]);
-    setBulkPending(false);
-    await loadPages();
   };
 
   if (loading) return <AdminLoading label="Loading pages..." />;

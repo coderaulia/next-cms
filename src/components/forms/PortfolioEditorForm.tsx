@@ -18,6 +18,7 @@ import { fromDatetimeLocalValue, toDatetimeLocalValue } from '@/features/cms/edi
 import { toFieldErrorMap, validatePortfolioEditor } from '@/features/cms/editorValidation';
 import { getPortfolioProjectPublicationLabel } from '@/features/cms/publicationState';
 import { getFallbackServiceHref, getServiceLabel, isServiceDetailPageId, serviceDetailPageIds } from '@/features/cms/servicePages';
+import { mergeEdits } from '@/features/cms/mergeEdits';
 import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { ContentRevisionPanel } from '@/components/admin/ContentRevisionPanel';
@@ -80,7 +81,7 @@ export function PortfolioEditorForm({
   const [baseline, setBaseline] = useState(normalizeProjectShape(initialProject));
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
-  const [lastSavedAt, setLastSavedAt] = useState<string | null>(initialProject.updatedAt ?? null);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(initialProject.updatedAt || null);
   const [revisionReloadKey, setRevisionReloadKey] = useState(0);
   const [serviceOptions, setServiceOptions] = useState<ServiceOption[]>(fallbackServiceOptions);
   const [slugTouched, setSlugTouched] = useState(!isNew);
@@ -90,7 +91,7 @@ export function PortfolioEditorForm({
     const normalized = normalizeProjectShape(initialProject);
     setProject(normalized);
     setBaseline(normalized);
-    setLastSavedAt(initialProject.updatedAt ?? null);
+    setLastSavedAt(initialProject.updatedAt || null);
     setSlugTouched(!isNew);
   }, [initialProject, isNew]);
 
@@ -132,6 +133,8 @@ export function PortfolioEditorForm({
   const handleTitleChange = (title: string) => {
     const next: PortfolioProject = { ...project, title };
     if (!slugTouched) next.seo = { ...project.seo, slug: normalizeSlug(title) };
+    // Until someone writes their own, a new project's meta title follows the title.
+    if (isNew && project.seo.metaTitle === project.title) next.seo = { ...next.seo, metaTitle: title };
     setProject(next);
   };
 
@@ -140,84 +143,67 @@ export function PortfolioEditorForm({
     setProject({ ...project, seo: { ...project.seo, slug } });
   };
 
-  const saveProject = useCallback(async () => {
+  const saveProject = useCallback(async (): Promise<PortfolioProject | null> => {
     if (!canSave) {
       setNotice(`Fix ${validationIssues.length} validation issue(s) before saving.`);
-      return;
+      return null;
     }
 
     setSaving(true);
     setNotice('');
 
-    const response = await csrfFetch(`/api/admin/portfolio/${project.id}`, {
-      method: 'PUT',
+    const response = await csrfFetch(project.id ? `/api/admin/portfolio/${project.id}` : '/api/admin/portfolio', {
+      method: project.id ? 'PUT' : 'POST',
       headers: {
         'Content-Type': 'application/json',
         'x-cms-save-mode': 'manual'
       },
       body: JSON.stringify(project)
-    });
+    }).catch(() => null);
 
     setSaving(false);
 
-    if (!response.ok) {
+    if (!response?.ok) {
       setNotice('Failed to save project');
-      return;
+      return null;
     }
 
     const payload = (await response.json()) as { project: PortfolioProject };
     const normalized = normalizeProjectShape(payload.project);
-    setProject(normalized);
+    setProject((current) => mergeEdits(project, current, normalized));
     setBaseline(normalized);
     setLastSavedAt(payload.project.updatedAt ?? null);
     setNotice('Project saved');
     setRevisionReloadKey((current) => current + 1);
 
     if (isNew) {
-      router.replace(`/admin/portfolio/${normalized.id}`);
+      setSlugTouched(true);
+      // Only the address changes: loading the edit page would drop text typed during the save.
+      window.history.replaceState(null, '', `/admin/portfolio/${normalized.id}`);
     }
-  }, [canSave, isNew, project, router, validationIssues.length]);
+    return normalized;
+  }, [canSave, isNew, project, validationIssues.length]);
 
-  const publish = async () => {
-    if (!canSave) {
-      setNotice('Resolve validation issues before publishing.');
-      return;
-    }
+  const changeStatus = async (action: 'publish' | 'unpublish') => {
+    setNotice('');
+    // Publishing saves open edits first. Moving to draft keeps them on screen as unsaved.
+    const before = action === 'publish' && (isDirty || !project.id) ? await saveProject() : baseline;
+    if (!before) return;
 
-    const response = await csrfFetch(`/api/admin/portfolio/${project.id}/publish`, {
-      method: 'POST'
-    });
-
-    if (!response.ok) {
-      setNotice('Failed to publish project');
-      return;
-    }
-
-    const payload = (await response.json()) as { project: PortfolioProject };
-    const normalized = normalizeProjectShape(payload.project);
-    setProject(normalized);
-    setBaseline(normalized);
-    setLastSavedAt(payload.project.updatedAt ?? null);
-    setNotice('Project published');
-    setRevisionReloadKey((current) => current + 1);
-  };
-
-  const unpublish = async () => {
-    const response = await csrfFetch(`/api/admin/portfolio/${project.id}/unpublish`, {
-      method: 'POST'
-    });
-
-    if (!response.ok) {
-      setNotice('Failed to move project to draft');
+    setSaving(true);
+    const response = await csrfFetch(`/api/admin/portfolio/${before.id}/${action}`, { method: 'POST' }).catch(() => null);
+    setSaving(false);
+    if (!response?.ok) {
+      setNotice(action === 'publish' ? 'Failed to publish project' : 'Failed to move project to draft');
       return;
     }
 
     const payload = (await response.json()) as { project: PortfolioProject };
     const normalized = normalizeProjectShape(payload.project);
-    setProject(normalized);
+    setProject((current) => mergeEdits(before, current, normalized));
     setBaseline(normalized);
     setLastSavedAt(payload.project.updatedAt ?? null);
-    setNotice('Project moved to draft');
+    setNotice(action === 'publish' ? 'Project published' : 'Project moved to draft');
     setRevisionReloadKey((current) => current + 1);
   };
 
@@ -280,33 +266,35 @@ export function PortfolioEditorForm({
             </p>
           </div>
           <div className="admin-actions">
-            <span className={`admin-chip ${isDirty ? 'admin-chip-warning' : 'admin-chip-success'}`}>
-              {isDirty ? 'Unsaved changes' : 'Saved'}
+            <span className={`admin-chip ${isDirty || !project.id ? 'admin-chip-warning' : 'admin-chip-success'}`}>
+              {!project.id ? 'Not saved yet' : isDirty ? 'Unsaved changes' : 'Saved'}
             </span>
             {!canSave ? <span className="admin-chip admin-chip-warning">Validation required</span> : null}
-            <AdminActionButton href={previewModePath} icon="visibility" rel="noreferrer" target="_blank" variant="secondary">
-              Open preview
-            </AdminActionButton>
+            {project.id ? (
+              <AdminActionButton href={previewModePath} icon="visibility" rel="noreferrer" target="_blank" variant="secondary">
+                Open preview
+              </AdminActionButton>
+            ) : null}
             <AdminActionButton icon="sync_alt" variant="ghost" disabled={!isDirty || saving} onClick={() => setProject(baseline)}>
               Reset edits
             </AdminActionButton>
-            <AdminActionButton icon="save" variant="primary" onClick={saveProject} disabled={saving || !canSave}>
+            <AdminActionButton icon="save" variant="primary" onClick={() => void saveProject()} disabled={saving || !canSave}>
               {saving ? 'Saving...' : 'Save project'}
             </AdminActionButton>
             {canPublish ? (
               project.status === 'draft' ? (
-                <AdminActionButton icon="publish" variant="primary" onClick={publish} disabled={!canSave}>
+                <AdminActionButton icon="publish" variant="primary" onClick={() => void changeStatus('publish')} disabled={saving || !canSave}>
                   Publish now
                 </AdminActionButton>
               ) : (
-                <AdminActionButton icon="schedule" variant="secondary" onClick={unpublish}>
+                <AdminActionButton icon="schedule" variant="secondary" onClick={() => void changeStatus('unpublish')} disabled={saving}>
                   Move to draft
                 </AdminActionButton>
               )
             ) : (
               <span className="admin-chip admin-chip-muted">No publish access</span>
             )}
-            {canDelete ? (
+            {canDelete && project.id ? (
               <AdminActionButton icon="delete" variant="danger" onClick={deleteProject}>
                 Delete project
               </AdminActionButton>

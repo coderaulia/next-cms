@@ -113,7 +113,7 @@ function SiteIdentityStep({ onNext }: { onNext: () => void }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('/api/admin/settings')
+    csrfFetch('/api/admin/settings')
       .then((r) => r.json())
       .then((data) => {
         if (data.settings) {
@@ -222,7 +222,7 @@ function ContactInfoStep({ onNext }: { onNext: () => void }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('/api/admin/settings')
+    csrfFetch('/api/admin/settings')
       .then((r) => r.json())
       .then((data) => {
         if (data.settings?.contact) {

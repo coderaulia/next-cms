@@ -134,8 +134,9 @@ function RedirectsManager({ user }: RedirectsManagerProps) {
       return;
     }
 
-    setNotice(form.id ? 'Redirect updated successfully.' : 'Redirect created successfully.');
+    // After resetForm, which clears earlier messages.
     resetForm();
+    setNotice(form.id ? 'Redirect updated successfully.' : 'Redirect created successfully.');
     await loadRedirects();
   };
 
@@ -155,10 +156,10 @@ function RedirectsManager({ user }: RedirectsManagerProps) {
       return;
     }
 
-    setNotice('Redirect deleted successfully.');
     if (form.id === id) {
       resetForm();
     }
+    setNotice('Redirect deleted successfully.');
     await loadRedirects();
   };
 

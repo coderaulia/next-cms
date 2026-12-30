@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import type { LandingPage } from '@/features/cms/types';
+import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 const PageEditorForm = dynamic(
@@ -33,7 +34,7 @@ function PageEditorScreen({ user }: PageEditorScreenProps) {
     }
 
     async function load() {
-      const response = await fetch(`/api/admin/pages/${params.id}`);
+      const response = await csrfFetch(`/api/admin/pages/${params.id}`);
       if (!response.ok) {
         setLoading(false);
         return;

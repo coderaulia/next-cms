@@ -5,6 +5,7 @@ import { Clock, History, Search, Shield, User } from 'lucide-react';
 
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
+import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 type AuditLogEntry = {
@@ -38,7 +39,7 @@ function AuditLogPanel({ user }: AuditLogPanelProps) {
     }
 
     setLoading(true);
-    fetch('/api/admin/audit?limit=100')
+    csrfFetch('/api/admin/audit?limit=100')
       .then(async (response) => {
         if (!response.ok) {
           throw new Error('Failed to load audit logs.');

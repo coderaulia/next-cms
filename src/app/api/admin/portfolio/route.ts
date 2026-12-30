@@ -5,6 +5,7 @@ import { draftOnly, hasAdminPermission } from '@/features/cms/adminPermissions';
 import { createPortfolioProject, queryPortfolioProjects } from '@/features/cms/contentStore';
 import { revalidatePublicCmsCache } from '@/features/cms/publicCache';
 import { readStatusFilter } from '@/features/cms/publicationState';
+import { captureContentRevision } from '@/features/cms/contentRevisions';
 import type { PortfolioProject } from '@/features/cms/types';
 
 export async function GET(request: Request) {
@@ -49,6 +50,17 @@ export async function POST(request: Request) {
   });
 
   try {
+    if ((request.headers.get('x-cms-save-mode') ?? 'manual').trim().toLowerCase() !== 'autosave') {
+      await captureContentRevision({
+        entityType: 'portfolio_project',
+        entityId: project.id,
+        label: 'Created project',
+        payload: project,
+        userId: session.user.id,
+        userDisplayName: session.user.displayName ?? null
+      });
+    }
+
     await logAdminAuditEvent(request, {
       action: 'portfolio.create',
       entityType: 'portfolio_project',

@@ -25,9 +25,9 @@ export async function POST(request: Request) {
 
   const orderedIds = body.orderedIds as string[];
 
-  if (orderedIds.length > 200) {
+  if (orderedIds.length > 1000) {
     return NextResponse.json(
-      { error: 'Too many items. Maximum 200 projects per reorder request.' },
+      { error: 'Too many items. Maximum 1000 projects per reorder request.' },
       { status: 400 }
     );
   }

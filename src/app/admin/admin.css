@@ -2305,7 +2305,7 @@
 
 /* An amount such as Rp187.500.000 must stay on one line. */
 .admin-app-tiles-wide {
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 }
 
 .admin-app-tiles > * {
@@ -2314,9 +2314,9 @@
 
 .admin-app-value {
   margin: 4px 0 0;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .admin-app-cards {

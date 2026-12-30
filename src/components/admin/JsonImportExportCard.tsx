@@ -49,7 +49,7 @@ export function JsonImportExportCard({
     setNotice('');
     setError('');
 
-    const response = await fetch(`/api/admin/import-export?collection=${collection}`, {
+    const response = await csrfFetch(`/api/admin/import-export?collection=${collection}`, {
       cache: 'no-store'
     });
 

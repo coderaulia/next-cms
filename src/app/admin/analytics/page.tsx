@@ -26,6 +26,7 @@ import {
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import type { AnalyticsSummary as StoredSummary } from '@/features/cms/analyticsStore';
+import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 import { ShareLinks } from '@/components/admin/ShareLinks';
 import { isLead } from '@/features/cms/analyticsSources';
@@ -494,7 +495,7 @@ function AnalyticsPagePanel({ user }: AnalyticsPagePanelProps) {
     if (!canViewAnalytics) return;
     setLoading(true);
     setError('');
-    fetch(`/api/admin/analytics/summary?days=${days}&excludeInternal=${excludeInternal}`)
+    csrfFetch(`/api/admin/analytics/summary?days=${days}&excludeInternal=${excludeInternal}`)
       .then(async (res) => {
         if (!res.ok) throw new Error('Failed to load analytics.');
         setData((await res.json()) as AnalyticsSummary);

@@ -1,14 +1,15 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu } from 'lucide-react';
 
-import { getAdminSession } from '@/features/cms/adminClientAuth';
+import { getAdminSession, primeAdminSession } from '@/features/cms/adminClientAuth';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import { useCachedAdminSession } from '@/features/cms/useCachedAdminSession';
+import { SESSION_EXPIRED_EVENT } from '@/lib/clientCsrf';
 
 import { AdminNav } from './AdminNav';
 import { NotificationBell } from './admin/NotificationBell';
@@ -50,9 +51,45 @@ export function AdminShell({ title, description, actions, children }: AdminShell
     };
   }, [pathname, router]);
 
+  // Someone who has typed on this page may have unsaved work, so they get a message instead of the login page.
+  const hasTyped = useRef(false);
+  const [sessionExpired, setSessionExpired] = useState(false);
+
+  useEffect(() => {
+    hasTyped.current = false;
+    const onInput = () => {
+      hasTyped.current = true;
+    };
+    const onExpired = () => {
+      if (hasTyped.current) {
+        setSessionExpired(true);
+        return;
+      }
+      primeAdminSession(null);
+      setCheckedUser(null);
+      router.replace(loginHref(pathname));
+    };
+
+    window.addEventListener('input', onInput, true);
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired);
+    return () => {
+      window.removeEventListener('input', onInput, true);
+      window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired);
+    };
+  }, [pathname, router]);
+
   useEffect(() => {
     setMobileNavOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKeydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeydown);
+    return () => window.removeEventListener('keydown', onKeydown);
+  }, [mobileNavOpen]);
 
   const breadcrumbs = useMemo(() => {
     const segments = pathname.split('/').filter(Boolean);
@@ -81,6 +118,7 @@ export function AdminShell({ title, description, actions, children }: AdminShell
       analytics: 'Analytics',
       audit: 'Audit Log',
       manual: 'Manual',
+      onboarding: 'Setup Guide',
       'link-checker': 'Link Checker',
       redirects: 'Redirects',
       new: 'New',
@@ -151,6 +189,21 @@ export function AdminShell({ title, description, actions, children }: AdminShell
               ) : null}
             </div>
           </header>
+          {sessionExpired ? (
+            <div className="admin-card admin-danger-card" role="alert">
+              <p style={{ margin: '0 0 8px' }}>
+                Your session has expired. Sign in again in a new tab, then come back here and save your work.
+              </p>
+              <div className="admin-actions">
+                <a href="/admin/login" target="_blank" rel="noopener noreferrer" className="v2-btn v2-btn-primary">
+                  Sign in again
+                </a>
+                <button type="button" className="v2-btn v2-btn-secondary" onClick={() => setSessionExpired(false)}>
+                  Close message
+                </button>
+              </div>
+            </div>
+          ) : null}
           {!ready ? (
             <div className="admin-auth-loading">
               <div className="admin-auth-loading-panel">

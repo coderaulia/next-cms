@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from 'tiptap-markdown';
@@ -54,6 +54,9 @@ export function RichContentEditor({ value, onChange, rows = 14, className, hasEr
     onChangeRef.current = onChange;
   });
 
+  // The text the parent and this editor last agreed on.
+  const prevValue = useRef(value);
+
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -72,15 +75,17 @@ export function RichContentEditor({ value, onChange, rows = 14, className, hasEr
     onUpdate({ editor: ed }) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const md = (ed.storage as any).markdown.getMarkdown() as string;
+      prevValue.current = md;
       onChangeRef.current(md);
     }
   });
 
-  // Sync incoming value changes from parent (e.g. revision restore)
-  const prevValue = useRef(value);
-  useEffect(() => {
-    if (prevValue.current === value) return;
+  // Sync incoming value changes from parent (e.g. revision restore). Text that came from this editor is skipped,
+  // also when it was trimmed by a save: loading it again would drop spaces and move the cursor to the end.
+  useLayoutEffect(() => {
+    const isOwnText = prevValue.current.trim() === value.trim();
     prevValue.current = value;
+    if (isOwnText) return;
 
     if (mode === 'visual' && editor && !editor.isDestroyed) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -95,6 +100,7 @@ export function RichContentEditor({ value, onChange, rows = 14, className, hasEr
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const md = (editor.storage as any).markdown.getMarkdown() as string;
     setMarkdownValue(md);
+    prevValue.current = md;
     onChange(md);
     setMode('markdown');
   }, [editor, onChange]);
@@ -108,6 +114,7 @@ export function RichContentEditor({ value, onChange, rows = 14, className, hasEr
   }, [editor, markdownValue]);
 
   const handleMarkdownChange = (next: string) => {
+    prevValue.current = next;
     setMarkdownValue(next);
     onChange(next);
   };

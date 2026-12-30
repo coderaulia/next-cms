@@ -99,7 +99,8 @@ export function ContentRevisionPanel<TPayload extends CmsRevisionPayload = CmsRe
     setRestoringId('');
 
     if (!response.ok) {
-      setError('Failed to restore revision.');
+      const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      setError(body?.error || 'Failed to restore revision.');
       return;
     }
 

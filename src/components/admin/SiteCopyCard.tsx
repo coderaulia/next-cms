@@ -51,7 +51,7 @@ export function SiteCopyCard() {
 
   const check = () =>
     run('check', async () => {
-      const next = await fetch('/api/admin/site-copy', { cache: 'no-store' }).then((response) => read<Preview>(response));
+      const next = await csrfFetch('/api/admin/site-copy', { cache: 'no-store' }).then((response) => read<Preview>(response));
       setPreview(next);
       setSkipped([]);
       return next.changes.length ? '' : 'Everything is up to date.';

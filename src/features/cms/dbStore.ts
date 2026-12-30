@@ -24,6 +24,7 @@ import {
   syncBlogPostCategoryLinks,
   syncPortfolioProjectTagLinks
 } from './dbTaxonomy';
+import { repairRedirectTarget } from './redirectPaths';
 import type {
   BlogPost,
   CmsContent,
@@ -800,7 +801,7 @@ export async function getRedirectByFromPath(fromPath: string): Promise<{ toPath:
       .from(redirectsTable)
       .where(eq(redirectsTable.fromPath, fromPath))
       .limit(1);
-    return rows[0] ?? null;
+    return rows[0] ? { ...rows[0], toPath: repairRedirectTarget(rows[0].toPath) } : null;
   } catch {
     return null;
   }

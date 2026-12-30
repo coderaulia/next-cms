@@ -56,15 +56,19 @@ export function NotificationBell() {
   }, [isOpen]);
 
   const handleMarkRead = async (notificationId: string) => {
-    await csrfFetch('/api/admin/notifications?action=mark_read&notificationId=' + notificationId, {
-      method: 'PUT'
+    await csrfFetch('/api/admin/notifications', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'mark_read', notificationId })
     });
     void loadNotifications();
   };
 
   const handleMarkAllRead = async () => {
-    await csrfFetch('/api/admin/notifications?action=mark_all_read', {
-      method: 'PUT'
+    await csrfFetch('/api/admin/notifications', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'mark_all_read' })
     });
     void loadNotifications();
   };

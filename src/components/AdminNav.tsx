@@ -28,6 +28,7 @@ import {
   Link2,
   LogOut,
   Map,
+  Rocket,
   MessageSquare,
   Settings,
   ShieldCheck,
@@ -65,7 +66,7 @@ const appLinks: NavItem[] = [
 const siteManagementLinks: NavItem[] = [
   { href: '/admin/data', label: 'Data & Backup', icon: Database, permission: 'data:manage' },
   { href: '/admin/settings', label: 'Settings', icon: Settings, permission: 'settings:edit' },
-  { href: '/admin/contact-submissions', label: 'Contact Leads', icon: Inbox },
+  { href: '/admin/contact-submissions', label: 'Contact Leads', icon: Inbox, permission: 'content:read' },
   { href: '/admin/documents', label: 'Documents', icon: FileSignature, permission: 'content:read' },
   { href: '/admin/sops', label: 'SOPs', icon: ListChecks, permission: 'content:read' },
   { href: '/admin/categories', label: 'Categories', icon: Tags, permission: 'taxonomy:edit' },
@@ -74,6 +75,7 @@ const siteManagementLinks: NavItem[] = [
   { href: '/admin/sessions', label: 'Sessions', icon: KeyRound, permission: 'team:manage' },
   { href: '/admin/analytics', label: 'Analytics', icon: BarChart3, permission: 'analytics:view' },
   { href: '/admin/audit', label: 'Audit Log', icon: ShieldCheck, permission: 'audit:view' },
+  { href: '/admin/onboarding', label: 'Setup Guide', icon: Rocket, permission: 'settings:edit' },
   { href: '/admin/manual', label: 'Manual', icon: BookOpen },
   { href: '/admin/settings?tab=discussion', label: 'Comments', icon: MessageSquare, permission: 'settings:edit' }
 ];
@@ -86,6 +88,11 @@ const seoLinks: NavItem[] = [
   { href: '/admin/link-checker', label: 'Link Checker', icon: Activity, permission: 'analytics:view' },
   { href: '/admin/redirects', label: 'Redirects', icon: ArrowLeftRight, permission: 'settings:edit' }
 ];
+
+/** Settings tabs with their own menu link. Every other tab belongs to "Settings". */
+const linkedSettingsTabs = new Set(
+  [...siteManagementLinks, ...seoLinks].flatMap((item) => new URLSearchParams(item.href.split('?')[1]).get('tab') ?? [])
+);
 
 function initialsForUser(user: AdminSessionUser) {
   const source = user.displayName.trim() || user.email.trim();
@@ -115,7 +122,8 @@ function AdminNavContent({ user, isOpen, onClose }: AdminNavProps) {
     }
 
     if (href === '/admin/settings') {
-      return pathname === '/admin/settings' && (!currentTab || currentTab === 'general');
+      if (pathname.startsWith('/admin/settings/')) return true;
+      return pathname === '/admin/settings' && !linkedSettingsTabs.has(currentTab ?? '');
     }
 
     if (href === '/admin') {

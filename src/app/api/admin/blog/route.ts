@@ -6,6 +6,7 @@ import { createBlogPost, queryBlogPosts } from '@/features/cms/contentStore';
 import { revalidateBlogCache } from '@/features/cms/publicCache';
 import { getViewCountsForPaths } from '@/features/cms/analyticsStore';
 import { readStatusFilter } from '@/features/cms/publicationState';
+import { captureContentRevision } from '@/features/cms/contentRevisions';
 import type { BlogPost } from '@/features/cms/types';
 
 export async function GET(request: Request) {
@@ -53,6 +54,17 @@ export async function POST(request: Request) {
   });
 
   try {
+    if ((request.headers.get('x-cms-save-mode') ?? 'manual').trim().toLowerCase() !== 'autosave') {
+      await captureContentRevision({
+        entityType: 'blog_post',
+        entityId: post.id,
+        label: 'Created post',
+        payload: post,
+        userId: session.user.id,
+        userDisplayName: session.user.displayName ?? null
+      });
+    }
+
     await logAdminAuditEvent(request, {
       action: 'blog.create',
       entityType: 'blog_post',

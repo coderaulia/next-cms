@@ -431,12 +431,13 @@ function MediaLibraryManager({ user }: MediaLibraryManagerProps) {
 
     if (response.status === 409) {
       const body = (await response.json().catch(() => null)) as { error?: string; usage?: MediaUsageEntry[] } | null;
-      setError(body?.error || 'This media asset is still used in content.');
-      setUsage(Array.isArray(body?.usage) ? body.usage : []);
       const current = mediaAssets.find((asset) => asset.id === id);
       if (current) {
         selectAsset(current);
       }
+      // After selectAsset, which clears earlier messages.
+      setError(body?.error || 'This media asset is still used in content.');
+      setUsage(Array.isArray(body?.usage) ? body.usage : []);
       return;
     }
 

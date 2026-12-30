@@ -70,8 +70,20 @@ export function withCsrfHeaders(headers: HeadersInit | undefined, method: string
   return next;
 }
 
+/** Sent when the admin API answers that nobody is signed in any more. AdminShell reacts to it. */
+export const SESSION_EXPIRED_EVENT = 'cms:session-expired';
+
+function isAdminApi(input: RequestInfo | URL) {
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.pathname : input.url;
+  return url.includes('/api/admin/') && !url.includes('/api/admin/auth');
+}
+
 export async function csrfFetch(input: RequestInfo | URL, init: RequestInit = {}) {
   const method = init.method ?? 'GET';
   const headers = withCsrfHeaders(init.headers, method);
-  return fetch(input, { ...init, headers });
+  const response = await fetch(input, { ...init, headers });
+  if (response.status === 401 && isAdminApi(input)) {
+    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+  }
+  return response;
 }

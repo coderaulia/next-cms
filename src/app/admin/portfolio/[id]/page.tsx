@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { AdminShell } from '@/components/AdminShell';
 import type { AdminSessionUser } from '@/features/cms/adminTypes';
 import type { PortfolioProject } from '@/features/cms/types';
+import { csrfFetch } from '@/lib/clientCsrf';
 import { AdminLoading } from '@/components/admin/AdminLoading';
 
 const PortfolioEditorForm = dynamic(
@@ -33,7 +34,7 @@ function PortfolioEditor({ user }: PortfolioEditorProps) {
     }
 
     async function load() {
-      const response = await fetch(`/api/admin/portfolio/${params.id}`);
+      const response = await csrfFetch(`/api/admin/portfolio/${params.id}`);
       if (!response.ok) {
         setLoading(false);
         return;
