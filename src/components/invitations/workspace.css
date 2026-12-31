@@ -20,6 +20,7 @@ html:has(.iw), html:has(.iw) body { overflow-x: clip; overflow-y: visible; }
 .iw .iw-btn--text { background: none; color: var(--iw-main); padding: 10px 8px; }
 .iw .iw-btn--text.iw-error { color: var(--iw-bad); align-self: flex-start; }
 .iw .iw-btn--big { min-height: 56px; font-size: 19px; }
+@media (max-width: 640px) { .iw .iw-btn--big { min-height: 50px; font-size: 17px; } .iw-auth .b-h3 { font-size: 23px; } .iw-auth { font-size: 15px; } }
 .iw .iw-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--iw-soft); color: var(--iw-ink); cursor: pointer; padding: 0; }
 .iw-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .iw .iw-error { color: var(--iw-bad); font-weight: 500; }

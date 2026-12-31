@@ -2445,4 +2445,61 @@ a.admin-app-card:focus-visible {
   }
 }
 
+/* Phones: everything one step smaller than on a desktop. Text of 13px and less stays, or it becomes hard to read. */
+@media (max-width: 680px) {
+  .admin-main {
+    font-size: 14px;
+  }
+
+  .admin-main-header h1 {
+    font-size: 1.125rem;
+  }
+
+  .admin-shell h2 {
+    font-size: 1rem;
+  }
+
+  .admin-shell h3 {
+    font-size: 0.94rem;
+  }
+
+  .admin-kpi-value,
+  .link-checker-stat-value {
+    font-size: 1.25rem;
+  }
+
+  .admin-app-card dd,
+  .admin-app-value {
+    font-size: 1.1rem;
+  }
+
+  /* Only buttons without a size of their own. */
+  :where(.admin-main) button {
+    font-size: 13px;
+  }
+
+  .admin-card {
+    padding: 14px;
+  }
+
+  /* Short numbers fit next to each other. */
+  .admin-kpi-grid--short {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .admin-kpi-grid--short > * {
+    padding: 10px 12px;
+  }
+
+  .admin-kpi-grid--short .admin-kpi-label {
+    font-size: 0.75rem;
+  }
+
+  .admin-kpi-grid--short svg,
+  .admin-kpi-grid--short > * > :nth-child(2) {
+    display: none;
+  }
+}
+
 @tailwind variants;

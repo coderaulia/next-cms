@@ -147,7 +147,7 @@ function ContactSubmissionsManager({ mayEdit, mayMail }: { mayEdit: boolean; may
   return (
     <div className="admin-form-wrap">
       {/* KPI Cards with lucide icons */}
-      <section className="admin-kpi-grid">
+      <section className="admin-kpi-grid admin-kpi-grid--short">
         <article className="admin-card flex items-center justify-between p-5">
           <div>
             <p className="admin-kpi-label flex items-center gap-1.5 font-medium text-slate-600">
