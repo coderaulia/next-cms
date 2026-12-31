@@ -1,8 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Bell, Calendar, Check, MessageSquare, UserCheck, X } from 'lucide-react';
+import { Bell, Calendar, Check, Heart, Mail, MessageSquare, UserCheck, UserPlus, X } from 'lucide-react';
 
+import { PushSwitch } from '@/components/admin/PushSwitch';
+import { renewPush } from '@/features/alerts/browser';
+import { alertPath } from '@/features/alerts/paths';
+import { getCachedAdminSession } from '@/features/cms/adminClientAuth';
+import { hasAdminPermission } from '@/features/cms/adminPermissions';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 type Notification = {
@@ -27,9 +33,9 @@ export function NotificationBell() {
     const response = await csrfFetch('/api/admin/notifications?limit=10');
     if (!response.ok) return;
 
-    const payload = (await response.json()) as { notifications: Notification[] };
+    const payload = (await response.json()) as { notifications: Notification[]; unread?: number };
     setNotifications(payload.notifications);
-    setUnreadCount(payload.notifications.filter((n) => !n.read).length);
+    setUnreadCount(payload.unread ?? payload.notifications.filter((n) => !n.read).length);
   };
 
   useEffect(() => {
@@ -37,8 +43,22 @@ export function NotificationBell() {
     const interval = setInterval(() => {
       void loadNotifications();
     }, 60000);
-    return () => clearInterval(interval);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void loadNotifications();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
+
+  // Only admins and super admins get alerts.
+  const role = getCachedAdminSession()?.role;
+  const getsAlerts = Boolean(role && hasAdminPermission(role, 'apps:view'));
+  useEffect(() => {
+    if (getsAlerts) void renewPush();
+  }, [getsAlerts]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -96,6 +116,12 @@ export function NotificationBell() {
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
+      case 'lead':
+        return <Mail size={15} style={{ color: '#2563eb' }} />;
+      case 'invitation':
+        return <Heart size={15} style={{ color: '#be185d' }} />;
+      case 'customer':
+        return <UserPlus size={15} style={{ color: '#059669' }} />;
       case 'schedule_publish':
       case 'schedule_unpublish':
         return <Calendar size={15} style={{ color: '#2563eb' }} />;
@@ -133,24 +159,44 @@ export function NotificationBell() {
             </div>
           </div>
 
+          {getsAlerts && <PushSwitch />}
+
           <div className="admin-notification-list">
             {notifications.length === 0 ? (
               <p className="admin-notification-empty">No notifications yet</p>
             ) : (
-              notifications.map((notification) => (
-                <div
-                  key={notification.id}
-                  className={`admin-notification-item ${notification.read ? 'read' : 'unread'}`}
-                >
-                  <div className="admin-notification-item-icon">{getNotificationIcon(notification.type)}</div>
-                  <div className="admin-notification-item-content">
+              notifications.map((notification) => {
+                const path = alertPath(notification.entityType, notification.entityId);
+                const text = (
+                  <>
                     <div className="admin-notification-item-title">
                       {!notification.read && <span className="admin-notification-dot" />}
                       {notification.title}
                     </div>
                     <div className="admin-notification-item-message">{notification.message}</div>
                     <div className="admin-notification-item-time">{formatTimeAgo(notification.createdAt)}</div>
-                  </div>
+                  </>
+                );
+                return (
+                <div
+                  key={notification.id}
+                  className={`admin-notification-item ${notification.read ? 'read' : 'unread'}`}
+                >
+                  <div className="admin-notification-item-icon">{getNotificationIcon(notification.type)}</div>
+                  {path ? (
+                    <Link
+                      href={path}
+                      className="admin-notification-item-content"
+                      onClick={() => {
+                        setIsOpen(false);
+                        if (!notification.read) void handleMarkRead(notification.id);
+                      }}
+                    >
+                      {text}
+                    </Link>
+                  ) : (
+                    <div className="admin-notification-item-content">{text}</div>
+                  )}
                   <div className="admin-notification-item-actions">
                     {!notification.read && (
                       <button type="button" onClick={() => void handleMarkRead(notification.id)} title="Mark as read" aria-label="Mark as read">
@@ -162,7 +208,8 @@ export function NotificationBell() {
                     </button>
                   </div>
                 </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>

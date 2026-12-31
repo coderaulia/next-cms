@@ -2,6 +2,7 @@ import { and, asc, eq, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
 
 import { getDb } from '@/db/client';
 import { analyticsEventsTable as events, consentRecordsTable as records, invitationsTable, leadDetailsTable as leads, requestRateLimitsTable } from '@/db/schema';
+import { deleteOldNotifications } from '@/features/cms/notifications';
 import { nowIso } from '@/features/cms/storeShared';
 import { deleteInvitation } from '@/features/invitations/store';
 import { env } from '@/services/env';
@@ -174,6 +175,7 @@ export async function cleanUp() {
   await db.delete(events).where(lt(events.createdAt, monthsAgo(12)));
   await db.delete(records).where(lt(records.createdAt, monthsAgo(24)));
   await db.delete(requestRateLimitsTable).where(lt(requestRateLimitsTable.resetAt, nowIso()));
+  await deleteOldNotifications();
   const made = await db.execute<{ name: string | null }>(sql`select to_regclass('public.invitations')::text as name`);
   if (!made.rows[0]?.name) return;
   const abandoned = await db

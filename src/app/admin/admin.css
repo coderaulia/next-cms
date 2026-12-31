@@ -1515,7 +1515,7 @@
 }
 
 .admin-notification-list {
-  max-height: 400px;
+  max-height: 340px;
   overflow-y: auto;
 }
 
@@ -1558,6 +1558,25 @@
 .admin-notification-item-content {
   flex: 1;
   min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.admin-notification-push {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.admin-notification-push p {
+  flex-basis: 100%;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .admin-notification-item-title {

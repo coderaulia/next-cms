@@ -109,6 +109,7 @@ export function AdminShell({ title, description, actions, children }: AdminShell
       data: 'Data & Backup',
       settings: 'Settings',
       'contact-submissions': 'Contact Leads',
+      inbox: 'Email Inbox',
       documents: 'Documents',
       templates: 'Templates and terms',
       categories: 'Categories',

@@ -14,7 +14,8 @@ const permissionsByRole: Record<AdminRole, AdminPermission[]> = {
     'taxonomy:edit',
     'team:manage',
     'data:manage',
-    'apps:view'
+    'apps:view',
+    'mail:manage'
   ],
   admin: [
     'dashboard:view',
@@ -28,7 +29,8 @@ const permissionsByRole: Record<AdminRole, AdminPermission[]> = {
     'media:edit',
     'taxonomy:edit',
     'data:manage',
-    'apps:view'
+    'apps:view',
+    'mail:manage'
   ],
   editor: ['dashboard:view', 'content:read', 'content:edit', 'media:edit'],
   analyst: ['dashboard:view', 'analytics:view', 'audit:view']

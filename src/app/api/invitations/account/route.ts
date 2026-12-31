@@ -1,5 +1,6 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 
+import { alertAdmins } from '@/features/alerts/alerts';
 import { accountRequest, readBody, refuse, whoIsAsking } from '@/features/invitations/access';
 import { deleteCustomer, isPasswordOf, registerCustomer, startSession } from '@/features/invitations/customers';
 import { validateRegistration } from '@/features/invitations/validators';
@@ -16,6 +17,7 @@ export async function POST(request: Request) {
   const customer = await registerCustomer(input);
   if (!customer) return refuse('taken', 409);
   await saveLead('customer', customer.id, asked.body.offers === true, consentOf(request));
+  after(() => alertAdmins({ title: 'New invitation customer', message: customer.name, entityType: 'customer', entityId: customer.id }));
   return startSession(NextResponse.json({ customer }, { status: 201 }), customer.id);
 }
 

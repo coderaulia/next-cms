@@ -1,4 +1,11 @@
-.pg-contact .co-say p{font-family:var(--font-serif,'Instrument Serif'),Georgia,serif;font-size:clamp(33px,4.7vw,68px);line-height:1.42;letter-spacing:-.01em;max-width:19em}
+/* Stand-ins while the web fonts load, sized so that the heading and the sentence wrap into the same lines and nothing jumps.
+   iPhone and Windows have Arial and Times New Roman, Android has Roboto and Noto Serif. */
+@font-face{font-family:'co-tight';src:local('Arial'),local('Liberation Sans'),local('Arimo');size-adjust:102%;ascent-override:95%;descent-override:23.7%;line-gap-override:0%}
+@font-face{font-family:'co-tight-droid';src:local('Roboto'),local('Roboto-Regular');size-adjust:101%;ascent-override:95.9%;descent-override:23.9%;line-gap-override:0%}
+@font-face{font-family:'co-serif';src:local('Times New Roman'),local('Liberation Serif'),local('Tinos');size-adjust:86%;ascent-override:115.1%;descent-override:36%;line-gap-override:0%}
+@font-face{font-family:'co-serif-droid';src:local('Noto Serif'),local('NotoSerif');size-adjust:78%;ascent-override:126.9%;descent-override:39.7%;line-gap-override:0%}
+.b-site .pg-contact h1{font-family:'Inter Tight','co-tight','co-tight-droid',var(--font-tight),Arial,sans-serif}
+.pg-contact .co-say p{font-family:'Instrument Serif','co-serif','co-serif-droid',var(--font-serif),Georgia,serif;font-size:clamp(33px,4.7vw,68px);line-height:1.42;letter-spacing:-.01em;max-width:19em}
 .b-site .pg-contact .co-say select{appearance:none;field-sizing:content;width:auto;max-width:100%;font:inherit;font-style:italic;line-height:1.1;color:#5b2be0;border:0;border-radius:.28em;padding:.06em .95em .1em .32em;cursor:pointer;box-shadow:var(--b-card);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='13' fill='none'%3E%3Cpath d='M2 2l8 8 8-8' stroke='%231d1333' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .34em center/.34em auto;transition:box-shadow .2s}
 .b-site .pg-contact .co-say select:hover{box-shadow:var(--b-card-up)}.b-site .pg-contact .co-say option{font-size:18px;font-style:normal;color:var(--b-ink)}
 .pg-contact .co-brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(36px,5vw,80px);align-items:start}

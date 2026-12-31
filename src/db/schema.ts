@@ -197,6 +197,9 @@ export const contactSubmissionsTable = pgTable('contact_submissions', {
   serviceCategory: text('service_category').notNull(),
   projectOverview: text('project_overview').notNull(),
   status: text('status').notNull(),
+  /** Added later, like the phone number. */
+  note: text('note').notNull().default(''),
+  contactedAt: timestamp('contacted_at', { withTimezone: true, mode: 'string' }),
   createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
 });
 
@@ -619,5 +622,31 @@ export const invitationSongsTable = pgTable(
   },
   (table) => ({
     invitationIdx: index('invitation_songs_invitation_idx').on(table.invitationId)
+  })
+).enableRLS();
+
+/** The key pair that signs our browser alerts, made once. One row, id 'vapid'. */
+export const pushKeysTable = pgTable('push_keys', {
+  id: text('id').primaryKey(),
+  publicKey: text('public_key').notNull(),
+  privateKey: text('private_key').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+}).enableRLS();
+
+/** Browsers of admins that asked for alerts. The id is a hash of the endpoint. */
+export const pushDevicesTable = pgTable(
+  'push_devices',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => adminUsersTable.id, { onDelete: 'cascade' }),
+    endpoint: text('endpoint').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull()
+  },
+  (table) => ({
+    userIdx: index('push_devices_user_idx').on(table.userId)
   })
 ).enableRLS();

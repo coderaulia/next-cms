@@ -1,6 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
+import { useLocale } from 'next-intl';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Plus } from 'lucide-react';
 
@@ -69,7 +70,7 @@ export function CustomerArea() {
     return (
       <>
         {error ? <p className="iw-error" role="alert">{errors[error] ?? errors.server}</p> : null}
-        <AccountForm resetToken={resetToken} onDone={(who) => { setResetToken(''); setError(''); setCustomer(who); }} />
+        <AccountForm resetToken={resetToken} onExpired={() => setResetToken('')} onDone={(who) => { setResetToken(''); setError(''); setCustomer(who); }} />
       </>
     );
   }
@@ -77,12 +78,13 @@ export function CustomerArea() {
   return <InvitationList customer={customer} open={go} onLogout={async () => { await call('/session', false, 'DELETE'); setCustomer(null); }} onDeleted={() => setCustomer(null)} t={t} errors={errors} />;
 }
 
-function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (customer: InvitationCustomer) => void }) {
+function AccountForm({ resetToken, onExpired, onDone }: { resetToken: string; onExpired: () => void; onDone: (customer: InvitationCustomer) => void }) {
   const t = useCopy(invitationsCopy).account;
   const legal = useCopy(formConsentCopy);
   const errors = useCopy(editorCopy).errors;
   const whatsApp = useWhatsApp();
-  const [mode, setMode] = useState<'register' | 'login'>(() => (localStorage.getItem(startKey) || window.location.hash === '#new' ? 'register' : 'login'));
+  const locale = useLocale();
+  const [chosen, setMode] = useState<'register' | 'login' | 'forgot'>(() => (localStorage.getItem(startKey) || window.location.hash === '#new' ? 'register' : 'login'));
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
   const [agree, setAgree] = useState(false);
   const [offers, setOffers] = useState(false);
@@ -90,11 +92,26 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
   const [error, setError] = useState('');
   const set = (key: keyof typeof form) => (value: string) => setForm((old) => ({ ...old, [key]: value }));
 
-  const register = mode === 'register' && !resetToken;
+  // What the answer to "forgot" was: nothing yet, sent, or we cannot send email.
+  const [asked, setAsked] = useState<'' | 'sent' | 'mail'>('');
+  const [expired, setExpired] = useState(false);
+  const mode = resetToken ? 'reset' : chosen;
+  const register = mode === 'register';
+  const forgot = mode === 'forgot';
+  const switchTo = (next: typeof chosen) => { setMode(next); setError(''); setAsked(''); };
+  const askWhatsApp = whatsApp(t.forgotMessage + form.email);
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
     setError('');
+    if (forgot) {
+      const answer = await call('/password/forgot', false, 'POST', { email: form.email, locale });
+      setBusy(false);
+      if (answer.ok) setAsked('sent');
+      else if (answer.error === 'mail') setAsked('mail');
+      else setError(errors[answer.error] ?? errors.server);
+      return;
+    }
     const answer = await (resetToken
       ? call<{ customer: InvitationCustomer }>('/password', false, 'POST', { token: resetToken, password: form.password })
       : mode === 'register'
@@ -104,21 +121,28 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
     if (answer.ok) {
       if (register) window.dispatchEvent(new Event(ACCOUNT_CREATED_EVENT));
       onDone(answer.customer);
-    } else setError(answer.error === 'fields' ? t.fields : (errors[answer.error] ?? errors.server));
+    } else {
+      setExpired(answer.error === 'expired');
+      setError(answer.error === 'fields' ? t.fields : (errors[answer.error] ?? errors.server));
+    }
   };
 
   return (
     <div className="iw iw-auth">
       <form className="iw-card iw-pad" onSubmit={submit}>
-        <h2 className="b-h3">{resetToken ? t.reset : register ? t.register : t.login}</h2>
+        <h2 className="b-h3">{resetToken ? t.reset : forgot ? t.forgot : register ? t.register : t.login}</h2>
         {register ? <p>{t.registerText}</p> : null}
+        {forgot ? <p>{t.forgotText}</p> : null}
         {register ? <Field label={t.name} max={80} required autoComplete="name" value={form.name} onChange={set('name')} /> : null}
         {resetToken ? null : <Field label={t.email} type="email" max={200} required autoComplete="email" value={form.email} onChange={set('email')} />}
         {register ? <Field label={t.phone} hint={t.phoneHint} type="tel" max={24} required autoComplete="tel" placeholder="0812…" value={form.phone} onChange={set('phone')} /> : null}
-        <Field
-          label={t.password} type="password" max={200} required hint={register || resetToken ? t.passwordHint : undefined} minLength={register || resetToken ? 8 : undefined}
-          autoComplete={register || resetToken ? 'new-password' : 'current-password'} value={form.password} onChange={set('password')}
-        />
+        {forgot ? null : (
+          <Field
+            label={t.password} type="password" max={200} required hint={register || resetToken ? t.passwordHint : undefined} minLength={register || resetToken ? 8 : undefined}
+            autoComplete={register || resetToken ? 'new-password' : 'current-password'} value={form.password} onChange={set('password')}
+          />
+        )}
+        {asked ? <p className="iw-note" role="status">{asked === 'sent' ? t.forgotSent : t.forgotNoMail}</p> : null}
         {register ? (
           <>
             <label className="b-tick">
@@ -132,11 +156,20 @@ function AccountForm({ resetToken, onDone }: { resetToken: string; onDone: (cust
           </>
         ) : null}
         {error ? <p className="iw-error" role="alert">{error}</p> : null}
-        <button className="iw-btn iw-btn--big" disabled={busy}>{busy ? t.busy : resetToken ? t.resetGo : register ? t.create : t.login}</button>
-        {resetToken ? null : (
+        {asked === 'mail'
+          ? <a className="iw-btn iw-btn--big" href={askWhatsApp} target="_blank" rel="noopener noreferrer">{t.forgotWhatsApp}</a>
+          : <button className="iw-btn iw-btn--big" disabled={busy}>{busy ? t.busy : resetToken ? t.resetGo : forgot ? t.forgotGo : register ? t.create : t.login}</button>}
+        {resetToken ? (
+          expired ? <button type="button" className="iw-btn iw-btn--text" onClick={() => { switchTo('forgot'); onExpired(); }}>{t.forgot}</button> : null
+        ) : forgot ? (
           <div className="iw-btns">
-            <button type="button" className="iw-btn iw-btn--text" onClick={() => { setMode(register ? 'login' : 'register'); setError(''); }}>{register ? t.toLogin : t.toRegister}</button>
-            {register ? null : <a className="iw-btn iw-btn--text" href={whatsApp(t.forgotMessage + form.email)} target="_blank" rel="noopener noreferrer">{t.forgot}</a>}
+            <button type="button" className="iw-btn iw-btn--text" onClick={() => switchTo('login')}>{t.forgotBack}</button>
+            {asked === 'mail' ? null : <a className="iw-btn iw-btn--text" href={askWhatsApp} target="_blank" rel="noopener noreferrer">{t.forgotWhatsApp}</a>}
+          </div>
+        ) : (
+          <div className="iw-btns">
+            <button type="button" className="iw-btn iw-btn--text" onClick={() => switchTo(register ? 'login' : 'register')}>{register ? t.toLogin : t.toRegister}</button>
+            {register ? null : <button type="button" className="iw-btn iw-btn--text" onClick={() => switchTo('forgot')}>{t.forgot}</button>}
           </div>
         )}
       </form>

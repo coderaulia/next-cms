@@ -79,10 +79,10 @@ export const privacyCopy = defineCopy<LegalCopy>({
             <ul>
               <li><strong>Supabase:</strong> our database and the storage of pictures and songs</li>
               <li><strong>Cloudflare:</strong> the storage of photos and songs in wedding invitations, including the photos guests send</li>
-              <li><strong>Hostinger:</strong> the server the website runs on</li>
+              <li><strong>Hostinger:</strong> the server the website runs on, and our email: messages you send us and emails from us to you</li>
               {google ? <li><strong>Google:</strong> Analytics and Ads, only if you allow them, under <a href="https://policies.google.com/technologies/partner-sites">Google&apos;s own terms</a></li> : null}
               {meta ? <li><strong>Meta:</strong> the Meta Pixel, only if you allow marketing. It measures our ads on Facebook and Instagram, and Meta also uses this data itself, under <a href="https://www.facebook.com/privacy/policy">its own privacy policy</a></li> : null}
-              <li><strong>Services that alert our team</strong> to a new message, if we use one</li>
+              <li><strong>Services that alert our team</strong> to a new message or order. Alerts on our own devices pass through Google, Apple, Mozilla or Microsoft, encrypted so that they cannot read them</li>
             </ul>
             <p>
               WhatsApp and Instagram belong to Meta and follow their own rules when you contact us there. We give data to an
@@ -268,10 +268,10 @@ export const privacyCopy = defineCopy<LegalCopy>({
             <ul>
               <li><strong>Supabase:</strong> database kami dan penyimpanan gambar serta lagu</li>
               <li><strong>Cloudflare:</strong> penyimpanan foto dan lagu undangan pernikahan, termasuk foto kiriman tamu</li>
-              <li><strong>Hostinger:</strong> server tempat website berjalan</li>
+              <li><strong>Hostinger:</strong> server tempat website berjalan, dan email kami: pesan yang Anda kirim dan email dari kami kepada Anda</li>
               {google ? <li><strong>Google:</strong> Analytics dan Ads, hanya jika Anda mengizinkan, menurut <a href="https://policies.google.com/technologies/partner-sites?hl=id">ketentuan Google sendiri</a></li> : null}
               {meta ? <li><strong>Meta:</strong> Meta Pixel, hanya jika Anda mengizinkan pemasaran. Gunanya mengukur iklan kami di Facebook dan Instagram, dan Meta juga memakai data ini sendiri menurut <a href="https://www.facebook.com/privacy/policy">kebijakan privasinya</a></li> : null}
-              <li><strong>Layanan pemberi tahu tim kami</strong> saat ada pesan baru, jika kami memakainya</li>
+              <li><strong>Layanan pemberi tahu tim kami</strong> saat ada pesan atau pesanan baru. Pemberitahuan di perangkat kami lewat Google, Apple, Mozilla, atau Microsoft, terenkripsi sehingga mereka tidak bisa membacanya</li>
             </ul>
             <p>
               WhatsApp dan Instagram milik Meta dan punya aturannya sendiri saat Anda menghubungi kami di sana. Kami

@@ -146,7 +146,12 @@ export const editorCopy = defineCopy({
       hideWish: 'Hide wish', showWish: 'Show wish', people: (n: number) => `${n} ${n === 1 ? 'person' : 'people'}`,
       sent: 'Sent', opened: 'Opened', coming: (n: number) => `Coming, ${n}`, declined: 'Not coming', arrived: (n: number) => `Arrived, ${n}`,
       message: 'WhatsApp message', messageStyle: 'Start from', messageExample: (name: string) => `What ${name} receives`, messageHint: 'Filled in by itself: {tamu} guest, {link} their link, {mempelai} your names, {acara} every event with date, time and place. For the first event only: {tanggal}, {waktu}, {tempat}. Text between * * is bold.', messageNeeds: 'Keep {link} in the message, otherwise guests receive no invitation.',
-      download: 'Download list (CSV)', none: 'No guests yet.', noMatch: 'No guests match.',
+      download: 'Download guest list', none: 'No guests yet.', noMatch: 'No guests match.',
+      sheet: {
+        file: 'Guest list', head: ['Name', 'Group', 'Seats invited', 'WhatsApp number', 'Invitation sent', 'Opened', 'Answer', 'Number coming', 'Wish', 'Arrived', 'Number arrived', 'Personal link'],
+        answer: { coming: 'Coming', declined: 'Not coming', none: 'No answer yet' },
+        totals: { guests: 'Total guests', seats: 'Total seats invited', coming: 'Total people coming', declined: 'Guests not coming', none: 'Guests with no answer', arrived: 'Total people arrived' }
+      },
       totals: { sent: 'sent', opened: 'opened', coming: 'people coming', arrived: 'people arrived' },
       door: 'Guest book at the door', doorText: 'Open this link on the phone at the entrance. It scans the guests’ codes; each code works once. Share it only with your reception team.',
       doorOpen: 'Open guest book', doorNew: 'Make a new link', doorSure: 'Make a new guest book link? The old one stops working at once.', doorMissing: 'Scanning codes at the door is part of Celebration and Signature.'
@@ -315,7 +320,12 @@ export const editorCopy = defineCopy({
       hideWish: 'Sembunyikan ucapan', showWish: 'Tampilkan ucapan', people: (n: number) => `${n} orang`,
       sent: 'Terkirim', opened: 'Dibuka', coming: (n: number) => `Hadir, ${n}`, declined: 'Tidak hadir', arrived: (n: number) => `Datang, ${n}`,
       message: 'Pesan WhatsApp', messageStyle: 'Mulai dari contoh', messageExample: (name: string) => `Yang diterima ${name}`, messageHint: 'Terisi otomatis: {tamu} nama tamu, {link} tautannya, {mempelai} nama Anda berdua, {acara} semua acara dengan tanggal, waktu, dan tempat. Hanya acara pertama: {tanggal}, {waktu}, {tempat}. Teks di antara * * tampil tebal.', messageNeeds: 'Biarkan {link} ada di pesan. Tanpa itu tamu tidak menerima undangannya.',
-      download: 'Unduh daftar (CSV)', none: 'Belum ada tamu.', noMatch: 'Tidak ada tamu yang cocok.',
+      download: 'Unduh daftar tamu', none: 'Belum ada tamu.', noMatch: 'Tidak ada tamu yang cocok.',
+      sheet: {
+        file: 'Daftar tamu', head: ['Nama', 'Kelompok', 'Jumlah kursi', 'Nomor WhatsApp', 'Undangan dikirim', 'Dibuka', 'Jawaban', 'Jumlah hadir', 'Ucapan', 'Datang', 'Jumlah datang', 'Tautan pribadi'],
+        answer: { coming: 'Hadir', declined: 'Tidak hadir', none: 'Belum menjawab' },
+        totals: { guests: 'Total tamu', seats: 'Total kursi diundang', coming: 'Total orang hadir', declined: 'Tamu tidak hadir', none: 'Tamu belum menjawab', arrived: 'Total orang datang' }
+      },
       totals: { sent: 'terkirim', opened: 'dibuka', coming: 'orang hadir', arrived: 'orang datang' },
       door: 'Buku tamu di pintu masuk', doorText: 'Buka tautan ini di ponsel penerima tamu untuk memindai kode. Setiap kode hanya berlaku sekali. Bagikan hanya kepada penerima tamu Anda.',
       doorOpen: 'Buka buku tamu', doorNew: 'Buat tautan baru', doorSure: 'Buat tautan buku tamu baru? Tautan lama langsung tidak berlaku.', doorMissing: 'Pindai kode di pintu masuk ada di paket Celebration dan Signature.'

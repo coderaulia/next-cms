@@ -6,6 +6,7 @@ import type { NextResponse } from 'next/server';
 import { getDb } from '@/db/client';
 import { invitationCustomersTable as customers, invitationSessionsTable as sessions } from '@/db/schema';
 import { hashAdminPassword as hashPassword, verifyPassword } from '@/features/cms/adminAuth';
+import { forgetAlerts } from '@/features/cms/notifications';
 import { nowIso } from '@/features/cms/storeShared';
 import { readCookieValue } from '@/services/requestSecurity';
 
@@ -22,7 +23,8 @@ const sessionDays = 30;
 const newToken = () => randomBytes(32).toString('base64url');
 // Only a hash is stored: a copy of the database does not let anyone in.
 const hashOf = (token: string) => createHash('sha256').update(token).digest('hex');
-const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
+const inHours = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
+const inDays = (days: number) => inHours(days * 24);
 
 /** Returns null when the email already has an account. */
 export async function registerCustomer(input: RegisterInput): Promise<InvitationCustomer | null> {
@@ -77,12 +79,19 @@ export async function currentCustomer(request: Request): Promise<InvitationCusto
   return row ? toCustomer(row.customer) : null;
 }
 
-/** For a customer who forgot the password. We have no mail service, so the admin sends the link by WhatsApp. */
-export async function makeResetToken(customerId: string): Promise<string | null> {
+/** Who can get a link by email: an account that is not closed. */
+export async function findCustomerForReset(email: string): Promise<InvitationCustomer | null> {
+  await ensureInvitationTables();
+  const [row] = await getDb().select().from(customers).where(and(eq(customers.email, email), eq(customers.blocked, false))).limit(1);
+  return row ? toCustomer(row) : null;
+}
+
+/** For a customer who forgot the password. The link by email works for an hour, the one the admin sends for a day. */
+export async function makeResetToken(customerId: string, hours = 24): Promise<string | null> {
   const token = newToken();
   const rows = await getDb()
     .update(customers)
-    .set({ resetHash: hashOf(token), resetUntil: inDays(1) })
+    .set({ resetHash: hashOf(token), resetUntil: inHours(hours) })
     .where(eq(customers.id, customerId))
     .returning({ id: customers.id });
   return rows.length ? token : null;
@@ -111,6 +120,7 @@ export async function deleteCustomer(customerId: string) {
   await ensureInvitationTables();
   await deleteInvitationsOf(customerId);
   const rows = await getDb().delete(customers).where(eq(customers.id, customerId)).returning({ id: customers.id });
+  await forgetAlerts('customer', customerId);
   await forgetLead('customer', customerId);
   return rows.length > 0;
 }

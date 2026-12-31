@@ -1,12 +1,15 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Copy, Download, MoreHorizontal, Send } from 'lucide-react';
 
 import { planOf } from '@/config/invitation-plans';
 import { fillMessage, greetingStyles, messageFor, readyMessage, type EditorCopy } from '@/content/invitationEditor';
 import { readGuestList } from '@/features/invitations/guestList';
+import { guestRows, guestWidths } from '@/features/invitations/guestSheet';
 import { maxSeats, type Invitation, type InvitationData, type InvitationGuest } from '@/features/invitations/types';
+import { downloadXlsx } from '@/lib/xlsx';
 
 import { call } from './api';
 import { Field } from './fields';
@@ -35,11 +38,9 @@ const pageSize = 50;
 const blank = { name: '', seats: '1', phone: '', groupName: '' };
 const byGroupAndName = (a: InvitationGuest, b: InvitationGuest) => a.groupName.localeCompare(b.groupName) || a.name.localeCompare(b.name);
 
-/** A cell that starts with = or + would run as a formula when the file is opened in a spreadsheet. */
-const cell = (value: string | number) => `"${String(value).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`;
-
 export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admin, data, change: changeData, t }: Props) {
   const words = t.guests;
+  const locale = useLocale();
   const plan = planOf(invitation.plan);
   const live = invitation.status === 'live';
   const [mode, setMode] = useState<'one' | 'paste'>('one');
@@ -112,16 +113,10 @@ export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admi
     if (answer.ok) setInvitation(answer.invitation);
     else say(answer.error);
   };
-  const download = () => {
-    const head = [words.name, words.seats, words.phone, words.group, words.sent, words.opened, words.filters.coming, words.filters.arrived, 'Link'];
-    const rows = guests.map((guest) => [
-      guest.name, guest.seats, guest.phone, guest.groupName, guest.sentAt?.slice(0, 10) ?? '', guest.openedAt?.slice(0, 10) ?? '',
-      guest.repliedAt ? guest.coming : '', guest.arrivedAt ? guest.arrived : '', link(guest)
-    ]);
-    const url = URL.createObjectURL(new Blob([`\ufeff${[head, ...rows].map((row) => row.map(cell).join(',')).join('\r\n')}`], { type: 'text/csv' }));
-    Object.assign(document.createElement('a'), { href: url, download: 'tamu.csv' }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const download = () => downloadXlsx(
+    `${words.sheet.file} ${data.bride.short} ${data.groom.short}`, words.sheet.file,
+    guestRows(guests, words.sheet, locale, window.location.origin), guestWidths
+  );
 
   const needle = query.trim().toLowerCase();
   const matching = guests.filter((guest) => filters[filter](guest) && `${guest.name} ${guest.groupName}`.toLowerCase().includes(needle));
@@ -240,7 +235,7 @@ export function GuestsPanel({ invitation, guests, setGuests, setInvitation, admi
         </ul>
         {matching.length ? null : <p className="iw-count">{guests.length ? words.noMatch : words.none}</p>}
         {matching.length > shown ? <button type="button" className="iw-btn iw-btn--soft" onClick={() => setShown(shown + pageSize)}>+{Math.min(pageSize, matching.length - shown)}</button> : null}
-        {guests.length ? <button type="button" className="iw-btn iw-btn--text" onClick={download}><Download size={17} aria-hidden="true" /> {words.download}</button> : null}
+        {guests.length ? <button type="button" className="iw-btn iw-btn--soft" onClick={download}><Download size={17} aria-hidden="true" /> {words.download}</button> : null}
       </section>
 
       <section className="iw-card iw-pad iw-form">

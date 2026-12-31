@@ -1,3 +1,4 @@
+import { dropPush } from '@/features/alerts/browser';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 import type {
@@ -106,6 +107,8 @@ export async function loginAdmin(input: AdminLoginPayload): Promise<{ user: Admi
 }
 
 export async function logoutAdmin() {
+  // While still signed in, so that this browser stops getting alerts.
+  await dropPush();
   await csrfFetch('/api/admin/auth', {
     method: 'DELETE'
   });
@@ -114,6 +117,7 @@ export async function logoutAdmin() {
 }
 
 export async function logoutAllAdminSessions() {
+  await dropPush();
   await csrfFetch('/api/admin/auth/logout-all', {
     method: 'POST'
   });

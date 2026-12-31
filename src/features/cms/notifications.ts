@@ -1,140 +1,56 @@
-import { eq, desc } from 'drizzle-orm';
-import { randomUUID } from 'node:crypto';
+import { and, count, desc, eq, lt, sql } from 'drizzle-orm';
 
 import { getDb } from '@/db/client';
-import { notificationsTable } from '@/db/schema';
-import { nowIso } from '@/features/cms/storeShared';
+import { notificationsTable as table } from '@/db/schema';
+import { ensureAlertTables } from '@/features/alerts/tables';
+import { env } from '@/services/env';
 
-export type NotificationType = 'schedule_publish' | 'schedule_unpublish' | 'approval_request' | 'mention' | 'system';
+export type Notification = typeof table.$inferSelect;
 
-export type Notification = {
-  id: string;
-  userId: string;
-  type: NotificationType;
-  title: string;
-  message: string;
-  entityType: string | null;
-  entityId: string | null;
-  read: boolean;
-  createdAt: string;
-};
-
-export async function createNotification(params: {
-  userId: string;
-  type: NotificationType;
-  title: string;
-  message: string;
-  entityType?: string;
-  entityId?: string;
-}): Promise<Notification> {
-  const db = getDb();
-  const now = nowIso();
-  const id = randomUUID();
-
-  await db.insert(notificationsTable).values({
-    id,
-    userId: params.userId,
-    type: params.type,
-    title: params.title,
-    message: params.message,
-    entityType: params.entityType ?? null,
-    entityId: params.entityId ?? null,
-    read: false,
-    createdAt: now
-  });
-
-  return {
-    id,
-    userId: params.userId,
-    type: params.type,
-    title: params.title,
-    message: params.message,
-    entityType: params.entityType ?? null,
-    entityId: params.entityId ?? null,
-    read: false,
-    createdAt: now
-  };
+/** One page of a user's notifications, with the number of unread ones among all of them. */
+export async function listNotifications(userId: string, limit: number, offset: number) {
+  await ensureAlertTables();
+  const mine = eq(table.userId, userId);
+  const [notifications, [{ unread }]] = await Promise.all([
+    getDb().select().from(table).where(mine).orderBy(desc(table.createdAt)).limit(limit).offset(offset),
+    getDb().select({ unread: count() }).from(table).where(and(mine, eq(table.read, false)))
+  ]);
+  return { notifications, unread };
 }
 
-export async function getNotificationsForUser(userId: string, limit = 20): Promise<Notification[]> {
-  const db = getDb();
+const own = (id: string, userId: string) => and(eq(table.id, id), eq(table.userId, userId));
 
-  const rows = await db
-    .select()
-    .from(notificationsTable)
-    .where(eq(notificationsTable.userId, userId))
-    .orderBy(desc(notificationsTable.createdAt))
-    .limit(Math.min(Math.max(limit, 1), 100));
-
-  return rows.map((row) => ({
-    id: row.id,
-    userId: row.userId,
-    type: row.type as NotificationType,
-    title: row.title,
-    message: row.message,
-    entityType: row.entityType,
-    entityId: row.entityId,
-    read: row.read,
-    createdAt: row.createdAt
-  }));
+export async function markNotificationAsRead(id: string, userId: string) {
+  await ensureAlertTables();
+  return (await getDb().update(table).set({ read: true }).where(own(id, userId)).returning({ id: table.id })).length > 0;
 }
 
-export async function getUnreadNotificationCount(userId: string): Promise<number> {
-  const db = getDb();
-
-  const rows = await db
-    .select()
-    .from(notificationsTable)
-    .where(eq(notificationsTable.userId, userId));
-
-  return rows.filter((row) => !row.read).length;
+export async function markAllNotificationsAsRead(userId: string) {
+  await ensureAlertTables();
+  await getDb().update(table).set({ read: true }).where(eq(table.userId, userId));
 }
 
-export async function markNotificationAsRead(notificationId: string, userId: string): Promise<boolean> {
-  const db = getDb();
+export async function deleteNotification(id: string, userId: string) {
+  await ensureAlertTables();
+  return (await getDb().delete(table).where(own(id, userId)).returning({ id: table.id })).length > 0;
+}
 
-  const rows = await db
-    .select()
-    .from(notificationsTable)
-    .where(eq(notificationsTable.id, notificationId))
-    .limit(1);
+async function exists() {
+  const found = await getDb().execute<{ name: string | null }>(sql`select to_regclass('public.notifications')::text as name`);
+  return Boolean(found.rows[0]?.name);
+}
 
-  const notification = rows[0];
-  if (!notification || notification.userId !== userId) {
-    return false;
+/** Alerts hold a name, so they go with what they are about. Never throws: the thing itself is already deleted. */
+export async function forgetAlerts(entityType: 'lead' | 'invitation' | 'customer', entityId: string) {
+  if (!env.databaseUrl) return;
+  try {
+    if (await exists()) await getDb().delete(table).where(and(eq(table.entityType, entityType), eq(table.entityId, entityId)));
+  } catch (error) {
+    console.error('[alerts] not deleted:', error instanceof Error ? error.name : 'unknown error');
   }
-
-  await db
-    .update(notificationsTable)
-    .set({ read: true })
-    .where(eq(notificationsTable.id, notificationId));
-
-  return true;
 }
 
-export async function markAllNotificationsAsRead(userId: string): Promise<void> {
-  const db = getDb();
-
-  await db
-    .update(notificationsTable)
-    .set({ read: true })
-    .where(eq(notificationsTable.userId, userId));
-}
-
-export async function deleteNotification(notificationId: string, userId: string): Promise<boolean> {
-  const db = getDb();
-
-  const rows = await db
-    .select()
-    .from(notificationsTable)
-    .where(eq(notificationsTable.id, notificationId))
-    .limit(1);
-
-  const notification = rows[0];
-  if (!notification || notification.userId !== userId) {
-    return false;
-  }
-
-  await db.delete(notificationsTable).where(eq(notificationsTable.id, notificationId));
-  return true;
+export async function deleteOldNotifications(days = 90) {
+  if (!(await exists())) return;
+  await getDb().delete(table).where(lt(table.createdAt, new Date(Date.now() - days * 86_400_000).toISOString()));
 }

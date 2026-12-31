@@ -6,6 +6,7 @@ import { NextResponse } from 'next/server';
 
 import { getDb } from '@/db/client';
 import { adminAuditLogsTable, adminSessionsTable, adminUsersTable } from '@/db/schema';
+import { forgetDevices } from '@/features/alerts/devices';
 import { env } from '@/services/env';
 import {
   assertCsrfToken,
@@ -567,6 +568,7 @@ export async function logoutAllSessions(userId: string) {
 
   if (!env.databaseUrl) return;
 
+  await forgetDevices(userId);
   try {
     await getDb().delete(adminSessionsTable).where(eq(adminSessionsTable.userId, userId));
   } catch (error) {

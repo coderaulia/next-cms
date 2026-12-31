@@ -27,6 +27,7 @@ import {
   Landmark,
   Link2,
   LogOut,
+  Mail,
   Map,
   Rocket,
   MessageSquare,
@@ -66,6 +67,7 @@ const appLinks: NavItem[] = [
 const siteManagementLinks: NavItem[] = [
   { href: '/admin/data', label: 'Data & Backup', icon: Database, permission: 'data:manage' },
   { href: '/admin/settings', label: 'Settings', icon: Settings, permission: 'settings:edit' },
+  { href: '/admin/inbox', label: 'Email Inbox', icon: Mail, permission: 'mail:manage' },
   { href: '/admin/contact-submissions', label: 'Contact Leads', icon: Inbox, permission: 'content:read' },
   { href: '/admin/documents', label: 'Documents', icon: FileSignature, permission: 'content:read' },
   { href: '/admin/sops', label: 'SOPs', icon: ListChecks, permission: 'content:read' },

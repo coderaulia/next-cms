@@ -3,17 +3,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Clock, FileSignature, Inbox, ListChecks, Mail, MessageCircle, Search, Sparkles } from 'lucide-react';
+import { Clock, FileSignature, Inbox, ListChecks, Search, Sparkles } from 'lucide-react';
 import { csrfFetch } from '@/lib/clientCsrf';
 
 import { AdminShell } from '@/components/AdminShell';
 import { AdminActionButton } from '@/components/admin/AdminActionButton';
 import { AddLead } from '@/components/admin/AddLead';
 import { LeadNotes } from '@/components/admin/LeadNotes';
+import { LeadContact } from '@/components/admin/leads/LeadContact';
+import { LeadNote } from '@/components/admin/leads/LeadNote';
+import { exportWidths, leadRows } from '@/components/admin/leads/exportRows';
 import { ProposalStatusChip } from '@/components/admin/proposals/ProposalStatusChip';
 import { callAdmin } from '@/components/admin/proposals/api';
 import type { Checklist } from '@/features/sops/sop';
-import { leadStatuses } from '@/features/cms/leads';
+import { leadStatuses, needsFollowUp } from '@/features/cms/leads';
+import { downloadXlsx } from '@/lib/xlsx';
 import type { LeadProposal } from '@/features/proposals/store';
 import type { LeadChecklist } from '@/features/sops/store';
 import type { ContactSubmission, ContactSubmissionStatus } from '@/features/cms/types';
@@ -39,11 +43,12 @@ const statusLooks: Record<ContactSubmissionStatus, string> = {
 const withChecklist = (list: LeadChecklist[] = [], added: LeadChecklist | null) =>
   added && !list.some(({ id }) => id === added.id) ? [added, ...list] : list;
 
-function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
+function ContactSubmissionsManager({ mayEdit, mayMail }: { mayEdit: boolean; mayMail: boolean }) {
   const router = useRouter();
   const [submissions, setSubmissions] = useState<Lead[]>([]);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ContactSubmissionStatus>('all');
+  const [followUpOnly, setFollowUpOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [savingId, setSavingId] = useState('');
@@ -72,11 +77,14 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
     const needle = query.trim().toLowerCase();
     return submissions.filter((submission) => {
       if (statusFilter !== 'all' && submission.status !== statusFilter) return false;
+      if (followUpOnly && !needsFollowUp(submission)) return false;
       if (!needle) return true;
-      const haystack = `${submission.name} ${submission.company} ${submission.email} ${submission.phone} ${submission.serviceCategory} ${submission.projectOverview}`.toLowerCase();
+      const haystack = `${submission.name} ${submission.company} ${submission.email} ${submission.phone} ${submission.serviceCategory} ${submission.projectOverview} ${submission.note}`.toLowerCase();
       return haystack.includes(needle);
     });
-  }, [query, statusFilter, submissions]);
+  }, [query, statusFilter, followUpOnly, submissions]);
+
+  const followUps = submissions.filter((submission) => needsFollowUp(submission)).length;
 
   const metrics = useMemo(
     () => ({
@@ -87,25 +95,30 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
     [submissions]
   );
 
+  /** Saves a change to one lead. Returns why it failed, or nothing. */
+  const save = async (id: string, changes: Record<string, unknown>) => {
+    const answer = await callAdmin<{ submission: ContactSubmission; checklist: LeadChecklist | null }>(`contact-submissions/${id}`, 'PATCH', changes);
+    if (!answer.ok) return answer.error;
+    setSubmissions((current) =>
+      current.map((submission) => (submission.id === id ? { ...submission, ...answer.submission, checklists: withChecklist(submission.checklists, answer.checklist) } : submission))
+    );
+    return '';
+  };
+
   const updateStatus = async (id: string, status: ContactSubmissionStatus) => {
     setSavingId(id);
     setError('');
-    const response = await csrfFetch(`/api/admin/contact-submissions/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status })
-    });
+    const failed = await save(id, { status });
     setSavingId('');
+    if (failed) setError('Failed to update submission status.');
+  };
 
-    if (!response.ok) {
-      setError('Failed to update submission status.');
-      return;
-    }
-
-    const payload = (await response.json()) as { submission: ContactSubmission; checklist: LeadChecklist | null };
-    setSubmissions((current) =>
-      current.map((submission) => (submission.id === id ? { ...submission, ...payload.submission, checklists: withChecklist(submission.checklists, payload.checklist) } : submission))
-    );
+  const exportLeads = () => {
+    const now = new Date();
+    const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
+    downloadXlsx(`leads-${date}`, 'Leads', leadRows(filtered), exportWidths);
+    // Only the count is logged, and the file does not wait for it.
+    void callAdmin('contact-submissions/export', 'POST', { count: filtered.length });
   };
 
   const startChecklist = async (id: string) => {
@@ -204,6 +217,12 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
                 </option>
               ))}
             </select>
+            <AdminActionButton size="sm" aria-pressed={followUpOnly} variant={followUpOnly ? 'primary' : 'secondary'} title="Open leads not contacted in the last 3 days" onClick={() => setFollowUpOnly(!followUpOnly)}>
+              Needs follow-up ({followUps})
+            </AdminActionButton>
+            <AdminActionButton size="sm" disabled={!filtered.length} title="Downloads the leads shown below, with search and filters applied" onClick={exportLeads}>
+              Export to spreadsheet ({filtered.length} {filtered.length === 1 ? 'row' : 'rows'})
+            </AdminActionButton>
             {mayEdit ? <AdminActionButton variant="primary" size="sm" aria-expanded={adding} onClick={() => setAdding(!adding)}>Add lead</AdminActionButton> : null}
           </div>
         </div>
@@ -239,25 +258,10 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
                   <tr key={submission.id}>
                     <td>
                       <strong className="text-slate-900">{submission.name}</strong>
-                      <div className="flex flex-col items-start gap-0.5 mt-0.5">
-                        {submission.phone ? (
-                          <a href={`https://wa.me/${submission.phone}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-emerald-700 hover:underline font-medium">
-                            <MessageCircle className="w-3 h-3" />
-                            <span>+{submission.phone}</span>
-                          </a>
-                        ) : null}
-                        {submission.email ? <a
-                          href={`mailto:${encodeURIComponent(submission.email)}?subject=Re:%20Consultation%20Inquiry%20-%20Vanaila`}
-                          className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 hover:underline font-medium"
-                          title="Click to email lead directly"
-                        >
-                          <Mail className="w-3 h-3" />
-                          <span>{submission.email}</span>
-                        </a> : null}
-                      </div>
                       {submission.company ? (
                         <span className="admin-subtle text-xs block mt-0.5">{submission.company}</span>
                       ) : null}
+                      <LeadContact lead={submission} mayEdit={mayEdit} mayMail={mayMail} save={(changes) => save(submission.id, changes)} />
                     </td>
                     <td data-label="Service" className="text-slate-700 text-sm font-medium">
                       {submission.serviceCategory || 'General Inquiry'}
@@ -267,6 +271,7 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
                         {submission.projectOverview}
                       </p>
                       <div className="mt-2"><LeadNotes lead={submission.lead} /></div>
+                      <LeadNote note={submission.note} mayEdit={mayEdit} save={(note) => save(submission.id, { note })} />
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                         {submission.proposals?.map(({ id, refNo, status }) => (
                           <Link key={id} href={`/admin/documents/${id}`} className="inline-flex items-center gap-1.5 font-medium text-blue-700 hover:underline">
@@ -317,7 +322,7 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
                             </option>
                           ))}
                         </select>
-                        <button type="button" className="text-[11px] text-rose-700 underline text-left w-fit" onClick={() => remove(submission)}>
+                        <button type="button" className="text-[11px] text-rose-700 underline text-left w-fit !p-0 !min-h-0" onClick={() => remove(submission)}>
                           Delete lead
                         </button>
                       </div>
@@ -343,7 +348,7 @@ function ContactSubmissionsManager({ mayEdit }: { mayEdit: boolean }) {
 export default function AdminContactSubmissionsPage() {
   return (
     <AdminShell title="Contact Leads" description="Review and triage incoming consultation requests.">
-      {(user) => <ContactSubmissionsManager mayEdit={user.permissions.includes('content:edit')} />}
+      {(user) => <ContactSubmissionsManager mayEdit={user.permissions.includes('content:edit')} mayMail={user.permissions.includes('mail:manage')} />}
     </AdminShell>
   );
 }

@@ -4,7 +4,7 @@ import { accountRequest, refuse } from '@/features/invitations/access';
 import { resetPassword, startSession } from '@/features/invitations/customers';
 import { validatePassword } from '@/features/invitations/validators';
 
-/** Sets a new password with the one-time link the admin sent. */
+/** Sets a new password with the one-time link from our email, or from the admin. */
 export async function POST(request: Request) {
   const asked = await accountRequest(request, 'invitation-password', 10, 60);
   if ('error' in asked) return asked.error;

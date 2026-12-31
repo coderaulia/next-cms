@@ -2,11 +2,12 @@ import { desc, eq, sql } from 'drizzle-orm';
 
 import { getDb } from '@/db/client';
 import { contactSubmissionsTable } from '@/db/schema';
+import { forgetAlerts } from '@/features/cms/notifications';
 import { forgetLead } from '@/features/privacy/store';
 import { env } from '@/services/env';
 
 import { nowIso } from './storeShared';
-import type { ContactSubmission, ContactSubmissionStatus } from './types';
+import type { ContactSubmission, ContactSubmissionStatus, NewLead } from './types';
 
 function assertDatabaseMode() {
   if (!env.databaseUrl) {
@@ -15,24 +16,27 @@ function assertDatabaseMode() {
 }
 
 /**
- * The live site has no step that updates its database, so the phone number is added on first use.
- * Everything here reads or writes that column, so all of it has to wait for this. Keep in line with src/db/schema.ts.
+ * The live site has no step that updates its database, so the phone number, note and last contact are added on first use.
+ * Everything here reads or writes those columns, so all of it has to wait for this. Keep in line with src/db/schema.ts.
  */
 let ready: Promise<void> | null = null;
 export function ensureLeadPhone() {
-  ready ??= addPhone().catch((error) => {
+  ready ??= addColumns().catch((error) => {
     ready = null;
     throw error;
   });
   return ready;
 }
 
-async function addPhone() {
+async function addColumns() {
   const found = await getDb().execute(sql`
     select 1 from information_schema.columns
-    where table_schema = 'public' and table_name = 'contact_submissions' and column_name = 'phone'`);
+    where table_schema = 'public' and table_name = 'contact_submissions' and column_name = 'contacted_at'`);
   if (found.rows.length) return;
-  await getDb().execute(sql`alter table public.contact_submissions add column if not exists phone text not null default ''`);
+  await getDb().execute(sql`alter table public.contact_submissions
+    add column if not exists phone text not null default '',
+    add column if not exists note text not null default '',
+    add column if not exists contacted_at timestamptz`);
 }
 
 function rowToSubmission(row: typeof contactSubmissionsTable.$inferSelect): ContactSubmission {
@@ -45,6 +49,8 @@ function rowToSubmission(row: typeof contactSubmissionsTable.$inferSelect): Cont
     serviceCategory: row.serviceCategory,
     projectOverview: row.projectOverview,
     status: row.status as ContactSubmissionStatus,
+    note: row.note,
+    contactedAt: row.contactedAt,
     createdAt: row.createdAt
   };
 }
@@ -68,7 +74,7 @@ export async function getContactSubmission(id: string): Promise<ContactSubmissio
 }
 
 export async function createContactSubmission(
-  input: Omit<ContactSubmission, 'id' | 'status' | 'createdAt'>
+  input: NewLead
 ): Promise<ContactSubmission> {
   assertDatabaseMode();
   await ensureLeadPhone();
@@ -76,6 +82,8 @@ export async function createContactSubmission(
   const submission: ContactSubmission = {
     id: crypto.randomUUID(),
     status: 'new',
+    note: '',
+    contactedAt: null,
     createdAt: nowIso(),
     ...input
   };
@@ -87,20 +95,23 @@ export async function createContactSubmission(
 export async function deleteContactSubmission(id: string) {
   assertDatabaseMode();
   const rows = await getDb().delete(contactSubmissionsTable).where(eq(contactSubmissionsTable.id, id)).returning({ id: contactSubmissionsTable.id });
-  if (rows.length) await forgetLead('contact', id);
+  if (rows.length) {
+    await forgetAlerts('lead', id);
+    await forgetLead('contact', id);
+  }
   return rows.length > 0;
 }
 
-export async function updateContactSubmissionStatus(
+export async function updateContactSubmission(
   id: string,
-  status: ContactSubmissionStatus
+  changes: Partial<Pick<ContactSubmission, 'status' | 'phone' | 'note' | 'contactedAt'>>
 ): Promise<ContactSubmission | null> {
   assertDatabaseMode();
   await ensureLeadPhone();
 
   const rows = await getDb()
     .update(contactSubmissionsTable)
-    .set({ status })
+    .set(changes)
     .where(eq(contactSubmissionsTable.id, id))
     .returning();
 

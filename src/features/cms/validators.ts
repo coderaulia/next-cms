@@ -9,6 +9,7 @@ import type {
   HomeThemeToken,
   LandingPage,
   MediaAsset,
+  NewLead,
   PageId,
   PortfolioProject,
   PortfolioStatus,
@@ -582,12 +583,14 @@ export function validateContactSubmission(payload: unknown): ContactSubmission |
     serviceCategory,
     projectOverview,
     status: asContactSubmissionStatus(payload.status, 'new'),
+    note: '',
+    contactedAt: null,
     createdAt: asString(payload.createdAt) || new Date().toISOString()
   };
 }
 
 /** A lead from WhatsApp or a call, added in the admin: a phone number or an email is enough, and a message is optional. */
-export function validateManualLead(input: unknown): Omit<ContactSubmission, 'id' | 'status' | 'createdAt'> | null {
+export function validateManualLead(input: unknown): NewLead | null {
   const payload = isObject(input) ? input : {};
   const text = (key: keyof typeof contactSubmissionMaxLengths) => asString(payload[key]).trim();
   const [name, company, email, projectOverview] = [text('name'), text('company'), text('email').toLowerCase(), text('projectOverview')];
@@ -604,6 +607,28 @@ export function validateManualLead(input: unknown): Omit<ContactSubmission, 'id'
 export function validateContactSubmissionStatus(value: unknown): ContactSubmissionStatus | null {
   const status = asString(value);
   return isContactSubmissionStatus(status) ? status : null;
+}
+
+export type LeadUpdate = { status?: ContactSubmissionStatus; phone?: string; note?: string; contacted?: boolean };
+
+/** What the admin may change on a lead. Anything unknown or invalid refuses the whole change. */
+export function validateLeadUpdate(input: unknown): LeadUpdate | null {
+  if (!isObject(input) || !Object.keys(input).length) return null;
+  const update: LeadUpdate = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (key === 'status') {
+      const status = validateContactSubmissionStatus(value);
+      if (!status) return null;
+      update.status = status;
+    } else if (key === 'phone' && typeof value === 'string' && value.length <= 40 && phoneDigits(value)) {
+      update.phone = phoneDigits(value);
+    } else if (key === 'note' && typeof value === 'string' && value.trim().length <= 2000) {
+      update.note = value.trim();
+    } else if (key === 'contacted' && typeof value === 'boolean') {
+      update.contacted = value;
+    } else return null;
+  }
+  return update;
 }
 
 function asNavigationLinks(

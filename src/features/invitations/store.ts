@@ -11,6 +11,7 @@ import {
   invitationSongsTable as songs,
   invitationsTable as invitations
 } from '@/db/schema';
+import { forgetAlerts } from '@/features/cms/notifications';
 import { nowIso } from '@/features/cms/storeShared';
 import { env } from '@/services/env';
 import { deleteUploadedMedia, saveUploadedMedia } from '@/services/mediaStorage';
@@ -393,7 +394,10 @@ export async function deleteInvitation(id: string) {
     await tx.delete(invitations).where(eq(invitations.id, id));
     return owned;
   });
-  if (files) await removeFiles(files);
+  if (files) {
+    await forgetAlerts('invitation', id);
+    await removeFiles(files);
+  }
   return files !== null;
 }
 

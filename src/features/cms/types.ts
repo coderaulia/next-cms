@@ -41,7 +41,8 @@ export type AdminPermission =
   | 'taxonomy:edit'
   | 'team:manage'
   | 'data:manage'
-  | 'apps:view';
+  | 'apps:view'
+  | 'mail:manage';
 
 export type HomeThemeToken = 'light' | 'blue-soft' | 'mist';
 
@@ -254,6 +255,9 @@ export type MediaAsset = {
 
 export type ContactSubmissionStatus = 'new' | 'in_review' | 'proposal_sent' | 'won' | 'lost' | 'closed';
 
+/** What we know when a lead arrives. */
+export type NewLead = Omit<ContactSubmission, 'id' | 'status' | 'note' | 'contactedAt' | 'createdAt'>;
+
 export type ContactSubmission = {
   id: string;
   name: string;
@@ -265,6 +269,10 @@ export type ContactSubmission = {
   serviceCategory: string;
   projectOverview: string;
   status: ContactSubmissionStatus;
+  /** Our own note, never shown to the lead. */
+  note: string;
+  /** When someone here last wrote to or called them. */
+  contactedAt: string | null;
   createdAt: string;
 };
 

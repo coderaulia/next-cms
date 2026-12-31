@@ -114,6 +114,25 @@ export const env = {
   get psikotestApiUrl() {
     return clean(process.env.PSIKOTEST_API_URL) || 'https://psikotest-api.coderaulia.workers.dev/api';
   },
+  /** Our mailbox (Admin -> Inbox, and the emails the website sends). Server only. */
+  get mailboxUser() {
+    return clean(process.env.MAILBOX_USER);
+  },
+  get mailboxPassword() {
+    return process.env.MAILBOX_PASSWORD ?? '';
+  },
+  get mailboxImapHost() {
+    return clean(process.env.MAILBOX_IMAP_HOST) || 'imap.hostinger.com';
+  },
+  get mailboxImapPort() {
+    return Number(clean(process.env.MAILBOX_IMAP_PORT)) || 993;
+  },
+  get mailboxSmtpHost() {
+    return clean(process.env.MAILBOX_SMTP_HOST) || 'smtp.hostinger.com';
+  },
+  get mailboxSmtpPort() {
+    return Number(clean(process.env.MAILBOX_SMTP_PORT)) || 465;
+  },
   /** Hex-encoded pepper XOR'd into scrypt-derived keys. Set a 32+ byte hex string in production. */
   get passwordPepper() {
     return clean(process.env.PASSWORD_PEPPER);

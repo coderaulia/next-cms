@@ -6,6 +6,7 @@ import { getDb } from '@/db/client';
 import { adminSessionsTable, adminUsersTable } from '@/db/schema';
 import { nowIso } from '@/features/cms/storeShared';
 
+import { forgetDevices } from '@/features/alerts/devices';
 import { assertAdminPermission, logAdminAuditEvent } from '@/features/cms/adminAuth';
 
 export type AdminSessionInfo = {
@@ -83,6 +84,7 @@ export async function DELETE(request: Request) {
   }
 
   await db.delete(adminSessionsTable).where(eq(adminSessionsTable.id, sessionId));
+  await forgetDevices(targetSession.userId);
 
   await logAdminAuditEvent(request, {
     action: 'session.revoked',

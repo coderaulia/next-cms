@@ -1,5 +1,6 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 
+import { alertAdmins } from '@/features/alerts/alerts';
 import { createContactSubmission } from '@/features/cms/contactSubmissionsStore';
 import { validateContactSubmission } from '@/features/cms/validators';
 import { consentOf } from '@/features/privacy/request';
@@ -48,6 +49,14 @@ export async function POST(request: Request) {
 
   const offers = (body.value as { offers?: unknown }).offers === true;
   await saveLead('contact', submission.id, offers, consentOf(request));
+  after(() =>
+    alertAdmins({
+      title: 'New lead',
+      message: `${submission.name}, ${submission.serviceCategory}`,
+      entityType: 'lead',
+      entityId: submission.id
+    })
+  );
 
   try {
     await notifyContactSubmission(submission);

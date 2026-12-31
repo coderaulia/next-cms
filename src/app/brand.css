@@ -32,7 +32,10 @@
 [data-tone='magenta'] { --bg: #b8156f; --fg: #fff; --tint: #ffd3ea; --btn: var(--b-lilac); --btn-fg: var(--b-ink); --line: rgba(255, 255, 255, .42); --muted: #ffe3f3; }
 
 /* ---- base ---- */
-.b-site { font-family: var(--font-tight, 'Inter Tight'), Arial, sans-serif; color: var(--b-ink); background: var(--b-paper); font-size: 17px; line-height: 1.5; overflow-x: clip; }
+/* Stand-ins for phones without Arial, such as Android, sized so that text keeps its lines when the web font arrives. */
+@font-face { font-family: 'b-tight-droid'; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 101%; ascent-override: 95.9%; descent-override: 23.9%; line-gap-override: 0%; }
+@font-face { font-family: 'b-tight-free'; src: local('Liberation Sans'), local('Arimo'); size-adjust: 102%; ascent-override: 95%; descent-override: 23.7%; line-gap-override: 0%; }
+.b-site { font-family: var(--font-tight, 'Inter Tight'), 'b-tight-droid', 'b-tight-free', Arial, sans-serif; color: var(--b-ink); background: var(--b-paper); font-size: 17px; line-height: 1.5; overflow-x: clip; }
 .b-site *, .b-site *::before, .b-site *::after { box-sizing: border-box; }
 .b-site :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
 .b-site :is(ul, ol).b-list, .b-site .b-plain { list-style: none; padding: 0; }
